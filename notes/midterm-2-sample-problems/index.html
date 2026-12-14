@@ -1,0 +1,533 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Midterm 2 Sample Problems</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: problem tabs on top; statement column beside a step-by-step walkthrough (stacks on phones). Palette borrowed from a printed Smith chart: impedance red, admittance green, navy ink. */
+:root{
+  --bg:#f5f7f9; --panel:#ffffff; --fg:#17202b; --muted:#5b6672; --line:#d9dee4;
+  --ink:#1f3d74; --ink-soft:#e6ecf7; --z:#b3263d; --z-soft:#f8e3e6; --y:#1c7a50; --y-soft:#dff1e7;
+  --grid:#e6b7be; --grid-strong:#c97482; --warn:#8a5a00; --warn-soft:#fbf0d7;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11151a; --panel:#181d24; --fg:#e4e8ed; --muted:#9aa5b1; --line:#2b333d;
+  --ink:#9db8ff; --ink-soft:#1f2a40; --z:#ff8394; --z-soft:#3a1f25; --y:#62d29c; --y-soft:#173126;
+  --grid:#4a2a31; --grid-strong:#7f4652; --warn:#f2c46b; --warn-soft:#2f2614; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#11151a; --panel:#181d24; --fg:#e4e8ed; --muted:#9aa5b1; --line:#2b333d;
+  --ink:#9db8ff; --ink-soft:#1f2a40; --z:#ff8394; --z-soft:#3a1f25; --y:#62d29c; --y-soft:#173126;
+  --grid:#4a2a31; --grid-strong:#7f4652; --warn:#f2c46b; --warn-soft:#2f2614; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(1.6rem,3.2vw,2.2rem);letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:68ch;margin:6px 0 0}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rule{font-size:.85rem;background:var(--ink-soft);color:var(--ink);padding:4px 10px;border-radius:999px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:0 0 auto;font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:150px}
+.tab small{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.tab span{font-weight:700;font-size:.92rem}
+.tab[aria-selected="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tab:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.statement h2{font-size:1.35rem;margin:4px 0 8px}
+.statement p{margin:0 0 10px}
+.parts{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.parts li{display:grid;grid-template-columns:2.2em 1fr auto;gap:6px;align-items:baseline}
+.parts b{font-family:var(--mono);font-size:.88rem;color:var(--ink)}
+.pts{font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
+.fig{margin:10px 0;overflow-x:auto}
+.fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.note{font-size:.88rem;background:var(--warn-soft);color:var(--fg);border-radius:10px;padding:10px 12px;margin-top:10px}
+.note b{color:var(--warn)}
+.walk{position:relative;display:flex;flex-direction:column;gap:14px}
+.walkhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:.78rem;padding:3px 9px;border-radius:999px;background:var(--ink-soft);color:var(--ink)}
+.chip.z{background:var(--z-soft);color:var(--z)}
+.counter{font-family:var(--mono);font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.steptitle{font-size:1.2rem}
+.stepbody p{margin:0 0 10px;max-width:66ch}
+.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:1.02rem}
+.eq mjx-container{margin:6px 0 !important}
+.key{font-size:.88rem;border-left:3px solid var(--warn);padding:6px 10px;background:var(--warn-soft);border-radius:0 8px 8px 0}
+.key b{color:var(--warn)}
+.vis{display:flex;justify-content:center;overflow-x:auto}
+.vis svg{max-width:100%;height:auto}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button.btn{font:inherit;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+button.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+button.btn:disabled{opacity:.4;cursor:default}
+.answers{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.95rem}
+.answers dt{font-family:var(--mono);color:var(--ink);font-size:.85rem;padding-top:2px}
+.answers dd{margin:0}
+.cover[hidden]{display:none}
+.cover{position:absolute;inset:0;background:var(--panel);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;z-index:2}
+.cover h3{font-size:1.3rem}
+.cover p{color:var(--muted);max-width:44ch;margin:0}
+.timer{font-family:var(--mono);font-size:2.2rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+.walkcard{position:relative;min-height:520px}
+.smith .rim{fill:none;stroke:var(--grid-strong);stroke-width:1.4}
+.smith .g{fill:none;stroke:var(--grid);stroke-width:.8}
+.smith .axis{stroke:var(--grid-strong);stroke-width:.9}
+.smith .lab{fill:var(--muted);font-family:var(--mono);font-size:9px}
+.smith .tick{stroke:var(--muted);stroke-width:.8}
+.smith .hl{fill:none;stroke:var(--ink);stroke-width:2.2}
+.smith .swr{fill:none;stroke:var(--fg);stroke-width:1.4;stroke-dasharray:5 4}
+.smith .ray{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.smith .arc{fill:none;stroke:var(--ink);stroke-width:3}
+.smith .arrowhead{fill:var(--ink)}
+.smith .pz{fill:var(--z)} .smith .py{fill:var(--y)} .smith .pn{fill:var(--ink)}
+.smith .plab{font-family:var(--body);font-weight:700;font-size:13px;paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.smith .plab.pz{fill:var(--z)} .smith .plab.py{fill:var(--y)} .smith .plab.pn{fill:var(--ink)}
+.smith .wtg{fill:var(--ink);font-family:var(--mono);font-size:10px;font-weight:600;paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.drawn{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw .9s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.drawn{animation:none;stroke-dashoffset:0}.bar i{transition:none}}
+.dia line,.dia path,.dia rect,.dia circle{stroke:var(--fg)}
+.dia .t{fill:var(--fg);font-family:var(--mono);font-size:12px}
+.dia .tm{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.dia .tz{fill:var(--z);font-family:var(--mono);font-size:12px;font-weight:600}
+.dia .ti{fill:var(--ink);font-family:var(--mono);font-size:12px;font-weight:600}
+.dia .wave{stroke:var(--ink);stroke-width:2.5;fill:none}
+.dia .gridl{stroke:var(--line);stroke-width:1}
+footer{color:var(--muted);font-size:.85rem;max-width:70ch}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">EE 370 · Midterm 2 · Wed Nov 4</div>
+    <h1>Sample problems from the email, worked step by step</h1>
+    <p class="sub">The five problems the prof pointed to. Do each one on paper first with the timer, then step through the solution and fix every mistake. Every number here was recomputed; where the official key rounds off a chart reading or cuts a corner, a yellow note says so.</p>
+    <div class="rules">
+      <span class="rule">Smith chart parts: answer on the chart</span>
+      <span class="rule">Show β and tan(βl) before the number</span>
+      <span class="rule">Watch the sign of every j</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Problems"></nav>
+
+  <div class="grid">
+    <section class="card statement" id="statement" aria-live="polite"></section>
+    <section class="card walkcard">
+      <div class="walk" id="walk">
+        <div class="walkhead">
+          <span class="chip" id="partchip">(a)</span>
+          <span class="counter" id="counter">Step 1 of 1</span>
+        </div>
+        <div class="bar"><i id="bar" style="width:0"></i></div>
+        <h3 class="steptitle" id="steptitle"></h3>
+        <div class="stepbody" id="stepbody"></div>
+        <div class="vis" id="vis"></div>
+        <div class="controls">
+          <button class="btn" id="back" type="button">Back</button>
+          <button class="btn primary" id="next" type="button">Next</button>
+          <button class="btn" id="play" type="button">Play</button>
+          <button class="btn" id="recover" type="button">Cover again</button>
+        </div>
+      </div>
+      <div class="cover" id="cover">
+        <div class="eyebrow">Work it cold first</div>
+        <h3 id="covertitle">Do this one on paper</h3>
+        <p id="covertext">Closed book, your cheat sheet and calculator only.</p>
+        <div class="timer" id="timer">20:00</div>
+        <div class="controls" style="justify-content:center">
+          <button class="btn" id="tstart" type="button">Start timer</button>
+          <button class="btn primary" id="reveal" type="button">Show the walkthrough</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>Sources: Spring 2014, 2018 and 2019 Midterm 1 solution keys from Brightspace. Charts here are drawn for reading along, not to scale for measuring; on the exam, read values off the printed chart.</footer>
+</div>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script>
+const P=(m,deg)=>({m,a:deg});            // reflection coefficient in polar form
+const R=String.raw;
+
+/* ---------- Problem data ---------- */
+const PROBLEMS=[
+{
+ id:'p14-1', year:'Spring 2014', num:'Problem 1', name:'Bounce from a scope trace', pts:25, mins:20,
+ statement:R`<p>In response to a step voltage, the waveform below was measured at the sending end of a line. The line is terminated in an <b>open circuit</b> and has \(Z_0 = 50\ \Omega\), \(\varepsilon_r = 4\).</p>`,
+ fig:'wave',
+ parts:[['(a)','Find the generator voltage \\(V_g\\), internal resistance \\(R_g\\), and the line length \\(l\\).','12'],
+        ['(b)','Draw voltage and current bounce diagrams from \\(t=0\\) to \\(t=4T\\).','13']],
+ steps:[
+  {part:'(a)',t:'Read what each level on the trace means',
+   p:R`<p>At \(t=0\) the generator launches the first wave and the sending end sees only that wave, so the first level is \(V_1^+\). Nothing changes until something comes back from the load, and that takes one round trip, \(2T\). The first jump is at 10 µs, so that is \(2T\).</p>`,
+   eq:R`\[V_1^+ = 6\ \text{V},\qquad 2T = 10\ \mu\text{s}\;\Rightarrow\; T = 5\ \mu\text{s}\]`, vis:{type:'wave',hl:1}},
+  {part:'(a)',t:'Wave speed on this line',
+   p:R`<p>The line is filled with a dielectric of \(\varepsilon_r=4\), so waves travel slower than light by a factor of \(\sqrt{\varepsilon_r}\). This is the \(u_p = c/\sqrt{\varepsilon_r}\) line on the equation sheet.</p>`,
+   eq:R`\[u_p = \frac{c}{\sqrt{\varepsilon_r}} = \frac{3\times10^8}{\sqrt{4}} = 1.5\times10^8\ \text{m/s}\]`},
+  {part:'(a)',t:'Line length from the one-way time',
+   p:R`<p>\(T\) is the one-way trip, so length is speed times \(T\). A common slip is to multiply by the full 10 µs, which doubles the answer.</p>`,
+   eq:R`\[l = u_p T = (1.5\times10^8)(5\times10^{-6}) = \boxed{750\ \text{m}}\]`},
+  {part:'(a)',t:'Load reflection coefficient',
+   p:R`<p>An open circuit means \(Z_L\to\infty\). Plug that into \(\Gamma_L\) and the \(Z_0\) terms become negligible, leaving \(+1\). Physically, the current at an open end has to be zero, so the reflected voltage equals the incoming one and adds to it.</p>`,
+   eq:R`\[\Gamma_L = \frac{Z_L - Z_0}{Z_L + Z_0}\;\xrightarrow{Z_L\to\infty}\; +1\]`},
+  {part:'(a)',t:'What the scope sees at 10 µs',
+   p:R`<p>At \(t=2T\) the load's reflection, \(\Gamma_L V_1^+\), arrives at the sending end. The instant it arrives, the generator end reflects it again as \(\Gamma_g\Gamma_L V_1^+\). Both of those waves sit at \(z=0\) at the same moment, on top of the original \(V_1^+\), so the scope reads all three added together.</p>`,
+   eq:R`\[V(0,\,2T^+) = V_1^+ + \Gamma_L V_1^+ + \Gamma_g\Gamma_L V_1^+ = V_1^+\left(1+\Gamma_L+\Gamma_g\Gamma_L\right)\]`, vis:{type:'bounce',which:'V',upto:2}},
+  {part:'(a)',t:'Solve for the generator reflection coefficient',
+   p:R`<p>Put in the 10.5 V level, \(V_1^+=6\) and \(\Gamma_L=1\). Only \(\Gamma_g\) is unknown.</p>`,
+   eq:R`\[10.5 = 6\,(1+1+\Gamma_g)\;\Rightarrow\; 2+\Gamma_g = 1.75\;\Rightarrow\;\Gamma_g = -0.25\]`},
+  {part:'(a)',t:'Generator resistance from Γg',
+   p:R`<p>\(\Gamma_g\) uses the same formula as any reflection coefficient, with \(R_g\) in place of \(Z_L\). Solve it for \(R_g\). Sanity check on the sign: a negative \(\Gamma_g\) means \(R_g < Z_0\), and 30 is less than 50.</p>`,
+   eq:R`\[\Gamma_g = \frac{R_g-Z_0}{R_g+Z_0}\;\Rightarrow\; R_g = Z_0\,\frac{1+\Gamma_g}{1-\Gamma_g} = 50\cdot\frac{0.75}{1.25} = \boxed{30\ \Omega}\]`},
+  {part:'(a)',t:'Generator voltage from the voltage divider',
+   p:R`<p>At \(t=0^+\) the generator has no idea what is at the far end. The line just looks like a resistor equal to \(Z_0\), so \(V_1^+\) comes from a plain voltage divider between \(R_g\) and \(Z_0\).</p>`,
+   eq:R`\[V_1^+ = V_g\,\frac{Z_0}{R_g+Z_0}\;\Rightarrow\; V_g = 6\cdot\frac{30+50}{50} = \boxed{9.6\ \text{V}}\]`},
+  {part:'(a)',t:'Check against the 9.375 V level',
+   p:R`<p>A quick check that catches most mistakes. At \(4T\) the next round trip arrives: the wave \(\Gamma_g\Gamma_L V_1^+=-1.5\) bounces off the load and comes back as \(-1.5\), and the generator re-reflects it as \(\Gamma_g(-1.5)=+0.375\). Add both to 10.5. The levels should also settle toward 9.6 V, since an open circuit draws no DC current and the full \(V_g\) appears across it.</p>`,
+   eq:R`\[V(0,4T^+) = 10.5 + (-1.5) + (+0.375) = 9.375\ \text{V}\ \checkmark\]`, vis:{type:'wave',hl:2}},
+  {part:'(b)',t:'Voltage bounce diagram',
+   p:R`<p>Put \(\Gamma_g=-0.25\) on the generator side and \(\Gamma_L=+1\) on the load side. Every time a line hits a side, multiply by that side's \(\Gamma\). The amplitudes are \(6\), \(6\), \(-1.5\), \(-1.5\) out to \(4T\).</p>`,
+   eq:R`\[6 \xrightarrow{\times\Gamma_L} 6 \xrightarrow{\times\Gamma_g} -1.5 \xrightarrow{\times\Gamma_L} -1.5\]`, vis:{type:'bounce',which:'V',upto:4}},
+  {part:'(b)',t:'Current bounce diagram',
+   p:R`<p>The first current wave is \(V_1^+/Z_0\). For current, every reflection coefficient flips sign, because a backward wave has \(I^- = -V^-/Z_0\). So use \(-\Gamma_L=-1\) and \(-\Gamma_g=+0.25\). Check: at the open load the incoming and reflected currents cancel, \(0.12-0.12=0\), which is what an open circuit requires.</p>`,
+   eq:R`\[I_1^+ = \frac{6}{50} = 0.12\ \text{A}:\quad 0.12 \xrightarrow{\times(-1)} -0.12 \xrightarrow{\times 0.25} -0.03 \xrightarrow{\times(-1)} 0.03\]`, vis:{type:'bounce',which:'I',upto:4}},
+ ],
+ answers:[['l','750 m'],['Rg','30 Ω  (Γg = −0.25)'],['Vg','9.6 V'],['V waves','6, 6, −1.5, −1.5 V'],['I waves','0.12, −0.12, −0.03, 0.03 A']]
+},
+{
+ id:'p14-4', year:'Spring 2014', num:'Problem 4', name:'Γ = 0.5j on the Smith chart', pts:25, mins:20,
+ statement:R`<p>A reflection coefficient \(\Gamma = 0.5j\) is measured at the load on a line with \(Z_0 = 50\ \Omega\). For every part that calls for the Smith chart, analytic answers get no credit.</p>`,
+ parts:[['(a)','Find \\(z_L\\) and plot it as point A.','5'],['(b)','Draw the curve of constant \\(|\\Gamma|\\).','5'],
+        ['(c)','Mark point B that gives the SWR and read its value.','5'],['(d)','Chart: \\(\\Gamma\\) and \\(Z_{in}\\) at \\(0.15\\lambda\\) from the load.','5'],
+        ['(e)','Same as (d), calculated analytically.','5']],
+ steps:[
+  {part:'(a)',t:'Find Γ on the chart',
+   p:R`<p>The Smith chart is the \(\Gamma\) plane. The center is \(\Gamma=0\) and the outer rim is \(|\Gamma|=1\). \(0.5j\) has magnitude 0.5 and angle \(+90^\circ\), so go halfway from the center to the rim, straight up. That is point A.</p>`,
+   eq:R`\[\Gamma_L = 0.5j = 0.5\,e^{j90^\circ}\]`, vis:{type:'smith',pts:[['A',P(.5,90),'z']],rays:[P(.5,90)]}},
+  {part:'(a)',t:'Read zL at point A',
+   p:R`<p>Find which \(r\) circle and which \(x\) arc pass through A. They are \(r=0.6\) and \(x=+0.8\). Above the real axis means positive reactance, which is inductive. Write the value next to the point; that is what earns the 5 points here.</p>`,
+   eq:R`\[z_L = 0.6 + j0.8\qquad (Z_L = 30 + j40\ \Omega)\]`, vis:{type:'smith',pts:[['A',P(.5,90),'z']],hl:{r:.6,x:.8}}},
+  {part:'(b)',t:'Constant |Γ| circle',
+   p:R`<p>On a lossless line \(|\Gamma|\) never changes as you move along it, only the angle does. So every possible impedance on this line sits on a circle centered at the chart center, passing through A. Draw it with your compass.</p>`,
+   eq:R`\[|\Gamma(d)| = |\Gamma_L| = 0.5 \ \text{for every } d\]`, vis:{type:'smith',pts:[['A',P(.5,90),'z']],swr:.5}},
+  {part:'(c)',t:'Point B and the SWR',
+   p:R`<p>Where the circle crosses the real axis on the right, \(z\) is purely real and equal to \(Z_{max}/Z_0\), which is the SWR. Read the \(r\) value there: 3. Check it against the formula so you know your reading is right.</p>`,
+   eq:R`\[S = r_B = 3,\qquad \text{check: } S=\frac{1+|\Gamma|}{1-|\Gamma|}=\frac{1.5}{0.5}=3\]`, vis:{type:'smith',pts:[['A',P(.5,90),'z'],['B',P(.5,0),'n']],swr:.5,hl:{r:3}}},
+  {part:'(d)',t:'Move 0.15λ toward the generator',
+   p:R`<p>Moving toward the generator means turning clockwise on the chart. Draw a line from the center through A out to the outer "wavelengths toward generator" scale and read 0.125λ. Add 0.15λ to get 0.275λ, draw a line from the center to that mark, and where it crosses the circle is C.</p>`,
+   eq:R`\[0.125\lambda + 0.15\lambda = 0.275\lambda\ \text{(WTG)}\]`, vis:{type:'smith',pts:[['A',P(.5,90),'z'],['C',P(.5,-18),'z']],swr:.5,arc:[.5,90,108],rays:[P(.5,90),P(.5,-18)],wtg:[[90,'0.125λ'],[-18,'0.275λ']]}},
+  {part:'(d)',t:'Read Γ at C',
+   p:R`<p>C is on the same circle, so \(|\Gamma|\) is still 0.5. Read the angle off the "angle of reflection coefficient" scale: \(-18^\circ\). It went down by \(108^\circ\) because a turn of \(0.5\lambda\) is a full \(360^\circ\) on the chart, so \(0.15\lambda\) is \(0.15\times720^\circ\).</p>`,
+   eq:R`\[\Gamma(0.15\lambda) = 0.5\,e^{-j18^\circ}\]`, vis:{type:'smith',pts:[['C',P(.5,-18),'z']],swr:.5,rays:[P(.5,-18)]}},
+  {part:'(d)',t:'Read Zin at C',
+   p:R`<p>The circles through C are about \(r=2.5\) and \(x=-1.0\). Below the axis means negative reactance. Multiply by \(Z_0\) to un-normalize.</p>`,
+   eq:R`\[z_{in}\approx 2.5 - j1.0\;\Rightarrow\; Z_{in} = 50\,z_{in}\approx 125 - j50\ \Omega\]`, vis:{type:'smith',pts:[['C',P(.5,-18),'z']],swr:.5,hl:{r:2.5,x:-1}},
+   key:R`<b>Answer key:</b> reads 2.6 − j1.0 (130 − j50 Ω). Chart readings that close are fine; the exact value is 2.51 − j1.03.`},
+  {part:'(e)',t:'Analytic Γ: show β and 2βd',
+   p:R`<p>Same move, done with the formula. Write \(\beta = 2\pi/\lambda\) first, then \(2\beta d\), then the result. The grader wants to see each piece.</p>`,
+   eq:R`\[\beta=\frac{2\pi}{\lambda},\quad 2\beta d = 2\cdot\frac{2\pi}{\lambda}\cdot 0.15\lambda = 0.6\pi\ \text{rad}=108^\circ\]
+        \[\Gamma(d)=\Gamma_L e^{-j2\beta d} = 0.5\,e^{j90^\circ}e^{-j108^\circ} = \boxed{0.5\,e^{-j18^\circ}} = 0.4755 - j0.1545\]`},
+  {part:'(e)',t:'Analytic Zin',
+   p:R`<p>Use \(Z_{in} = Z_0\,\frac{1+\Gamma}{1-\Gamma}\). Do the top and bottom separately in polar form, then divide. Keep the sign on the \(j0.1545\): it is minus on top and plus on the bottom.</p>`,
+   eq:R`\[Z_{in}=50\cdot\frac{1.4755 - j0.1545}{0.5245 + j0.1545} = 50\cdot\frac{1.484\angle{-5.98^\circ}}{0.547\angle 16.41^\circ}=50\,(2.713\angle{-22.4^\circ})\]
+        \[Z_{in} = \boxed{125.4 - j51.7\ \Omega}\]`,
+   key:R`<b>Answer key:</b> writes 130 − j50 Ω for the analytic part too, which is just its chart reading. The calculation gives 125.4 − j51.7 Ω.`},
+ ],
+ answers:[['zL','0.6 + j0.8'],['SWR','3'],['Γ(0.15λ)','0.5∠−18°'],['Zin','≈ 125 − j52 Ω (chart ≈ 2.5 − j1.0)']]
+},
+{
+ id:'p18-3', year:'Spring 2018', num:'Problem 3', name:'Z0 = 75 Ω, ZL = 100 − j50 Ω', pts:33, mins:26,
+ statement:R`<p>A lossless line with \(Z_0 = 75\ \Omega\) is terminated in \(Z_L = 100 - j50\ \Omega\). You may use the Smith chart or analytic work; if you use the chart, mark and explain it.</p>`,
+ parts:[['(a)','Normalized \\(z_L\\) and \\(y_L\\).','4'],['(b)','Voltage reflection coefficient \\(\\Gamma\\).','5'],['(c)','Standing wave ratio.','4'],
+        ['(d)','Input impedance \\(0.3\\lambda\\) toward the generator.','5'],
+        ['(e)','A \\(\\lambda/4\\) section of impedance \\(Z_1\\) is inserted between line and load. Find \\(Z_1\\) for a match.','5'],
+        ['(f)','A shunt lumped element \\(Z_s\\) is placed at distance \\(d\\) from the load. Find \\(Z_s\\) and \\(d\\).','10']],
+ fig:'shunt',
+ steps:[
+  {part:'(a)',t:'Normalize the load',
+   p:R`<p>Divide by \(Z_0\). The chart only works with normalized values. Negative \(x\) puts point A below the real axis.</p>`,
+   eq:R`\[z_L = \frac{100 - j50}{75} = 1.33 - j0.67\]`, vis:{type:'smith',pts:[['A',P(.3071,-47.49),'z']],hl:{r:4/3,x:-2/3}}},
+  {part:'(a)',t:'Load admittance',
+   p:R`<p>Analytically, flip \(z_L\) by multiplying by the conjugate. On the chart, \(y_L\) is the point straight across the center from A, on the same circle. That works because moving \(\lambda/4\) inverts the normalized impedance, and \(\lambda/4\) is half a turn.</p>`,
+   eq:R`\[y_L=\frac{1}{1.33-j0.67}\cdot\frac{1.33+j0.67}{1.33+j0.67}=\frac{1.33+j0.67}{2.22} = 0.6 + j0.3\]`, vis:{type:'smith',pts:[['A',P(.3071,-47.49),'z'],['B',P(.3071,132.51),'y']],diam:[.3071,-47.49]}},
+  {part:'(b)',t:'Reflection coefficient',
+   p:R`<p>Top and bottom into polar form, then divide magnitudes and subtract angles. The top's angle is more negative than the bottom's, so the result has a negative angle.</p>`,
+   eq:R`\[\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}=\frac{25-j50}{175-j50}=\frac{55.9\angle{-63.4^\circ}}{182.0\angle{-15.9^\circ}}=\boxed{0.307\angle{-47.5^\circ}}\]`, vis:{type:'smith',pts:[['A',P(.3071,-47.49),'z']],rays:[P(.3071,-47.49)]}},
+  {part:'(c)',t:'Standing wave ratio',
+   p:R`<p>Formula first, then confirm on the chart: the SWR circle crosses the right side of the real axis at about \(r=1.9\).</p>`,
+   eq:R`\[S=\frac{1+|\Gamma|}{1-|\Gamma|}=\frac{1.307}{0.693}=\boxed{1.89}\]`, vis:{type:'smith',pts:[['A',P(.3071,-47.49),'z'],['S',P(.3071,0),'n']],swr:.3071,hl:{r:1.887}}},
+  {part:'(d)',t:'Show β and tan(βl)',
+   p:R`<p>The prof wants these written out before any final number. \(\beta l\) for \(0.3\lambda\) is \(0.6\pi\), and its tangent is negative because \(108^\circ\) is in the second quadrant.</p>`,
+   eq:R`\[\beta l = \frac{2\pi}{\lambda}(0.3\lambda)=0.6\pi\ \text{rad} = 108^\circ,\qquad \tan(\beta l) = -3.078\]`},
+  {part:'(d)',t:'Input impedance',
+   p:R`<p>Use the \(\tan\) form of \(Z_{in}\). Carefully expand \(jZ_L\tan\beta l\): the \(j\cdot(-j50)\) piece turns into a real number, and that is where sign slips happen.</p>`,
+   eq:R`\[Z_{in}=Z_0\frac{Z_L+jZ_0\tan\beta l}{Z_0+jZ_L\tan\beta l}=75\cdot\frac{100-j280.8}{-78.9-j307.8}\]
+        \[Z_{in}=\boxed{58.4 + j39.3\ \Omega}\qquad(z_{in}=0.78+j0.52)\]`,
+   vis:{type:'smith',pts:[['A',P(.3071,-47.49),'z'],['C',P(.3071,96.51),'z']],swr:.3071,arc:[.3071,-47.49,216],wtg:[[-47.49,'0.316λ'],[96.51,'0.116λ']]},
+   key:R`<b>On the chart:</b> A sits at 0.316λ. Adding 0.3λ gives 0.616λ, and one trip around is 0.5λ, so land on 0.116λ. <b>Answer key</b> reads 0.75 + j0.53 (56.25 + j39.75 Ω), a fine chart reading.`},
+  {part:'(e)',t:'Quarter-wave transformer, as the key does it',
+   p:R`<p>A \(\lambda/4\) section makes \(Z_{in}=Z_1^2/Z_L\). For no reflection at AA′ that has to equal \(Z_0\), so \(Z_1=\sqrt{Z_0Z_L}\).</p>`,
+   eq:R`\[Z_1=\sqrt{Z_0Z_L}=\sqrt{75(100-j50)}=\sqrt{8385\angle{-26.6^\circ}}=91.6\angle{-13.3^\circ}=89.1-j21.0\ \Omega\]`, vis:{type:'qwt'},
+   key:R`<b>Watch out:</b> a real lossless line cannot have a complex \(Z_1\). A quarter-wave transformer only matches a <i>real</i> load. If an exam asks this with a complex load, give the key's answer and add one line: in practice, put the transformer at a voltage min, where \(Z = Z_0/S = 39.8\ \Omega\) (at \(0.184\lambda\)), giving \(Z_1=\sqrt{75\cdot39.8}=54.6\ \Omega\).`},
+  {part:'(f)',t:'Switch to admittance and move to the g = 1 circle',
+   p:R`<p>A shunt element adds its admittance, so work with \(y\). Start at B (\(y_L=0.6+j0.3\), at 0.066λ). Turn clockwise on the SWR circle until you hit the \(g=1\) circle (the same circle as \(r=1\) on the printed chart). The first crossing is at 0.150λ.</p>`,
+   eq:R`\[d = 0.150\lambda - 0.066\lambda = \boxed{0.084\lambda}\]`,
+   vis:{type:'smith',pts:[['B',P(.3071,132.51),'y'],['D',P(.3071,72.1),'y']],swr:.3071,arc:[.3071,132.51,60.4],hl:{r:1},wtg:[[132.51,'0.066λ'],[72.1,'0.150λ']]}},
+  {part:'(f)',t:'Cancel the leftover susceptance',
+   p:R`<p>At D the real part is already 1. The leftover is \(+j0.645\). Put a shunt element with the opposite susceptance there, and the two add to \(1+j0\), a perfect match.</p>`,
+   eq:R`\[y(d)=1+j0.645\;\Rightarrow\; y_s=-j0.645,\qquad y_{in}=y(d)+y_s=1\]`, vis:{type:'smith',pts:[['D',P(.3071,72.1),'y'],['match',P(0.001,0),'n']],swr:.3071,hl:{r:1}}},
+  {part:'(f)',t:'Un-normalize and find Zs',
+   p:R`<p>Admittance un-normalizes by dividing by \(Z_0\), the opposite of impedance. Then flip to get \(Z_s\). Positive reactance means an inductor. No frequency is given, so leave it as a reactance.</p>`,
+   eq:R`\[Y_s=\frac{y_s}{Z_0}=\frac{-j0.645}{75}=-j0.0086\ \text{S},\qquad Z_s=\frac{1}{Y_s}=\boxed{+j116\ \Omega}\ \text{(inductive)}\]`,
+   key:R`<b>Answer key</b> reads \(y_s\approx -j0.7\), so \(Z_s\approx j107\ \Omega\). Close enough for a chart. The other valid answer: \(d=0.284\lambda\), \(Z_s=-j116\ \Omega\) (capacitive).`},
+ ],
+ answers:[['zL, yL','1.33 − j0.67,  0.6 + j0.3'],['Γ','0.307∠−47.5°'],['S','1.89'],['Zin(0.3λ)','58.4 + j39.3 Ω'],['Z1','89.1 − j21.0 Ω (key’s form)'],['d, Zs','0.084λ, +j116 Ω (or 0.284λ, −j116 Ω)']]
+},
+{
+ id:'p19-3', year:'Spring 2019', num:'Problem 3', name:'The λ/12 transformer', pts:25, mins:20,
+ statement:R`<p>A generator with \(R_G = 100\ \Omega\) drives a \(\lambda/12\) line with \(Z_{01}=50\ \Omega\), followed by a \(\lambda/12\) line with \(Z_{02}=100\ \Omega\), ending in \(Z_L = 50\ \Omega\). Point A is the junction between the lines; point B is the input of the first line.</p>`,
+ fig:'l12',
+ parts:[['(a)','Calculate \\(\\Gamma_L\\).','5'],['(b)','Calculate \\(\\Gamma_A\\) analytically.','5'],['(c)','Calculate \\(Z_A\\) analytically.','5'],
+        ['(d)','Show with the Smith chart that \\(Z_B\\approx 100\\ \\Omega\\).','5'],['(e)','Time-average power delivered at B, taking \\(Z_B = 100\\ \\Omega\\).','5']],
+ steps:[
+  {part:'(a)',t:'ΓL uses the line it sits on',
+   p:R`<p>The load is at the end of the 100 Ω line, so that is the \(Z_0\) in the formula. Using 50 here is the trap: it would give zero.</p>`,
+   eq:R`\[\Gamma_L=\frac{Z_L-Z_{02}}{Z_L+Z_{02}}=\frac{50-100}{50+100}=\boxed{-\tfrac13}\]`},
+  {part:'(b)',t:'Move Γ back λ/12 to point A',
+   p:R`<p>Same rule as always: \(\Gamma(d)=\Gamma_Le^{-j2\beta d}\). Write \(2\beta d\) out. Then fold the minus sign in as \(e^{j\pi}\) so the answer is in clean polar form.</p>`,
+   eq:R`\[2\beta d = 2\cdot\frac{2\pi}{\lambda}\cdot\frac{\lambda}{12}=\frac{\pi}{3}\]
+        \[\Gamma_A = -\tfrac13 e^{-j\pi/3} = \tfrac13 e^{j\pi}e^{-j\pi/3}=\boxed{\tfrac13\,e^{j2\pi/3}}\]`},
+  {part:'(c)',t:'ZA with the tan formula',
+   p:R`<p>Still on the 100 Ω line. \(\beta l=\pi/6\) and \(\tan(\pi/6)=1/\sqrt3=0.577\). Do top and bottom separately.</p>`,
+   eq:R`\[Z_A = 100\cdot\frac{50+j100(0.577)}{100+j50(0.577)}=100\cdot\frac{50+j57.7}{100+j28.9}\]
+        \[=100\cdot\frac{76.4\angle49.1^\circ}{104.1\angle16.1^\circ}=73.4\angle33.0^\circ=\boxed{61.5+j40.0\ \Omega}\]`},
+  {part:'(d)',t:'Renormalize to the 50 Ω line',
+   p:R`<p>Left of A, the wave is on the 50 Ω line, so the chart has to be renormalized to 50. This is a new point; the old point from the 100 Ω line does not carry over.</p>`,
+   eq:R`\[z_A=\frac{Z_A}{Z_{01}}=\frac{61.5+j40.0}{50}=1.23+j0.80\]`, vis:{type:'smith',pts:[['A',P(.3511,54.18),'z']],hl:{r:1.23,x:.8}}},
+  {part:'(d)',t:'Rotate λ/12 toward the generator',
+   p:R`<p>\(\lambda/12=0.083\lambda\). Read A on the WTG scale (0.175λ), add 0.083λ, and land at 0.258λ. That is almost exactly on the real axis at \(r\approx2\). Un-normalize with 50.</p>`,
+   eq:R`\[z_B\approx 2+j0\;\Rightarrow\; Z_B = 50\cdot 2 = 100\ \Omega\]`,
+   vis:{type:'smith',pts:[['A',P(.3511,54.18),'z'],['B',P(.3511,-5.82),'z']],swr:.3511,arc:[.3511,54.18,60],hl:{r:2},wtg:[[54.18,'0.175λ'],[-5.82,'0.258λ']]},
+   key:R`<b>Why it works:</b> \(Z_B\) lands on \(R_G\), so \(\Gamma_B\approx0\) and the generator sees a match. Exact value is \(103 - j8\ \Omega\), which is why the problem says "approximately".`},
+  {part:'(e)',t:'Power delivered at B',
+   p:R`<p>From B onward, the whole circuit acts like a 100 Ω resistor. With \(R_G=100\) in series, half of \(V_G\) lands across it. The \(\tfrac12\) in front is because phasors use peak amplitude.</p>`,
+   eq:R`\[\tilde V_B=V_G\frac{100}{100+100}=\frac{V_G}{2},\qquad P_{av}=\frac{|\tilde V_B|^2}{2R}=\frac{(V_G/2)^2}{2\cdot100}=\boxed{\frac{V_G^2}{800}}\ \text{W}\]`},
+ ],
+ answers:[['ΓL','−1/3'],['ΓA','(1/3)∠120°'],['ZA','61.5 + j40.0 Ω'],['ZB','≈ 100 Ω (exact 103 − j8)'],['Pav','VG² / 800 W']]
+},
+{
+ id:'p19-4', year:'Spring 2019', num:'Problem 4', name:'Shunt element match at 1 GHz', pts:25, mins:20,
+ statement:R`<p>A shunt element with admittance \(Y_s\) matches a line to its load. \(Z_0=50\ \Omega\), \(Z_L=75+j125\ \Omega\), frequency 1 GHz. The element is a distance \(d\) from the load.</p>`,
+ fig:'shunt',
+ parts:[['(a)','Load admittance \\(Y_L\\) (chart or direct).','5'],['(b)','Smith chart: distance \\(d\\) that makes \\(\\text{Re}\\{Y_{in}\\}=Y_0\\).','5'],
+        ['(c)','Smith chart: \\(Y_s\\), converted to real units.','8'],['(d)','The inductor or capacitor value.','7']],
+ steps:[
+  {part:'(a)',t:'Normalize and plot zL',
+   p:R`<p>Divide by 50. Positive \(x\), so A is in the top half.</p>`,
+   eq:R`\[z_L=\frac{75+j125}{50}=1.5+j2.5\]`, vis:{type:'smith',pts:[['A',P(.7211,33.69),'z']],hl:{r:1.5,x:2.5}}},
+  {part:'(a)',t:'Load admittance',
+   p:R`<p>On the chart, go straight across the center to B. Directly, multiply by the conjugate. To get \(Y_L\) in siemens, divide by \(Z_0\).</p>`,
+   eq:R`\[y_L=\frac{1.5-j2.5}{1.5^2+2.5^2}=\frac{1.5-j2.5}{8.5}=0.176-j0.294\]
+        \[Y_L=\frac{y_L}{Z_0}=\boxed{0.0035-j0.0059\ \text{S}}\]`, vis:{type:'smith',pts:[['A',P(.7211,33.69),'z'],['B',P(.7211,-146.31),'y']],diam:[.7211,33.69]}},
+  {part:'(b)',t:'Rotate from yL to the g = 1 circle',
+   p:R`<p>The goal is \(y_{in}=1+j0\). First fix the real part by moving along the line. B is at 0.453λ on the WTG scale. Turn clockwise; the scale wraps through 0.5λ back to 0. The first crossing with the \(g=1\) circle is at 0.189λ, point C.</p>`,
+   eq:R`\[d = (0.5-0.453)\lambda + 0.189\lambda = \boxed{0.236\lambda}\]`,
+   vis:{type:'smith',pts:[['B',P(.7211,-146.31),'y'],['C',P(.7211,43.86),'y']],swr:.7211,arc:[.7211,-146.31,169.83],hl:{r:1},wtg:[[-146.31,'0.453λ'],[43.86,'0.189λ']]},
+   key:R`<b>Answer key:</b> reads 0.239λ off the chart; exact is 0.236λ.`},
+  {part:'(c)',t:'Cancel the imaginary part',
+   p:R`<p>At C, \(y_d=1+j2.08\). Shunt admittances add, so the element needs \(-j2.08\) to leave \(1+j0\).</p>`,
+   eq:R`\[y_s=-j2.08,\qquad y_{in}=y_d+y_s=1+j0\]`, vis:{type:'smith',pts:[['C',P(.7211,43.86),'y'],['match',P(0.001,0),'n']],swr:.7211,hl:{r:1}}},
+  {part:'(c)',t:'Convert to siemens',
+   p:R`<p>Divide by \(Z_0\) (or multiply by \(Y_0=1/Z_0\)). The problem explicitly asks for real units, so don't stop at the normalized value.</p>`,
+   eq:R`\[Y_s=y_sY_0=\frac{-j2.08}{50}=\boxed{-j0.0416\ \text{S}}\]`},
+  {part:'(d)',t:'Negative susceptance means inductor',
+   p:R`<p>This is the opposite of impedance. An inductor's admittance is \(1/(j\omega L)=-j/(\omega L)\), so a negative \(B\) is an inductor. Set \(1/(\omega L)=0.0416\) and solve.</p>`,
+   eq:R`\[\frac{1}{\omega L}=0.0416\;\Rightarrow\; L=\frac{1}{(2\pi\times10^9)(0.0416)}=\boxed{3.82\ \text{nH}}\]`,
+   key:R`<b>Other valid answer:</b> the second crossing at \(d=0.358\lambda\) has \(y_d = 1-j2.08\), so \(Y_s=+j0.0416\) S, a capacitor \(C=0.0416/\omega=6.63\) pF.`},
+ ],
+ answers:[['YL','0.0035 − j0.0059 S'],['d','0.236λ'],['Ys','−j0.0416 S'],['Element','L = 3.82 nH  (or d = 0.358λ, C = 6.63 pF)']]
+}
+];
+
+/* ---------- Smith chart ---------- */
+const NS='http://www.w3.org/2000/svg';
+const S=150, PAD=34;
+const toXY=(m,a)=>[m*S*Math.cos(a*Math.PI/180), -m*S*Math.sin(a*Math.PI/180)];
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function animate(path){try{const L=path.getTotalLength();path.style.setProperty('--len',L);path.classList.add('drawn')}catch(e){}}
+function smith(v){
+  const W=S+PAD;
+  const svg=el('svg',{viewBox:`${-W} ${-W} ${2*W} ${2*W}`,width:380,class:'smith',role:'img','aria-label':'Smith chart'});
+  const cp=el('clipPath',{id:'uc'},el('defs',{},svg)); el('circle',{cx:0,cy:0,r:S},cp);
+  const g=el('g',{'clip-path':'url(#uc)'},svg);
+  [0.2,0.5,1,2,5].forEach(r=>el('circle',{class:'g',cx:S*r/(1+r),cy:0,r:S/(1+r)},g));
+  [0.2,0.5,1,2,5].forEach(x=>{[1,-1].forEach(s=>el('circle',{class:'g',cx:S,cy:-s*S/x,r:S/x},g))});
+  el('line',{class:'axis',x1:-S,y1:0,x2:S,y2:0},svg);
+  el('circle',{class:'rim',cx:0,cy:0,r:S},svg);
+  [0.2,0.5,1,2,5].forEach(r=>{const x=S*(r-1)/(r+1);const t=el('text',{class:'lab',x:x+2,y:-3},svg);t.textContent=r});
+  // reactance labels: z = ±jx sits on the rim at Γ = (x²−1 ± j2x)/(x²+1)
+  [0.5,1,2].forEach(x=>{[1,-1].forEach(s=>{
+    const re=(x*x-1)/(x*x+1), im=s*2*x/(x*x+1); const t=el('text',{class:'lab',x:re*S*1.09,y:-im*S*1.09+3,'text-anchor':'middle'},svg);t.textContent=(s>0?'+':'−')+'j'+x})});
+  for(let i=0;i<20;i++){const a=180-720*(i*0.025);const [x1,y1]=toXY(1,a);const [x2,y2]=toXY(i%2?1.035:1.06,a);el('line',{class:'tick',x1,y1,x2,y2},svg)}
+  // highlight circles
+  if(v.hl){const hg=el('g',{'clip-path':'url(#uc)'},svg);
+    if(v.hl.r!=null){const r=v.hl.r;animate(el('circle',{class:'hl',cx:S*r/(1+r),cy:0,r:S/(1+r)},hg))}
+    if(v.hl.x!=null){const x=v.hl.x;animate(el('circle',{class:'hl',cx:S,cy:-S/x,r:S/Math.abs(x),style:'stroke:var(--z)'},hg))}}
+  if(v.swr) animate(el('circle',{class:'swr',cx:0,cy:0,r:v.swr*S},svg));
+  (v.rays||[]).forEach(p=>{const [x,y]=toXY(1.04,p.a);el('line',{class:'ray',x1:0,y1:0,x2:x,y2:y},svg)});
+  if(v.diam){const [m,a]=v.diam;const [x1,y1]=toXY(m,a),[x2,y2]=toXY(m,a+180);animate(el('line',{class:'ray',x1,y1,x2,y2,style:'stroke-dasharray:none;stroke:var(--y);stroke-width:1.6'},svg))}
+  if(v.arc){const [m,a0,d]=v.arc;const r=m*S+0.0;const [x0,y0]=toXY(m,a0),[x1,y1]=toXY(m,a0-d);
+    const p=el('path',{class:'arc',d:`M${x0} ${y0} A${r} ${r} 0 ${d>180?1:0} 1 ${x1} ${y1}`},svg);animate(p);
+    const ang=(a0-d)*Math.PI/180;const tx=Math.sin(ang),ty=Math.cos(ang); // tangent in svg coords for clockwise motion
+    const hx=x1,hy=y1, L=10;
+    el('path',{class:'arrowhead',d:`M${hx+tx*L} ${hy+ty*L} L${hx-ty*5} ${hy+tx*5} L${hx+ty*5} ${hy-tx*5} Z`},svg)}
+  (v.wtg||[]).forEach(([a,txt])=>{const [x,y]=toXY(1.2,a);const t=el('text',{class:'wtg',x,y:y+3,'text-anchor':'middle'},svg);t.textContent=txt;const [lx,ly]=toXY(1.07,a);el('circle',{cx:lx,cy:ly,r:2.5,class:'arrowhead'},svg)});
+  (v.pts||[]).forEach(([lab,p,k])=>{const [x,y]=toXY(p.m,p.a);el('circle',{cx:x,cy:y,r:5,class:'p'+k},svg);
+    const off=p.m<0.05?[10,-10]:[Math.cos(p.a*Math.PI/180)*14,-Math.sin(p.a*Math.PI/180)*14];
+    const t=el('text',{class:'plab p'+k,x:x+off[0],y:y+off[1]+4,'text-anchor':off[0]<-2?'end':(off[0]>2?'start':'middle')},svg);t.textContent=lab});
+  return svg;
+}
+
+/* ---------- Other diagrams ---------- */
+function waveFig(hl){
+  const w=360,h=200,l=40,b=165,sx=t=>l+t*(w-l-10)/25, sy=v=>b-v*(b-15)/12;
+  let s=`<svg class="dia" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="Sending-end voltage versus time">`;
+  for(let v=0;v<=12;v+=2)s+=`<line class="gridl" x1="${l}" x2="${w-10}" y1="${sy(v)}" y2="${sy(v)}"/><text class="tm" x="${l-6}" y="${sy(v)+4}" text-anchor="end">${v}</text>`;
+  for(let t=0;t<=25;t+=5)s+=`<text class="tm" x="${sx(t)}" y="${b+16}" text-anchor="middle">${t}</text>`;
+  s+=`<text class="tm" x="${(l+w)/2}" y="${h-2}" text-anchor="middle">time (µs)</text>`;
+  s+=`<path class="wave" d="M${sx(0)} ${sy(6)} H${sx(10)} V${sy(10.5)} H${sx(20)} V${sy(9.375)} H${sx(25)}"/>`;
+  s+=`<text class="${hl===1?'ti':'t'}" x="${sx(5)}" y="${sy(6)-7}" text-anchor="middle">6 V</text><text class="${hl===1?'ti':'t'}" x="${sx(15)}" y="${sy(10.5)-7}" text-anchor="middle">10.5 V</text><text class="${hl===2?'ti':'t'}" x="${sx(22.5)}" y="${sy(9.375)+16}" text-anchor="middle">9.375 V</text>`;
+  if(hl===1)s+=`<text class="tz" x="${sx(10)+4}" y="${sy(3)}">2T = 10 µs</text>`;
+  if(hl===2)s+=`<text class="tz" x="${sx(20)-4}" y="${sy(3)}" text-anchor="end">4T = 20 µs</text>`;
+  return s+'</svg>';
+}
+function bounceFig(which,upto){
+  const w=340,h=280,x0=80,x1=260,top=50,dt=50;
+  const V=which==='V';
+  const vals=V?['6','6','−1.5','−1.5']:['0.12','−0.12','−0.03','0.03'];
+  const gL=V?'Γ_L = 1':'−Γ_L = −1', gG=V?'Γ_g = −0.25':'−Γ_g = 0.25';
+  let s=`<svg class="dia" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${V?'Voltage':'Current'} bounce diagram">`;
+  s+=`<text class="ti" x="${x0}" y="18" text-anchor="middle">${gG}</text><text class="ti" x="${x1}" y="18" text-anchor="middle">${gL}</text>`;
+  s+=`<text class="tm" x="${x0}" y="36" text-anchor="middle">z = 0</text><text class="tm" x="${x1}" y="36" text-anchor="middle">z = l</text>`;
+  s+=`<line x1="${x0}" y1="${top}" x2="${x0}" y2="${top+dt*4+10}" stroke-width="1.5"/><line x1="${x1}" y1="${top}" x2="${x1}" y2="${top+dt*4+10}" stroke-width="1.5"/>`;
+  for(let k=0;k<=4;k++){s+=`<text class="tm" x="${x0-10}" y="${top+k*dt+4}" text-anchor="end">${k===0?'0':(k===1?'T':k+'T')}</text>`}
+  for(let k=0;k<upto;k++){const ya=top+k*dt,yb=top+(k+1)*dt;const xa=k%2?x1:x0,xb=k%2?x0:x1;
+    s+=`<line x1="${xa}" y1="${ya}" x2="${xb}" y2="${yb}" stroke-width="1.6"/>`;
+    const mx=(xa+xb)/2,my=(ya+yb)/2;s+=`<text class="tz" x="${mx}" y="${my-6}" text-anchor="middle">${vals[k]}${V?' V':' A'}</text>`}
+  s+=`<text class="tm" x="${(x0+x1)/2}" y="${h-4}" text-anchor="middle">time runs downward</text>`;
+  return s+'</svg>';
+}
+function lineSeg(x,y,len,label,lab2){return `<line x1="${x}" y1="${y}" x2="${x+len}" y2="${y}" stroke-width="2"/><line x1="${x}" y1="${y+40}" x2="${x+len}" y2="${y+40}" stroke-width="2"/><text class="t" x="${x+len/2}" y="${y+25}" text-anchor="middle">${label}</text>${lab2?`<text class="tm" x="${x+len/2}" y="${y+60}" text-anchor="middle">${lab2}</text>`:''}`}
+function l12Fig(){
+  let s=`<svg class="dia" viewBox="0 0 400 130" width="400" role="img" aria-label="Lambda over 12 transformer circuit">`;
+  s+=`<circle cx="22" cy="50" r="12" fill="none" stroke-width="1.6"/><text class="t" x="22" y="54" text-anchor="middle">V</text>`;
+  s+=`<line x1="22" y1="38" x2="22" y2="20" stroke-width="1.6"/><line x1="22" y1="62" x2="22" y2="70" stroke-width="1.6"/><line x1="22" y1="70" x2="70" y2="70" stroke-width="2"/>`;
+  s+=`<rect x="32" y="13" width="30" height="14" fill="none" stroke-width="1.6"/><text class="tm" x="47" y="10" text-anchor="middle">R_G=100</text><line x1="22" y1="20" x2="32" y2="20"/><line x1="62" y1="20" x2="70" y2="20" stroke-width="2"/>`;
+  s+=`<line x1="70" y1="20" x2="200" y2="20" stroke-width="2"/><line x1="70" y1="70" x2="200" y2="70" stroke-width="2"/><text class="t" x="135" y="50" text-anchor="middle">Z01 = 50 Ω</text><text class="tm" x="135" y="92" text-anchor="middle">λ/12</text>`;
+  s+=`<line x1="200" y1="20" x2="330" y2="20" stroke-width="2"/><line x1="200" y1="70" x2="330" y2="70" stroke-width="2"/><text class="t" x="265" y="50" text-anchor="middle">Z02 = 100 Ω</text><text class="tm" x="265" y="92" text-anchor="middle">λ/12</text>`;
+  s+=`<rect x="320" y="30" width="20" height="30" fill="none" stroke-width="1.6"/><line x1="330" y1="20" x2="330" y2="30"/><line x1="330" y1="60" x2="330" y2="70"/><text class="t" x="348" y="50">ZL = 50 Ω</text>`;
+  s+=`<line x1="70" y1="12" x2="70" y2="78" stroke-dasharray="3 3" stroke-width="1"/><text class="ti" x="70" y="112" text-anchor="middle">B</text>`;
+  s+=`<line x1="200" y1="12" x2="200" y2="78" stroke-dasharray="3 3" stroke-width="1"/><text class="ti" x="200" y="112" text-anchor="middle">A</text>`;
+  return s+'</svg>';
+}
+function shuntFig(){
+  let s=`<svg class="dia" viewBox="0 0 400 120" width="400" role="img" aria-label="Shunt element at distance d from load">`;
+  s+=`<line x1="10" y1="20" x2="330" y2="20" stroke-width="2"/><line x1="10" y1="80" x2="330" y2="80" stroke-width="2"/>`;
+  s+=`<text class="t" x="70" y="55" text-anchor="middle">Z0 → Y_in</text><text class="t" x="250" y="55" text-anchor="middle">Z0</text>`;
+  s+=`<rect x="145" y="38" width="30" height="24" fill="none" stroke-width="1.6"/><line x1="160" y1="20" x2="160" y2="38"/><line x1="160" y1="62" x2="160" y2="80"/><text class="tz" x="160" y="54" text-anchor="middle">Ys</text>`;
+  s+=`<rect x="320" y="35" width="20" height="30" fill="none" stroke-width="1.6"/><line x1="330" y1="20" x2="330" y2="35"/><line x1="330" y1="65" x2="330" y2="80"/><text class="t" x="346" y="55">ZL</text>`;
+  s+=`<line x1="160" y1="100" x2="330" y2="100" stroke-width="1"/><text class="ti" x="245" y="114" text-anchor="middle">d</text><text class="ti" x="160" y="14" text-anchor="middle">A</text>`;
+  return s+'</svg>';
+}
+function qwtFig(){
+  let s=`<svg class="dia" viewBox="0 0 380 110" width="380" role="img" aria-label="Quarter-wave section between line and load">`;
+  s+=`<line x1="10" y1="20" x2="300" y2="20" stroke-width="2"/><line x1="10" y1="80" x2="300" y2="80" stroke-width="2"/>`;
+  s+=`<text class="t" x="80" y="55" text-anchor="middle">Z0 = 75 Ω</text><text class="tz" x="225" y="55" text-anchor="middle">Z1, λ/4</text>`;
+  s+=`<line x1="150" y1="12" x2="150" y2="88" stroke-dasharray="3 3" stroke-width="1"/><text class="ti" x="150" y="104" text-anchor="middle">AA′</text>`;
+  s+=`<rect x="290" y="35" width="20" height="30" fill="none" stroke-width="1.6"/><line x1="300" y1="20" x2="300" y2="35"/><line x1="300" y1="65" x2="300" y2="80"/><text class="t" x="316" y="55">ZL</text>`;
+  return s+'</svg>';
+}
+
+/* ---------- State and rendering ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cur=0, step=0, playing=null, timerInt=null, timeLeft=0;
+const $=id=>document.getElementById(id);
+function typeset(nodes){if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetClear&&MathJax.typesetClear(nodes);MathJax.typesetPromise(nodes).catch(()=>{})}}
+
+function renderTabs(){
+  const t=$('tabs');t.innerHTML='';
+  PROBLEMS.forEach((p,i)=>{const b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.id='tab-'+p.id;
+    b.setAttribute('aria-selected',i===cur);b.innerHTML=`<small>${p.year} · ${p.num} · ${p.pts} pts</small><span>${p.name}</span>`;
+    b.onclick=()=>select(i);t.appendChild(b)});
+}
+function renderStatement(){
+  const p=PROBLEMS[cur];
+  let fig='';
+  if(p.fig==='wave')fig=waveFig(0); else if(p.fig==='l12')fig=l12Fig(); else if(p.fig==='shunt')fig=shuntFig();
+  $('statement').innerHTML=`<div class="eyebrow">${p.year} · ${p.num} · ${p.pts} points</div><h2>${p.name}</h2>${p.statement}<div class="fig">${fig}</div>
+   <ul class="parts">${p.parts.map(([a,b,c])=>`<li><b>${a}</b><span>${b}</span><span class="pts">${c} pts</span></li>`).join('')}</ul>`;
+  typeset([$('statement')]);
+}
+function renderStep(){
+  const p=PROBLEMS[cur], n=p.steps.length+1;
+  $('counter').textContent=`Step ${step+1} of ${n}`;
+  $('bar').style.width=((step+1)/n*100)+'%';
+  $('back').disabled=step===0; $('next').disabled=step===n-1;
+  const vis=$('vis');vis.innerHTML='';
+  if(step===n-1){
+    $('partchip').textContent='Answers';$('steptitle').textContent='Check your paper against these';
+    $('stepbody').innerHTML=`<dl class="answers">${p.answers.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p style="margin-top:12px;color:var(--muted)">Anything wrong or missing: redo that part cold tomorrow, without looking.</p>`;
+    stopPlay();return;
+  }
+  const s=p.steps[step];
+  $('partchip').textContent='Part '+s.part;
+  $('steptitle').textContent=s.t;
+  $('stepbody').innerHTML=s.p+(s.eq?`<div class="eq">${s.eq}</div>`:'')+(s.key?`<div class="key">${s.key}</div>`:'');
+  if(s.vis){
+    if(s.vis.type==='smith')vis.appendChild(smith(s.vis));
+    else if(s.vis.type==='wave')vis.innerHTML=waveFig(s.vis.hl);
+    else if(s.vis.type==='bounce')vis.innerHTML=bounceFig(s.vis.which,s.vis.upto);
+    else if(s.vis.type==='qwt')vis.innerHTML=qwtFig();
+  }
+  typeset([$('stepbody')]);
+}
+function select(i){
+  cur=i;step=0;stopPlay();stopTimer();renderTabs();renderStatement();renderStep();
+  const p=PROBLEMS[cur];timeLeft=p.mins*60;showTime();
+  $('covertitle').textContent=`Do ${p.year} ${p.num} on paper`;
+  $('covertext').textContent=`${p.pts} points. The sample tests gave 80 minutes for 100 points, so aim for about ${p.mins} minutes. Closed book: your sheet and calculator only.`;
+  $('tstart').textContent='Start timer';
+  $('cover').hidden=!!store.get('revealed-'+p.id,false);
+  store.set('last',i);
+}
+function showTime(){const m=Math.floor(Math.max(timeLeft,0)/60),s=Math.max(timeLeft,0)%60;$('timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('timer').style.color=timeLeft<=0?'var(--z)':''}
+function stopTimer(){clearInterval(timerInt);timerInt=null}
+$('tstart').onclick=()=>{if(timerInt){stopTimer();$('tstart').textContent='Resume timer';return}
+  timerInt=setInterval(()=>{timeLeft--;showTime();if(timeLeft<=0){stopTimer();$('tstart').textContent='Time is up'}},1000);$('tstart').textContent='Pause timer'};
+$('reveal').onclick=()=>{stopTimer();$('cover').hidden=true;store.set('revealed-'+PROBLEMS[cur].id,true)};
+$('recover').onclick=()=>{stopPlay();$('cover').hidden=false;store.set('revealed-'+PROBLEMS[cur].id,false);step=0;renderStep()};
+$('next').onclick=()=>{stopPlay();go(1)};
+$('back').onclick=()=>{stopPlay();go(-1)};
+function go(d){const n=PROBLEMS[cur].steps.length+1;step=Math.min(n-1,Math.max(0,step+d));renderStep()}
+function stopPlay(){if(playing){clearInterval(playing);playing=null}$('play').textContent='Play'}
+$('play').onclick=()=>{if(playing){stopPlay();return}$('play').textContent='Pause';
+  playing=setInterval(()=>{const n=PROBLEMS[cur].steps.length+1;if(step>=n-1){stopPlay();return}step++;renderStep()},9000)};
+document.addEventListener('keydown',e=>{if(!$('cover').hidden)return;if(e.key==='ArrowRight'){stopPlay();go(1)}if(e.key==='ArrowLeft'){stopPlay();go(-1)}});
+
+select(Math.min(store.get('last',0),PROBLEMS.length-1));
+if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){MathJax.startup.promise.then(()=>{renderStatement();renderStep()})}
+</script>
+
+</body></html>

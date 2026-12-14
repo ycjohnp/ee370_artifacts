@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matching by Hand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script src="../../assets/lesson.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Wed Sep 16 notes</div>
+  <h1>Matching by Hand</h1>
+  <p class="lede">One worked problem, start to finish. A 25 − j50 Ω load on a 50 Ω line is not matched. You walk back from the load to the spot where the line looks like 50 Ω in parallel with a reactance, then cancel that reactance with one part connected across the line.</p>
+  <p class="lede links">Before this: <a href="../line-power/">Power on a Line</a> (why the reflected power is wasted) · After this: <a href="../smith-chart-origins/">Where the Smith Chart Comes From</a> (Sep 21, the Smith chart, starting from this same load)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>Walk back from the load until the normalized admittance looks like 1 + jb, put −jb across the line there, and from that point back the source sees exactly Z<sub>0</sub>.</p></div>
+  <p>Your four pages are one long worked example with \(Z_0 = 50\ \Omega\) and \(Z_L = 25 - j50\ \Omega\). Page 1 switches from impedance to admittance, page 2 finds \(\Gamma_L\) and the formula for \(y_{in}(l)\), page 3 solves for the distance and the part, and page 4 is the finished circuit.</p>
+  <div class="callout"><span class="label">Where this lesson comes from</span>
+    <ul>
+      <li><b>Only your notes.</b> Everything here comes from your four handwritten pages. Where I add something (the second answer, turning the normalized number into a real inductor, the two labs), I say so.</li>
+      <li><b>The screenshot pasted on page 2</b> works the same \(\Gamma_L\) step in polar form. It agrees with your handwritten line.</li>
+      <li><b>Your numbers are rounded early.</b> You get 0.062λ and −j1.57. Carrying one more digit gives 0.063λ and −j1.58. It is the same answer; this page uses the more exact pair, and chapter 4 shows where the difference comes from. Your Sep 21 notes recap it as 0.062λ and −j1.57.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>Is it matched?<br><span class="t">Your page 1 line redrawn, with the wave that bounces off the load</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Switch to admittance<br><span class="t">y<sub>L</sub>, then Γ<sub>L</sub> built from two arrows, in six steps</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Walk back from the load<br><span class="t">Slide the distance and watch y<sub>in</sub> trace a circle</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Where the real part is 1<br><span class="t">Your page 3 tree, drawn as two curves and their crossings</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Cancel the leftover<br><span class="t">The page 4 circuit, the reflection vanishing, and a lab to tune the part</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Wrap up<br><span class="t">Fixes for your notes and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Matched?" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Is it matched?</h2>
+  <div class="idea"><span class="label">The idea</span><p>A line is matched when Γ<sub>L</sub> = 0, which needs Z<sub>L</sub> = Z<sub>0</sub>. This load isn't, so part of every wave comes back. Matching means adding something so the source side sees Z<sub>0</sub> anyway.</p></div>
+  <div class="walk" id="w-match" data-label="The page 1 transmission line ending in a 25 minus j50 ohm load, with the incident wave travelling toward the load, the reflected wave travelling back, and marks at the points along the line where a series or a shunt part could complete a match"></div>
+  <h3>Two ways to finish the job</h3>
+  <div class="pair">
+    <div class="card"><b>Series fix (your orange note)</b><p>Find a spot where \(Z_{in} = 50 + jX\). Cut the line there and put \(-jX\) in series. For this load the first spot is 0.313λ from the load, with \(Z_{in} = 50 + j79\ \Omega\).</p></div>
+    <div class="card"><b>Shunt fix (what your notes do)</b><p>Find a spot where \(y_{in} = 1 + jb\). Connect \(-jb\) across the line there. For this load the first spot is 0.063λ from the load, with \(y_{in} = 1 + j1.58\).</p></div>
+  </div>
+  <p class="muted" style="font-size:14.5px">The series positions and the 50 + j79 Ω are my own numbers; your notes only name the series idea and then go the shunt way. Both fixes end with the same size of leftover, 1.58, because both depend only on |Γ<sub>L</sub>|.</p>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Admittance" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Switch to admittance</h2>
+  <div class="idea"><span class="label">The idea</span><p>Parts in parallel add as admittances. So for a part connected across the line, describe everything by y = Y/Y<sub>0</sub> instead of z, and write Γ in terms of y.</p></div>
+  <svg class="diagram" viewBox="0 0 360 160" role="img" aria-label="Two small sketches of a two-conductor line. On the left, a series part sits in a gap cut into the top conductor. On the right, a shunt part bridges straight across from the top conductor to the bottom one without cutting anything.">
+    <rect x="12" y="44" width="58" height="8" rx="2" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+    <rect x="112" y="44" width="58" height="8" rx="2" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+    <rect x="12" y="98" width="158" height="8" rx="2" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+    <path class="wire" d="M70 48 H78 M104 48 H112"/>
+    <rect x="78" y="40" width="26" height="16" style="fill:var(--card);stroke:var(--accent);stroke-width:2.5"/>
+    <text x="91" y="30" text-anchor="middle" class="sb ta">series part</text>
+    <text x="91" y="132" text-anchor="middle" class="sl">cut the conductor,</text>
+    <text x="91" y="148" text-anchor="middle" class="sl">impedances add</text>
+    <rect x="190" y="44" width="158" height="8" rx="2" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+    <rect x="190" y="98" width="158" height="8" rx="2" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+    <path class="wire" d="M269 52 V62 M269 88 V98"/>
+    <rect x="261" y="62" width="16" height="26" style="fill:var(--card);stroke:var(--accent);stroke-width:2.5"/>
+    <text x="284" y="79" class="sb ta">shunt part</text>
+    <text x="269" y="132" text-anchor="middle" class="sl">bridge across, nothing cut,</text>
+    <text x="269" y="148" text-anchor="middle" class="sl">admittances add</text>
+  </svg>
+  <p>That is your page 1 line, "Most of the times, we add in parallel, b/c adding in series is too hard." The reasons below are mine, not from your notes. On a coax cable or a circuit-board trace, a series part means cutting the centre conductor and splicing the part into the gap. A shunt part only has to touch both conductors, and it can even be a short piece of line (a stub) teed off the side. And in parallel, admittances simply add, which is why the rest of the problem is done in \(y\).</p>
+  <div class="walk" id="w-adm" data-label="The complex plane with the normalized load impedance 0.5 minus j1 and its inverse, the normalized load admittance 0.4 plus j0.8, then the two arrows 1 minus y and 1 plus y whose ratio is the reflection coefficient, shown on the right inside the unit circle at 0.62 and minus 82.9 degrees"></div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Walk back" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Walk back from the load</h2>
+  <div class="idea"><span class="label">The idea</span><p>Moving a distance l toward the source keeps |Γ| fixed and turns Γ clockwise by 2βl. Feed that turning Γ into y = (1 − Γ)/(1 + Γ), and y<sub>in</sub> travels around a circle.</p></div>
+  <div class="walk" id="w-walk" data-label="Two panels. Left, the reflection coefficient inside the unit circle turning clockwise from the load value as the distance grows. Right, the normalized input admittance in the complex plane moving around a circle that crosses the vertical line real part equals 1 at 1 plus j1.58 and 1 minus j1.58">
+    <div class="ctrls">
+      <label class="ctrl"><span>Distance from the load, l / λ</span> <output id="wk-l-o"></output><input type="range" id="wk-l" min="0" max="0.5" step="0.0001" value="0"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="wk-try"><span class="lbl">Try:</span>
+    <button class="btn small" data-preset="load">At the load</button>
+    <button class="btn small" data-preset="a">0.063λ</button>
+    <button class="btn small" data-preset="mx">0.135λ</button>
+    <button class="btn small" data-preset="b">0.207λ</button>
+    <button class="btn small" data-preset="q">λ/4</button>
+    <button class="btn small" data-preset="mn">0.385λ</button>
+  </div>
+  <p class="muted" style="font-size:14.5px">Two of these spots are my additions. At 0.135λ the admittance is largest, 4.27, and purely real: that is where the voltage on the line is smallest (the V min in chapter 1, step 2). At 0.385λ it is smallest, 0.234, at a voltage maximum. Those are the SWR and one over the SWR, since SWR = (1 + |Γ|)/(1 − |Γ|) = 1.6202/0.3798 = 4.27.</p>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Re = 1" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Where the real part is 1</h2>
+  <div class="idea"><span class="label">The idea</span><p>Set the real part to 1 and solve for l: it comes out as cos θ = −|Γ|, two spots in every half wavelength. The imaginary part at those spots is the leftover the shunt part must cancel.</p></div>
+  <div class="walk" id="w-solve" data-label="Real and imaginary parts of the normalized input admittance plotted against distance from the load, with the line real part equals 1, its two crossings at 0.063 and 0.207 wavelengths, the imaginary part there of plus and minus 1.58, and a small circle solving cos theta equals minus 0.62"></div>
+  <h3>The general result</h3>
+  <p>Nothing in the algebra used this particular load except \(|\Gamma|\) and its angle. So for any load, with \(\theta = 2\beta l - \theta_r\) and \(\theta_r\) the angle of \(\Gamma_L\):</p>
+  <div class="eq">\[\cos\theta = -|\Gamma_L|\]\[y_{in} = 1 \pm j\,\frac{2|\Gamma_L|}{\sqrt{1 - |\Gamma_L|^2}}\]</div>
+  <p>Here \(\theta_r = -1.446\) rad, so \(\theta = 2\beta l + 1.446\), as on your pages. Example: \(|\Gamma_L| = 0.620\) gives \(2(0.620)/\sqrt{0.615} = 1.58\). The size of the leftover depends only on \(|\Gamma_L|\), that is on the SWR. The load's angle only decides where along the line the spots fall.</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Shunt" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Cancel the leftover</h2>
+  <div class="idea"><span class="label">The idea</span><p>At 0.063λ the line looks like y = 1 + j1.58. A part with y = −j1.58 across the line there makes the total exactly 1, and from there back to the source nothing reflects.</p></div>
+  <div class="walk" id="w-net" data-label="The page 4 matching network: a feed line, a shunt part across the line, a short line section of 0.063 wavelengths and the load. The incident and reflected waves on the feed line are animated, and the reflected one disappears once the shunt part is connected"></div>
+  <h3>Tune it yourself</h3>
+  <div class="lab" id="shlab">
+    <div class="lab-head"><span class="kicker">Lab · tune the shunt</span><span class="muted" style="font-size:13px">same load, any spot, any part</span></div>
+    <div class="btnrow">
+      <button class="btn small" data-preset="yours">Your answer: 0.063λ, −j1.58</button>
+      <button class="btn small" data-preset="other">Other answer: 0.207λ, +j1.58</button>
+      <button class="btn small" data-preset="wrong">Wrong spot: 0.10λ</button>
+    </div>
+    <canvas id="sh-cv" role="img" aria-label="Left, the admittance plane with the circle of possible line admittances, the current one, and a vertical arrow showing the shunt part's susceptance moving it to the total. Right, the size of the reflection coefficient on the feed line against the shunt susceptance, with the current setting marked"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Shunt position l / λ</span> <output id="sh-l-o"></output><input type="range" id="sh-l" min="0" max="0.5" step="0.0001" value="0.1"></label>
+      <label class="ctrl"><span>Shunt susceptance b<sub>m</sub></span> <output id="sh-b-o"></output><input type="range" id="sh-b" min="-3" max="3" step="0.01" value="0"></label>
+    </div>
+    <div class="readout">
+      <div><b class="f">y<sub>in</sub>(l)</b><span id="sh-yin"></span></div>
+      <div><b class="f">y<sub>in</sub> + jb<sub>m</sub></b><span id="sh-yt"></span></div>
+      <div><b>|Γ| on the feed</b><span id="sh-g"></span></div>
+      <div><b>SWR on the feed</b><span id="sh-swr"></span></div>
+    </div>
+    <p class="say" id="sh-say"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">The lab is my addition. It shows why the first step has to be Re{y<sub>in</sub>} = 1: the shunt part only slides the point straight up or down, so it can reach the match point 1 only from a spot already on the line Re = 1.</p>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>Matched: Γ<sub>L</sub> = 0. y = Y/Y<sub>0</sub> = 1/z, and Γ = (1 − y)/(1 + y). Walking back l: Γ(l) = Γ<sub>L</sub>e<sup>−j2βl</sup>, y<sub>in</sub> = (1 − Γ(l))/(1 + Γ(l)). Re{y<sub>in</sub>} = 1 gives cos(2βl − θ<sub>r</sub>) = −|Γ<sub>L</sub>|, with θ<sub>r</sub> the angle of Γ<sub>L</sub>, and there y<sub>in</sub> = 1 ± j2|Γ<sub>L</sub>|/√(1 − |Γ<sub>L</sub>|²). Add the opposite susceptance in parallel.</p></div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Word</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Admittance \(Y\)</td><td>One over impedance, in siemens: \(Y = 1/Z = G + jB\)</td></tr>
+      <tr><td>Susceptance \(B\)</td><td>The imaginary part of \(Y\). Negative for an inductor (\(-1/\omega L\)), positive for a capacitor (\(\omega C\))</td></tr>
+      <tr><td>Characteristic admittance</td><td>\(Y_0 = 1/Z_0\), here \(0.02\ \text{S}\)</td></tr>
+      <tr><td>Normalized \(y\)</td><td>\(Y/Y_0\), no units. Equal to \(1/z\)</td></tr>
+      <tr><td>Shunt</td><td>Connected across the line, in parallel. Admittances add</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Five fixes for your notes</h3>
+  <div class="callout bad"><span class="label">Copying slips</span>
+    <ul>
+      <li><b>Page 1, last line.</b> The top is written \(0.4 - j0.8\). It is \(1 - (0.4 + j0.8) = 0.6 - j0.8\). Your page 2 already uses 0.6 (that is why its length comes out exactly 1), so nothing after it is affected.</li>
+      <li><b>Page 2, the square root.</b> \(\sqrt{1.4^2 + 0.8}\) should be \(\sqrt{1.4^2 + 0.8^2} = \sqrt{2.6} = 1.612\). Your 0.62 is right because you divided by the right length.</li>
+      <li><b>Page 2, the real and imaginary line.</b> The real part on top is \(1 - |\Gamma|^2 = 1 - 0.62^2 = 0.615\), not 0.62. The two are close only by coincidence. With 0.615 the condition on page 3 becomes exactly \(\cos\theta = -|\Gamma| = -0.620\) instead of −0.61, which is why the careful answers are 0.063λ and 1.58 rather than your 0.062λ and 1.57.</li>
+      <li><b>Page 3, the brace under the bottom.</b> It reads 0.34. It is the same \(\beta l = 0.39\) as the brace above, and 1.57 only comes out with 0.39.</li>
+      <li><b>Page 3 bottom and the page 4 label.</b> "\(Y_{in}(l) = 1\)" should be lower case: \(y_{in} = 1\) means \(Y_{in} = Y_0 = 0.02\ \text{S}\), while \(Y_{in} = 1\ \text{S}\) would be a 1 Ω load. And the page 4 label \(y_{in}(l) = y_0 = 1\) is the total with the shunt part, \((1 + j1.58) + (-j1.58)\). The line section on its own still gives \(1 + j1.58\).</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>A 100 Ω resistor ends a 50 Ω line. Find y<sub>L</sub> and Γ<sub>L</sub> using the admittance form.</summary><p>\(y_L = Z_0/Z_L = 50/100 = 0.5\), so \(\Gamma_L = \dfrac{1 - 0.5}{1 + 0.5} = \dfrac13\). The impedance form gives the same, \((100 - 50)/(100 + 50) = 1/3\): positive, as it should be for a load larger than \(Z_0\).</p></details>
+  <details class="q"><summary>Why not put the shunt part right at the load, where y<sub>L</sub> = 0.4 + j0.8?</summary><p>A lossless part only adds imaginary admittance. At the load it could cancel the j0.8 but would leave \(y = 0.4\), so \(\Gamma = (1 - 0.4)/(1 + 0.4) = 0.43\), still far from matched. You first move along the line to a spot where the real part is already 1; that is the whole reason for "first step is equate real part is 1."</p></details>
+  <details class="q"><summary>Another load on the same line has |Γ<sub>L</sub>| = 0.5. What size of susceptance must the shunt part cancel?</summary><p>\(b = \dfrac{2|\Gamma_L|}{\sqrt{1 - |\Gamma_L|^2}}\) \(= \dfrac{1}{\sqrt{0.75}} = 1.15\), so the part is \(\mp j1.15\), or \(1.15 \times 0.02 = 0.0231\ \text{S}\) before normalizing. Only \(|\Gamma_L|\) (here an SWR of 3) sets the size; the load's angle only moves the spots along the line.</p></details>
+  <details class="q"><summary>In the chapter 5 lab, press "Wrong spot: 0.10λ" and slide b<sub>m</sub>. What is the smallest |Γ| you can reach on the feed line?</summary><p>There \(y_{in} = 2.35 + j2.01\). The best you can do is \(b_m = -2.01\), leaving \(y = 2.35\) and \(|\Gamma| = (2.35 - 1)/(2.35 + 1)\) \(= 0.40\). It never reaches zero: the shunt part moves the point straight up and down along Re = 2.35, and that line never passes through 1.</p></details>
+
+  <h3>Next class</h3>
+  <p>Your Sep 21 notes open with this same example ("Previously solved analytically. Now use smith charts.") and start redoing it on the Smith chart: they derive the chart and plot this load on it. The turn of chapter 3 is what the chart is built to make easy. That is <a href="../smith-chart-origins/">Where the Smith Chart Comes From</a>. The chart versions of this method are in <a href="../smith-chart-basics/">Smith Chart Basics</a>, <a href="../smith-chart-moves/">Smith Chart Moves</a> and <a href="../stub-matching/">Stub Matching</a>.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Sep 16 handwritten notes.</div></footer>
+
+<script>
+(function(){
+const r = String.raw;
+const D = Lesson.draw;
+const {txt, line, dashed, arrow, arrow2, dot, ring, path, curve, labeler, dim, axis, plotFrame, phasor, angleArc, cplane,
+       inductor, capacitor, wire, node, tline, fmt, clamp, loop, ease, RAD} = D;
+
+/* ---------- the worked example, computed once ---------- */
+const GL = {re: 1 / 13, im: -8 / 13};                 /* Γ_L = (1 − y_L)/(1 + y_L) = (0.6 − j0.8)/(1.4 + j0.8) = 0.0769 − j0.6154 */
+const G = Math.hypot(GL.re, GL.im);                   /* 0.6202 */
+const THR = Math.atan2(GL.im, GL.re);                 /* −1.4464 rad */
+const TH1 = Math.acos(-G), TH2 = 2 * Math.PI - TH1;   /* θ = 2βl − θ_r = 2.2398, 4.0434 */
+const L1 = (TH1 + THR) / (4 * Math.PI), L2 = (TH2 + THR) / (4 * Math.PI);   /* 0.0631 λ, 0.2067 λ */
+const BM = 2 * G / Math.sqrt(1 - G * G);              /* 1.5811 */
+const SWR = (1 + G) / (1 - G);                        /* 4.27 */
+const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return {re: (a.re * b.re + a.im * b.im) / d, im: (a.im * b.re - a.re * b.im) / d}; };
+const gam = l => { const a = THR - 4 * Math.PI * l; return {re: G * Math.cos(a), im: G * Math.sin(a)}; };
+const yOf = g => cdiv({re: 1 - g.re, im: -g.im}, {re: 1 + g.re, im: g.im});
+const zOf = g => cdiv({re: 1 + g.re, im: g.im}, {re: 1 - g.re, im: -g.im});
+const yin = l => yOf(gam(l));
+const cfmt = (c, d) => { d = d == null ? 2 : d; const re = Math.abs(c.re) < 5e-4 ? 0 : c.re, im = Math.abs(c.im) < 5e-4 ? 0 : c.im;
+  return fmt(re, d) + (im < 0 ? ' − j' : ' + j') + Math.abs(im).toFixed(d); };
+
+/* FIGURES */
+
+/* shared: the load box at the end of a line (as drawn on your pages 1 and 4) */
+function loadBox(ctx, C, xE, yT, yB, col) {
+  const xb = xE + 16, ym = (yT + yB) / 2, bh = Math.min(26, (yB - yT) * 0.55);
+  wire(ctx, [[xE, yT], [xb, yT], [xb, ym - bh / 2]]);
+  wire(ctx, [[xE, yB], [xb, yB], [xb, ym + bh / 2]]);
+  ctx.save(); ctx.fillStyle = C.card; ctx.strokeStyle = col || C.ink; ctx.lineWidth = 2;
+  ctx.fillRect(xb - 7, ym - bh / 2, 14, bh); ctx.strokeRect(xb - 7, ym - bh / 2, 14, bh); ctx.restore();
+  return xb;
+}
+
+/* ---------- Chapter 1: is it matched? (animated waves on the page 1 line) ---------- */
+const WPER = 2.6;                                     /* seconds per wave period on screen */
+const SER1 = L1 + 0.25, SER2 = L2 + 0.25;             /* series spots: Re{z_in} = 1 a quarter wave further on */
+Lesson.walk('w-match', {
+  ratio: w => w < 520 ? 1.3 : 0.52,
+  minH: 300, maxH: 470,
+  freezeT: 2.2,
+  steps: [
+    {title: 'First question: is this matched?', html: r`<p>This is the line at the top of your page 1: a lossless 50 Ω line ending in \(Z_L = 25 - j50\ \Omega\). The orange wave is the one the source sends toward the load. The figure shows one wavelength of line.</p><p>Your blue answer is right: no, because \(Z_L \ne Z_0\). The next step shows what "not matched" looks like.</p>`},
+    {title: r`Matched means \(\Gamma_L = 0\)`, html: r`<p>That is the "Memo" line on your page 1: matched lines have \(\Gamma_L \to 0\). Here it is far from 0:</p><div class="eq">\[\Gamma_L = \frac{Z_L - Z_0}{Z_L + Z_0} = \frac{-25 - j50}{75 - j50}\]\[= 0.077 - j0.615\]</div><p>So \(|\Gamma_L| = 0.62\): the blue reflected wave is 62% as tall as the orange one and runs back toward the source. From the power lesson, \(|\Gamma_L|^2 = 0.385\), so 38% of the power comes back.</p><p>The dashed line is the size of the total voltage, \(|V|\), incident plus reflected. It dips to a V min at 0.135λ from the load and peaks at a V max at 0.385λ: a standing wave.</p>`},
+    {title: 'Walk back and the impedance changes', html: r`<p>Your pink note: "Can move this back and calc Z there." Look into the line from a point a distance \(l\) from the load and you see \(Z_{in}(l)\), not \(Z_L\). The green marker walks back and forth, and its readout changes as it goes.</p><p>The values repeat every half wavelength, so the one wavelength of line drawn here shows every value twice.</p>`},
+    {title: 'Series idea: find 50 + jX', html: r`<p>Your orange note: "There is a point on the line where input impedance = 50 Ω + jX." The real part is already right there; only a reactance is extra. Put \(-jX\) in series and the source sees 50 Ω.</p><p>The orange ticks mark those spots: 0.313λ and 0.457λ from the load, where \(Z_{in} = 50 + j79\ \Omega\) and \(50 - j79\ \Omega\), and again half a wavelength further. (These numbers are mine.)</p>`},
+    {title: 'Shunt idea: find 1 + jb', html: r`<p>Your notes take the other road: "Most of the times, we add in parallel." Look for spots where the normalized admittance is \(y_{in} = 1 + jb\), then add \(-jb\) across the line.</p><p>Those are the green ticks, at 0.063λ and 0.207λ from the load (and half a wavelength further). The rest of the lesson finds them by hand.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t} = env;
+    const L = labeler(env);
+    const x0 = narrow ? 14 : 24, xL = narrow ? w - 44 : w - 176;
+    const span = xL - x0;                                /* one wavelength of line */
+    const X = l => xL - l * span, lOf = x => (xL - x) / span;
+    const yT = h * (narrow ? 0.50 : 0.53), yB = h * (narrow ? 0.62 : 0.67);
+    const yw = h * (narrow ? 0.27 : 0.29), amp = h * (narrow ? 0.075 : 0.08);
+    const om = 2 * Math.PI / WPER;
+    const envV = l => { const q = gam(l); return Math.hypot(1 + q.re, q.im); };   /* |V| / |V+| = |1 + Γ(l)| */
+
+    const caps = ['is this matched?', 'not matched: Γ_L = 0.62 ∠ −82.9°', 'Z_{in} changes as you walk back',
+                  'series spots: Z_{in} = 50 ± j79 Ω', 'shunt spots: y_{in} = 1 ± j1.58'];
+    L.txt(ctx, caps[step], w / 2, 12, step === 4 ? C.accent : C.ink, 'center', 13, 700);
+
+    /* waves above the line, and (from step 2) the |V| envelope of their sum */
+    const yI = yw - amp * (1 + G) - 12, yR = yw + amp * (1 + G) + 12;
+    line(ctx, x0, yw, xL, yw, C.rule, 1);
+    if (step >= 1) {
+      const ec = step === 1 ? C.ink : C.muted, elw = step === 1 ? 1.6 : 1.1;
+      curve(ctx, x => yw - amp * envV(lOf(x)), x0, xL, ec, elw, {steps: 240, dashed: [5, 4]});
+      curve(ctx, x => yw + amp * envV(lOf(x)), x0, xL, ec, elw, {steps: 240, dashed: [5, 4]});
+    }
+    if (step === 1) {
+      const lmin = (THR + Math.PI) / (4 * Math.PI), lmax = lmin + 0.25;     /* 0.135 λ and 0.385 λ */
+      const ytop = yI;
+      [[lmin, 'V min', 1 - G], [lmax, 'V max', 1 + G]].forEach(([l, s2, e]) => {
+        dot(ctx, X(l), yw - amp * e, C.ink, 4);
+        dashed(ctx, X(l), yw - amp * e - 5, X(l), ytop + 8, C.ink, 1);
+        L.txt(ctx, s2 + ', ' + l.toFixed(3) + 'λ', X(l), ytop, C.ink, 'center', 12, 700);
+      });
+    }
+    curve(ctx, x => yw - amp * Math.cos(om * t + 2 * Math.PI * lOf(x)), x0, xL, C.e, 2.4);
+    const bI = L.txt(ctx, 'incident', x0 + 4, yI, C.e, 'left', 12.5, 700);
+    arrow(ctx, bI.x + bI.w + 6, yI, bI.x + bI.w + 46, yI, C.e, 2, 7); L.reserve(bI.x + bI.w + 4, yI - 8, 46, 16);
+    if (step >= 1) {
+      curve(ctx, x => yw - amp * G * Math.cos(om * t - 2 * Math.PI * lOf(x) + THR), x0, xL, C.h, 2.4);
+      const bR = L.txt(ctx, 'reflected, 0.62 as tall', x0 + 4, yR, C.h, 'left', 12.5, 700);
+      arrow(ctx, bR.x + bR.w + 46, yR, bR.x + bR.w + 6, yR, C.h, 2, 7); L.reserve(bR.x + bR.w + 4, yR - 8, 46, 16);
+    }
+
+    /* the line and the load, as on page 1 */
+    tline(ctx, x0, xL, yT, yB, {label: narrow ? 'Z_0 = 50 Ω' : 'Z_0 = 50 Ω (lossless)', size: 13});
+    L.reserve((x0 + xL) / 2 - 70, (yT + yB) / 2 - 10, 140, 20);
+    const xb = loadBox(ctx, C, xL, yT, yB);
+    if (narrow) L.txt(ctx, 'Z_L = 25 − j50 Ω', w - 4, yT - 30, C.ink, 'right', 13, 700);
+    else L.txt(ctx, 'Z_L = 25 − j50 Ω', xb + 14, (yT + yB) / 2, C.ink, 'left', 14, 700);
+
+    /* distance ruler under the line, measured from the load */
+    const yr = yB + (narrow ? 72 : 62);
+    line(ctx, x0, yr, xL, yr, C.rule, 1.2);
+    [[0, '0'], [0.25, 'λ/4'], [0.5, 'λ/2'], [0.75, '3λ/4'], [1, 'λ']].forEach(([l, s]) => {
+      line(ctx, X(l), yr - 4, X(l), yr + 4, C.muted, 1.2);
+      L.txt(ctx, s, X(l), yr + 14, C.muted, 'center', 11);
+    });
+    L.txt(ctx, '← distance l from the load', narrow ? x0 + 36 : (x0 + xL) / 2, yr + 30, C.muted, narrow ? 'left' : 'center', 11.5, 600);
+
+    const tick = (l, col, lw) => { line(ctx, X(l), yT - 12, X(l), yT + 6, col, lw || 2.4); line(ctx, X(l), yB - 6, X(l), yB + 12, col, lw || 2.4); };
+    if (step === 2) {
+      const lr = 0.25 - 0.235 * Math.cos(2 * Math.PI * t / 14);
+      const z = zOf(gam(lr)), Z = {re: 50 * z.re, im: 50 * z.im};
+      dashed(ctx, X(lr), narrow ? yT - 14 : yw + amp * (1 + G) + 4, X(lr), yB + 14, C.accent, 1.6);
+      dot(ctx, X(lr), yT, C.accent, 5); dot(ctx, X(lr), yB, C.accent, 5);
+      const ya = yB + 26;
+      arrow(ctx, X(lr) + 2, ya, X(lr) + 36, ya, C.accent, 2.4, 8);
+      /* narrow: near the load there is no room right of the arrowhead, so the label sits under the arrow */
+      if (narrow) L.txt(ctx, 'Z_{in}', X(lr) + 19, ya + 16, C.accent, 'center', 13, 700);
+      else L.txt(ctx, 'Z_{in}', X(lr) + 40, ya, C.accent, 'left', 13, 700);
+      L.txt(ctx, 'l = ' + lr.toFixed(2) + 'λ:  Z_{in} = ' + cfmt(Z, 1) + ' Ω', w / 2, h - 12, C.accent, 'center', 13, 700);
+    }
+    if (step >= 3) {
+      [SER1, SER2, SER1 + 0.5, SER2 + 0.5].forEach(l => tick(l, step === 3 ? C.e : C.rule, step === 3 ? 2.6 : 1.6));
+      if (step === 3) {
+        L.txt(ctx, '50 + j79', X(SER1), yB + 26, C.e, 'center', 12, 700);
+        L.txt(ctx, '50 − j79', X(SER2), yB + (narrow ? 42 : 26), C.e, 'center', 12, 700);
+        L.txt(ctx, 'add −jX in series here', w / 2, h - 12, C.e, 'center', 13, 700);
+      }
+    }
+    if (step === 4) {
+      [L1, L2, L1 + 0.5, L2 + 0.5].forEach(l => tick(l, C.accent, 2.8));
+      L.txt(ctx, '1 + j1.58', X(L1) - (narrow ? 8 : 0), yB + 26, C.accent, 'center', 12, 700);
+      L.txt(ctx, '1 − j1.58', X(L2), yB + (narrow ? 42 : 26), C.accent, 'center', 12, 700);
+      L.txt(ctx, 'add −jb across the line here', w / 2, h - 12, C.accent, 'center', 13, 700);
+    }
+  }
+});
+
+/* ---------- Chapter 2: z_L → y_L → Γ_L as arrows ---------- */
+Lesson.walk('w-adm', {
+  animate: false,
+  ratio: w => w < 520 ? 1.62 : 0.58,
+  maxH: 620,
+  steps: [
+    {title: 'Normalize the load', html: r`<p>Divide by \(Z_0\): \(z_L = Z_L/Z_0\) \(= (25 - j50)/50\) \(= 0.5 - j1\). That is the ink arrow: half a unit right, one unit down.</p><p>Lower case means normalized, so there are no units. That is the warning triangle on your page 1, "No units".</p>`},
+    {title: 'Flip it into an admittance', html: r`<div class="eq">\[Y_L = \frac{1}{25 - j50} = \frac{25 + j50}{25^2 + 50^2}\]\[= 0.008 + j0.016\ \text{S}\]</div><p>With \(Y_0 = 1/Z_0 = 0.02\ \text{S}\), \(y_L = Y_L/Y_0 = 0.4 + j0.8\), the green arrow. One over a complex number means one over its length (\(1/1.118 = 0.894\)) and minus its angle (−63.4° becomes +63.4°).</p>`},
+    {title: 'Γ in admittance form', html: r`<p>The derivation down the middle of your page 1: write each \(Z\) as \(1/Y\) and clear the fractions.</p><div class="eq">\[\Gamma_L = \frac{\tfrac{1}{Y_L} - \tfrac{1}{Y_0}}{\tfrac{1}{Y_L} + \tfrac{1}{Y_0}} = \frac{Y_0 - Y_L}{Y_0 + Y_L}\]\[= \frac{1 - y_L}{1 + y_L}\]</div><p>Note the order flips: \(1 - y\) on top, where the impedance form has \(z - 1\). The two dots mark −1 and +1, which the next step needs.</p>`},
+    {title: 'Two arrows', html: r`<p>\(1 - y_L = 0.6 - j0.8\) is the orange arrow from \(y_L\) to +1. \(1 + y_L = 1.4 + j0.8\) is the blue arrow from −1 to \(y_L\).</p><p>Their lengths are \(\sqrt{0.6^2 + 0.8^2} = 1\) and \(\sqrt{1.4^2 + 0.8^2} = 1.612\). Their angles are −0.927 rad and +0.519 rad. (Your page 1 writes the top as 0.4 − j0.8; it is 0.6 − j0.8, and page 2 uses the right one.)</p>`},
+    {title: 'Divide: lengths divide, angles subtract', html: r`<div class="eq">\[\Gamma_L = \frac{1}{1.612}\,e^{\,j(-0.927 - 0.519)}\]\[= 0.620\,e^{-j1.446}\]</div><p>The top of your page 2, and the screenshot beside it. The angle is in radians (your pink note), −82.9° in degrees. It is the green arrow in the unit circle on the right: inside the circle, as every passive load must be.</p>`},
+    {title: 'Check: the same Γ as from Z', html: r`<p>\((Z_L - Z_0)/(Z_L + Z_0)\) \(= (-25 - j50)/(75 - j50)\) \(= 0.077 - j0.615\), the same number. Γ describes the wave, so it can't depend on whether you describe the load by Z or by Y.</p><p>Your page 2 also turns the formula around: \(\Gamma_L + y_L\Gamma_L = 1 - y_L\), so \(y_L = (1 - \Gamma_L)/(1 + \Gamma_L)\). That inverse is the tool for the next chapter.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const s = narrow ? Math.min((w - 24) / 3.0, (h * 0.58) / 2.45) : Math.min((w * 0.62 - 20) / 3.0, (h - 60) / 2.45);
+    const ox = (narrow ? 12 : 20) + 1.3 * s, oy = 36 + 1.2 * s;
+    const P = (re, im) => [ox + re * s, oy - im * s];
+    const caps = ['z_L = Z_L / Z_0 = 0.5 − j1', 'y_L = 1 / z_L = 0.4 + j0.8', 'Γ_L = (1 − y_L) / (1 + y_L)',
+                  'two arrows: 1 − y_L and 1 + y_L', 'Γ_L = 0.620 e^{−j1.446}', 'same Γ_L from Z: 0.077 − j0.615'];
+    L.txt(ctx, caps[step], w / 2, 12, step >= 4 ? C.accent : C.ink, 'center', 13, 700);
+
+    /* axes */
+    axis(ctx, ox - 1.3 * s, oy, ox + 1.68 * s, oy, 'Re', {});
+    axis(ctx, ox, oy + 1.22 * s, ox, oy - 1.18 * s, 'Im', {});
+    L.reserve(ox + 1.68 * s - 24, oy + 5, 26, 16); L.reserve(ox + 4, oy - 1.18 * s - 4, 22, 16);
+    [[1, 0], [-1, 0]].forEach(([a]) => { line(ctx, ox + a * s, oy - 4, ox + a * s, oy + 4, C.muted, 1.2); });
+    [1, -1].forEach(b => line(ctx, ox - 4, oy - b * s, ox + 4, oy - b * s, C.muted, 1.2));
+    L.txt(ctx, 'j', ox - 8, oy - s, C.muted, 'right', 11); L.txt(ctx, '−j', ox - 8, oy + s, C.muted, 'right', 11);
+
+    /* z_L and y_L */
+    const zp = P(0.5, -1), yp = P(0.4, 0.8);
+    arrow(ctx, ox, oy, zp[0], zp[1], step >= 2 ? C.rule : C.ink, 2.6, 9);
+    L.txt(ctx, 'z_L = 0.5 − j1', zp[0] + 10, zp[1] + 4, step >= 2 ? C.muted : C.ink, 'left', 13, 700);
+    if (step === 1) {
+      angleArc(ctx, ox, oy, 30, 0, Math.atan2(-1, 0.5), C.muted, null);
+      angleArc(ctx, ox, oy, 30, 0, Math.atan2(0.8, 0.4), C.accent, null);
+      L.txt(ctx, '+63.4°', ox + 36, oy - 11, C.accent, 'left', 12, 700);
+      L.txt(ctx, '−63.4°', ox + 36, oy + 11, C.muted, 'left', 12, 700);
+    }
+    if (step >= 1) {
+      arrow(ctx, ox, oy, yp[0], yp[1], C.accent, 3.2, 10);
+      L.txt(ctx, 'y_L = 0.4 + j0.8', yp[0] + 10, yp[1] - 10, C.accent, 'left', 13, 700);
+      dot(ctx, yp[0], yp[1], C.accent, 4);
+    }
+    if (step >= 2) {
+      const pm = P(-1, 0), pp = P(1, 0);
+      dot(ctx, pm[0], pm[1], C.ink, 5); dot(ctx, pp[0], pp[1], C.ink, 5);
+      L.txt(ctx, '−1', pm[0], pm[1] + 16, C.ink, 'center', 13, 700);
+      L.txt(ctx, '+1', pp[0], pp[1] + 16, C.ink, 'center', 13, 700);
+    }
+    if (step >= 3) {
+      const pm = P(-1, 0), pp = P(1, 0);
+      arrow(ctx, pm[0], pm[1], yp[0], yp[1], C.h, 3, 10);
+      arrow(ctx, yp[0], yp[1], pp[0], pp[1], C.e, 3, 10);
+      L.txt(ctx, '1 + y_L = 1.4 + j0.8', (pm[0] + yp[0]) / 2 - 8, (pm[1] + yp[1]) / 2 - 16, C.h, 'right', 13, 700);
+      L.txt(ctx, '1 − y_L = 0.6 − j0.8', (yp[0] + pp[0]) / 2 + 16, (yp[1] + pp[1]) / 2 - 4, C.e, 'left', 13, 700);
+      /* keep later labels off the two arrow bodies */
+      [[pm, yp], [yp, pp]].forEach(([a, b]) => { for (let k = 0.15; k < 0.9; k += 0.1) L.reserve(a[0] + k * (b[0] - a[0]) - 4, a[1] + k * (b[1] - a[1]) - 4, 8, 8); });
+      if (!narrow) {
+        const bx = P(-1.25, 1.12);
+        L.txt(ctx, 'length of 1 + y_L: 1.612', bx[0], bx[1], C.h, 'left', 12, 600);
+        L.txt(ctx, 'length of 1 − y_L: 1', bx[0], bx[1] + 17, C.e, 'left', 12, 600);
+      }
+      angleArc(ctx, pm[0], pm[1], 34, 0, Math.atan2(0.8, 1.4), C.h, null);
+      L.txt(ctx, '0.519 rad', pm[0] + 40, pm[1] - 9, C.h, 'left', 11.5, 600);
+      line(ctx, yp[0], yp[1], yp[0] + 40, yp[1], C.rule, 1, true);
+      angleArc(ctx, yp[0], yp[1], 26, 0, Math.atan2(-0.8, 0.6), C.e, null);
+      L.txt(ctx, '−0.927 rad', yp[0] + (narrow ? 30 : 44), yp[1] + (narrow ? 16 : 4), C.e, 'left', 11.5, 600);
+    }
+
+    /* Γ inset */
+    if (step >= 4) {
+      const R = narrow ? Math.min(w * 0.27, (h - (oy + 1.25 * s) - 74) / 2) : Math.min(w * 0.13, h * 0.3);
+      const cx = narrow ? w / 2 : w * 0.83, cy = narrow ? oy + 1.25 * s + 26 + R : h * 0.47;
+      ctx.save(); ctx.strokeStyle = C.rule; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+      line(ctx, cx - R - 6, cy, cx + R + 6, cy, C.rule, 1); line(ctx, cx, cy - R - 6, cx, cy + R + 6, C.rule, 1);
+      txt(ctx, 'Re', cx + R + 9, cy, C.muted, 'left', 11.5, 600);
+      txt(ctx, 'Im', cx + 6, cy - R - 12, C.muted, 'left', 11.5, 600);
+      L.reserve(cx - R - 8, cy - R - 8, 2 * R + 16, 2 * R + 16); L.reserve(cx + R + 6, cy - 8, 20, 16); L.reserve(cx + 4, cy - R - 20, 20, 16);
+      /* "|Γ| = 1" just outside the circle, against its upper-left edge */
+      txt(ctx, '|Γ| = 1', cx - R * 0.866 - 5, cy - R * 0.5, C.muted, 'right', 11.5);
+      L.txt(ctx, 'Γ plane', cx - R, cy - R - 24, C.muted, 'left', 12, 600);
+      const tip = [cx + G * R * Math.cos(THR), cy - G * R * Math.sin(THR)];
+      if (step === 4) {
+        /* angles subtract: −0.927 (angle of 1 − y_L), then a further −0.519 (minus the angle of 1 + y_L) */
+        const a1 = Math.atan2(-0.8, 0.6);
+        angleArc(ctx, cx, cy, R * 0.46, 0, a1, C.e, null, {lw: 3.4});
+        angleArc(ctx, cx, cy, R * 0.46, a1, THR, C.h, null, {lw: 3.4});
+        line(ctx, cx, cy, cx + R * Math.cos(a1), cy - R * Math.sin(a1), C.e, 1.2, [4, 3]);
+        phasor(ctx, cx, cy, G * R, THR, C.accent, null, {lw: 3.2, head: 10});
+        txt(ctx, 'length 1/1.612', tip[0] - 8, tip[1] - 4, C.accent, 'right', 12.5, 700);
+        txt(ctx, '= 0.620', tip[0] - 8, tip[1] + 13, C.accent, 'right', 12.5, 700);
+        const yb = cy + R + 20, parts = [['−0.927', C.e], [' − 0.519', C.h], [' = −1.446 rad', C.accent]];
+        const tw = parts.reduce((a, p) => a + D.measure(ctx, p[0], 12.5, 700), 0);
+        let xx = cx - tw / 2;
+        parts.forEach(([t1, c1]) => { txt(ctx, t1, xx, yb, c1, 'left', 12.5, 700); xx += D.measure(ctx, t1, 12.5, 700); });
+      } else {
+        phasor(ctx, cx, cy, G * R, THR, C.accent, null, {lw: 3.2, head: 10});
+        angleArc(ctx, cx, cy, R * 0.3, 0, THR, C.accent, null);
+        txt(ctx, '−82.9°', cx + R * 0.36, cy + R * 0.2, C.accent, 'left', 12, 700);
+        dashed(ctx, tip[0], tip[1], tip[0], cy, C.accent, 1.2); dashed(ctx, tip[0], tip[1], cx, tip[1], C.accent, 1.2);
+        dot(ctx, tip[0], cy, C.accent, 3); dot(ctx, cx, tip[1], C.accent, 3);
+        txt(ctx, '0.077', tip[0] + 2, cy - 11, C.accent, 'left', 12, 700);
+        txt(ctx, '−0.615', cx - 6, tip[1], C.accent, 'right', 12, 700);
+        txt(ctx, 'Γ_L = 0.620', tip[0] + 8, tip[1] + 14, C.accent, 'left', 13, 700);
+        txt(ctx, '= 0.077 − j0.615', cx, cy + R + 20, C.accent, 'center', 12.5, 700);
+      }
+    }
+  }
+});
+
+/* shared: the normalized admittance plane, origin (ox, oy), s px per unit */
+function yPlane(ctx, L, C, ox, oy, s, reMax, imMax, ticks) {
+  axis(ctx, ox, oy, ox + reMax * s + 8, oy, 'Re{y}', {});
+  axis(ctx, ox, oy + imMax * s, ox, oy - imMax * s - 8, 'Im{y}', {});
+  L.reserve(ox + reMax * s - 40, oy + 5, 50, 16); L.reserve(ox + 4, oy - imMax * s - 18, 44, 16);
+  (ticks.re || []).forEach(v => { line(ctx, ox + v * s, oy - 4, ox + v * s, oy + 4, C.muted, 1.2); L.txt(ctx, String(v), ox + v * s, oy + 13, C.muted, 'center', 11); });
+  (ticks.im || []).forEach(v => { line(ctx, ox - 4, oy - v * s, ox + 4, oy - v * s, C.muted, 1.2); L.txt(ctx, (v < 0 ? '−j' : 'j') + Math.abs(v), ox - 7, oy - v * s, C.muted, 'right', 11); });
+}
+const YC = (SWR + 1 / SWR) / 2, YR = (SWR - 1 / SWR) / 2;   /* the y_in circle: centre 2.25, radius 2.02 */
+const angDeg = a => { let d = a / RAD; while (d <= -180) d += 360; while (d > 180) d -= 360; return d; };
+
+/* ---------- Chapter 3: walk back from the load (slider l) ---------- */
+const WK_L = [0, 0.04, 0.09, 0.25, 0.0631, 0.0631];
+const wkL = Lesson.slider('wk-l', v => v.toFixed(3) + 'λ');
+Lesson.walk('w-walk', {
+  animate: false,
+  ratio: w => w < 520 ? 1.7 : 0.6,
+  maxH: 680,
+  sliders: {l: {id: 'wk-l', fmt: v => v.toFixed(3) + 'λ'}},
+  onStep(step) { wkL.value = WK_L[step]; },
+  steps: [
+    {title: 'Start at the load', html: r`<p>Left: \(\Gamma_L = 0.620\,e^{-j1.446}\) in the Γ plane, inside the unit circle. Right: \(y_L = 0.4 + j0.8\) in the admittance plane.</p><p>The slider is the distance \(l\) from the load toward the source. It is at 0, so both pictures show the load itself. Drag it, or press a Try button under the figure, and the green arrow and the green dot move with it.</p>`},
+    {title: 'Γ turns as you walk back', html: r`<div class="eq">\[\Gamma_{in}(l) = \Gamma_L\,e^{-j2\beta l}\]\[2\beta l = \frac{4\pi l}{\lambda}\]</div><p>With your numbers (page 2): \(\Gamma_{in}(l) = 0.62\,e^{-j1.44}\,e^{-j2\beta l}\) \(= 0.62\,e^{-j(2\beta l + 1.44)}\).</p><p>Same length, angle reduced by \(2\beta l\): the green arrow swings clockwise along the dashed circle, and the orange arc is \(2\beta l\). Half a wavelength is one full turn. This is Ulaby's \(\Gamma(d)\) with \(d = l\).</p>`},
+    {title: 'Turn Γ back into an admittance', html: r`<div class="eq">\[y_{in}(l) = \frac{1 - \Gamma_{in}(l)}{1 + \Gamma_{in}(l)}\]</div><p>The red box on your page 2: the page 2 inverse \(y = (1 - \Gamma)/(1 + \Gamma)\), used at the new spot instead of at the load. On the right, the green dot is \(y_{in}(l)\) and the green trail is where it has been since the load.</p><p>With your numbers: \(y_{in}(l) = \dfrac{1 - 0.62\,e^{-j(2\beta l + 1.44)}}{1 + 0.62\,e^{-j(2\beta l + 1.44)}}\).</p>`},
+    {title: 'A quarter wave flips it', html: r`<p>At \(l = \lambda/4\), \(2\beta l = \pi\), so Γ has turned half a circle and \(y_{in} = 0.5 - j1\). That is exactly \(z_L\).</p><p>It is the quarter-wave inverter from <a href="../input-impedance/">Input Impedance and Special Lines</a>: \(Z_{in} = Z_0^2/Z_L\), which in normalized terms says \(y_{in}(\lambda/4) = z_L\). A good check on the formula, and on the picture.</p>`},
+    {title: 'The whole half wavelength is a circle', html: r`<p>Let \(l\) run from 0 to λ/2 and \(y_{in}\) goes once around the dashed circle, clockwise. It crosses the vertical line Re = 1 twice, at \(1 + j1.58\) and \(1 - j1.58\). Those are the two spots we want.</p><p>On the real axis the circle reaches 4.27 and 0.234: the SWR and one over it. The slider is now at the first crossing, 0.063λ.</p>`},
+    {title: 'Split into real and imaginary parts', html: r`<p>Multiply top and bottom by the conjugate of the bottom (the fraction near the bottom of your page 2, just above the red line). With \(\theta = 2\beta l + 1.446\):</p><div class="eq">\[y_{in} = \frac{(1 - |\Gamma|^2) + j\,2|\Gamma|\sin\theta}{1 + |\Gamma|^2 + 2|\Gamma|\cos\theta}\]</div><p>With \(|\Gamma| = 0.620\) this is</p><div class="eq">\[y_{in} = \frac{0.615 + j\,1.24\sin\theta}{1.385 + 1.24\cos\theta}\]</div><p>Your page has 0.62 and 1.38 here; the top's real part is really \(1 - 0.385 = 0.615\) (chapter 6). The dashed projections are the two parts at the slider's \(l\).</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, v} = env;
+    const L = labeler(env);
+    const l = v.l, gi = gam(l), yi = yOf(gi);
+    const caps = ['at the load: Γ_L and y_L', 'Γ_{in}(l) = Γ_L e^{−j2βl}', 'y_{in}(l) = (1 − Γ_{in}) / (1 + Γ_{in})',
+                  'λ/4: y_{in} = z_L = 0.5 − j1', 'y_{in} goes round a circle every λ/2', 'y_{in} = ' + cfmt(yi)];
+    L.txt(ctx, caps[step], w / 2, 12, step === 5 ? C.accent : C.ink, 'center', 13, 700);
+
+    /* Γ panel */
+    let R, cx, cy, s, ox, oy, reMax = 4.75, imMax = 2.2;
+    if (narrow) {
+      R = Math.min(w * 0.27, h * 0.16); cx = w / 2; cy = 32 + R + 10;
+      const top = cy + R + 34; imMax = 2.15; reMax = 4.9;   /* axis tip (and its 'Re{y}' label) past the circle's 4.27 */
+      s = Math.min((w - 46) / 5.0, (h - top - 64) / (2 * imMax)); ox = 22; oy = top + imMax * s;
+    } else {
+      R = Math.min(w * 0.16, h * 0.32); cx = w * 0.19; cy = h * 0.5; reMax = 4.95;
+      s = Math.min((w * 0.58 - 30) / 5.15, (h - 100) / (2 * imMax)); ox = w * 0.41 + 6; oy = 50 + imMax * s;
+    }
+    cplane(ctx, cx, cy, R, {});
+    L.reserve(cx + R - 10, cy + 5, 26, 16); L.reserve(cx + 2, cy - R - 26, 22, 16);
+    L.txt(ctx, 'Γ plane', cx - R, cy - R - 6, C.muted, 'left', 12, 600);
+    const atLoad = l < 0.002;
+    if (step >= 1) {
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, G * R, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+    }
+    /* Γ_L stays as a grey reference; Γ_in(l) follows the slider on every step */
+    const tipL = [cx + G * R * Math.cos(THR), cy - G * R * Math.sin(THR)];
+    const a1 = THR - 4 * Math.PI * l;
+    if (!atLoad) {
+      phasor(ctx, cx, cy, G * R, THR, C.muted, null, {lw: 2.4});
+      L.txt(ctx, 'Γ_L', tipL[0] + 10, tipL[1] + 6, C.muted, 'left', 13, 700);
+      if (step >= 1) angleArc(ctx, cx, cy, G * R * 0.42, THR, a1, C.e, null, {lw: 2.4});
+    }
+    phasor(ctx, cx, cy, G * R, a1, C.accent, null, {lw: 3.2, head: 10});
+    const ux = Math.cos(a1), uy = -Math.sin(a1);
+    L.txt(ctx, atLoad ? 'Γ_{in}(0) = Γ_L' : 'Γ_{in}(l)', cx + ux * (G * R + 16), cy + uy * (G * R + 16), C.accent, ux > 0.3 ? 'left' : ux < -0.3 ? 'right' : 'center', 13, 700);
+    if (step >= 1) L.txt(ctx, '2βl = ' + Math.round(720 * l) + '°', cx - R, cy + R + 16, C.e, 'left', 12.5, 700);
+
+    /* y panel */
+    yPlane(ctx, L, C, ox, oy, s, reMax, imMax, {re: (narrow ? [1, 2, 3] : [1, 2, 3, 4]).filter(v => step < 4 || v !== 1), im: [-2, -1, 1, 2]});
+    if (step >= 4) {
+      line(ctx, ox + s, oy - 4, ox + s, oy + 4, C.muted, 1.2);
+      L.txt(ctx, '1', ox + s + 6, oy + 13, C.muted, 'left', 11);
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(ox + YC * s, oy, YR * s, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+      /* clockwise arrowhead at the top of the circle */
+      arrow(ctx, ox + YC * s - 8, oy - YR * s, ox + YC * s + 6, oy - YR * s, C.muted, 1.6, 8);
+      line(ctx, ox + s, oy - imMax * s, ox + s, oy + imMax * s, C.e, 1.8, [6, 4]);
+      L.txt(ctx, 'Re = 1', ox + s + 6, oy - imMax * s + 6, C.e, 'left', 12, 700);
+      ring(ctx, ox + s, oy - BM * s, C.accent, 5, 2.4); ring(ctx, ox + s, oy + BM * s, C.accent, 5, 2.4);
+      if (step === 4) {
+        /* wide: outside the circle, above-left of the top crossing and below-left of the bottom one;
+           narrow: inside the circle, right of each ring, clear of the Im axis and its tick labels */
+        [[-1, '1 + j1.58'], [1, '1 − j1.58']].forEach(([k, t]) => {
+          const bb = narrow ? txt(ctx, t, ox + s + 8, oy + k * BM * s - 14 * k, C.accent, 'left', 12.5, 700)
+                            : txt(ctx, t, ox + s - 6, oy + k * BM * s + 14 * k, C.accent, 'right', 12.5, 700);
+          L.reserve(bb.x, bb.y, bb.w, bb.h); });
+      }
+      dot(ctx, ox + SWR * s, oy, C.muted, 3.5); dot(ctx, ox + s / SWR, oy, C.muted, 3.5);
+      L.txt(ctx, '4.27', ox + SWR * s + 4, oy - 12, C.muted, 'left', 11.5, 700);
+      /* 0.234 below-left of the circle's leftmost point, with a short leader */
+      const x234 = ox + s / SWR;
+      line(ctx, x234 - 2, oy + 4, x234 - 10, oy + 18, C.muted, 1);
+      L.txt(ctx, '0.234', x234 - 10, oy + 26, C.muted, 'right', 11.5, 700, {dirs: [[0, 0], [0, 1], [-1, 0]]});
+    }
+    const yL = [ox + 0.4 * s, oy - 0.8 * s];
+    dot(ctx, yL[0], yL[1], C.ink, 4.5);
+    if (!atLoad) L.txt(ctx, 'y_L', yL[0] + 8, yL[1] + 14, C.ink, 'left', 13, 700);
+    if (step === 3) {
+      ring(ctx, ox + 0.5 * s, oy + s, C.ink, 7, 1.6);
+      L.txt(ctx, '= z_L = 0.5 − j1', ox + 0.5 * s + 14, oy + s - 14, C.ink, 'left', 12.5, 700);
+    }
+    /* y_in(l) follows the slider on every step; the trail is added from step 3 */
+    {
+      if (step >= 2) {
+        const pts = []; const n = Math.max(2, Math.ceil(l / 0.002));
+        for (let i = 0; i <= n; i++) { const q = yin(l * i / n); pts.push([ox + q.re * s, oy - q.im * s]); }
+        path(ctx, pts, C.accent, 3);
+      }
+      const p = [ox + yi.re * s, oy - yi.im * s];
+      if (step === 5) {
+        dashed(ctx, p[0], p[1], p[0], oy, C.accent, 1.3); dashed(ctx, p[0], p[1], ox, p[1], C.accent, 1.3);
+        L.txt(ctx, 'Re = ' + yi.re.toFixed(2), p[0] + 4, oy + (yi.im >= 0 ? 28 : -14), C.accent, 'left', 12, 700);
+        /* narrow: the gap between the Im axis and the Re = 1 line is narrower than the label, so put it right of the dot */
+        if (narrow) L.txt(ctx, 'Im = ' + yi.im.toFixed(2), p[0] + 10, p[1] + (yi.im >= 0 ? 16 : -16), C.accent, 'left', 12, 700);
+        else L.txt(ctx, 'Im = ' + yi.im.toFixed(2), ox + 8, p[1] + (yi.im >= 0 ? -12 : 12), C.accent, 'left', 12, 700);
+      }
+      dot(ctx, p[0], p[1], C.accent, 6);
+      /* label just outside the circle, pointing away from its centre */
+      const dx = yi.re - YC, dy = yi.im, dn = Math.hypot(dx, dy) || 1, ex = dx / dn, ey = -dy / dn;
+      L.txt(ctx, atLoad ? 'y_{in}(0) = y_L' : 'y_{in}', p[0] + 20 * ex, p[1] + 16 * ey, C.accent, ex > 0.35 ? 'left' : ex < -0.35 ? 'right' : 'center', 13.5, 700);
+    }
+
+    /* readout line */
+    const ga = angDeg(THR - 4 * Math.PI * l);
+    const r1 = 'l = ' + l.toFixed(3) + 'λ    Γ_{in} = 0.620 ∠ ' + fmt(ga, 1) + '°', r2 = 'y_{in} = ' + cfmt(yi);
+    if (narrow) { L.txt(ctx, r1, w / 2, h - 30, C.ink, 'center', 12.5, 600); L.txt(ctx, r2, w / 2, h - 12, C.accent, 'center', 12.5, 700); }
+    else L.txt(ctx, r1 + '     ' + r2, w / 2, h - 11, C.ink, 'center', 12.5, 600);
+  }
+});
+/* ---------- Chapter 4: solve Re{y_in} = 1 (the page 3 tree as curves) ---------- */
+Lesson.walk('w-solve', {
+  animate: false,
+  ratio: w => w < 520 ? 1.5 : 0.6,
+  maxH: 540,
+  steps: [
+    {title: 'First step: the real part is 1', html: r`<p>Your red line on page 2: "First step is equate real part is 1." The green curve is \(\text{Re}\{y_{in}\}\) against distance from the load. It starts at 0.4, rises to 4.27, falls to 0.234 and comes back after half a wavelength.</p><p>The dashed orange line is 1. Wherever the green curve crosses it, a shunt part can finish the job.</p>`},
+    {title: 'Set it equal to 1', html: r`<div class="eq">\[\frac{1 - |\Gamma|^2}{1 + |\Gamma|^2 + 2|\Gamma|\cos\theta} = 1\]\[\Rightarrow\; \cos\theta = -|\Gamma| = -0.620\]</div><p>Cross-multiply: the 1s cancel, and the two \(|\Gamma|^2\) terms combine into \(-2|\Gamma|^2 = 2|\Gamma|\cos\theta\). Divide by \(2|\Gamma|\) to get \(\cos\theta = -|\Gamma|\). Your page 3 has −0.61 because the top was rounded to 0.62 instead of 0.615. In the circle on the right, \(\cos\theta = -0.62\) is the dashed vertical line. It cuts the circle at θ = 2.24 rad and 4.04 rad.</p>`},
+    {title: 'From θ to a distance', html: r`<div class="eq">\[2\beta l + 1.446 = 2.240 \;\Rightarrow\; \beta l = 0.397\]\[l = \frac{0.397}{2\pi}\lambda = 0.063\lambda\]</div><p>The other angle gives \(\beta l = 1.298\), so \(l = 0.207\lambda\). That is the tree on your page 3, where you have 0.062λ and 0.21λ. Both spots are now marked on the distance axis.</p>`},
+    {title: 'Read off the imaginary part', html: r`<p>The blue curve is \(\text{Im}\{y_{in}\}\). At 0.063λ it is +1.58, so \(y_{in} = 1 + j1.58\) (your page 3: 1 + j1.57).</p><p>Your page 3 puts the angle straight into the fraction. With \(\theta = 2.24\):</p><div class="eq">\[\frac{1.24\sin 2.24}{1.385 + 1.24\cos 2.24}\]\[= \frac{0.973}{0.616} = 1.58\]</div><p>(With your rounded \(\beta l = 0.39\), so \(\theta = 2.22\), and 1.38, the same fraction gives 1.57.) A shortcut, my addition: at a crossing the bottom equals the top, \(1 - |\Gamma|^2\), and \(\sin\theta = +\sqrt{1 - |\Gamma|^2}\), so</p><div class="eq">\[b = \frac{2|\Gamma|\sin\theta}{1 - |\Gamma|^2} = \frac{2|\Gamma|}{\sqrt{1 - |\Gamma|^2}}\]\[= \frac{1.240}{0.785} = 1.58\]</div>`},
+    {title: 'The second spot', html: r`<p>At 0.207λ, \(\sin\theta\) is negative, so \(y_{in} = 1 - j1.58\). Your notes stop before this one. It needs \(+j1.58\): a capacitor instead of an inductor (chapter 5).</p><p>Either spot works. The nearer one keeps the extra length of line short, which is the usual choice (my remark, not from your notes).</p>`},
+    {title: 'And again every half wavelength', html: r`<p>Γ turns a full circle every λ/2, so everything repeats: the next crossings are at 0.563λ and 0.707λ, with the same +1.58 and −1.58. The curves past 0.5λ are that repeat.</p><p>So "find l" always has two answers per half wavelength, and you pick one. Your choice, and the one used from here on, is 0.063λ.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const caps = ['Re{y_{in}} against distance', 'cos θ = −|Γ| = −0.620', 'l = 0.063λ  or  0.207λ',
+                  'at 0.063λ: y_{in} = 1 + j1.58', 'at 0.207λ: y_{in} = 1 − j1.58', 'repeats every λ/2'];
+    L.txt(ctx, caps[step], w / 2, 12, step >= 3 ? C.accent : C.ink, 'center', 13, 700);
+    const box = narrow ? {x: 40, y: 36, w: w - 62, h: h * 0.55} : {x: 50, y: 36, w: w * 0.64 - 56, h: h - 86};
+    const XM = 0.75;
+    const pf = plotFrame(ctx, box, {xmin: 0, xmax: XM, ymin: -2.2, ymax: 5.0, xticks: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
+      yticks: [-2, -1, 1, 2, 3, 4], xfmt: v => v === 0 ? '0' : v.toFixed(1) + 'λ', yfmt: v => fmt(v), xlabel: null});
+    const {X, Y} = pf;
+    L.reserve(box.x - 30, box.y - 8, 30, box.h + 16); L.reserve(box.x - 10, box.y + box.h + 4, box.w + 20, 18);
+    L.txt(ctx, 'distance l from the load', box.x + box.w, box.y + box.h + 34, C.muted, 'right', 11.5, 600);
+    line(ctx, X(0), Y(1), X(XM), Y(1), C.e, 1.8, [6, 4]);
+    L.txt(ctx, '1', X(XM) + 4, Y(1), C.e, 'left', 12, 700);
+    const re = l => Y(yin(l).re), im = l => Y(yin(l).im);
+    const x2l = x => (x - box.x) / box.w * XM;
+    curve(ctx, x => re(x2l(x)), X(0), X(0.5), C.accent, 2.8, {steps: 300});
+    curve(ctx, x => re(x2l(x)), X(0.5), X(XM), C.accent, step === 5 ? 2.8 : 1.4, {steps: 150, dashed: step === 5 ? false : [4, 4]});
+    L.txt(ctx, 'Re{y_{in}}', X(0.135) + 8, Y(4.27) + 2, C.accent, 'left', 13, 700);
+    if (step >= 3) {
+      curve(ctx, x => im(x2l(x)), X(0), X(0.5), C.h, 2.4, {steps: 300});
+      curve(ctx, x => im(x2l(x)), X(0.5), X(XM), C.h, step === 5 ? 2.4 : 1.2, {steps: 150, dashed: step === 5 ? false : [4, 4]});
+      L.txt(ctx, 'Im{y_{in}}', X(0.3) + 6, Y(yin(0.3).im) + 16, C.h, 'left', 13, 700);
+    }
+    if (step >= 1) { ring(ctx, X(L1), Y(1), C.accent, 5, 2.4); ring(ctx, X(L2), Y(1), C.accent, 5, 2.4); }
+    if (step >= 2) {
+      [L1, L2].forEach((l, i) => {
+        dashed(ctx, X(l), Y(1) + 5, X(l), Y(0), C.accent, 1.3);
+        L.txt(ctx, l.toFixed(3) + 'λ', X(l) + (i ? 4 : -4), Y(0) + 13, C.accent, i ? 'left' : 'right', 12, 700);
+      });
+    }
+    if (step >= 3) { dot(ctx, X(L1), Y(BM), C.h, 5); 
+      /* little room beside the dot: put the label in the empty corner above it, with a leader */
+      const bb = L.txt(ctx, '+1.58', box.x + 6, Y(3.0), C.h, 'left', 12.5, 700, {dirs: [[0, 0], [0, -1]]});
+      line(ctx, bb.x + bb.w / 2, bb.y + bb.h, X(L1), Y(BM) - 6, C.h, 1);
+    }
+    if (step >= 4) { dot(ctx, X(L2), Y(-BM), C.h, 5); L.txt(ctx, '−1.58', X(L2) + 8, Y(-BM) + 10, C.h, 'left', 12.5, 700); }
+    if (step === 5) {
+      ring(ctx, X(L1 + 0.5), Y(1), C.accent, 5, 2.4); ring(ctx, X(L2 + 0.5), Y(1), C.accent, 5, 2.4);
+      dot(ctx, X(L1 + 0.5), Y(BM), C.h, 5); dot(ctx, X(L2 + 0.5), Y(-BM), C.h, 5);
+      [[L1 + 0.5, '0.563λ', 'right', -4], [L2 + 0.5, '0.707λ', 'left', 4]].forEach(([l, t2, al, dx]) => {
+        dashed(ctx, X(l), Y(1) + 5, X(l), Y(0), C.accent, 1.3);
+        L.txt(ctx, t2, X(l) + dx, Y(0) + 13, C.accent, al, 12, 700);
+      });
+      dim(ctx, X(L1), Y(4.68), X(L1 + 0.5), Y(4.68), null, {col: C.muted});
+      L.txt(ctx, 'λ/2 later: the same again', X(L1 + 0.25), Y(4.68) - 12, C.muted, 'center', 12, 700);
+    }
+
+    /* the θ circle (page 3's cos θ = −0.61, solved exactly) */
+    if (step >= 1) {
+      /* narrow: 8px more gap under the plot, so 'cos θ = −0.62' clears the axis title instead of being pushed onto its own dashed line */
+      const R = narrow ? Math.min(w * 0.22, (h - box.y - box.h - 104) / 2) : Math.min(w * 0.12, h * 0.26);
+      const cx = narrow ? w / 2 : w * 0.84, cy = narrow ? box.y + box.h + 70 + R : h * 0.46;
+      ctx.save(); ctx.strokeStyle = C.rule; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+      line(ctx, cx - R - 8, cy, cx + R + 8, cy, C.rule, 1);
+      line(ctx, cx - G * R, cy - R - 6, cx - G * R, cy + R + 6, C.e, 1.8, [5, 4]);
+      L.txt(ctx, 'cos θ = −0.62', cx - G * R, cy - R - 16, C.e, 'center', 12, 700);
+      [TH1, TH2].forEach((a, i) => {
+        line(ctx, cx, cy, cx + R * Math.cos(a), cy - R * Math.sin(a), C.accent, 2.4);
+        dot(ctx, cx + R * Math.cos(a), cy - R * Math.sin(a), C.accent, 4.5);
+        L.txt(ctx, (i ? '4.04' : '2.24') + ' rad', cx + R * Math.cos(a) - 8, cy - R * Math.sin(a) + (i ? 14 : -12), C.accent, 'right', 12, 700);
+      });
+      angleArc(ctx, cx, cy, R * 0.28, 0, TH1, C.muted, 'θ', {labelR: R * 0.28 + 11, size: 12});
+      L.txt(ctx, 'θ = 2βl + 1.446', cx, cy + R + 18, C.ink, 'center', 12.5, 700);
+    }
+  }
+});
+
+/* ---------- Chapter 5: the page 4 network, with waves on the feed line ---------- */
+Lesson.walk('w-net', {
+  ratio: w => w < 520 ? 1.05 : 0.55,
+  minH: 320, maxH: 420,
+  freezeT: 1.1,
+  steps: [
+    {title: 'Where we stand', html: r`<p>Your page 4 sketch, before the extra part goes in. At 0.063λ from the load, looking toward the load, the line section already gives \(y_{in}(l) = 1 + j1.58\).</p><p>Nothing has been cancelled yet, so the blue reflected wave still runs the whole length of the feed line, 0.62 as tall as the orange incident wave. (The section and the feed line are drawn to the same scale.)</p>`},
+    {title: 'Add −j1.58 across the line', html: r`<div class="eq">\[y_{total} = y_{in}(l) + y_m\]\[= (1 + j1.58) + (-j1.58) = 1\]</div><p>Parts in parallel add as admittances, so the shunt part (dashed, about to be connected) simply cancels the imaginary part. That is the box on your page 4 and your page 3 line "To match, I want \(Y_{in}(l) = 1\), which means I have to add \(y_m = -j1.57\)" (lower case \(y\), see the fixes in chapter 6).</p>`},
+    {title: 'No more reflection on the feed', html: r`<p>Normalized admittance 1 means \(Y = Y_0\), so \(\Gamma = (1 - 1)/(1 + 1) = 0\) from the shunt back to the source. Once the part is connected, the blue wave on the feed line is gone and the source sees 50 Ω.</p><p>Between the shunt and the load nothing changed: \(|\Gamma|\) is still 0.62 in that short piece. The dashed line is the size of the total voltage, \(|V|\). On the feed it is now flat; in the short piece it still swells and dips. \(V\) is continuous at the shunt (the part sits across the same two terminals), so the two pieces meet at the same height. To make that happen, the waves in the short piece grow by \(1/|1 + \Gamma(0.063\lambda)|\) \(= 1/0.785 \approx 1.27\). The standing wave stays there instead of reaching the source.</p>`},
+    {title: 'What part is −j1.58?', html: r`<div class="eq">\[B = -1.58\,Y_0 = -1.58 \times 0.02\]\[= -0.0316\ \text{S}\]</div><p>A negative susceptance is an inductor: \(Y = 1/(j\omega L) = -j/(\omega L)\), so \(\omega L = 1/0.0316 = 31.6\ \Omega\). Your notes stop at the normalized value, and no frequency is given. At 1 GHz (my example), \(L = 31.6/(2\pi\times10^9) = 5.03\ \text{nH}\).</p>`},
+    {title: 'The other answer', html: r`<p>At 0.207λ the leftover is \(-j1.58\), so the part is \(+j1.58\): a capacitor with \(\omega C = 0.0316\ \text{S}\), which is 5.03 pF at 1 GHz. This one is my addition; your notes stop at the first answer.</p><p>Either part could also be a short- or open-circuited stub with the same susceptance. That version, read off a Smith chart, is <a href="../stub-matching/">Stub Matching</a>.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t} = env;
+    const L = labeler(env);
+    const second = step === 4;
+    const caps = ['before: reflection on the whole line', 'add y_m = −j1.58 across the line', 'feed line matched: |Γ| = 0',
+                  'the part is an inductor', 'other answer: 0.207λ and a capacitor'];
+    L.txt(ctx, caps[step], w / 2, 12, step >= 2 ? C.accent : C.ink, 'center', 13, 700);
+    /* one scale for the whole drawing, so 0.207λ really is 3.3 times 0.063λ */
+    const lsec = second ? L2 : L1;
+    const x0 = narrow ? 10 : 24, g = narrow ? 16 : 26, xL = narrow ? w - 36 : w - 64;
+    const feedMin = narrow ? 0.3 : 0.42;                   /* feed length shown when the section is longest */
+    const K = (xL - x0) / (feedMin + L2);                  /* px per wavelength */
+    const xs = xL - lsec * K, xf1 = xs - g;                /* the shunt sits at xs; the gap either side is just room to draw it */
+    const yT = h * 0.54, yB = h * 0.68, ym = (yT + yB) / 2;
+    const yw = h * 0.27, amp = h * (narrow ? 0.06 : 0.07), om = 2 * Math.PI / WPER;
+    /* d = distance from the load in wavelengths */
+    const dOf = x => (xL - x) / K;
+    const envAt = d => { const q = gam(d); return Math.hypot(1 + q.re, q.im); };
+    const refl = step === 0 || step === 1;
+    const envFeed = d => refl ? envAt(d) : 1;              /* matched feed: |V| is the same everywhere */
+    /* after the match V+ on the section is rescaled so V is continuous at the shunt: k|1 + Γ(lsec)| = 1 */
+    const k = refl ? 1 : 1 / envAt(lsec), envSec = d => k * envAt(d), eMax = k * (1 + G);
+
+    /* the |V| envelope: shaded where the standing wave is */
+    const band = (xa, xb, f, col, alpha) => {
+      const n = Math.max(8, Math.round((xb - xa) / 3)), up = [], dn = [];
+      for (let i = 0; i <= n; i++) { const x = xa + (xb - xa) * i / n, e = f(dOf(x)); up.push([x, yw - amp * e]); dn.push([x, yw + amp * e]); }
+      path(ctx, up.concat(dn.reverse()), null, 0, {close: true, fill: col, alpha});
+      curve(ctx, x => yw - amp * f(dOf(x)), xa, xb, C.ink, 1.3, {steps: n, dashed: [5, 4]});
+      curve(ctx, x => yw + amp * f(dOf(x)), xa, xb, C.ink, 1.3, {steps: n, dashed: [5, 4]});
+    };
+    band(x0, xs, envFeed, refl ? C.h : C.accent, 0.10);
+    band(xs, xL, envSec, C.h, 0.16);
+
+    /* waves: incident everywhere; reflected on the section always, on the feed only before the match */
+    line(ctx, x0, yw, xL, yw, C.rule, 1);
+    line(ctx, xs, yw - amp * eMax - 2, xs, yT - 4, C.rule, 1, [2, 3]);   /* the shunt plane */
+    const inc = (x, a) => yw - a * Math.cos(om * t + 2 * Math.PI * dOf(x));
+    const ref = (x, a) => yw - a * G * Math.cos(om * t - 2 * Math.PI * dOf(x) + THR);
+    curve(ctx, x => inc(x, amp), x0, xs, C.e, 2.4);
+    curve(ctx, x => inc(x, k * amp), xs, xL, C.e, 2.4);
+    curve(ctx, x => ref(x, k * amp), xs, xL, C.h, 2.4);
+    if (refl) curve(ctx, x => ref(x, amp), x0, xs, C.h, 2.4);
+    const yI = yw - amp * eMax - 12, yR = yw + amp * eMax + 12;
+    L.txt(ctx, 'incident', x0 + 2, yI, C.e, 'left', 12.5, 700);
+    if (refl) L.txt(ctx, 'reflected, |Γ| = 0.62', x0 + 2, yR, C.h, 'left', 12.5, 700);
+    else L.txt(ctx, narrow ? 'no reflection, |V| flat' : 'no reflection: |Γ| = 0, |V| flat', x0 + 2, yR, C.accent, 'left', 12.5, 700);
+    if (step === 0) L.txt(ctx, 'dashed: |V|', x0 + 2, yI - 18, C.ink, 'left', 11.5, 600);
+    L.txt(ctx, step >= 2 ? 'standing wave stays here, |Γ| = 0.62' : '|Γ| = 0.62', step >= 2 ? w - 4 : (xs + xL) / 2, yI,
+          C.h, step >= 2 ? 'right' : 'center', 12, 700);
+
+    /* the network, as on page 4 */
+    wire(ctx, [[xf1, yT], [xs + g, yT]]); wire(ctx, [[xf1, yB], [xs + g, yB]]);
+    tline(ctx, x0, xf1, yT, yB, {label: 'y_0', size: 14});
+    tline(ctx, xs + g, xL, yT, yB, {});
+    loadBox(ctx, C, xL, yT, yB);
+    L.reserve((x0 + xf1) / 2 - 14, ym - 10, 28, 20);
+    /* below the looking-in label on every width: at yB + 26 it sat inside the corner of the y_in(l) arrow */
+    L.txt(ctx, 'load y_L = 0.4 + j0.8', w - 4, yB + (narrow ? 74 : 80), C.ink, 'right', 12.5, 700);
+    dim(ctx, xs, yT - 16, xL, yT - 16, null, {col: C.e});
+    L.reserve(xs, yT - 22, xL - xs, 12);
+    L.txt(ctx, (second ? '0.207λ' : '0.063λ'), (xs + xL) / 2, yT - 30, C.e, 'center', 12.5, 700);
+
+    /* the shunt part */
+    if (step >= 1) {
+      const col = C.accent, b0 = ym - 15, b1 = ym + 15;
+      if (step <= 2) {
+        ctx.save(); if (step === 1) ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = col; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(xs, yT); ctx.lineTo(xs, b0); ctx.moveTo(xs, b1); ctx.lineTo(xs, yB); ctx.stroke();
+        ctx.fillStyle = C.card; ctx.fillRect(xs - 9, b0, 18, b1 - b0); ctx.strokeRect(xs - 9, b0, 18, b1 - b0); ctx.restore();
+      } else if (step === 3) inductor(ctx, xs, yT, xs, yB, {col, lw: 2.4, body: Math.min(40, yB - yT - 8)});
+      else capacitor(ctx, xs, yT, xs, yB, {col, lw: 2.4});
+      node(ctx, xs, yT); node(ctx, xs, yB);
+      const lab = step === 3 ? (narrow ? 'L: −j1.58' : 'inductor, −j1.58') : step === 4 ? (narrow ? 'C: +j1.58' : 'capacitor, +j1.58') : 'y_m = −j1.58';
+      L.txt(ctx, lab, xs - 16, ym, col, 'right', narrow ? 12 : 13, 700);
+    }
+
+    /* looking-in arrows (page 4's red L-shaped arrow) */
+    const lookArrow = (xa, col, text, align) => {
+      const y1 = yB + 14, y2 = yB + 40;
+      line(ctx, xa, y2, xa, y1, col, 2);
+      arrow(ctx, xa, y1, xa + 24, y1, col, 2, 8);
+      L.reserve(Math.min(xa, xa + 24) - 2, y1 - 6, 30, y2 - y1 + 8);   /* the label below clears this box, so it stays under its own arrow */
+      L.txt(ctx, text, xa + (align === 'right' ? 4 : -4), y2 + 14, col, align === 'right' ? 'right' : 'left', narrow ? 11.5 : 12.5, 700);
+    };
+    lookArrow(xs + 12, C.ink, 'y_{in}(l) = ' + (second ? '1 − j1.58' : '1 + j1.58'), 'left');
+    if (step >= 2) lookArrow(xs - 40, C.accent, 'total y = 1', 'right');
+
+    const foot = ['Re is already 1; only +j1.58 is left over', '(1 + j1.58) + (−j1.58) = 1', 'feed: Γ = (1 − 1)/(1 + 1) = 0',
+                  'B = −0.0316 S, ωL = 31.6 Ω: 5.03 nH at 1 GHz', 'B = +0.0316 S: 5.03 pF at 1 GHz'];
+    L.txt(ctx, foot[step], w / 2, h - 12, step >= 1 ? C.accent : C.ink, 'center', 12.5, 700);
+  }
+});
+
+/* ---------- Chapter 5 lab: tune the shunt ---------- */
+const gFeed = (l, b) => { const y = yin(l), yt = {re: y.re, im: y.im + b};
+  const g = cdiv({re: 1 - yt.re, im: -yt.im}, {re: 1 + yt.re, im: yt.im}); return {y, yt, g: Math.hypot(g.re, g.im)}; };
+Lesson.fig('sh-cv', {
+  animate: false,
+  ratio: w => w < 520 ? 1.6 : 0.5,
+  minH: 280, maxH: 600,
+  sliders: {l: {id: 'sh-l', fmt: v => v.toFixed(3) + 'λ'}, b: {id: 'sh-b', fmt: v => (v > 0 ? '+' : v < 0 ? '−' : '') + 'j' + Math.abs(v).toFixed(2)}},
+  onInput(v) {
+    const q = gFeed(v.l, v.b);
+    Lesson.out('sh-yin', cfmt(q.y));
+    Lesson.out('sh-yt', cfmt(q.yt));
+    Lesson.out('sh-g', q.g.toFixed(3));
+    Lesson.out('sh-swr', q.g > 0.995 ? 'very large' : ((1 + q.g) / (1 - q.g)).toFixed(2));
+    const gBest = Math.abs((1 - q.y.re) / (1 + q.y.re));
+    let say;
+    if (q.g < 0.01) say = 'Matched. The real part was already 1 and the part cancels the imaginary part, so nothing reflects on the feed line. The source sees 50 Ω.';
+    else if (Math.abs(q.y.re - 1) < 0.02) say = 'Right spot: the real part is 1. Now set the shunt part to minus the imaginary part, ' + (q.y.im > 0 ? '−j' : '+j') + Math.abs(q.y.im).toFixed(2) + ', to finish the match.';
+    else say = 'Here the real part is ' + q.y.re.toFixed(2) + ', not 1. The best shunt part, ' + (q.y.im > 0 ? '−' : '+') + 'j' + Math.abs(q.y.im).toFixed(2) + ', still leaves |Γ| = ' + gBest.toFixed(2) + '. A shunt part can’t change the real part, so move the spot first.';
+    Lesson.out('sh-say', say);
+  },
+  draw(ctx, env) {
+    const {w, h, C, v, narrow} = env;
+    const L = labeler(env);
+    const q = gFeed(v.l, v.b);
+    let s, ox, oy, imMax, box;
+    const reMax = 4.75;
+    if (narrow) {
+      imMax = 2.6; s = Math.min((w - 50) / 5.0, (h * 0.56 - 30) / (2 * imMax)); ox = 24; oy = 22 + imMax * s;
+      box = {x: 42, y: oy + imMax * s + 40, w: w - 62, h: h - (oy + imMax * s + 40) - 46};
+    } else {
+      imMax = 3.1; s = Math.min((w * 0.5 - 40) / 5.0, (h - 40) / (2 * imMax)); ox = 22; oy = h / 2;
+      box = {x: w * 0.6, y: 28, w: w * 0.37, h: h - 76};
+    }
+    yPlane(ctx, L, C, ox, oy, s, reMax, imMax, {re: [2, 3, 4], im: [-2, -1, 1, 2]});
+    ctx.save(); ctx.beginPath(); ctx.rect(ox - 2, oy - imMax * s, reMax * s + 6, 2 * imMax * s); ctx.clip();
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.arc(ox + YC * s, oy, YR * s, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+    line(ctx, ox + s, oy - imMax * s, ox + s, oy + imMax * s, C.e, 1.6, [6, 4]);
+    L.txt(ctx, '1', ox + s + 6, oy + 13, C.muted, 'left', 11);   /* the Re = 1 tick, moved off the dashed line */
+    L.txt(ctx, 'Re = 1', ox + s + 5, oy + imMax * s - 4, C.e, 'left', 11.5, 700);
+    ring(ctx, ox + s, oy, C.ink, 6, 2);
+    L.txt(ctx, 'match', ox + s - 8, oy + 14, C.ink, 'right', 11.5, 700);
+    const p = [ox + q.y.re * s, oy - q.y.im * s];
+    const ytIm = clamp(q.yt.im, -imMax, imMax), pt = [p[0], oy - ytIm * s];
+    if (Math.abs(v.b) > 0.02) arrow(ctx, p[0], p[1], pt[0], pt[1], C.accent, 2.8, 9);
+    dot(ctx, p[0], p[1], C.h, 5.5);
+    L.txt(ctx, 'y_{in}(l)', p[0] + 9, p[1] + (v.b > 0 ? 10 : -10), C.h, 'left', 12.5, 700);
+    if (Math.abs(v.b) > 0.02) { dot(ctx, pt[0], pt[1], C.accent, 5.5); L.txt(ctx, 'total', pt[0] + 9, pt[1], C.accent, 'left', 12.5, 700); }
+
+    /* |Γ| on the feed against b_m */
+    const pf = plotFrame(ctx, box, {xmin: -3, xmax: 3, ymin: 0, ymax: 1, xticks: [-3, -2, -1, 0, 1, 2, 3], yticks: [0.25, 0.5, 0.75, 1],
+      xfmt: v => fmt(v), yfmt: v => v.toFixed(2), xlabel: null});
+    L.reserve(box.x - 34, box.y - 8, 34, box.h + 16); L.reserve(box.x - 8, box.y + box.h + 4, box.w + 16, 18);
+    L.txt(ctx, 'shunt susceptance b_m', box.x + box.w, box.y + box.h + 32, C.muted, 'right', 11.5, 600);
+    L.txt(ctx, '|Γ| on the feed', box.x + 4, box.y - 8, C.muted, 'left', 11.5, 600);
+    curve(ctx, x => pf.Y(gFeed(v.l, -3 + 6 * (x - box.x) / box.w).g), box.x, box.x + box.w, C.accent, 2.6, {steps: 240});
+    const bx = pf.X(v.b), by = pf.Y(q.g);
+    dashed(ctx, bx, by, bx, box.y + box.h, C.muted, 1.1);
+    dot(ctx, bx, by, C.ink, 5);
+    /* label on the outside of the curve: above it, on the side the curve falls away from */
+    const slope = gFeed(v.l, v.b + 0.05).g - gFeed(v.l, v.b - 0.05).g, onLeft = slope < 0 ? false : true;
+    L.txt(ctx, '|Γ| = ' + q.g.toFixed(2), bx + (onLeft ? -8 : 8), by - 16, C.ink, onLeft ? 'right' : 'left', 12.5, 700,
+          {dirs: [[0, 0], [0, -1], [0, 1], onLeft ? [1, 0] : [-1, 0]]});
+  }
+});
+Lesson.presets('#shlab', {
+  yours: {'sh-l': 0.0631, 'sh-b': -1.58},
+  other: {'sh-l': 0.2067, 'sh-b': 1.58},
+  wrong: {'sh-l': 0.1, 'sh-b': 0}
+});
+
+Lesson.presets('#wk-try',{load: {'wk-l': 0}, a: {'wk-l': 0.0631}, mx: {'wk-l': 0.1349}, b: {'wk-l': 0.2067}, q: {'wk-l': 0.25}, mn: {'wk-l': 0.3849}});
+
+})();
+</script>
+</body>
+</html>

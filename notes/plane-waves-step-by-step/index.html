@@ -1,0 +1,735 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Plane Waves, Step by Step</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: same graph-paper family as Bounce Diagrams and Smith Chart Basics. Four modules, one on screen at a time. Each step: typeset equation on top with the active part highlighted, the moving picture, then a short paragraph that explains the step fully, an optional worked equation, and an optional exam tip. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7; --faint:#c3cbd8;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6; --px:#7a3fc4; --hl:#ffe08a;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243; --faint:#38415a;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15; --px:#c49bff; --hl:#6b5512;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243; --faint:#38415a;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15; --px:#c49bff; --hl:#6b5512;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{padding-block:26px 12px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:6px 0 8px;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(24px,5.5vw,30px);line-height:1.1;margin:0;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.25;margin:0;text-wrap:balance}
+.lede{color:var(--muted);margin:0;max-width:62ch}
+nav.pager{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.pager .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.pager .wrap::-webkit-scrollbar{display:none}
+nav.pager button{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.pager button[aria-current="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .wrap{padding-block:18px 40px;display:flex;flex-direction:column;gap:14px}
+#stage{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.top{display:flex;flex-direction:column;gap:2px}
+#expr{background:var(--paper);border-radius:10px;padding:8px 12px;overflow-x:auto;overflow-y:hidden;min-height:64px;font-size:17px}
+#expr .sub{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+#expr mjx-container[display="true"]{margin:.3em 0 !important}
+mjx-container{color:inherit}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-block:2px}
+#cv{display:block;width:100%;height:320px;border-radius:10px;background:var(--paper)}
+.cap{display:flex;flex-direction:column;gap:10px;min-height:120px}
+.cap .n{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#cap p{margin:0;font-size:16.5px;line-height:1.6;max-width:66ch}
+#cap p + p{margin-top:8px}
+#capeq{background:var(--paper);border-radius:10px;padding:4px 12px}
+#capeq:empty,#tip:empty{display:none}
+#tip{background:var(--warn-soft);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.5}
+#tip b{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);font-weight:500;margin-bottom:2px}
+#nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;margin:0}
+#nums:empty{display:none}
+#nums div{background:var(--accent-soft);border-radius:8px;padding:6px 10px;min-width:0;overflow-x:auto}
+#nums dt{font-size:11.5px;color:var(--muted);font-family:var(--f-mono)}
+#nums dd{margin:2px 0 0;font-size:15px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex:1;flex-wrap:wrap;min-width:0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.dots i.on{background:var(--accent)}
+.btn{font:600 14px/1.2 var(--f-body);padding:10px 16px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.turn{display:flex;flex-direction:column;gap:10px}
+.turn[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card > *{margin:0}
+.src{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.given{background:var(--paper);border-radius:8px;padding:6px 10px;overflow-x:auto}
+details{background:var(--paper);border-radius:10px}
+details > summary{cursor:pointer;padding:9px 12px;font-weight:600;color:var(--accent);font-size:15px}
+details > div{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px;overflow-x:auto}
+details > div > *{margin:0}
+.note{font-size:14px;color:var(--muted)}
+footer .wrap{padding-block:10px 40px;color:var(--muted);font-size:13px}
+</style>
+
+<script>
+window.__mjReady=new Promise(res=>{
+  window.MathJax={
+    loader:{load:['[tex]/html']},
+    tex:{packages:{'[+]':['html']},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],
+      macros:{E:'\\mathbf{E}',H:'\\mathbf{H}',xh:'\\hat{\\mathbf{x}}',yh:'\\hat{\\mathbf{y}}',zh:'\\hat{\\mathbf{z}}',kh:'\\hat{\\mathbf{k}}',Et:'\\tilde{\\mathbf{E}}'}},
+    svg:{fontCache:'global'},
+    options:{enableMenu:false},
+    startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(res);}}
+  };
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" defer></script>
+
+<header><div class="wrap">
+  <div class="eyebrow">EE 370 · Midterm 2 · Plane waves</div>
+  <h1>Plane Waves, Step by Step</h1>
+  <p class="lede">Five animated modules. Press Next. The highlighted part of the equation is what that step explains, and the picture shows what it does. Each module ends with problems to do on paper.</p>
+</div></header>
+
+<nav class="pager" aria-label="Modules"><div class="wrap" id="pager"></div></nav>
+
+<main><div class="wrap">
+  <section id="stage" aria-label="Animated walkthrough">
+    <div class="top"><span class="kicker" id="mkick"></span><h2 id="mtitle"></h2></div>
+    <div id="expr"></div>
+    <canvas id="cv" aria-label="Animation"></canvas>
+    <div class="cap" aria-live="polite">
+      <span class="n" id="sn"></span>
+      <div id="cap"></div>
+      <div id="capeq"></div>
+      <div id="tip"></div>
+    </div>
+    <dl id="nums"></dl>
+    <div class="ctl">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <button class="btn" id="back" type="button">Back</button>
+      <button class="btn" id="play" type="button">Play</button>
+      <button class="btn primary" id="next" type="button">Next</button>
+    </div>
+  </section>
+
+  <section class="turn" data-m="0" hidden>
+    <h3>Your turn, on paper first</h3>
+    <div class="card">
+      <span class="src">From HW5</span>
+      <h3>Problem 7.3 (a) to (c)</h3>
+      <div class="given">\[\Et=\yh\,10\,e^{j0.2z}\ \text{V/m},\quad u_p=1.5\times10^{8}\ \text{m/s},\quad \mu_r=2.4\]</div>
+      <p>Find \(\lambda\), \(f\), and \(\epsilon_r\). Which way does it travel?</p>
+      <details><summary>Answer</summary><div>
+        <p>\(k = 0.2\) rad/m, so \(\lambda = 2\pi/0.2 = 31.4\) m.</p>
+        <p>\(f = u_p/\lambda = 1.5\times10^8/31.4 = 4.77\) MHz.</p>
+        <p>\(u_p = c/\sqrt{\mu_r\epsilon_r}\) gives \(\mu_r\epsilon_r = (c/u_p)^2 = 4\), so \(\epsilon_r = 4/2.4 = 1.67\).</p>
+        <p>\(e^{+j0.2z}\) means it travels toward \(-z\).</p>
+      </div></details>
+    </div>
+    <div class="card">
+      <span class="src">From HW5</span>
+      <h3>Problem 7.4 (a) and (b)</h3>
+      <div class="given">\[\E=\yh\,3\sin(\pi\times10^{7}t-0.2\pi x)+\zh\,4\cos(\pi\times10^{7}t-0.2\pi x)\ \text{V/m},\ \text{nonmagnetic}\]</div>
+      <p>Find \(\lambda\) and \(\epsilon_r\). Which way does it travel?</p>
+      <details><summary>Answer</summary><div>
+        <p>\(k = 0.2\pi\), so \(\lambda = 2\pi/0.2\pi = 10\) m.</p>
+        <p>\(u_p = \omega/k = \pi\times10^7/0.2\pi = 5\times10^7\) m/s, so \(\epsilon_r = (c/u_p)^2 = 36\).</p>
+        <p>The variable is \(x\) with a minus sign: it travels toward \(+x\).</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="turn" data-m="1" hidden>
+    <h3>Your turn: conversion drills, on paper first</h3>
+    <p class="note">All made up for practice. Do each one, then open the answer. If you miss one, redo it tomorrow.</p>
+    <div class="card">
+      <span class="src">Time form → phasor</span>
+      <p>1. \(\E=\zh\,8\cos(2\pi\times10^{8}t+4x)\)</p>
+      <p>2. \(\E=\xh\,3\sin(\omega t-2y)\)</p>
+      <p>3. \(\E=\yh\,6\cos(\omega t-10z+60^\circ)\)</p>
+      <details><summary>Answers</summary><div>
+        <p>1. \(\Et=\zh\,8\,e^{j4x}\)</p>
+        <p>2. Sine first: \(\xh\,3\cos(\omega t-2y-90^\circ)\), so \(\Et=\xh\,3\,e^{-j2y}e^{-j\pi/2}=-j\,\xh\,3\,e^{-j2y}\)</p>
+        <p>3. \(\Et=\yh\,6\,e^{-j10z}e^{j60^\circ}\)</p>
+      </div></details>
+    </div>
+    <div class="card">
+      <span class="src">Phasor → time form</span>
+      <p>4. \(\Et=-j\,\xh\,4\,e^{jkz}\)</p>
+      <p>5. \(\Et=(3\xh-j4\yh)\,e^{-jkz}\)</p>
+      <p>6. \(\Et=\xh\,(1+j)\,e^{-0.5z}e^{-j0.5z}\)</p>
+      <details><summary>Answers</summary><div>
+        <p>4. \(-j=e^{-j\pi/2}\): \(\E=\xh\,4\cos(\omega t+kz-90^\circ)=\xh\,4\sin(\omega t+kz)\)</p>
+        <p>5. Each part separately: \(\E=\xh\,3\cos(\omega t-kz)+\yh\,4\cos(\omega t-kz-90^\circ)=\xh\,3\cos(\omega t-kz)+\yh\,4\sin(\omega t-kz)\)</p>
+        <p>6. \(1+j=\sqrt{2}\,e^{j45^\circ}\), and \(e^{-0.5z}\) stays out front: \(\E=\xh\,\sqrt{2}\,e^{-0.5z}\cos(\omega t-0.5z+45^\circ)\)</p>
+      </div></details>
+    </div>
+    <div class="card">
+      <span class="src">Both ways, then read it</span>
+      <p>7. \(\Et=\yh\,12\,e^{j(\pi/2)}e^{j20z}\). Write the time form. Which way does it travel? What is \(\lambda\)?</p>
+      <details><summary>Answer</summary><div>
+        <p>\(\E=\yh\,12\cos(\omega t+20z+90^\circ)=-\yh\,12\sin(\omega t+20z)\). \(+20z\) means it travels toward \(-z\). \(\lambda=2\pi/20=0.314\) m.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="turn" data-m="2" hidden>
+    <h3>Your turn, on paper first</h3>
+    <div class="card">
+      <span class="src">From HW5</span>
+      <h3>Problem 7.4 (c)</h3>
+      <p>Same wave as above. Find \(\H\) without looking back at step 8.</p>
+      <details><summary>Answer</summary><div>
+        <p>\(\eta = 377/\sqrt{36} = 62.8\ \Omega\). \(\kh = \xh\).</p>
+        <p>\[\H=\zh\,0.0477\sin(\pi\times10^{7}t-0.2\pi x)-\yh\,0.0637\cos(\pi\times10^{7}t-0.2\pi x)\ \text{A/m}\]</p>
+      </div></details>
+    </div>
+    <div class="card">
+      <span class="src">Made up, not homework</span>
+      <h3>New numbers</h3>
+      <div class="given">\[\E=\xh\,6\cos(\omega t+kz)\ \text{V/m in air},\ \eta_0=377\ \Omega\]</div>
+      <p>Find \(\H\).</p>
+      <details><summary>Answer</summary><div>
+        <p>\(+kz\): travels toward \(-z\), so \(\kh=-\zh\).</p>
+        <p>\(\zh\times\xh = +\yh\) (z → x is forward), so \((-\zh)\times\xh = -\yh\).</p>
+        <p>\[\H=-\yh\,0.0159\cos(\omega t+kz)\ \text{A/m}\]</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="turn" data-m="3" hidden>
+    <h3>Your turn, on paper first</h3>
+    <div class="card">
+      <span class="src">From HW6</span>
+      <h3>Problem 7.9</h3>
+      <p>A right-hand circularly polarized wave with modulus 2 V/m travels in free space toward \(-z\). Its wavelength is 6 cm. Write \(\E(z,t)\).</p>
+      <details><summary>Answer</summary><div>
+        <p>\(k = 2\pi/0.06 = 104.7\) rad/m and \(\omega = kc = \pi\times10^{10}\) rad/s. Traveling \(-z\) means \(+kz\) inside the cosine.</p>
+        <p>Thumb points into the screen (toward \(-z\)), and the right hand then curls clockwise. So the tip must spin clockwise: right, then bottom, then left, then top.</p>
+        <p>\[\E=2\left[\xh\cos(\omega t+kz)-\yh\sin(\omega t+kz)\right]\ \text{V/m}\]</p>
+        <p class="note">Check at \(z=0\): \(t=0\) gives (2, 0). A quarter period later gives (0, −2). Right to bottom is clockwise. Modulus means size, so each part has amplitude 2.</p>
+      </div></details>
+    </div>
+    <div class="card">
+      <span class="src">Made up, not homework</span>
+      <h3>New numbers</h3>
+      <div class="given">\[\E=\xh\,3\cos(\omega t-kz)+\yh\,3\sin(\omega t-kz)\]</div>
+      <p>What polarization, and which hand?</p>
+      <details><summary>Answer</summary><div>
+        <p>Equal sizes, and \(\sin = \cos(\cdot - 90^\circ)\) so they're 90° apart: circular.</p>
+        <p>At \(z=0\): \(t=0\) gives (3, 0). A quarter period later gives (0, 3). Right to top is counterclockwise.</p>
+        <p>\(-kz\): travels \(+z\), out of the screen. Thumb toward you, right hand curls counterclockwise. Right-hand circular.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="turn" data-m="4" hidden>
+    <h3>Your turn, on paper first</h3>
+    <div class="card">
+      <span class="src">From HW6</span>
+      <h3>Problem 7.35, all of it</h3>
+      <div class="given">\[\Et=\xh\,5\,e^{-0.2z}e^{-j0.2z}\ \text{V/m},\quad \sigma=4\ \text{S/m}\]</div>
+      <p>(a) Average power density. (b) Attenuation rate. (c) Depth where the power is down 40 dB.</p>
+      <details><summary>Answer</summary><div>
+        <p>(a) \(\mathbf{S}_{av}=\zh\,125\,e^{-0.4z}\ \text{W/m}^2\)</p>
+        <p>(b) \(8.686\times0.2 = 1.74\) dB/m</p>
+        <p>(c) \(z = 40/1.74 = 23\) m</p>
+      </div></details>
+    </div>
+    <div class="card">
+      <span class="src">Made up, not homework</span>
+      <h3>New numbers</h3>
+      <p>A wave in a conductor has \(\alpha = 0.5\) Np/m. Find the skin depth and the depth where the power is down 30 dB.</p>
+      <details><summary>Answer</summary><div>
+        <p>\(\delta_s = 1/\alpha = 2\) m.</p>
+        <p>Rate \(= 8.686\times0.5 = 4.34\) dB/m, so \(z = 30/4.34 = 6.9\) m.</p>
+      </div></details>
+    </div>
+  </section>
+</div></main>
+<footer><div class="wrap">Modules 1 and 3 use HW5 problems 7.3, 7.4, 7.6. Module 2 uses examples from HW5 and HW6. Modules 4 and 5 use HW6 problems 7.9, 7.13, 7.16, 7.35. Cards marked "made up" are extra practice. Every number was checked by computer. Normal incidence (HW6 8.2, 8.4, 8.20) is not on Midterm 2, per the professor's Nov 1 email.</div></footer>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPEED=reduce?0.25:1;
+  const PI=Math.PI;
+  const R_=String.raw;
+
+  /* ================= shared drawing helpers ================= */
+  function arrow(c,x0,y0,x1,y1,color,w=3,head=10){
+    const a=Math.atan2(y1-y0,x1-x0), L=Math.hypot(x1-x0,y1-y0); if(L<1)return;
+    c.strokeStyle=color;c.fillStyle=color;c.lineWidth=w;c.lineCap='round';
+    c.beginPath();c.moveTo(x0,y0);c.lineTo(x1-Math.cos(a)*head*.6,y1-Math.sin(a)*head*.6);c.stroke();
+    c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-head*Math.cos(a-.4),y1-head*Math.sin(a-.4));c.lineTo(x1-head*Math.cos(a+.4),y1-head*Math.sin(a+.4));c.closePath();c.fill();
+  }
+  function label(c,txt,x,y,color,size=13,align='left',weight=600,base='middle'){
+    c.font=weight+' '+size+'px '+col('--f-body');c.fillStyle=color;c.textAlign=align;c.textBaseline=base;c.fillText(txt,x,y);
+  }
+  function pill(c,txt,x,y,color,size=12.5,align='left'){
+    c.font='600 '+size+'px '+col('--f-mono');const w=c.measureText(txt).width+10;
+    const x0=align==='center'?x-w/2:(align==='right'?x-w:x);
+    c.fillStyle=col('--card');c.globalAlpha=.92;c.fillRect(x0,y-10,w,20);c.globalAlpha=1;
+    c.fillStyle=color;c.textAlign='left';c.textBaseline='middle';c.fillText(txt,x0+5,y+.5);
+  }
+
+
+  /* ================= module 1: read a wave ================= */
+  const M1={
+    name:'Read a wave',kick:'Module 1 of 5 · HW5 problem 7.6, then 7.3',title:'Read a wave expression',
+    expr:h=>R_`\[\E=${h('dir',R_`\yh`)}\,${h('amp','20')}\cos(${h('w',R_`6\pi\times10^{9}`)}\,t\,${h('sign','-')}\,${h('k','k')}z)\ \text{V/m}\]<span class="sub">HW5 7.6 · material: \(${h('mat',R_`\epsilon_r=2.56`)}\), nonmagnetic</span>`,
+    steps:[
+      {cap:[R_`This is HW5 problem 7.6. Every uniform plane wave on the exam has this same shape: a direction, a size, and a cosine whose inside depends on both time \(t\) and position \(z\).`,
+            R_`The skill is reading each piece and knowing which formula turns it into a number. We'll go one piece at a time. The picture shows what each piece controls.`],
+       eq:R_`\E(z,t)=\underbrace{\hat{\mathbf{a}}}_{\text{direction}}\ \underbrace{E_0}_{\text{size}}\cos(\underbrace{\omega}_{\text{time wiggle}}t\ \underbrace{\mp}_{\text{travel}}\ \underbrace{k}_{\text{space wiggle}}z)`,v:{}},
+      {hl:['dir'],cap:[R_`The unit vector in front, here \(\yh\), is the direction the electric field points. Every arrow in the picture points straight up or straight down, along \(y\).`,
+            R_`Notice it never points along \(z\), the direction the wave moves. That's what "transverse" means: in a plane wave, E always points sideways to the travel direction.`],v:{sticks:true}},
+      {hl:['amp'],cap:[R_`The number in front, \(E_0=20\) V/m, is the amplitude: the biggest the field ever gets.`,
+            R_`The cosine only swings between \(+1\) and \(-1\), so the field swings between \(+20\) and \(-20\) V/m. The dashed lines mark those limits. The tallest arrows touch them.`],v:{sticks:true,amp:true}},
+      {hl:['sign'],cap:[R_`The sign between \(\omega t\) and \(kz\) tells you which way the wave travels. Minus means toward \(+z\). Plus means toward \(-z\).`,
+            R_`Why: follow one crest. A crest is where the inside of the cosine stays at the same value. If \(\omega t-kz\) stays constant while \(t\) grows, then \(z\) has to grow too, so the crest moves to \(+z\). With a plus sign, \(z\) has to shrink instead.`],
+       eq:R_`\omega t-kz\ \Rightarrow\ \text{toward }+z\qquad\qquad \omega t+kz\ \Rightarrow\ \text{toward }-z`,
+       tip:R_`Phasors flip how this looks: \(e^{-jkz}\) travels toward \(+z\) and \(e^{+jkz}\) travels toward \(-z\). HW5 7.3 is the second kind.`,v:{sticks:true,travel:true}},
+      {hl:['w'],cap:[R_`The number multiplying \(t\) is the angular frequency \(\omega\), in rad/s. It sets how fast one spot wiggles. Watch the purple dot: it stays at one \(z\) and just bobs up and down.`,
+            R_`To get ordinary frequency in Hz, divide by \(2\pi\), because one full up-and-down is \(2\pi\) radians.`],
+       eq:R_`f=\frac{\omega}{2\pi}=\frac{6\pi\times10^{9}}{2\pi}\qquad=3\times10^{9}\ \text{Hz}=3\ \text{GHz}`,
+       tip:R_`A common slip is writing \(3\times10^{4}\). The \(10^{9}\) carries straight through, and every answer after this depends on it.`,v:{sticks:true,probe:true},nums:[[R_`f`,R_`\(3\times10^{9}\) Hz`]]},
+      {hl:['mat'],cap:[R_`The material sets how fast the wave moves. Inside a material, waves slow down by a factor of \(\sqrt{\mu_r\epsilon_r}\) compared with light in vacuum.`,
+            R_`"Nonmagnetic" is code for \(\mu_r=1\). So here the slowdown is \(\sqrt{2.56}=1.6\).`],
+       eq:R_`u_p=\frac{1}{\sqrt{\mu\epsilon}}=\frac{c}{\sqrt{\mu_r\epsilon_r}}\qquad=\frac{3\times10^{8}}{1.6}=1.875\times10^{8}\ \text{m/s}`,
+       tip:R_`A common slip is an arithmetic error such as 1.825 instead of 1.875. Small slips like this cost the same points as not knowing the method.`,v:{sticks:true,travel:true},nums:[[R_`u_p`,R_`\(1.875\times10^{8}\) m/s`]]},
+      {hl:['k'],cap:[R_`\(k\), the number multiplying \(z\), sets how tightly the wiggles are packed in space, the same way \(\omega\) does for time. It's also called \(\beta\).`,
+            R_`The wavelength \(\lambda\) is the length of one full wiggle (the green bracket). In one period the wave moves exactly one wavelength, so \(\lambda=u_p/f\). Then \(k\) is one full cycle, \(2\pi\), spread over one wavelength.`],
+       eq:R_`\lambda=\frac{u_p}{f}=\frac{1.875\times10^{8}}{3\times10^{9}}=0.0625\ \text{m}\qquad k=\frac{2\pi}{\lambda}=\frac{\omega}{u_p}=32\pi\ \text{rad/m}`,
+       v:{sticks:true,lambda:true},nums:[[R_`\lambda`,R_`\(6.25\) cm`],[R_`k`,R_`\(32\pi\) rad/m`]]},
+      {hl:['mat'],cap:[R_`Last number: the intrinsic impedance \(\eta\). It's the ratio of E's size to H's size, the wave version of Ohm's law \(V/I=R\).`,
+            R_`In free space it's \(\eta_0=120\pi\approx377\ \Omega\). In a material, multiply by \(\sqrt{\mu_r/\epsilon_r}\). You'll need this in module 3 to get H.`],
+       eq:R_`\eta=\sqrt{\frac{\mu}{\epsilon}}=\eta_0\sqrt{\frac{\mu_r}{\epsilon_r}}\qquad=\frac{120\pi}{1.6}=75\pi\approx235.6\ \Omega`,v:{sticks:true},nums:[[R_`\eta`,R_`\(75\pi\approx235.6\ \Omega\)`]]},
+      {hl:['ph'],expr:h=>R_`\[\Et=\yh\,10\,${h('ph','e^{\,j0.2z}')}\ \text{V/m}\]<span class="sub">HW5 7.3 · given as a phasor</span>`,
+       cap:[R_`Some problems give the phasor instead, like HW5 7.3. The phasor is the same wave with the time part stripped off: no \(t\), and the \(\cos\) is written as \(e^{j(\cdot)}\).`,
+            R_`To get back to the real wave, multiply by \(e^{j\omega t}\) and take the real part. In practice: every \(e^{j(\text{stuff})}\) becomes \(\cos(\omega t+\text{stuff})\). Here the exponent is \(+j0.2z\), so the wave travels toward \(-z\), which is why the picture now moves left. Module 2 goes through phasors slowly, step by step.`],
+       eq:R_`\E(z,t)=\text{Re}\{\Et\,e^{j\omega t}\}\qquad=\yh\,10\cos(\omega t+0.2z)\qquad k=0.2\ \text{rad/m},\ \lambda=\frac{2\pi}{0.2}=31.4\ \text{m}`,
+       v:{sticks:true,travel:true,dir:-1}}
+    ],
+    draw(c,w,h,T,v){
+      const L=40,R=w-20,mid=h/2+6,A=Math.min(h*0.3,95);
+      const e=col('--e'),ink=col('--ink'),mut=col('--muted'),ac=col('--accent'),px=col('--px'),faint=col('--faint');
+      // axis
+      c.strokeStyle=mut;c.lineWidth=1.2;c.beginPath();c.moveTo(L,mid);c.lineTo(R,mid);c.stroke();arrow(c,R-12,mid,R,mid,mut,1.2,8);
+      label(c,'z',R-4,mid+14,mut,13,'right');
+      c.beginPath();c.moveTo(L,mid-A-18);c.lineTo(L,mid+A+12);c.stroke();label(c,'E_y',L+6,mid-A-18,mut,12);
+      const lamPx=(R-L)/2.6, kpx=2*PI/lamPx, ph=2*PI*0.45*T*SPEED;
+      const dir=v.dir||1;const y=x=>mid-A*Math.cos(ph-dir*kpx*(x-L));
+      if(v.amp){c.setLineDash([5,4]);c.strokeStyle=faint;c.lineWidth=1;[mid-A,mid+A].forEach(yy=>{c.beginPath();c.moveTo(L,yy);c.lineTo(R,yy);c.stroke();});c.setLineDash([]);
+        pill(c,'+20 V/m',L+4,mid-A-2,e);pill(c,'−20 V/m',L+4,mid+A+2,e);}
+      if(v.sticks){for(let x=L+8;x<R-6;x+=lamPx/8){arrow(c,x,mid,x,y(x),e,2,7);}}
+      c.strokeStyle=e;c.lineWidth=2.5;c.beginPath();for(let x=L;x<=R;x+=2){x===L?c.moveTo(x,y(x)):c.lineTo(x,y(x));}c.stroke();
+      if(v.travel){if(dir>0)arrow(c,w/2-60,24,w/2+60,24,ac,3.5,12);else arrow(c,w/2+60,24,w/2-60,24,ac,3.5,12);label(c,dir>0?'travels toward +z':'travels toward −z',w/2,44,ac,13,'center');}
+      if(v.probe){const xp=L+lamPx*1.37;c.setLineDash([3,3]);c.strokeStyle=px;c.lineWidth=1.2;c.beginPath();c.moveTo(xp,mid-A-10);c.lineTo(xp,mid+A+10);c.stroke();c.setLineDash([]);
+        c.fillStyle=px;c.beginPath();c.arc(xp,y(xp),7,0,2*PI);c.fill();
+        label(c,'one spot: bobs up and down',xp+10,mid-A-6,px,12.5);label(c,'3 billion times a second',xp+10,mid-A+10,px,12.5);}
+      if(v.lambda){const x0=L+lamPx*0.2,x1=x0+lamPx,yb=mid+A+22;c.strokeStyle=ac;c.lineWidth=2;
+        c.beginPath();c.moveTo(x0,yb-6);c.lineTo(x0,yb+6);c.moveTo(x1,yb-6);c.lineTo(x1,yb+6);c.moveTo(x0,yb);c.lineTo(x1,yb);c.stroke();
+        pill(c,v.lamText||'λ = 6.25 cm',(x0+x1)/2,yb,ac,12.5,'center');}
+    }
+  };
+
+  /* ================= module 2: phasors ================= */
+  const MPH={
+    name:'Phasors',h:400,kick:'Module 2 of 5 · plane waves in phasor form',title:'Phasors for plane waves, slowly',
+    expr:h=>R_`\[\E(z,t)=\text{Re}\big\{${h('ph',R_`\Et(z)`)}\,${h('wt',R_`e^{j\omega t}`)}\big\}\]<span class="sub">time form on the left, phasor \(\Et\) inside</span>`,
+    steps:[
+      {cap:[R_`Every field in this class wiggles at one single frequency \(\omega\). So the \(\cos(\omega t\ldots)\) part is the same in every expression, and carrying it through every line of algebra is wasted effort.`,
+            R_`A phasor is a shortcut. It keeps only the two things that actually change from wave to wave, the size and the phase, and packs them into one complex number. You do the algebra with that number, then put the time part back at the end.`],
+       eq:R_`A\cos(\omega t+\phi)\quad\longleftrightarrow\quad A\,e^{j\phi}`,v:{spin:true,trace:true,arrows:[{A:1,phi:0}]}},
+      {hl:['ph','wt'],cap:[R_`Here's why that works. The orange arrow has length \(A\) and spins counterclockwise at speed \(\omega\). As a complex number, its position is \(A\,e^{j(\omega t+\phi)}\).`,
+            R_`The dashed line drops the arrow's shadow onto the real (horizontal) axis, and the shadow's position over time is traced below it. That trace is exactly \(A\cos(\omega t+\phi)\). So the real wave is the shadow of a spinning arrow, and the phasor is just that arrow frozen at \(t=0\). Here it starts at \(\phi=40^\circ\).`],
+       eq:R_`e^{j\theta}=\cos\theta+j\sin\theta\qquad A\cos(\omega t+\phi)=\text{Re}\big\{\underbrace{A\,e^{j\phi}}_{\text{phasor}}\,e^{j\omega t}\big\}`,
+       v:{spin:true,trace:true,arrows:[{A:1,phi:40}]}},
+      {expr:h=>R_`\[\E=\yh\,20\cos(6\pi\times10^{9}t-32\pi z)\ \longrightarrow\ ${h('ph',R_`\Et=\yh\,20\,e^{-j32\pi z}`)}\]<span class="sub">HW5 7.6</span>`,hl:['ph'],
+       cap:[R_`<b>Time form to phasor</b> takes three moves. One: make sure it's written as a cosine. Two: delete the \(\omega t\). Three: whatever is left inside the cosine goes up into an exponent as \(e^{j(\text{that})}\). The amplitude and the direction vector in front don't change at all.`,
+            R_`HW5 7.6 is already a cosine. Delete \(6\pi\times10^{9}t\). What's left inside is \(-32\pi z\), so it becomes \(e^{-j32\pi z}\). That's the whole conversion.`],
+       eq:R_`\yh\,20\cos(\cancel{6\pi\times10^{9}t}\,-32\pi z)\ \longrightarrow\ \Et=\yh\,20\,e^{-j32\pi z}`,
+       tip:R_`A phasor never has a \(t\) in it. If you still see a \(t\), you're not done.`,v:{arrows:[{A:1,phi:0,label:'phasor at z = 0'}]}},
+      {expr:h=>R_`\[\E=\xh\,5\,${h('s',R_`\sin`)}(\omega t-kz)\]<span class="sub">a sine instead of a cosine</span>`,hl:['s'],
+       cap:[R_`If the problem gives a sine, convert it to a cosine first. A sine is a cosine that's 90° behind: \(\sin\theta=\cos(\theta-90^\circ)\).`,
+            R_`Then run the same three moves. The extra \(-90^\circ\) becomes \(e^{-j\pi/2}\), which is just \(-j\). On the picture, the phasor points straight down, 90° clockwise from the faint reference arrow at 0°.`],
+       eq:R_`\xh\,5\sin(\omega t-kz)=\xh\,5\cos(\omega t-kz-90^\circ)\ \longrightarrow\ \Et=\xh\,5\,e^{-jkz}e^{-j\pi/2}=-j\,\xh\,5\,e^{-jkz}`,
+       tip:R_`Memorize four values: \(e^{j0}=1\), \(e^{j\pi/2}=j\), \(e^{j\pi}=-1\), \(e^{-j\pi/2}=-j\). The small wheel on the right shows where each one points.`,
+       v:{ref:true,jwheel:'-j',arrows:[{A:1,phi:-90}]}},
+      {expr:h=>R_`\[${h('ph',R_`\Et=\yh\,10\,e^{j0.2z}`)}\ \longrightarrow\ \E=\yh\,10\cos(\omega t+0.2z)\]<span class="sub">HW5 7.3</span>`,hl:['ph'],
+       cap:[R_`<b>Phasor to time form</b> is the same thing backwards: multiply by \(e^{j\omega t}\) and take the real part. In practice, collect every exponent that has a \(j\), put those inside a cosine next to \(\omega t\), and keep the amplitude and direction in front.`,
+            R_`HW5 7.3 has one \(j\)-exponent, \(+j0.2z\). So the real wave is \(\yh\,10\cos(\omega t+0.2z)\). The spinning arrow and its shadow are back to show that's all "taking the real part" means.`],
+       eq:R_`\E=\text{Re}\{\yh\,10\,e^{j0.2z}\,e^{j\omega t}\}=\text{Re}\{\yh\,10\,e^{j(\omega t+0.2z)}\}\qquad=\yh\,10\cos(\omega t+0.2z)`,
+       tip:R_`The sign of the \(z\) term carries straight over. \(e^{+j0.2z}\) becomes \(+0.2z\) inside the cosine, so this wave travels toward \(-z\).`,v:{spin:true,trace:true,arrows:[{A:1,phi:0}]}},
+      {expr:h=>R_`\[\Et=${h('j','j')}\,\xh\,3\,e^{-jkz}\]<span class="sub">a lone \(j\) in front</span>`,hl:['j'],
+       cap:[R_`A lone \(j\) in front means +90°, because \(j=e^{j\pi/2}\). A \(-j\) means −90°. Move it up into the exponent, then run the recipe.`,
+            R_`So \(j\,\xh\,3\,e^{-jkz}\) becomes \(\xh\,3\cos(\omega t-kz+90^\circ)\). If you'd rather write a sine, \(\cos(\theta+90^\circ)=-\sin\theta\), so it's also \(-\xh\,3\sin(\omega t-kz)\). Both are correct.`],
+       eq:R_`j\,\xh\,3\,e^{-jkz}=\xh\,3\,e^{-jkz}e^{j\pi/2}\ \longrightarrow\ \xh\,3\cos(\omega t-kz+90^\circ)\qquad=-\xh\,3\sin(\omega t-kz)`,
+       v:{ref:true,jwheel:'j',arrows:[{A:1,phi:90}]}},
+      {expr:h=>R_`\[\Et=\yh\,${h('c','(4-j3)')}\,e^{-jkz}\]<span class="sub">a complex amplitude</span>`,hl:['c'],
+       cap:[R_`Sometimes the amplitude itself is complex, like \(4-j3\). You can't put that in front of a cosine as is. Convert it to polar form first: a size and an angle.`,
+            R_`Size: \(\sqrt{4^2+3^2}=5\). Angle: \(\tan^{-1}(-3/4)=-36.9^\circ\). On the picture, it's the arrow that goes 4 to the right and 3 down. Now the size goes in front and the angle goes inside the cosine.`],
+       eq:R_`4-j3=5\,e^{-j36.9^\circ}\ \Rightarrow\ \Et=\yh\,5\,e^{-jkz}e^{-j36.9^\circ}\qquad\longrightarrow\ \yh\,5\cos(\omega t-kz-36.9^\circ)`,
+       tip:R_`Watch the quadrant. If the real part is negative, add 180° to what the calculator's \(\tan^{-1}\) gives you.`,
+       v:{rect:[4,-3],arrows:[{A:1,phi:-36.87}]}},
+      {expr:h=>R_`\[\Et=2(${h('x',R_`\xh`)}+${h('y',R_`j\yh`)})\,e^{jkz}\]<span class="sub">two directions at once (this is the HW6 7.9 answer)</span>`,hl:['x','y'],
+       cap:[R_`When the phasor has two directions, convert each one separately. Split it into its \(\xh\) part and its \(\yh\) part, and run the recipe on each.`,
+            R_`The \(\xh\) part has no extra phase: \(2\cos(\omega t+kz)\). The \(\yh\) part carries a \(j\), so +90°: \(2\cos(\omega t+kz+90^\circ)=-2\sin(\omega t+kz)\). The two arrows are those parts, the same size and 90° apart. Equal sizes with a 90° gap is exactly circular polarization, which is module 4.`],
+       eq:R_`2(\xh+j\yh)e^{jkz}\ \longrightarrow\ \xh\,2\cos(\omega t+kz)+\yh\,2\cos(\omega t+kz+90^\circ)\qquad=\xh\,2\cos(\omega t+kz)-\yh\,2\sin(\omega t+kz)`,
+       tip:R_`For polarization problems, writing the phasor first and then converting is often the easiest way to build the answer.`,
+       v:{arrows:[{A:1,phi:0,label:'x part',c:'--e'},{A:1,phi:90,label:'y part',c:'--px'}]}},
+      {expr:h=>R_`\[\Et=\xh\,5\,${h('a','e^{-0.2z}')}\,${h('b','e^{-j0.2z}')}\]<span class="sub">HW6 7.35, a lossy wave</span>`,hl:['a','b'],
+       cap:[R_`In a lossy material there are two exponentials, and they're treated differently. Only exponents with a \(j\) go inside the cosine. A real exponent like \(e^{-0.2z}\) has no \(j\), so it isn't a phase. It's part of the size, and it stays out front.`,
+            R_`The picture shows the phasor as you go deeper. \(e^{-j0.2z}\) turns it clockwise, and \(e^{-0.2z}\) shrinks it, so it spirals inward. Only the turning goes inside the cosine.`],
+       eq:R_`\xh\,5\,e^{-0.2z}e^{-j0.2z}\ \longrightarrow\ \xh\,5\,e^{-0.2z}\cos(\omega t-0.2z)`,
+       tip:R_`A common slip is writing \(\cos(\omega t-0.2z-0.2z)\). The real exponent never goes inside.`,v:{spiral:true}},
+      {expr:h=>R_`\[\tilde{\H}=\frac{1}{${h('eta',R_`\eta`)}}\,\kh\times\Et\]<span class="sub">H in phasor form</span>`,hl:['eta'],
+       cap:[R_`The H formula from module 3 works the same way with phasors. If \(\eta\) is a plain real number (lossless), just divide. If \(\eta\) is complex, write it in polar form, \(|\eta|\angle\theta_\eta\). Dividing by it divides the size by \(|\eta|\) and subtracts \(\theta_\eta\) from the phase.`,
+            R_`For HW6 7.35, \(\eta_c=0.0707\angle45^\circ\) and \(\zh\times\xh=\yh\). So the H number is \(5/0.0707=70.7\), and H is 45° behind E. On the picture, H's arrow sits 45° clockwise from E's.`],
+       eq:R_`\tilde{\H}=\frac{\zh\times\xh\,5}{0.0707\,e^{j45^\circ}}\,e^{-0.2z}e^{-j0.2z}=\yh\,70.7\,e^{-0.2z}e^{-j0.2z}e^{-j45^\circ}\qquad\longrightarrow\ \H=\yh\,70.7\,e^{-0.2z}\cos(\omega t-0.2z-45^\circ)\ \text{A/m}`,
+       v:{arrows:[{A:1,phi:0,label:'E',c:'--e'},{A:.75,phi:-45,label:'H (45° behind)',c:'--h'}],arc:[0,-45]}}
+    ],
+    draw(c,w,h,T,v){
+      const mut=col('--muted'),faint=col('--faint'),ink=col('--ink'),e=col('--e'),hc=col('--h'),px=col('--px'),ac=col('--accent');
+      const wide=w>520, R=Math.min(wide?92:76,h*0.27), cx=wide?w*0.34:w*0.42, cy=R+30;
+      c.strokeStyle=faint;c.lineWidth=1;c.beginPath();c.arc(cx,cy,R,0,2*PI);c.stroke();
+      c.strokeStyle=mut;c.beginPath();c.moveTo(cx-R-22,cy);c.lineTo(cx+R+22,cy);c.moveTo(cx,cy-R-18);c.lineTo(cx,cy+R+12);c.stroke();
+      label(c,'Re',cx+R+26,cy,mut,12);label(c,'Im',cx+6,cy-R-14,mut,12);
+      const om=2*PI*0.22*SPEED;
+      const tipOf=(A,phiDeg,t)=>{const th=phiDeg*PI/180+(v.spin?om*t:0);return [cx+A*R*Math.cos(th),cy-A*R*Math.sin(th),th];};
+      if(v.ref){c.globalAlpha=.35;arrow(c,cx,cy,cx+R,cy,ink,2,9);c.globalAlpha=1;label(c,'0° reference',cx+R*0.72,cy-12,mut,11.5,'center',500);}
+      if(v.rect){const sx=R/5;const x=cx+v.rect[0]*sx,y=cy-v.rect[1]*sx;c.setLineDash([4,3]);c.strokeStyle=px;c.lineWidth=1.5;c.beginPath();c.moveTo(cx,cy);c.lineTo(x,cy);c.lineTo(x,y);c.stroke();c.setLineDash([]);
+        pill(c,'4',(cx+x)/2,cy-12,px,12,'center');pill(c,'−3',x+20,(cy+y)/2,px,12,'center');}
+      if(v.arc){const a0=v.arc[0]*PI/180,a1=v.arc[1]*PI/180;c.strokeStyle=ac;c.lineWidth=2;c.beginPath();c.arc(cx,cy,R*0.35,-a0,-a1,a1<a0?false:true);c.stroke();}
+      (v.arrows||[]).forEach(a=>{const [x,y]=tipOf(a.A,a.phi,T);const cl=a.c?col(a.c):e;arrow(c,cx,cy,x,y,cl,4,12);
+        if(!v.spin&&a.phi!==0&&!v.arc&&!v.rect){c.strokeStyle=ac;c.lineWidth=2;const p=a.phi*PI/180;c.beginPath();c.arc(cx,cy,R*0.3,0,-p,p>0);c.stroke();
+          pill(c,(a.phi>0?'+':'')+Math.round(a.phi)+'°',cx+R*0.42*Math.cos(p/2),cy-R*0.42*Math.sin(p/2),ac,12,'center');}
+        if(v.rect)pill(c,'size 5, angle −36.9°',x+8,y+14,e,12);
+        if(a.label)pill(c,a.label,x+(Math.cos(a.phi*PI/180)>=0?8:-8),y+(a.phi<0?14:-14),cl,12,Math.cos(a.phi*PI/180)>=0?'left':'right');});
+      if(v.trace){const a=v.arrows[0];const [x,y]=tipOf(a.A,a.phi,T);
+        c.setLineDash([4,3]);c.strokeStyle=e;c.lineWidth=1.5;c.beginPath();c.moveTo(x,y);c.lineTo(x,cy+R+24);c.stroke();c.setLineDash([]);
+        c.fillStyle=e;c.beginPath();c.arc(x,cy,4,0,2*PI);c.fill();
+        const y0=cy+R+24, y1=h-10, N=Math.max(2,Math.floor(y1-y0)), dt=3.2/N;
+        c.strokeStyle=mut;c.lineWidth=1;c.beginPath();c.moveTo(cx,y0);c.lineTo(cx,y1);c.stroke();
+        c.strokeStyle=e;c.lineWidth=2.5;c.beginPath();
+        for(let i=0;i<=N;i++){const t=T-i*dt;const th=a.phi*PI/180+om*t;const xx=cx+a.A*R*Math.cos(th);i?c.lineTo(xx,y0+i):c.moveTo(xx,y0+i);}c.stroke();
+        label(c,'shadow over time ↓',cx+R+14,y0+10,e,12);label(c,'= A cos(ωt + φ)',cx+R+14,y0+28,e,12);}
+      if(v.jwheel){const jx=wide?w*0.78:w-62,jy=wide?cy:h-70,r=wide?56:44;c.strokeStyle=faint;c.lineWidth=1;c.beginPath();c.arc(jx,jy,r,0,2*PI);c.stroke();
+        [['1',0],['j',90],['−1',180],['−j',-90]].forEach(([t,d])=>{const p=d*PI/180,on=(t===v.jwheel||(t==='−j'&&v.jwheel==='-j'));
+          arrow(c,jx,jy,jx+r*Math.cos(p),jy-r*Math.sin(p),on?e:mut,on?3:1.5,8);
+          label(c,t,jx+(r+14)*Math.cos(p),jy-(r+14)*Math.sin(p),on?e:mut,on?14:12,'center',on?700:500);});}
+      if(v.spiral){const a=0.2,b=0.2,Z=16,ph=(T*SPEED*2.2)%Z;c.strokeStyle=e;c.globalAlpha=.35;c.lineWidth=2;c.beginPath();
+        for(let z=0;z<=Z;z+=.05){const r=R*Math.exp(-a*z),th=-b*z;const x=cx+r*Math.cos(th),y=cy-r*Math.sin(th);z?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.globalAlpha=1;
+        const r=R*Math.exp(-a*ph),th=-b*ph;arrow(c,cx,cy,cx+r*Math.cos(th),cy-r*Math.sin(th),e,4,12);
+        pill(c,'depth z = '+ph.toFixed(1)+' m',cx-R,cy+R+26,e,12.5);pill(c,'turns (e^−j0.2z) and shrinks (e^−0.2z)',cx-R,cy+R+50,mut,12);}
+    }
+  };
+
+  /* ================= module 3: H from E ================= */
+  const M2={
+    name:'H from E',kick:'Module 3 of 5 · HW5 problems 7.6, 7.3, 7.4',title:'Get H from E',
+    expr:h=>R_`\[\H=\frac{1}{${h('eta',R_`\eta`)}}\;${h('khat',R_`\kh`)}\times${h('E',R_`\E`)}\]<span class="sub">HW5 7.6: \(\E=\yh\,20\cos(6\pi\times10^{9}t-32\pi z)\), \(\eta=235.6\ \Omega\)</span>`,
+    steps:[
+      {cap:[R_`In a plane wave, E and H always come as a pair. They're perpendicular to each other and to the direction of travel, and their sizes are locked together by \(\eta\).`,
+            R_`So one formula gets H from E: cross the travel direction into E, then divide by \(\eta\). The cross product decides H's direction, and \(\eta\) decides its size.`],
+       eq:R_`\H=\frac{1}{\eta}\,\kh\times\E\qquad\qquad |\H|=\frac{|\E|}{\eta}`,v:{axes:true}},
+      {hl:['khat'],cap:[R_`Step 1: find \(\kh\), the unit vector pointing in the travel direction. You read it off the cosine exactly like module 1.`,
+            R_`The variable next to \(k\) tells you the axis, and the sign tells you which way along it. 7.6 has \(-32\pi z\): the axis is \(z\) and the minus means \(+z\). So \(\kh=+\zh\).`],v:{axes:true,k:'+z'}},
+      {hl:['E'],cap:[R_`Step 2: find the direction of E. In 7.6 it's \(\yh\).`,
+            R_`In this picture \(x\) points up, \(z\) points right, and \(y\) comes out of the screen toward you (drawn as the diagonal). Those three directions are arranged as a right-handed set, which is what the cross product rules assume.`],v:{axes:true,k:'+z',E:[['y',1,'E: ŷ']]}},
+      {hl:['khat','E'],grow:true,cap:[R_`Step 3: cross \(\kh\) into E's direction. Use the cycle \(x\to y\to z\to x\) in the corner. If the pair goes forward around the cycle, the answer is the leftover axis with a plus. If it goes backward, it's the leftover axis with a minus.`,
+            R_`\(\zh\times\yh\) goes \(z\to y\), which is backward. The leftover axis is \(x\). So \(\zh\times\yh=-\xh\), and H points down.`],
+       eq:R_`\xh\times\yh=\zh\qquad\yh\times\zh=\xh\qquad\zh\times\xh=\yh\qquad\text{(reverse the order, flip the sign)}`,
+       tip:R_`Check with your right hand: fingers along \(\kh\) (right), curl toward E (out of the screen), and your thumb points down, along \(-x\). The determinant from lecture gives the same thing.`,
+       v:{axes:true,k:'+z',E:[['y',1,'E: ŷ']],H:[['x',-1,'H: −x̂']],cycle:true,curl:true}},
+      {hl:['eta'],cap:[R_`Step 4: the size. H is just E scaled down by \(\eta\). From module 1, this material has \(\eta=75\pi\approx235.6\ \Omega\).`],
+       eq:R_`H_0=\frac{E_0}{\eta}=\frac{20}{235.6}=0.0849\ \text{A/m}`,v:{axes:true,k:'+z',E:[['y',1,'E: ŷ']],H:[['x',-1,'H: −x̂']]},nums:[[R_`H_0`,R_`\(0.0849\) A/m`]]},
+      {cap:[R_`Step 5: put it together. In a lossless material \(\eta\) is a plain real number, so H gets exactly the same cosine as E: same \(\omega\), same \(k\), same sign.`,
+            R_`That means E and H peak at the same time and the same place. Watch them: orange E arrows and blue H arrows grow and shrink together, always at right angles, both moving toward \(+z\).`],
+       eq:R_`\H(z,t)=-\xh\,0.0849\cos(6\pi\times10^{9}t-32\pi z)\ \text{A/m}`,v:{wave:true},nums:[[R_`\H(z,t)`,R_`\(-\xh\,0.0849\cos(6\pi\times10^{9}t-32\pi z)\)`]]},
+      {hl:['khat'],grow:true,expr:h=>R_`\[\H=\frac{1}{\eta}\;${h('khat',R_`\kh`)}\times\E\]<span class="sub">HW5 7.3: \(\E=\yh\,10\cos(3\times10^{7}t+0.2z)\), \(\eta=452\ \Omega\)</span>`,
+       cap:[R_`If the wave travels the other way, \(\kh\) flips sign, so H flips too. HW5 7.3 has \(+0.2z\), so it travels toward \(-z\) and \(\kh=-\zh\).`,
+            R_`Pull the minus sign out front and reuse what you already know: \((-\zh)\times\yh=-(\zh\times\yh)=-(-\xh)=+\xh\). Now H points up.`],
+       eq:R_`\eta=377\sqrt{\tfrac{2.4}{1.67}}=452\ \Omega\qquad \H=\xh\,\frac{10}{452}\cos(3\times10^{7}t+0.2z)\qquad=\xh\,0.0221\cos(3\times10^{7}t+0.2z)\ \text{A/m}`,
+       v:{axes:true,k:'-z',E:[['y',1,'E: ŷ']],H:[['x',1,'H: +x̂']],cycle:true}},
+      {grow:true,expr:h=>R_`\[\H=\frac{1}{\eta}\;\kh\times\E\]<span class="sub">HW5 7.4: \(\E=\yh\,3\sin(\pi\times10^{7}t-0.2\pi x)+\zh\,4\cos(\pi\times10^{7}t-0.2\pi x)\)</span>`,
+       cap:[R_`When E has two parts, cross each part separately and add. HW5 7.4 has \(-0.2\pi x\), so it travels toward \(+x\) and \(\kh=\xh\) (up in the picture).`,
+            R_`The \(\yh\) part: \(\xh\times\yh=\zh\) (forward). The \(\zh\) part: \(\xh\times\zh=-\yh\) (x → z is backward). Each part keeps its own sin or cos. With \(\epsilon_r=36\), \(\eta=377/6=62.8\ \Omega\).`],
+       eq:R_`\H=\frac{1}{62.8}\big[\zh\,3\sin(\cdot)-\yh\,4\cos(\cdot)\big]\qquad=\zh\,0.0477\sin(\cdot)-\yh\,0.0637\cos(\cdot)\ \text{A/m}`,
+       v:{axes:true,k:'+x',E:[['y',1,'E: ŷ3'],['z',1,'E: ẑ4']],H:[['z',1,'H: ẑ'],['y',-1,'H: −ŷ']],cycle:true}}
+    ],
+    draw(c,w,h,T,v,since){
+      const s=Math.min(w*0.26,h*0.36), ox=w*0.42, oy=h*0.56;
+      const P=(x,y,z)=>[ox+z*s-y*0.55*s, oy-x*s+y*0.42*s];
+      const mut=col('--muted'),faint=col('--faint'),ac=col('--accent'),e=col('--e'),hc=col('--h'),ink=col('--ink');
+      const dirv={x:[1,0,0],y:[0,1,0],z:[0,0,1]};
+      if(v.axes){
+        [['x',1.25],['y',1.35],['z',1.45]].forEach(([a,len])=>{const d=dirv[a];
+          const p0=P(-d[0]*len,-d[1]*len,-d[2]*len),p1=P(d[0]*len,d[1]*len,d[2]*len);
+          c.setLineDash([4,4]);c.strokeStyle=faint;c.lineWidth=1.2;c.beginPath();c.moveTo(...p0);c.lineTo(...p1);c.stroke();c.setLineDash([]);
+          label(c,a+(a==='y'?' (out of screen)':''),p1[0]+(a==='z'?8:-4),p1[1]+(a==='x'?-8:(a==='y'?12:0)),mut,13,a==='z'?'left':'center');});
+        c.fillStyle=ink;c.beginPath();c.arc(ox,oy,3,0,2*PI);c.fill();
+      }
+      const kv={'+z':[0,0,1.3],'-z':[0,0,-1.3],'+x':[1.15,0,0]}[v.k];
+      if(kv){const p=P(...kv);arrow(c,ox,oy,p[0],p[1],ac,4,13);label(c,'k̂ (travel)',p[0]+(kv[2]?0:10),p[1]+(kv[2]?-16:0),ac,13,kv[2]>0?'right':(kv[2]<0?'left':'left'));}
+      (v.E||[]).forEach(([a,sg,t])=>{const d=dirv[a].map(q=>q*sg*0.95);const p=P(...d);arrow(c,ox,oy,p[0],p[1],e,4,12);if(a==='y')pill(c,t,p[0]-8,p[1]-16,e,12.5,'right');else pill(c,t,p[0]+8,p[1]-14,e);});
+      const g=this._grow?Math.min(1,(performance.now()-since)/1200*SPEED*(reduce?4:1)):1;
+      (v.H||[]).forEach(([a,sg,t])=>{const d=dirv[a].map(q=>q*sg*0.95*g);const p=P(...d);arrow(c,ox,oy,p[0],p[1],hc,4,12);if(g>.95)pill(c,t,p[0]+8,p[1]+(sg<0&&a==='x'?14:-14),hc);});
+      if(v.curl&&kv){const pk=P(0,0,0.7),pe=P(0,0.7,0);const cx=(pk[0]+pe[0])/2+10,cy=(pk[1]+pe[1])/2+26;
+        c.strokeStyle=ink;c.lineWidth=2;c.beginPath();c.moveTo(...pk);c.quadraticCurveTo(cx,cy,pe[0],pe[1]);c.stroke();
+        arrow(c,cx-6,cy-4,pe[0],pe[1],ink,2,9);label(c,'k̂ into E',cx,cy+14,ink,12,'center');}
+      if(v.cycle){const cx=w-70,cy=62,r=34;c.strokeStyle=mut;c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,r,0,2*PI);c.stroke();
+        const lab=[['x',-PI/2],['y',-PI/2+2*PI/3],['z',-PI/2+4*PI/3]];
+        lab.forEach(([t,a])=>{const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;c.fillStyle=col('--card');c.beginPath();c.arc(x,y,11,0,2*PI);c.fill();label(c,t,x,y,ink,14,'center',700);});
+        [-PI/2+PI/3,-PI/2+PI,-PI/2+5*PI/3].forEach(a=>{const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r,t=a+PI/2;arrow(c,x-Math.cos(t)*4,y-Math.sin(t)*4,x+Math.cos(t)*4,y+Math.sin(t)*4,mut,1.5,8);});
+        label(c,'forward = +',cx,cy+r+16,mut,11.5,'center');label(c,'backward = −',cx,cy+r+30,mut,11.5,'center');}
+      if(v.wave){
+        const L=40,R=w-24,y0=h*0.55,A=Math.min(h*0.3,90),lam=(R-L)/2.2,ph=2*PI*0.4*T*SPEED;
+        c.strokeStyle=mut;c.lineWidth=1.2;c.beginPath();c.moveTo(L,y0);c.lineTo(R,y0);c.stroke();arrow(c,R-12,y0,R,y0,mut,1.2,8);label(c,'z',R,y0+14,mut,13,'right');
+        const dy=[-0.55,0.42]; // projected direction of +y (out of screen)
+        for(let x=L+6;x<R-8;x+=lam/10){const v_=Math.cos(ph-2*PI*(x-L)/lam);
+          arrow(c,x,y0,x+dy[0]*A*v_*0.9,y0+dy[1]*A*v_*0.9,e,2,6);
+          arrow(c,x,y0,x,y0+A*0.7*v_,hc,2,6);} // H along -x: down when v>0
+        pill(c,'E (along y, toward you)',L,22,e);pill(c,'H (along −x)',L,46,hc);
+        arrow(c,w-150,22,w-40,22,ac,3,11);label(c,'+z',w-30,22,ac,13);
+      }
+    }
+  };
+
+  /* ================= module 3: polarization ================= */
+  const M3={
+    name:'Polarization',kick:'Module 4 of 5 · HW6 problems 7.16, 7.13',title:'Polarization: the shape the tip draws',
+    expr:h=>R_`\[\E(0,t)=\xh\,${h('ax','a_x')}\cos(\omega t)+\yh\,${h('ay','a_y')}\cos(\omega t+${h('d',R_`\delta`)})\]<span class="sub">at one spot (\(z=0\)), watched over time</span>`,
+    steps:[
+      {cap:[R_`Polarization answers one question: if you stand at one spot and watch the E arrow over time, what shape does its tip trace?`,
+            R_`To see it, look straight down the travel direction, so the wave is coming out of the screen at you. In this first picture E only has an \(x\) part, so the tip just slides back and forth along the \(x\) axis.`],v:{ax:1,ay:0,d:0,travel:'out'}},
+      {hl:['ax','ay','d'],cap:[R_`In general E has an \(x\) part and a \(y\) part, each a cosine with the same \(\omega\). The blue bar is the \(x\) part, the purple bar is the \(y\) part, and the arrow is their sum.`,
+            R_`First write both parts as cosines, turning any sine into a cosine. Then compare their phases. The difference \(\delta=\phi_y-\phi_x\) is the timing gap between them, and it decides the shape.`],
+       eq:R_`\sin(\omega t)=\cos(\omega t-90^\circ)\qquad\qquad \delta=\phi_y-\phi_x`,v:{ax:.8,ay:.8,d:0,comps:true,travel:'out'}},
+      {hl:['d'],cap:[R_`When \(\delta=0\), the two parts are perfectly in step: they peak together and cross zero together. Their ratio never changes, so the arrow never changes angle.`,
+            R_`The tip just goes back and forth on one straight line. That's linear polarization, and it's linear no matter what \(a_x\) and \(a_y\) are.`],v:{ax:.8,ay:.8,d:0,comps:true,trail:true,travel:'out',tag:'linear'}},
+      {hl:['d'],cap:[R_`When \(\delta=180^\circ\), one part is always the negative of the other. The ratio still never changes, so it's still a straight line, just tilted the other way.`,
+            R_`Linear again. So \(\delta=0\) or \(180^\circ\) always means linear.`],v:{ax:.8,ay:.8,d:180,comps:true,trail:true,travel:'out',tag:'linear'}},
+      {hl:['ax','ay','d'],cap:[R_`When the two parts are the same size and \(\delta=\pm90^\circ\), one part is at its peak exactly when the other is zero. The arrow keeps the same length and just turns.`,
+            R_`The tip traces a circle. That's circular polarization. You need both conditions: equal sizes and a 90° gap.`],
+       eq:R_`\text{circular:}\quad a_x=a_y\ \text{ and }\ \delta=\pm90^\circ`,v:{ax:.9,ay:.9,d:90,comps:true,trail:true,travel:'out',tag:'circular'}},
+      {hl:['ax','ay','d'],cap:[R_`Everything else traces an ellipse: unequal sizes with a 90° gap, or any gap that isn't 0°, 90°, or 180°. Elliptical is the catch-all.`,
+            R_`So the order to check is: is it a line? Is it a circle? If neither, it's an ellipse.`],
+       eq:R_`\text{linear: }\delta=0^\circ,180^\circ\qquad\text{circular: }a_x=a_y,\ \delta=\pm90^\circ\qquad\text{elliptical: anything else}`,v:{ax:.95,ay:.55,d:60,comps:true,trail:true,travel:'out',tag:'elliptical'}},
+      {cap:[R_`Now, which hand. First find which way the tip spins. Plug in two times: here \(\E=\xh\cos\omega t-\yh\sin\omega t\). At \(t=0\) the tip is at \((1,0)\), the right. A quarter period later (\(\omega t=90^\circ\)) it's at \((0,-1)\), the bottom. Right to bottom is clockwise.`,
+            R_`Then point your thumb the way the wave travels. Whichever hand's fingers curl the same way the tip spins is the answer. This wave comes out of the screen, so the thumb points at you. Only the left hand curls clockwise with its thumb toward you. Left-hand circular.`],
+       tip:R_`Don't memorize which sign of \(\delta\) is which hand. Plugging in \(t=0\) and a quarter period always works, for any problem.`,v:{ax:.9,ay:.9,d:90,trail:true,travel:'out',spin:true,hand:true,marks:true}},
+      {hl:['ax','ay'],expr:h=>R_`\[\E=\xh\,${h('ax','1')}\sin(\omega t+kz)+\yh\,${h('ay','2')}\cos(\omega t+kz)\]<span class="sub">HW6 7.16</span>`,
+       cap:[R_`HW6 problem 7.16. At \(z=0\): \(E_x=\sin\omega t\) and \(E_y=2\cos\omega t\).`,
+            R_`The sizes are 1 and 2. They're not equal, so it can't be circular. Writing \(E_x=\cos(\omega t-90^\circ)\) gives \(\delta=0-(-90^\circ)=90^\circ\), so it isn't a line either. That leaves elliptical: tall and thin, because the \(y\) part is twice as big.`],
+       v:{ax:.45,ay:.9,px:-90,py:0,trail:true,comps:true,travel:'in',tag:'elliptical'}},
+      {expr:h=>R_`\[\E=\xh\sin(\omega t+kz)+\yh\,2\cos(\omega t+kz)\]<span class="sub">HW6 7.16</span>`,
+       cap:[R_`Which way does it spin? Plug in two times at \(z=0\).`,
+            R_`At \(t=0\): \(E_x=\sin0=0\) and \(E_y=2\cos0=2\), so the tip is at \((0,2)\), the top. A quarter period later, \(\omega t=90^\circ\): \(E_x=1\) and \(E_y=0\), so the tip is at \((1,0)\), the right. Top to right is clockwise.`],
+       v:{ax:.45,ay:.9,px:-90,py:0,trail:true,travel:'in',marks:true,spin:true}},
+      {hl:['kz'],expr:h=>R_`\[\E=\xh\sin(\omega t${h('kz','+kz')})+\yh\,2\cos(\omega t${h('kz','+kz')})\]<span class="sub">HW6 7.16 → right-hand elliptical</span>`,
+       cap:[R_`Which way does it travel? \(+kz\) means toward \(-z\): into the screen, away from you.`,
+            R_`Point your thumb into the screen. Now your right hand's fingers curl clockwise, which matches the tip. Answer: right-hand elliptical polarization.`],
+       tip:R_`Same spin, opposite travel direction, opposite hand. That's why you always need both the spin and the travel direction.`,v:{ax:.45,ay:.9,px:-90,py:0,trail:true,travel:'in',spin:true,hand:true}},
+      {expr:h=>R_`\[\xh\,a_x e^{-jkz}=\underbrace{\tfrac{a_x}{2}(\xh-j\yh)e^{-jkz}}_{\text{right-hand circular}}+\underbrace{\tfrac{a_x}{2}(\xh+j\yh)e^{-jkz}}_{\text{left-hand circular}}\]<span class="sub">HW6 7.13</span>`,
+       cap:[R_`HW6 problem 7.13 asks you to show that a linear wave is a right-hand circular wave plus a left-hand circular wave.`,
+            R_`Picture two arrows, each of length \(a_x/2\), spinning at the same speed in opposite directions. Their \(y\) parts always cancel and their \(x\) parts always add. So the sum slides back and forth on the \(x\) axis: that's the linear wave. Algebraically, the \(+j\yh\) and \(-j\yh\) terms cancel, leaving \(\xh a_x\). So \(a_R=a_L=a_x/2\).`],
+       v:{twin:true,travel:'out'}}
+    ],
+    draw(c,w,h,T,v){
+      const cx=w/2,cy=h/2+12,R=Math.min(w*0.34,h*0.36);
+      const mut=col('--muted'),faint=col('--faint'),e=col('--e'),ac=col('--accent'),hc=col('--h'),px=col('--px'),ink=col('--ink');
+      c.strokeStyle=faint;c.lineWidth=1;c.beginPath();c.moveTo(cx-R-14,cy);c.lineTo(cx+R+14,cy);c.moveTo(cx,cy-R-14);c.lineTo(cx,cy+R+14);c.stroke();
+      label(c,'x',cx+R+20,cy,mut,13);label(c,'y',cx,cy-R-24,mut,13,'center');
+      // travel indicator
+      if(v.travel){const tx=24,ty=18;c.strokeStyle=ac;c.lineWidth=2;c.beginPath();c.arc(tx,ty,11,0,2*PI);c.stroke();
+        if(v.travel==='out'){c.fillStyle=ac;c.beginPath();c.arc(tx,ty,3.5,0,2*PI);c.fill();label(c,'travels out of the screen (+z)',tx+18,ty,ac,12.5);}
+        else{c.beginPath();c.moveTo(tx-6,ty-6);c.lineTo(tx+6,ty+6);c.moveTo(tx+6,ty-6);c.lineTo(tx-6,ty+6);c.stroke();label(c,'travels into the screen (−z)',tx+18,ty,ac,12.5);}}
+      const om=2*PI*0.35*SPEED, th=om*T;
+      if(v.twin){
+        const a=R*0.5, p1=[a*Math.cos(th),a*Math.sin(th)], p2=[a*Math.cos(-th),a*Math.sin(-th)];
+        c.setLineDash([4,4]);c.strokeStyle=faint;c.beginPath();c.arc(cx,cy,a,0,2*PI);c.stroke();c.beginPath();c.arc(cx+p1[0],cy-p1[1],a,0,2*PI);c.stroke();c.setLineDash([]);
+        arrow(c,cx,cy,cx+p1[0],cy-p1[1],hc,3,10);
+        arrow(c,cx+p1[0],cy-p1[1],cx+p1[0]+p2[0],cy-p1[1]-p2[1],px,3,10);
+        arrow(c,cx,cy,cx+p1[0]+p2[0],cy,e,4,12);
+        c.strokeStyle=e;c.globalAlpha=.35;c.lineWidth=6;c.beginPath();c.moveTo(cx-R,cy);c.lineTo(cx+R,cy);c.stroke();c.globalAlpha=1;
+        pill(c,'spins one way',12,h-50,hc);pill(c,'spins the other way',12,h-26,px);pill(c,'sum: stays on a line',w-12,h-26,e,12.5,'right');
+        return;
+      }
+      const phx=(v.px!=null?v.px:0)*PI/180, phy=(v.py!=null?v.py:(v.d||0))*PI/180;
+      const ax=v.ax*R, ay=v.ay*R;
+      const X=t=>ax*Math.cos(om*t+phx), Y=t=>ay*Math.cos(om*t+phy);
+      // full path faint
+      if(v.trail){c.strokeStyle=e;c.globalAlpha=.25;c.lineWidth=2;c.beginPath();for(let i=0;i<=120;i++){const t=i/120*(2*PI/om);const x=cx+X(t),y=cy-Y(t);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.globalAlpha=1;
+        // fading trail
+        for(let i=0;i<40;i++){const t0=T-i*0.04,t1=T-(i+1)*0.04;c.strokeStyle=e;c.globalAlpha=(1-i/40)*.8;c.lineWidth=4;c.beginPath();c.moveTo(cx+X(t0),cy-Y(t0));c.lineTo(cx+X(t1),cy-Y(t1));c.stroke();}c.globalAlpha=1;}
+      const xe=cx+X(T), ye=cy-Y(T);
+      if(v.comps){c.setLineDash([3,3]);c.lineWidth=1.5;c.strokeStyle=hc;c.beginPath();c.moveTo(xe,ye);c.lineTo(xe,cy);c.stroke();c.strokeStyle=px;c.beginPath();c.moveTo(xe,ye);c.lineTo(cx,ye);c.stroke();c.setLineDash([]);
+        c.lineWidth=5;c.strokeStyle=hc;c.beginPath();c.moveTo(cx,cy);c.lineTo(xe,cy);c.stroke();c.strokeStyle=px;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx,ye);c.stroke();
+        pill(c,'x part',12,h-50,hc);pill(c,'y part',12,h-26,px);}
+      arrow(c,cx,cy,xe,ye,e,4,12);
+      if(v.tag)pill(c,v.tag,w-12,h-26,e,13,'right');
+      // spin direction
+      const cross=-Math.sin(phy-phx); // >0 ccw
+      if(v.spin){const r=R+30, a0=PI*0.15, a1=PI*0.45;c.strokeStyle=ink;c.lineWidth=2.5;c.beginPath();
+        if(cross>0){c.arc(cx,cy,r,-a1,-a0,false);}else{c.arc(cx,cy,r,-a1,-a0,false);}c.stroke();
+        const ang=cross>0?-a1:-a0, tip=[cx+r*Math.cos(ang),cy+r*Math.sin(ang)], tan=cross>0?ang-PI/2:ang+PI/2;
+        arrow(c,tip[0]-Math.cos(tan)*6,tip[1]-Math.sin(tan)*6,tip[0]+Math.cos(tan)*4,tip[1]+Math.sin(tan)*4,ink,2.5,11);
+        label(c,cross>0?'counterclockwise':'clockwise',cx+r*Math.cos(-PI*0.3)+10,cy+r*Math.sin(-PI*0.3)-14,ink,13);}
+      if(v.hand){const out=v.travel==='out';const right=(out&&cross>0)||(!out&&cross<0);
+        const msg=(out?'thumb out':'thumb in')+' + '+(cross>0?'counterclockwise':'clockwise')+' → '+(right?'RIGHT hand':'LEFT hand');
+        pill(c,msg,w/2,h-14,ac,13,'center');}
+      if(v.marks){const p0=[cx+X(0),cy-Y(0)];const tq=(PI/2)/om;const p1=[cx+X(tq),cy-Y(tq)];
+        [[p0,'t = 0'],[p1,'t = T/4']].forEach(([p,t])=>{c.fillStyle=ink;c.beginPath();c.arc(p[0],p[1],6,0,2*PI);c.fill();pill(c,t,p[0]+10,p[1]-14,ink);});}
+    }
+  };
+
+  /* ================= module 4: loss, power, dB ================= */
+  const M4={
+    name:'Loss and power',kick:'Module 5 of 5 · HW6 problem 7.35',title:'Loss, power, and dB',
+    expr:h=>R_`\[\Et=\xh\,5\,${h('a','e^{-0.2z}')}\,${h('b','e^{-j0.2z}')}\ \text{V/m}\]<span class="sub">HW6 7.35 · seawater, \(${h('s',R_`\sigma=4\ \text{S/m}`)}\), \(z\) = depth below the surface</span>`,
+    steps:[
+      {cap:[R_`HW6 problem 7.35: a wave heading straight down into seawater.`,
+            R_`Seawater conducts electricity (\(\sigma=4\) S/m), so the wave drives small currents in it. Those currents turn the wave's energy into heat. The result is that the wave gets weaker the deeper it goes. That's what "lossy" means.`],v:{}},
+      {hl:['a'],cap:[R_`The new factor \(e^{-\alpha z}\) is the weakening. \(\alpha\) is the attenuation constant, in nepers per meter (Np/m). A neper is just the unit for an exponent like this.`,
+            R_`Here \(\alpha=0.2\). The dashed curves are the envelope: the biggest the field can be at each depth, \(5e^{-0.2z}\). The wave wiggles inside it.`],v:{env:true}},
+      {hl:['b'],cap:[R_`The other factor \(e^{-j\beta z}\) is the ordinary wiggle, the same as \(e^{-jkz}\) for a lossless wave, just renamed \(\beta\). Here \(\beta=0.2\) rad/m, and the minus sign means it moves toward \(+z\), downward.`,
+            R_`Together they make the propagation constant \(\gamma\). Both \(\alpha\) and \(\beta\) come from the material, using the formulas on your equation sheet.`],
+       eq:R_`e^{-\gamma z}=e^{-\alpha z}e^{-j\beta z}\qquad\gamma=\alpha+j\beta`,v:{env:true}},
+      {hl:['a'],cap:[R_`Skin depth \(\delta_s\) is how far the wave gets before the field drops to \(1/e\) of where it started. Since \(e^{-\alpha z}=e^{-1}\) exactly when \(z=1/\alpha\), the skin depth is just \(1/\alpha\).`,
+            R_`\(1/e\approx0.37\), so at 5 m the field is at 37%. Rule of thumb from lecture: by three skin depths the field is basically gone.`],
+       eq:R_`\delta_s=\frac{1}{\alpha}=\frac{1}{0.2}=5\ \text{m}`,v:{env:true,skin:true},nums:[[R_`\delta_s`,R_`\(5\) m`]]},
+      {hl:['a'],cap:[R_`Power depends on the field squared, so it shrinks twice as fast: \((e^{-\alpha z})^2=e^{-2\alpha z}\). That's the blue curve in the bottom plot.`,
+            R_`At one skin depth, the power is down to \(e^{-2}\approx14\%\), even though the field is still at 37%.`],v:{env:true,skin:true,power:true}},
+      {hl:['a','b','s'],cap:[R_`To get the actual power we need \(\eta\), and in a lossy material \(\eta\) is complex. Here \(\alpha=\beta\), which only happens in a good conductor (where \(\epsilon''/\epsilon'\) is huge).`,
+            R_`For a good conductor the formula is short: \(\eta_c=(1+j)\alpha/\sigma\). Its angle \(\theta_\eta\) is always 45°, which means E and H are 45° out of step with each other.`],
+       eq:R_`\eta_c=(1+j)\frac{\alpha}{\sigma}=(1+j)\frac{0.2}{4}\qquad=0.05(1+j)=0.0707\angle45^\circ\ \Omega`,v:{env:true,power:true},nums:[[R_`\eta_c`,R_`\(0.0707\angle45^\circ\ \Omega\)`]]},
+      {cap:[R_`(a) Average power density. Start from the lossless version, \(|E_0|^2/2\eta\), which is like \(V^2/2R\). Then make two changes.`,
+            R_`The field is shrinking, so multiply by \(e^{-2\alpha z}\). And E and H are out of step by \(\theta_\eta\), so multiply by \(\cos\theta_\eta\), just like a power factor in circuits. It points in the travel direction, \(+z\), downward.`],
+       eq:R_`S_{av}=\frac{|E_0|^2}{2|\eta_c|}\,e^{-2\alpha z}\cos\theta_\eta\qquad=\frac{25}{2(0.0707)}\,e^{-0.4z}\cos45^\circ=125\,e^{-0.4z}\ \text{W/m}^2`,
+       v:{env:true,power:true},nums:[[R_`\mathbf{S}_{av}`,R_`\(\zh\,125\,e^{-0.4z}\) W/m²`]]},
+      {cap:[R_`(b) Decibels turn this curve into a straight line, because a logarithm turns an exponential into something proportional to \(z\). Power in dB is \(10\log_{10}(P/P_0)\).`,
+            R_`Work it out and every meter costs the same number of dB. That number is the attenuation rate.`],
+       eq:R_`10\log_{10}e^{-2\alpha z}=-20\alpha z\log_{10}e=-8.686\,\alpha z\ \text{dB}\qquad 8.686\times0.2=1.74\ \text{dB/m}`,
+       tip:R_`Field in dB uses \(20\log\), power in dB uses \(10\log\). Both give the same rate: \(8.686\,\alpha\) dB per meter.`,v:{env:true,db:true},nums:[[R_`\text{(b) rate}`,R_`\(1.74\) dB/m`]]},
+      {cap:[R_`(c) "Down 40 dB" means the power is \(10^{-40/10}=10^{-4}\) of where it started, one ten-thousandth.`,
+            R_`On the straight line, each meter costs 1.74 dB, so divide.`],
+       eq:R_`8.686\,\alpha z=40\quad\Rightarrow\quad z=\frac{40}{1.737}=23\ \text{m}`,v:{env:true,db:true,mark:true},nums:[[R_`\text{(c) depth}`,R_`\(23\) m`]]}
+    ],
+    draw(c,w,h,T,v){
+      const mut=col('--muted'),faint=col('--faint'),e=col('--e'),ac=col('--accent'),hc=col('--h'),px=col('--px'),ink=col('--ink');
+      const two=v.power||v.db, L=46,R=w-16, Z=25;
+      const top0=14, top1=two?h*0.5:h-26, bot0=h*0.5+22, bot1=h-26;
+      const X=z=>L+z/Z*(R-L);
+      // field panel
+      const mid=(top0+top1)/2, A=(top1-top0)/2-6;
+      c.strokeStyle=mut;c.lineWidth=1;c.beginPath();c.moveTo(L,mid);c.lineTo(R,mid);c.stroke();
+      label(c,'E',L-10,top0+6,mut,12,'right');
+      const ph=2*PI*0.35*T*SPEED;
+      if(v.env){c.setLineDash([5,4]);c.strokeStyle=e;c.globalAlpha=.6;c.lineWidth=1.5;[1,-1].forEach(sg=>{c.beginPath();for(let z=0;z<=Z;z+=.1){const y=mid-sg*A*Math.exp(-.2*z);z?c.lineTo(X(z),y):c.moveTo(X(z),y);}c.stroke();});c.setLineDash([]);c.globalAlpha=1;}
+      c.strokeStyle=e;c.lineWidth=2.5;c.beginPath();for(let z=0;z<=Z;z+=.05){const y=mid-A*Math.exp(-.2*z)*Math.cos(ph-0.2*z*2.2);z?c.lineTo(X(z),y):c.moveTo(X(z),y);}c.stroke();
+      if(!two){[0,5,10,15,20,25].forEach(z=>label(c,z+' m',X(z),h-12,mut,11,'center',400));}
+      if(v.skin){c.setLineDash([3,3]);c.strokeStyle=px;c.lineWidth=1.5;c.beginPath();c.moveTo(X(5),top0);c.lineTo(X(5),two?bot1:top1);c.stroke();c.setLineDash([]);
+        pill(c,'δs = 5 m: field 37%',X(5)+6,mid-A*Math.exp(-1)-14,px);}
+      if(v.power){c.strokeStyle=mut;c.lineWidth=1;c.beginPath();c.moveTo(L,bot1);c.lineTo(R,bot1);c.moveTo(L,bot0);c.lineTo(L,bot1);c.stroke();
+        label(c,'S',L-10,bot0+4,mut,12,'right');
+        c.strokeStyle=hc;c.lineWidth=2.5;c.beginPath();for(let z=0;z<=Z;z+=.1){const y=bot1-(bot1-bot0)*Math.exp(-.4*z);z?c.lineTo(X(z),y):c.moveTo(X(z),y);}c.stroke();
+        pill(c,'power: e^(−2αz)',X(9),bot0+8,hc);
+        if(v.skin)pill(c,'power 14%',X(5)+6,bot1-(bot1-bot0)*Math.exp(-2)-12,px);
+        [0,5,10,15,20,25].forEach(z=>label(c,z+' m',X(z),h-12,mut,11,'center',400));}
+      if(v.db){const lo=-45,yv=d=>bot0+(0-d)/(0-lo)*(bot1-bot0);
+        c.strokeStyle=faint;c.lineWidth=1;[0,-10,-20,-30,-40].forEach(d=>{c.beginPath();c.moveTo(L,yv(d));c.lineTo(R,yv(d));c.stroke();label(c,d+' dB',L-4,yv(d),mut,10.5,'right',400);});
+        c.strokeStyle=hc;c.lineWidth=2.5;c.beginPath();c.moveTo(X(0),yv(0));c.lineTo(X(Z),yv(-1.7372*Z));c.stroke();
+        pill(c,'power in dB: a straight line',X(6),yv(-3),hc);
+        if(v.mark){const zz=23.03;c.setLineDash([3,3]);c.strokeStyle=ac;c.lineWidth=1.8;c.beginPath();c.moveTo(L,yv(-40));c.lineTo(X(zz),yv(-40));c.lineTo(X(zz),top0);c.stroke();c.setLineDash([]);
+          c.fillStyle=ac;c.beginPath();c.arc(X(zz),yv(-40),6,0,2*PI);c.fill();pill(c,'−40 dB at 23 m',X(zz)-6,yv(-40)-16,ac,12.5,'right');}
+        [0,5,10,15,20,25].forEach(z=>label(c,z+' m',X(z),h-12,mut,11,'center',400));}
+    }
+  };
+
+  /* ================= engine ================= */
+  const MODS=[M1,MPH,M2,M3,M4];
+  let mi=0, si=-1, since=performance.now(), playing=null;
+  const pager=$('pager');
+  MODS.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+' · '+m.name;b.addEventListener('click',()=>{location.hash='m'+(i+1);setMod(i);});pager.appendChild(b);});
+
+  function typeset(els){
+    return window.__mjReady.then(()=>{MathJax.typesetClear(els);return MathJax.typesetPromise(els);}).then(()=>els.forEach(hiliteBoxes)).catch(()=>{});
+  }
+  function hiliteBoxes(el){
+    el.querySelectorAll('g.hl').forEach(g=>{
+      if(g.querySelector(':scope > rect.hlbg'))return;
+      let b;try{b=g.getBBox();}catch(e){return;}
+      const pad=90,r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      const W_=Math.max(b.width+2*pad,520),H_=Math.max(b.height+2*pad,1000),cx_=b.x+b.width/2,cy_=b.y+b.height/2;
+      r.setAttribute('class','hlbg');r.setAttribute('x',cx_-W_/2);r.setAttribute('y',cy_-H_/2);r.setAttribute('width',W_);r.setAttribute('height',H_);
+      r.setAttribute('rx',120);r.setAttribute('style','fill:var(--hl)');g.insertBefore(r,g.firstChild);});
+  }
+  const hl=(keys)=>(k,tex)=>keys.includes(k)?R_`\class{hl}{${tex}}`:`{${tex}}`;
+
+  function setMod(i){mi=i;stop();[...pager.children].forEach((b,k)=>b.setAttribute('aria-current',k===i?'true':'false'));
+    pager.children[i].scrollIntoView({block:'nearest',inline:'center'});
+    document.querySelectorAll('.turn').forEach(t=>t.hidden=+t.dataset.m!==i);
+    cv.style.height=(MODS[i].h||320)+'px';$('mkick').textContent=MODS[i].kick;$('mtitle').textContent=MODS[i].title;
+    si=-1;setStep(0);}
+  function setStep(j){
+    const m=MODS[mi];si=Math.max(0,Math.min(m.steps.length-1,j));since=performance.now();
+    const st=m.steps[si];m._grow=!!st.grow;
+    const ex=$('expr'),cap=$('cap'),ceq=$('capeq'),tip=$('tip'),nums=$('nums');
+    window.__mjReady.then(()=>MathJax.typesetClear([ex,cap,ceq,tip,nums])).catch(()=>{});
+    ex.innerHTML=(st.expr||m.expr)(hl(st.hl||[]));
+    $('sn').textContent='Step '+(si+1)+' of '+m.steps.length;
+    cap.innerHTML=st.cap.map(p=>'<p>'+p+'</p>').join('');
+    const brk=st.eq&&(st.eq.includes('\\qquad')||st.eq.includes('\\ \\longrightarrow'));
+    ceq.innerHTML=st.eq?'\\['+(brk?'\\begin{gathered}'+st.eq.replace(/\\qquad/g,'\\\\').replace(/\\ \\longrightarrow/g,'\\\\ \\longrightarrow')+'\\end{gathered}':st.eq.replace(/\\qquad=/g,'='))+'\\]':'';
+    tip.innerHTML=st.tip?'<b>Exam tip</b>'+st.tip:'';
+    const ns=[];for(let k=0;k<=si;k++)(m.steps[k].nums||[]).forEach(n=>ns.push(n));
+    nums.innerHTML=ns.map(([a,b])=>'<div><dt>\\('+a+'\\)</dt><dd>'+b+'</dd></div>').join('');
+    $('dots').innerHTML=m.steps.map((_,k)=>'<i'+(k<=si?' class="on"':'')+'></i>').join('');
+    $('back').disabled=si===0;$('next').disabled=si===m.steps.length-1;
+    typeset([ex,cap,ceq,tip,nums]);
+  }
+  function stop(){if(playing){clearInterval(playing);playing=null;}$('play').textContent='Play';}
+  $('next').addEventListener('click',()=>{stop();setStep(si+1);});
+  $('back').addEventListener('click',()=>{stop();setStep(si-1);});
+  $('play').addEventListener('click',()=>{if(playing){stop();return;}if(si===MODS[mi].steps.length-1)setStep(0);
+    $('play').textContent='Pause';playing=setInterval(()=>{if(si>=MODS[mi].steps.length-1){stop();return;}setStep(si+1);},14000);});
+
+  const cv=$('cv');
+  function frame(now){
+    const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+    if(w){if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+      const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+      const m=MODS[mi];m.draw.call(m,c,w,h,now/1000,m.steps[si].v||{},since);}
+    requestAnimationFrame(frame);
+  }
+  function fromHash(){const m0=/^#m(\d)$/.exec(location.hash);const k=m0?Math.min(4,Math.max(0,+m0[1]-1)):0;if(k!==mi||si<0)setMod(k);}
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+  window.__mjReady.then(()=>MathJax.typesetPromise(document.querySelectorAll('.turn'))).catch(()=>{});
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

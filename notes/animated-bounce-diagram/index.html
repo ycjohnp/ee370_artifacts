@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE 370 Animated: Bounce Diagram</title>
+<meta name="claude:search" content="An animated lesson on transmission line transients and the bounce diagram for an electromagnetics course. Ten captioned scenes show a voltage step traveling down a lossless line, reflecting at the load and the generator, while the matching zigzag diagram draws itself in sync. Sliders change the load resistance, the position and the time. It ends with a worked exam problem and a summary of the recipe, the current sign rule, equation sheet formulas and common traps.">
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;family=Zilla+Slab:wght@600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Layout idea: one 780px column on graph paper. A player card (line on top, bounce diagram below, caption under), then infographic cards. */
+:root{--paper:#f2f4f8;--grid:rgba(43,91,208,.07);--card:#ffffff;--ink:#17202e;--muted:#5a6579;--rule:#d7dde7;--e:#cf5126;--h:#2a5ad0;--accent:#0d7a59;--accent-soft:#e0f1ea;--warn:#8a5f00;--warn-soft:#fbf1d6;--bad:#b0352a;--bad-soft:#fbe6e3;
+--display:"Zilla Slab",Georgia,"Times New Roman",serif;--body:"Spline Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Spline Sans Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#10141c;--grid:rgba(134,168,255,.055);--card:#181e2a;--ink:#e7eaf1;--muted:#9aa4b7;--rule:#2a3243;--e:#ff8a5e;--h:#86a8ff;--accent:#4fd1a2;--accent-soft:#15332b;--warn:#f0c55a;--warn-soft:#352c15;--bad:#ff7d6e;--bad-soft:#3a1f1c}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#10141c;--grid:rgba(134,168,255,.055);--card:#181e2a;--ink:#e7eaf1;--muted:#9aa4b7;--rule:#2a3243;--e:#ff8a5e;--h:#86a8ff;--accent:#4fd1a2;--accent-soft:#15332b;--warn:#f0c55a;--warn-soft:#352c15;--bad:#ff7d6e;--bad-soft:#3a1f1c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+main{max-width:780px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+.lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px}
+.tex{font-family:var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.katex{font-size:1.06em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--h);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<main>
+
+<style>
+.head h1{font-size:clamp(1.55rem,5.4vw,2.1rem);font-weight:700;margin-top:4px}
+.head p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+</style>
+<header class="head">
+  <div class="lbl">EE 370 · Watch first · Midterm 2 P1, 2014 P1</div>
+  <h1>EE 370 Animated: Bounce Diagram</h1>
+  <p>Press play and watch a voltage step bounce along a line, turn into a bounce diagram, and solve Midterm 2 P1.</p>
+</header>
+
+<style>
+.player{display:flex;flex-direction:column}
+.stage{position:relative;cursor:pointer;padding:6px 0 0;border-radius:14px 14px 0 0}
+.stage svg{display:block;width:100%;height:auto;margin:0 auto;font-family:var(--body)}
+.stage svg .pt{font-family:var(--mono);letter-spacing:.02em}
+.bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:14px 26px 14px 22px;border-radius:999px;border:0;background:var(--accent);color:var(--card);font-weight:600;font-size:1.15rem;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.22)}
+.bigplay svg{width:22px;height:22px;display:block;margin:0}
+.bigplay[hidden]{display:none}
+.cap{border-top:1px solid var(--rule);padding:14px 16px 12px;min-height:214px;display:flex;flex-direction:column;gap:8px}
+.cap .cap-t{font-size:1.04rem;margin:0;max-width:64ch}
+.cap .givens{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin:0}
+.eqs{display:flex;flex-direction:column;gap:6px}
+.eqs .eqline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:5px 10px;background:var(--paper);border:1px solid var(--rule);border-radius:8px;max-width:100%;overflow-x:auto}
+.eqs .eqline .tex{white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.84rem;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font-variant-numeric:tabular-nums}
+.chip b{font-weight:600;color:var(--accent)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 10px;border:1px dashed var(--rule);border-radius:10px}
+.ctl label{font-weight:500;font-size:.92rem}
+.ctl input[type=range]{flex:1 1 150px;min-width:140px;accent-color:var(--accent);height:28px}
+.ctl output{font-weight:600;color:var(--accent);min-width:74px;text-align:right;font-variant-numeric:tabular-nums}
+.controls{border-top:1px solid var(--rule);padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--card);cursor:pointer;font-weight:500;font-size:.92rem}
+.btn svg{width:16px;height:16px;display:block}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600;font-size:1rem;min-width:112px;min-height:46px}
+.btn[disabled]{opacity:.4;cursor:default}
+.speed{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.speed button{border:0;background:transparent;min-height:36px;padding:0 9px;cursor:pointer;font-size:.84rem;font-variant-numeric:tabular-nums}
+.speed button[aria-pressed="true"]{background:var(--ink);color:var(--card);font-weight:600}
+.dots{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dot{width:24px;height:24px;border-radius:50%;border:1px solid var(--rule);background:var(--card);cursor:pointer;font-size:.72rem;font-family:var(--mono);color:var(--muted);padding:0;display:inline-flex;align-items:center;justify-content:center}
+.dot.done{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--ink)}
+.dot[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600}
+.count{font-family:var(--mono);font-size:.84rem;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+.rm-note{font-size:.84rem;color:var(--muted)}
+.rm-note[hidden],.player [hidden]{display:none}
+@media (max-width:460px){.cap{min-height:236px;padding:12px 12px 10px}.cap .cap-t{font-size:1rem}.btn{padding:0 10px}.btn.primary{min-width:96px}}
+</style>
+<section class="card player" id="player" aria-label="Animated lesson">
+  <div class="stage" id="stage">
+    <svg id="stage-svg" role="img" aria-label="Transmission line and its bounce diagram" viewBox="0 0 680 484"></svg>
+    <button type="button" class="bigplay" id="bigplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Play</button>
+  </div>
+  <div class="cap" id="cap" aria-live="polite">
+    <div class="lbl" id="cap-k"></div>
+    <p class="givens" id="cap-g" hidden></p>
+    <p class="cap-t" id="cap-t"></p>
+    <div class="eqs" id="cap-eq"></div>
+    <div class="chips" id="cap-chips"></div>
+    <div class="ctl" id="cap-ctl" hidden></div>
+  </div>
+  <div class="controls">
+    <div class="row">
+      <button type="button" class="btn" id="b-back" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+      <button type="button" class="btn primary" id="b-play"><svg viewBox="0 0 24 24" aria-hidden="true" id="b-play-ic"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span id="b-play-t">Play</span></button>
+      <button type="button" class="btn" id="b-next" aria-label="Next scene">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="btn" id="b-replay" aria-label="Replay this scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay</button>
+      <div class="speed" id="speed" role="group" aria-label="Playback speed">
+        <button type="button" data-s="0.75" aria-pressed="false">0.75x</button>
+        <button type="button" data-s="1" aria-pressed="true">1x</button>
+        <button type="button" data-s="1.5" aria-pressed="false">1.5x</button>
+      </div>
+      <span class="count" id="count">1 / 10</span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="rm-note" id="rm-note" hidden>Your device asks for reduced motion, so each scene shows its finished picture. Step with Next and Back.</div>
+  </div>
+</section>
+
+<style>
+.sec{padding:18px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.sec h2{font-size:1.35rem;font-weight:700}
+.sec>p{margin:0;max-width:66ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;counter-reset:st}
+.steps li{counter-increment:st;border:1px solid var(--rule);border-radius:12px;padding:10px 12px 10px 46px;position:relative;min-width:0}
+.steps li::before{content:counter(st);position:absolute;left:12px;top:8px;font-family:var(--display);font-weight:700;font-size:1.7rem;line-height:1;color:var(--accent)}
+.steps b{display:block;font-weight:600}
+.steps span.d{display:block;color:var(--muted);font-size:.92rem}
+.fx{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:4px}
+.fx .tex{white-space:nowrap}
+@media (max-width:600px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="card sec" id="recipe">
+  <div class="lbl">Summary</div>
+  <h2>The recipe</h2>
+  <ol class="steps">
+    <li><b>Sketch it and pick z = 0</b><span class="d">Source V<sub>g</sub> with R<sub>g</sub>, line Z<sub>0</sub>, load Z<sub>L</sub>. Put z = 0 at the generator and z = l at the load.</span></li>
+    <li><b>Two reflection coefficients</b><span class="d">What is at the end, minus Z<sub>0</sub>, over the sum.</span><span class="fx"><span class="tex" data-tex="\Gamma_L=\frac{Z_L-Z_0}{Z_L+Z_0}">Γ_L = (Z_L − Z₀)/(Z_L + Z₀)</span><span class="tex" data-tex="\Gamma_g=\frac{R_g-Z_0}{R_g+Z_0}">Γ_g = (R_g − Z₀)/(R_g + Z₀)</span></span></li>
+    <li><b>The first wave</b><span class="d">A divider between R<sub>g</sub> and Z<sub>0</sub>. Z<sub>L</sub> does not appear.</span><span class="fx"><span class="tex" data-tex="V_1^+=V_g\,\frac{Z_0}{R_g+Z_0}">V₁⁺ = V_g · Z₀/(R_g + Z₀)</span><span class="tex" data-tex="I_1^+=\frac{V_1^+}{Z_0}">I₁⁺ = V₁⁺/Z₀</span></span></li>
+    <li><b>One-way time T</b><span class="d">Everything on the time axis is counted in T. Keep its unit.</span><span class="fx"><span class="tex" data-tex="T=\frac{l}{u_p}">T = l/u_p</span></span></li>
+    <li><b>Zigzag with a weight on every leg</b><span class="d">z across, t down. Each leg is the last leg times the Γ of the wall it just hit.</span></li>
+    <li><b>Steady state, then read</b><span class="d">Write V<sub>∞</sub> and I<sub>∞</sub> first. Then a vertical line for one point over time, or a horizontal line for one instant along the line.</span></li>
+  </ol>
+</section>
+
+<style>
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cmp figure{margin:0;border:1px solid var(--rule);border-radius:12px;padding:8px 4px 4px;min-width:0}
+.cmp figcaption{font-weight:600;padding:0 8px 2px}
+.cmp figcaption small{display:block;font-weight:400;color:var(--muted);font-size:.86rem}
+.cmp svg{display:block;width:100%;height:auto;font-family:var(--body)}
+.cmp svg .pt{font-family:var(--mono)}
+.tblwrap{overflow-x:auto}
+table.cmpt{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.94rem}
+.cmpt th,.cmpt td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.cmpt th{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.cmpt .fw{color:var(--e);font-weight:600}.cmpt .bw{color:var(--h);font-weight:600}
+.cmpt .flip{background:var(--bad-soft);color:var(--bad);font-weight:600;border-radius:6px;padding:1px 6px}
+.rule2{border-left:4px solid var(--h);background:var(--paper);border-radius:0 10px 10px 0;padding:8px 12px;margin:0}
+@media (max-width:600px){.cmp{grid-template-columns:1fr}}
+</style>
+<section class="card sec" id="compare">
+  <h2>Voltage diagram vs current diagram</h2>
+  <p>Same zigzag, same times. Only the weights change, and only the legs heading back to the generator change sign. Out means toward the load, back means toward the generator.</p>
+  <div class="cmp">
+    <figure><figcaption>Voltage legs<small>multiply by Γ at each wall</small></figcaption><svg id="cmp-v" role="img" aria-label="Voltage bounce diagram for the example line: legs of 10, 5, minus 3.33 and minus 1.67 volts"></svg></figure>
+    <figure><figcaption>Current legs<small>divide by Z<sub>0</sub>, flip the returning legs</small></figcaption><svg id="cmp-i" role="img" aria-label="Current bounce diagram for the same line: legs of 0.2, minus 0.1, minus 0.0667 and plus 0.0333 amps"></svg></figure>
+  </div>
+  <div class="tblwrap"><table class="cmpt" id="cmp-t"></table></div>
+  <p class="rule2">Current counts as positive when it flows toward the load. A wave heading back pushes current the other way, so <span class="tex" data-tex="I^-=-\frac{V^-}{Z_0}">I⁻ = −V⁻/Z₀</span>. Check it at the load: total V over total I must equal Z<sub>L</sub>.</p>
+</section>
+
+<style>
+.sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sheet>div{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.sheet .fx{margin:2px 0;overflow-x:auto}
+.sheet small{color:var(--muted);font-size:.86rem}
+@media (max-width:600px){.sheet{grid-template-columns:1fr}}
+</style>
+<section class="card sec" id="sheet">
+  <h2>Copy to your equation sheet</h2>
+  <div class="sheet">
+    <div><span class="lbl">Reflection coefficients</span><span class="fx"><span class="tex" data-tex="\Gamma_L=\frac{Z_L-Z_0}{Z_L+Z_0}">Γ_L = (Z_L − Z₀)/(Z_L + Z₀)</span><span class="tex" data-tex="\Gamma_g=\frac{R_g-Z_0}{R_g+Z_0}">Γ_g = (R_g − Z₀)/(R_g + Z₀)</span></span><small>short: −1, open: +1, matched: 0</small></div>
+    <div><span class="lbl">First wave</span><span class="fx"><span class="tex" data-tex="V_1^+=V_g\,\frac{Z_0}{R_g+Z_0}">V₁⁺ = V_g · Z₀/(R_g + Z₀)</span><span class="tex" data-tex="I_1^+=\frac{V_1^+}{Z_0}">I₁⁺ = V₁⁺/Z₀</span></span><small>the divider uses Z<sub>0</sub>, never Z<sub>L</sub></small></div>
+    <div><span class="lbl">One-way time</span><span class="fx"><span class="tex" data-tex="T=\frac{l}{u_p}">T = l/u_p</span><span class="tex" data-tex="u_p=\frac{c}{\sqrt{\varepsilon_r}}">u_p = c/√ε_r</span></span><small>µs = 10⁻⁶ s, ns = 10⁻⁹ s</small></div>
+    <div><span class="lbl">Leg weights</span><span class="fx"><span class="tex" data-tex="V_1^+,">V₁⁺,</span><span class="tex" data-tex="\Gamma_L V_1^+,">Γ_L V₁⁺,</span><span class="tex" data-tex="\Gamma_L\Gamma_g V_1^+,">Γ_L Γ_g V₁⁺,</span><span class="tex" data-tex="\Gamma_L^2\Gamma_g V_1^+,">Γ_L² Γ_g V₁⁺,</span><span class="tex" data-tex="\Gamma_L^2\Gamma_g^2 V_1^+,\ \dots">Γ_L² Γ_g² V₁⁺, ...</span></span><small>multiply by the Γ of the wall just hit</small></div>
+    <div><span class="lbl">Current of each wave</span><span class="fx"><span class="tex" data-tex="I^+=+\frac{V^+}{Z_0}">I⁺ = +V⁺/Z₀</span><span class="tex" data-tex="I^-=-\frac{V^-}{Z_0}">I⁻ = −V⁻/Z₀</span></span><small>flip the sign of every wave going back to the generator</small></div>
+    <div><span class="lbl">Steady state</span><span class="fx"><span class="tex" data-tex="V_\infty=V_g\,\frac{Z_L}{R_g+Z_L}">V∞ = V_g · Z_L/(R_g + Z_L)</span><span class="tex" data-tex="I_\infty=\frac{V_g}{R_g+Z_L}">I∞ = V_g/(R_g + Z_L)</span></span><small>every staircase settles here</small></div>
+    <div><span class="lbl">Where the front is</span><span class="fx"><span class="tex" data-tex="\text{out: }\ z=u_p\,(t-2nT)">going out: z = u_p (t − 2nT)</span><span class="tex" data-tex="\text{back: }\ z=l-u_p\,\big(t-(2n+1)T\big)">coming back: z = l − u_p (t − (2n+1)T)</span></span><small>out means going to the load, back means coming back. The side already swept gets the extra term.</small></div>
+    <div><span class="lbl">Jump at an end</span><span class="fx"><span class="tex" data-tex="\text{load: } V^+(1+\Gamma_L)">load: V⁺(1 + Γ_L)</span><span class="tex" data-tex="\text{generator: } V^-(1+\Gamma_g)">generator: V⁻(1 + Γ_g)</span></span><small>incident and reflected arrive together at an end</small></div>
+    <div><span class="lbl">End checks</span><span class="fx"><span class="tex" data-tex="\frac{V(l,t)}{I(l,t)}=Z_L">V(l,t)/I(l,t) = Z_L</span><span class="tex" data-tex="V(0,t)=V_g-R_g\,I(0,t)">V(0,t) = V_g − R_g I(0,t)</span></span><small>catches a wrong current sign in seconds</small></div>
+  </div>
+</section>
+
+<style>
+.traps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trap{background:var(--warn-soft);border-radius:12px;padding:10px 12px;min-width:0;border-left:4px solid var(--warn)}
+.trap b{display:block;color:var(--warn);font-weight:600;margin-bottom:2px}
+.trap p{margin:0;font-size:.94rem}
+@media (max-width:680px){.traps{grid-template-columns:1fr}}
+</style>
+<section class="card sec" id="traps">
+  <h2>Traps</h2>
+  <div class="traps">
+    <div class="trap"><b>Skipping the current part</b><p>It is the same zigzag. Divide by Z<sub>0</sub> and flip every returning leg: <span class="tex" data-tex="I^-=-V^-/Z_0">I⁻ = −V⁻/Z₀</span>. Then check V over I equals Z<sub>L</sub> at the load.</p></div>
+    <div class="trap"><b>Using Z<sub>L</sub> in the first wave</b><p><span class="tex" data-tex="V_1^+=V_g Z_0/(R_g+Z_0)">V₁⁺ = V_g Z₀/(R_g + Z₀)</span>. The load does not appear. Z<sub>L</sub> only shows up in Γ<sub>L</sub> and in the steady state.</p></div>
+    <div class="trap"><b>Reading the wrong arrival times</b><p>T, 2T, 3T are arrival times at the two ends only. In between, a forward leg arrives z/u<sub>p</sub> after it leaves the generator and a returning leg arrives (l − z)/u<sub>p</sub> after it leaves the load.</p></div>
+  </div>
+</section>
+
+<style>
+.go{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.go div{min-width:0;flex:1 1 300px}
+.go p{margin:4px 0 0;color:var(--muted)}
+.gobtn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--card);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px;white-space:nowrap}
+.gobtn:hover{filter:brightness(1.08)}
+footer{color:var(--muted);font-size:.86rem;text-align:left;padding:0 2px}
+</style>
+<section class="card sec go" id="now">
+  <div><h2>Now do it</h2><p>Open the Bounce tab of your Final Playbook and redo Midterm 2 P1 on paper, current part included. Then try 2014 P1.</p></div>
+  <a class="gobtn" href="../final-playbook/#bounce">Open the Bounce tab</a>
+</section>
+
+<footer>Built from the Bounce tab of your EE 370 Final Playbook: its recipes, equation sheet, traps and the Midterm 2 P1 walkthrough.</footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------ numbers */
+  function sim(Vg, Rg, Z0, ZL, n) {
+    var gL = ZL === Infinity ? 1 : (ZL - Z0) / (ZL + Z0);
+    var gg = (Rg - Z0) / (Rg + Z0);
+    var v = [Vg * Z0 / (Z0 + Rg)], i;
+    for (i = 1; i < (n || 8); i++) v.push(v[i - 1] * (i % 2 ? gL : gg));
+    var c = v.map(function (x, k) { return k % 2 ? -x / Z0 : x / Z0; });
+    return { gL: gL, gg: gg, v: v, i: c };
+  }
+  // has wave k reached fraction zf of the line by time t (t in units of T)?
+  function tot(ws, zf, t) {
+    var s = 0;
+    for (var k = 0; k < ws.length; k++) if (t >= k + (k % 2 ? 1 - zf : zf) - 1e-9) s += ws[k];
+    return s;
+  }
+  function g(x, d) {
+    var s = (+x.toFixed(d == null ? 2 : d)).toString();
+    if (s === '-0') s = '0';
+    return s.replace('-', '\u2212');
+  }
+  function ga(x, d) { return g(x, d).replace('\u2212', '-'); }
+  function sg(x, d) { var s = g(x, d); return s.charAt(0) === '\u2212' ? s : '+' + s; }
+  function sga(x, d) { return sg(x, d).replace('\u2212', '-'); }
+  var SUB = ['\u2080', '\u2081', '\u2082', '\u2083', '\u2084', '\u2085', '\u2086', '\u2087', '\u2088', '\u2089'];
+  function wname(sym, k) { return sym + SUB[Math.floor(k / 2) + 1] + (k % 2 ? '\u207B' : '\u207A'); }
+  function legLabels(ws, sym, d, unit, n) {
+    return ws.slice(0, n).map(function (x, k) { return wname(sym, k) + ' = ' + g(x, d) + ' ' + unit; });
+  }
+  // how each current weight comes from its voltage weight
+  function subs(vs, Z0, n) {
+    return vs.slice(0, n).map(function (x, k) { return k % 2 ? '= \u2212(' + g(x) + ' V) \u00F7 ' + Z0 + ' \u03A9' : '= ' + g(x) + ' V \u00F7 ' + Z0 + ' \u03A9'; });
+  }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
+  function lerp(a, b, u) { return a + (b - a) * u; }
+
+  /* the two circuits used on this page */
+  var EXC = { Vg: 12, Rg: 10, Z0: 50, ZL: 150, l: 300, up: 2e8, upTxt: '2\u00D710\u2078 m/s' };   // the running example
+  var M2C = { Vg: 50, Rg: 5, Z0: 50, ZL: 200, l: 400, up: 1e8, upTxt: '1\u00D710\u2078 m/s' };    // Midterm 2 P1
+  EXC.T = EXC.l / EXC.up * 1e6; M2C.T = M2C.l / M2C.up * 1e6;                                  // microseconds
+  var EX = sim(EXC.Vg, EXC.Rg, EXC.Z0, EXC.ZL, 12);
+  var M2 = sim(M2C.Vg, M2C.Rg, M2C.Z0, M2C.ZL, 8);
+  function vInf(c) { return c.ZL === Infinity ? c.Vg : c.Vg * c.ZL / (c.Rg + c.ZL); }
+  function iInf(c) { return c.ZL === Infinity ? 0 : c.Vg / (c.Rg + c.ZL); }
+
+  /* ------------------------------------------------------------ svg helpers */
+  var TOPH = 198, ZIGH = 286;
+  function lay(W, m) {
+    if (m == null) m = Math.round(clamp(W * 0.19, 70, 120));
+    return { W: W, xl: m, xr: W - m, span: W - 2 * m, zigH: W < 430 ? 262 : ZIGH };
+  }
+  function txt(x, y, str, o) {
+    o = o || {};
+    return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '"' + (o.cls ? ' class="' + o.cls + '"' : '') +
+      ' font-size="' + (o.z || 12) + '" fill="' + (o.f || 'var(--ink)') + '"' + (o.a ? ' text-anchor="' + o.a + '"' : '') +
+      (o.w ? ' font-weight="' + o.w + '"' : '') +
+      (o.halo ? ' stroke="var(--card)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round"' : '') +
+      (o.rot != null ? ' transform="rotate(' + o.rot.toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"' : '') +
+      (o.op != null ? ' opacity="' + o.op.toFixed(2) + '"' : '') + '>' + str + '</text>';
+  }
+  function ln(x1, y1, x2, y2, col, w, extra) {
+    return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) +
+      '" stroke="' + col + '" stroke-width="' + w + '"' + (extra ? ' ' + extra : '') + '/>';
+  }
+  function sb(base, sub, rest) { return base + '<tspan dy="3" font-size="9">' + sub + '</tspan><tspan dy="-3">' + (rest || '\u200B') + '</tspan>'; }
+  function frontOf(t) {
+    var kk = Math.floor(t + 1e-9), fr = t - kk;
+    if (fr < 1e-9) fr = 0;
+    var fwd = kk % 2 === 0;
+    return { kk: kk, fr: fr, fwd: fwd, zf: fwd ? fr : 1 - fr };
+  }
+
+  /* ------------------------------------------------------------ top panel: the line itself, with V(z) or I(z) at time t */
+  // o: { c, ws, sym, unit, dec, t (in T; <0 = switch open; Infinity = steady), nRange, title, clock, dimLoad, note, dashY, dashLabel:[a,b], showDash, steadyVal, mid }
+  function drawLine(L, o) {
+    var c = o.c, ws = o.ws, xl = L.xl, xr = L.xr, span = L.span, W = L.W, t = o.t;
+    var py0 = 42, py1 = 112, yT = 142, yB = 174, k, s = '';
+    var lo = 0, hi = 0, acc = 0;
+    for (k = 0; k < o.nRange; k++) { acc += ws[k]; if (acc < lo) lo = acc; if (acc > hi) hi = acc; }
+    if (o.dashY != null) { lo = Math.min(lo, o.dashY); hi = Math.max(hi, o.dashY); }
+    var sp = (hi - lo) || 1, top = hi + sp * 0.14, bot = lo - (lo < 0 ? sp * 0.14 : 0);
+    function Y(v) { return py1 - (v - bot) / (top - bot) * (py1 - py0); }
+    var u = ' ' + o.unit, minW = o.dec >= 3 ? 62 : 50;
+    s += txt(8, 15, o.title, { cls: 'pt', z: 10.5, f: 'var(--muted)' });
+    if (o.clock) s += txt(W - 8, 15, o.clock, { a: 'end', z: 12, w: 600 });
+    s += ln(xl, py0 - 4, xl, py1, 'var(--rule)', 1.5);
+    // side: 'L' or 'R'. lowered: the wave in flight pulled this side down, so its dashed block sits just above the level.
+    function levelLabel(xa, xb, v, note, side, lowered) {
+      var wid = xb - xa;
+      if (wid < 14) return '';
+      if (note && wid >= note.length * 5.8) return txt((xa + xb) / 2, Y(v) - 7, note, { a: 'middle', f: 'var(--muted)', z: 11.5 });
+      var room = Y(0) - Y(v) > 22, opt = { a: 'middle', f: Math.abs(v) < 1e-12 ? 'var(--muted)' : 'var(--accent)', w: 600, halo: 1 };
+      if (wid >= minW) return txt((xa + xb) / 2, (v < 0 || (lowered && room)) ? Y(v) + 15 : Y(v) - 7, g(v, o.dec) + u, opt);
+      opt.a = side === 'L' ? 'start' : 'end'; opt.z = 11;   // narrow strip: tuck the value against the wall
+      var below = v < 0 || room;
+      if (below && hasDash && Math.abs(Y(v) + 11 - Y(o.dashY)) < 10) below = false;
+      return txt(side === 'L' ? xl + 3 : xr - 3, below ? Y(v) + 15 : Y(v) - 7, g(v, o.dec) + u, opt);
+    }
+    var Y0 = Y(0), hasDash = o.showDash && o.dashY != null, dashLine = hasDash ? ln(xl, Y(o.dashY), xr, Y(o.dashY), 'var(--muted)', 1.4, 'stroke-dasharray="6 4"') : '';
+    if (t < 0 || t === Infinity) s += dashLine;
+    if (t === Infinity) {
+      var vs = o.steadyVal;
+      s += '<rect x="' + xl + '" y="' + Math.min(Y(vs), Y0).toFixed(1) + '" width="' + span + '" height="' + Math.abs(Y0 - Y(vs)).toFixed(1) + '" fill="var(--accent-soft)"/>';
+      s += ln(xl, Y(vs), xr, Y(vs), 'var(--accent)', 2.6);
+      s += txt((xl + xr) / 2, Y(vs) - 7, g(vs, o.dec) + u + ' at every z', { a: 'middle', f: 'var(--accent)', w: 600, halo: 1 });
+    } else if (t < 0) {
+      s += txt((xl + xr) / 2, (py0 + py1) / 2 + 4, 'nothing on the line yet', { a: 'middle', f: 'var(--muted)', z: 11.5 });
+    } else {
+      var F = frontOf(t), fx = xl + F.zf * span;
+      var vL = tot(ws, F.zf / 2, t), vR = tot(ws, (1 + F.zf) / 2, t), w = ws[F.kk] || 0, col = F.fwd ? 'var(--e)' : 'var(--h)';
+      s += '<polygon points="' + xl + ',' + Y0.toFixed(1) + ' ' + xl + ',' + Y(vL).toFixed(1) + ' ' + fx.toFixed(1) + ',' + Y(vL).toFixed(1) + ' ' +
+        fx.toFixed(1) + ',' + Y(vR).toFixed(1) + ' ' + xr + ',' + Y(vR).toFixed(1) + ' ' + xr + ',' + Y0.toFixed(1) + '" fill="var(--accent-soft)"/>';
+      // the block the wave in flight is adding (or removing)
+      var bx0 = F.fwd ? xl : fx, bx1 = F.fwd ? fx : xr, now = F.fwd ? vL : vR, prev = now - w;
+      if (bx1 - bx0 > 0.5 && Math.abs(w) > 1e-12) {
+        var ry = Math.min(Y(prev), Y(now)), rh = Math.abs(Y(prev) - Y(now));
+        s += '<rect x="' + bx0.toFixed(1) + '" y="' + ry.toFixed(1) + '" width="' + (bx1 - bx0).toFixed(1) + '" height="' + rh.toFixed(1) + '" ' +
+          (w > 0 ? 'fill="' + col + '" opacity="0.3"' : 'fill="none" stroke="' + col + '" stroke-width="1.2" stroke-dasharray="4 3"') + '/>';
+      }
+      if (fx - xl > 0.5) s += ln(xl, Y(vL), fx, Y(vL), 'var(--accent)', 2.6);
+      if (xr - fx > 0.5) s += ln(fx, Y(vR), xr, Y(vR), 'var(--accent)', 2.6);
+      s += dashLine;
+      s += ln(fx, Math.min(Y(vL), Y(vR)) - 1.3, fx, Math.max(Y(vL), Y(vR)) + 1.3, col, 3.2, 'stroke-linecap="round"');
+      // connector down to the tip of the zigzag
+      s += ln(fx, py1 + 3, fx, TOPH, col, 1.3, 'stroke-dasharray="2 4" opacity="0.55"');
+      var tag = wname(o.sym, F.kk) + ' = ' + g(w, o.dec) + u;
+      s += txt(clamp(fx, 62, W - 62), 32, F.fwd ? tag + '  \u2192' : '\u2190  ' + tag, { a: 'middle', f: col, w: 600 });
+      s += levelLabel(xl, fx, vL, null, 'L', F.fwd && w < 0);
+      s += levelLabel(fx, xr, vR, Math.abs(vR) < 1e-12 ? o.note : null, 'R', !F.fwd && w < 0);
+      // direction marker riding on the top conductor
+      var d = F.fwd ? 1 : -1;
+      s += '<polygon points="' + (fx + 7 * d).toFixed(1) + ',' + yT + ' ' + (fx - 4 * d).toFixed(1) + ',' + (yT - 6) + ' ' + (fx - 4 * d).toFixed(1) + ',' + (yT + 6) + '" fill="' + col + '"/>';
+    }
+    s += ln(xl, Y0, xr, Y0, 'var(--ink)', 1.2);
+    s += txt(xl - 6, Y0 + 4, '0', { a: 'end', f: 'var(--muted)', z: 11 });
+    if (hasDash) {
+      s += txt(xr + 6, Y(o.dashY) - 1, o.dashLabel[0], { f: 'var(--muted)', z: 11 });
+      s += txt(xr + 6, Y(o.dashY) + 12, o.dashLabel[1], { f: 'var(--muted)', z: 11 });
+    }
+    // circuit
+    var ink = 'stroke="var(--ink)" stroke-width="1.8" fill="none"';
+    var sx = 16, cy = (yT + yB) / 2, sw0 = xl - 16, rgA = sx + 12, rgB = sw0 - 6, bw = Math.min(30, rgB - rgA), bc = (rgA + rgB) / 2;
+    s += '<circle cx="' + sx + '" cy="' + cy + '" r="10" ' + ink + '/>';
+    s += txt(sx, cy - 1.5, '+', { a: 'middle', z: 10 }) + txt(sx, cy + 8, '\u2212', { a: 'middle', z: 10 });
+    s += '<path d="M' + sx + ' ' + (cy - 10) + ' V' + yT + ' H' + (bc - bw / 2).toFixed(1) + ' M' + (bc + bw / 2).toFixed(1) + ' ' + yT + ' H' + sw0 + ' M' + sx + ' ' + (cy + 10) + ' V' + yB + ' H' + xl + '" ' + ink + '/>';
+    s += '<rect x="' + (bc - bw / 2).toFixed(1) + '" y="' + (yT - 5) + '" width="' + bw.toFixed(1) + '" height="10" rx="2" stroke="var(--ink)" stroke-width="1.8" fill="var(--card)"/>';
+    s += txt(Math.max(bc, 37), yT - 11, sb('R', 'g', ' = ' + c.Rg + ' \u03A9'), { a: 'middle', z: 11.5 });
+    s += txt(sx, yB + 18, c.Vg + ' V', { a: 'middle', z: 11.5 });
+    if (t < 0) s += ln(sw0, yT, xl - 3, yT - 11, 'var(--ink)', 1.8, 'stroke-linecap="round"') + txt(xl - 8, yT + 15, 'switch', { a: 'middle', z: 10.5, f: 'var(--muted)' });
+    else s += ln(sw0, yT, xl, yT, 'var(--ink)', 1.8);
+    s += '<circle cx="' + sw0 + '" cy="' + yT + '" r="2.3" fill="var(--ink)"/><circle cx="' + xl + '" cy="' + yT + '" r="2.3" fill="var(--ink)"/>';
+    s += ln(xl, yT, xr, yT, 'var(--ink)', 3.2) + ln(xl, yB, xr, yB, 'var(--ink)', 3.2);
+    s += txt((xl + xr) / 2, cy + 4, o.mid || ('Z\u2080 = ' + c.Z0 + ' \u03A9'), { a: 'middle', z: 12, halo: 1 });
+    var lx = xr + 16, lg = '';
+    if (c.ZL === Infinity) {
+      lg += '<path d="M' + xr + ' ' + yT + ' H' + (lx - 4) + ' M' + xr + ' ' + yB + ' H' + (lx - 4) + '" ' + ink + '/>';
+      lg += '<circle cx="' + lx + '" cy="' + yT + '" r="3.2" ' + ink + '/><circle cx="' + lx + '" cy="' + yB + '" r="3.2" ' + ink + '/>';
+      lg += txt(lx + 9, cy + 4, 'open', { z: 11.5 });
+    } else if (c.ZL === 0) {
+      lg += '<path d="M' + xr + ' ' + yT + ' H' + lx + ' V' + yB + ' H' + xr + '" ' + ink + '/>';
+      lg += txt(lx + 9, cy + 4, 'short', { z: 11.5 });
+    } else {
+      lg += '<path d="M' + xr + ' ' + yT + ' H' + lx + ' V' + (yT + 6) + ' M' + lx + ' ' + (yB - 6) + ' V' + yB + ' H' + xr + '" ' + ink + '/>';
+      lg += '<rect x="' + (lx - 6) + '" y="' + (yT + 6) + '" width="12" height="' + (yB - yT - 12) + '" rx="2" stroke="var(--ink)" stroke-width="1.8" fill="var(--card)"/>';
+      lg += txt(lx + 11, cy - 3, sb('Z', 'L', ' ='), { z: 11.5 }) + txt(lx + 11, cy + 11, g(c.ZL, 0) + ' \u03A9', { z: 11.5 });
+    }
+    s += '<g' + (o.dimLoad ? ' opacity="0.38"' : '') + '>' + lg + '</g>';
+    return s;
+  }
+
+  /* ------------------------------------------------------------ top panel: staircase at one point */
+  // o: { ws, zf, T, tu, tEnd (in T), tNow (in T), dec, unit, title, dashY, dashText }
+  function arrivals(ws, zf, tEnd) {
+    var ev = [];
+    for (var k = 0; k < ws.length; k++) {
+      var t = k + (k % 2 ? 1 - zf : zf);
+      if (t < tEnd - 1e-9) {
+        var last = ev[ev.length - 1];
+        if (last && Math.abs(last.t - t) < 1e-9) last.ks.push(k); else ev.push({ t: t, ks: [k] });
+      }
+    }
+    return ev;
+  }
+  function drawScope(L, o) {
+    var W = L.W, px0 = 46, px1 = W - 22, py0 = 42, py1 = 150, s = '', k;
+    var ev = arrivals(o.ws, o.zf, o.tEnd);
+    var xs = [0], vals = [], pre = [0];
+    ev.forEach(function (e) { if (e.t > 1e-9) xs.push(e.t); });
+    xs.push(o.tEnd);
+    for (k = 0; k < xs.length - 1; k++) vals.push(tot(o.ws, o.zf, (xs[k] + xs[k + 1]) / 2));
+    var lo = Math.min.apply(null, [0].concat(vals)), hi = Math.max.apply(null, [0].concat(vals));
+    if (o.dashY != null) { lo = Math.min(lo, o.dashY); hi = Math.max(hi, o.dashY); }
+    var sp = (hi - lo) || 1, top = hi + sp * 0.16, bot = lo - (lo < 0 ? sp * 0.16 : 0);
+    function X(t) { return px0 + t / o.tEnd * (px1 - px0); }
+    function Y(v) { return py1 - (v - bot) / (top - bot) * (py1 - py0); }
+    var tn = clamp(o.tNow, 0, o.tEnd), u = ' ' + o.unit;
+    s += txt(8, 15, o.title, { cls: 'pt', z: 10.5, f: 'var(--muted)' });
+    if (o.dashText) s += txt(W - 8, 15, 'dashed: ' + o.dashText, { a: 'end', z: 11, f: 'var(--muted)' });
+    for (k = 1; k < xs.length - 1; k++) s += ln(X(xs[k]), py0, X(xs[k]), py1, 'var(--rule)', 1, 'stroke-dasharray="2 4"');
+    s += ln(px0, py0 - 4, px0, py1, 'var(--ink)', 1.4) + ln(px0, Y(0), px1, Y(0), 'var(--ink)', 1.4);
+    s += txt(px0 - 6, Y(0) + 4, '0', { a: 'end', f: 'var(--muted)', z: 11 });
+    if (o.dashY != null) s += ln(px0, Y(o.dashY), px1, Y(o.dashY), 'var(--muted)', 1.4, 'stroke-dasharray="6 4"');
+    // flat levels up to now
+    for (k = 0; k < vals.length; k++) {
+      if (xs[k] > tn + 1e-9) break;
+      var xe = Math.min(xs[k + 1], tn);
+      if (xe > xs[k]) s += ln(X(xs[k]), Y(vals[k]), X(xe), Y(vals[k]), 'var(--accent)', 3, 'stroke-linecap="round"');
+    }
+    // jumps, colored by the wave that causes them
+    var run = 0;
+    ev.forEach(function (e) {
+      e.ks.forEach(function (kw) {
+        var a = run; run += o.ws[kw];
+        if (e.t <= tn + 1e-9 && Math.abs(o.ws[kw]) > 1e-12) s += ln(X(e.t), Y(a), X(e.t), Y(run), kw % 2 ? 'var(--h)' : 'var(--e)', 3, 'stroke-linecap="round"');
+      });
+    });
+    for (k = 0; k < vals.length; k++) {
+      if (xs[k] > tn + 1e-9) break;
+      var wpx = X(xs[k + 1]) - X(xs[k]), v = vals[k], below = v < 0;
+      if (wpx < 34) {
+        if (k === vals.length - 1) s += txt(W - 5, (py1 - Y(v) > 30 || v < 0) ? Y(v) + 16 : Y(v) - 7, g(v, o.dec) + u, { a: 'end', f: 'var(--accent)', w: 600, halo: 1, z: 11.5 });
+        continue;
+      }
+      if (o.dashY != null) { var gap = Y(v) - Y(o.dashY); if (gap > 0 && gap < 20) below = true; if (gap <= 0 && gap > -20) below = false; }
+      s += txt((X(xs[k]) + X(xs[k + 1])) / 2, below ? Y(v) + 16 : Y(v) - 7, g(v, o.dec) + u, { a: 'middle', f: 'var(--accent)', w: 600, halo: 1, z: 11.5 });
+    }
+    var lastX = -99;
+    for (k = 0; k < xs.length; k++) {
+      var xx = X(xs[k]);
+      if (xx - lastX < 22) continue;
+      s += txt(xx, py1 + 15, g(xs[k] * o.T, 3), { a: 'middle', f: 'var(--muted)', z: 11 });
+      lastX = xx;
+    }
+    s += txt(px1, py1 + 33, 't (' + o.tu + ')', { a: 'end', f: 'var(--muted)', z: 11 });
+    if (tn < o.tEnd - 1e-9) s += ln(X(tn), py0, X(tn), py1, 'var(--muted)', 1, 'opacity="0.7"');
+    s += '<circle cx="' + X(tn).toFixed(1) + '" cy="' + Y(tot(o.ws, o.zf, tn)).toFixed(1) + '" r="4.5" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"/>';
+    return s;
+  }
+
+  /* ------------------------------------------------------------ bottom panel: the bounce diagram */
+  // o: { legs:[labels], sub:[labels]|null, subFill, n, T, tu, tNow (in T, null = all drawn), zR, title, H,
+  //      showNow, connector, cutZ:{f,label,times}, cutT:{label,front} }
+  function drawZig(L, o) {
+    var n = o.n, xl = L.xl, xr = L.xr, span = L.span, W = L.W, H = o.H || L.zigH || ZIGH, narrow = W < 430;
+    var y0 = 30, yb = H - (o.cutZ ? 30 : 12), dy = (yb - 6 - y0) / n, s = '', k;
+    var ang = Math.atan2(dy, span) * 180 / Math.PI;
+    var all = o.tNow == null, tNow = all ? n : o.tNow, cz = o.cutZ, ct = o.cutT;
+    s += txt(xl, 19, 'z = 0', { a: 'middle', f: 'var(--muted)', z: 11 }) + txt(xr, 19, o.zR, { a: 'middle', f: 'var(--muted)', z: 11 });
+    if (o.title) s += txt((xl + xr) / 2, 19, o.title, { a: 'middle', cls: 'pt', z: 10.5, f: 'var(--muted)' });
+    s += '<path d="M' + xl + ' ' + yb + ' V' + y0 + ' H' + xr + ' V' + yb + '" stroke="var(--ink)" stroke-width="1.5" fill="none"/>';
+    for (k = 0; k <= n; k++) {
+      var y = y0 + k * dy, left = k % 2 === 0, tx = left ? xl - 7 : xr + 7, an = left ? 'end' : 'start';
+      var kT = k === 0 ? 't = 0' : (k === 1 ? 'T' : k + 'T'), val = g(k * o.T, 3) + ' ' + o.tu;
+      if (k === 0) s += txt(tx, y + 4, kT, { a: an, f: 'var(--muted)', z: 11 });
+      else if (narrow || dy < 30) s += txt(tx, y + 1, kT, { a: an, f: 'var(--ink)', z: 11 }) + txt(tx, y + 13, val, { a: an, f: 'var(--muted)', z: 10.5 });
+      else s += txt(tx, y + 4, kT + ' = ' + val, { a: an, f: 'var(--muted)', z: 11 });
+    }
+    var kkNow = Math.floor(tNow + 1e-9), frNow = tNow - kkNow;
+    if (frNow < 1e-9) frNow = 0;
+    for (k = 0; k < n; k++) {
+      var fwd = k % 2 === 0, xa = fwd ? xl : xr, xb = fwd ? xr : xl, ya = y0 + k * dy;
+      var col = fwd ? 'var(--e)' : 'var(--h)';
+      var state = tNow < 0 ? 'future' : (k < kkNow ? 'lit' : (k === kkNow && frNow > 0 ? 'part' : 'future')), frac = state === 'part' ? frNow : 1;
+      var faint = 'stroke-dasharray="5 4"';
+      var px = function (f) { return xa + f * (xb - xa); }, py = function (f) { return ya + f * dy; };
+      if (state === 'lit') s += ln(px(0), py(0), px(1), py(1), col, 2.6);
+      else if (state === 'future') s += ln(px(0), py(0), px(1), py(1), 'var(--rule)', 2, faint);
+      else s += ln(px(frac), py(frac), px(1), py(1), 'var(--rule)', 2, faint) + ln(px(0), py(0), px(frac), py(frac), col, 2.6);
+      if (state === 'lit') {
+        var len = Math.hypot(xb - xa, dy), ux = (xb - xa) / len, uy = dy / len, tpx = px(0.975), tpy = py(0.975), bx = tpx - 10 * ux, by = tpy - 10 * uy;
+        s += '<polygon points="' + tpx.toFixed(1) + ',' + tpy.toFixed(1) + ' ' + (bx - 4.5 * uy).toFixed(1) + ',' + (by + 4.5 * ux).toFixed(1) + ' ' + (bx + 4.5 * uy).toFixed(1) + ',' + (by - 4.5 * ux).toFixed(1) + '" fill="' + col + '"/>';
+      }
+      var pf = 0.5, above = true, hasSub = o.sub && o.sub[k], showFrom = ct ? 0.1 : 0.25;
+      if (state === 'future' || (state === 'part' && frac < showFrom)) continue;
+      if (cz && cz.f > 0 && cz.f < 1) {
+        var txx = cz.f < 0.5 ? xl + 0.72 * span : xl + 0.28 * span;
+        pf = fwd ? (txx - xl) / span : (xr - txx) / span;
+        above = pf >= 0.5;
+      }
+      var low = ct && state === 'part' && frac < 0.5;   // leg barely started under a time line: label goes below it
+      if (!cz && hasSub && !low) pf = 0.62;             // two-line labels sit away from the corner shared with the leg above
+      var op = state === 'part' ? clamp((frac - showFrom) / 0.15, 0, 1) : 1, rot = fwd ? ang : -ang;
+      var mainDy = above ? (hasSub ? -21 : -8) : 17, subDy = above ? -8 : 30;
+      if (low) { mainDy = 17; subDy = 30; }
+      if (n > 6) mainDy = 15;                            // many shallow legs: tuck each label under its own leg
+      s += txt(px(pf), py(pf) + mainDy, o.legs[k], { a: 'middle', w: 600, rot: rot, op: op, halo: 1, z: n > 6 ? 11 : 12 });
+      if (hasSub) s += txt(px(pf), py(pf) + subDy, o.sub[k], { a: 'middle', rot: rot, op: op, f: o.subFill || 'var(--muted)', z: 10.5, halo: 1 });
+    }
+    var F = frontOf(Math.max(0, tNow)), fx = xl + F.zf * span, ynow = y0 + tNow * dy, wc = F.fwd ? 'var(--e)' : 'var(--h)';
+    if (cz) {
+      var cx = xl + cz.f * span;
+      s += ln(cx, y0 - 4, cx, yb + 4, 'var(--accent)', 2, 'stroke-dasharray="6 4"');
+      s += txt(clamp(cx, 74, W - 74), yb + 22, cz.label, { a: 'middle', f: 'var(--accent)', w: 600, z: 11.5 });
+      for (k = 0; k < n; k++) {
+        var fw = k % 2 === 0, pfk = fw ? cz.f : 1 - cz.f;
+        if (!all && k + pfk > tNow + 1e-9) continue;
+        if (cz.tMax != null && k + pfk >= cz.tMax - 1e-9) continue;
+        var cyk = y0 + (k + pfk) * dy;
+        s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cyk.toFixed(1) + '" r="4.5" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"/>';
+        if (cz.times && cz.f > 0.14 && cz.f < 0.86) {
+          var lf = cz.f < 0.5, bel = lf ? fw : !fw;
+          s += txt(lf ? cx - 9 : cx + 9, bel ? cyk + 15 : cyk - 7, g((k + pfk) * o.T, 3) + ' ' + o.tu, { a: lf ? 'end' : 'start', f: 'var(--accent)', w: 600, z: 10.5, halo: 1 });
+        }
+      }
+    }
+    if (ct && tNow >= 0) {
+      s += ln(xl - 8, ynow, xr + 8, ynow, 'var(--accent)', 2, 'stroke-dasharray="6 4"');
+      if (Math.round(tNow) % 2 === 1) s += txt(xl - 12, ynow + 4, ct.label, { a: 'end', f: 'var(--accent)', w: 600, z: 11, halo: 1 });
+      else s += txt(xr + 12, ynow + 4, ct.label, { a: 'start', f: 'var(--accent)', w: 600, z: 11, halo: 1 });
+      if (o.connector) s += ln(fx, 0, fx, ynow, wc, 1.3, 'stroke-dasharray="2 4" opacity="0.55"');
+      s += '<circle cx="' + fx.toFixed(1) + '" cy="' + ynow.toFixed(1) + '" r="5" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"/>';
+      if (ct.front) {
+        var anc, lx2, ly2;
+        if (F.fr < 0.5) { ly2 = ynow - 8; anc = F.fwd ? 'start' : 'end'; lx2 = F.fwd ? fx + 9 : fx - 9; }
+        else { ly2 = ynow + 16; anc = F.fwd ? 'end' : 'start'; lx2 = F.fwd ? fx - 9 : fx + 9; }
+        s += txt(lx2, ly2, ct.front, { a: anc, f: 'var(--accent)', w: 600, z: 11, halo: 1 });
+      }
+    } else if (o.showNow && !all && tNow >= 0 && tNow <= n) {
+      s += ln(xl, ynow, xr, ynow, 'var(--muted)', 1, 'stroke-dasharray="3 4" opacity="0.7"');
+      if (o.connector) s += ln(fx, 0, fx, ynow, wc, 1.3, 'stroke-dasharray="2 4" opacity="0.55"');
+      s += '<circle cx="' + fx.toFixed(1) + '" cy="' + ynow.toFixed(1) + '" r="4.5" fill="' + wc + '" stroke="var(--card)" stroke-width="1.5"/>';
+    }
+    return s;
+  }
+
+  /* ------------------------------------------------------------ equation builders */
+  var MU = '\\mu\\text{s}';
+  function chain(ws, zf, T, tEnd, dec, unit) {
+    var ev = arrivals(ws, zf, tEnd), parts = [{ tex: '0', plain: '0' }], lvl = 0;
+    ev.forEach(function (e) {
+      var jt = '', jp = '';
+      e.ks.forEach(function (k) { lvl += ws[k]; jt += sga(ws[k], dec); jp += sg(ws[k], dec); });
+      parts.push({ tex: '\\xrightarrow[' + ga(e.t * T, 3) + '\\,' + MU + ']{' + jt + '}\\ ' + ga(lvl, dec), plain: '\u2192 ' + g(lvl, dec) + ' (' + jp + ' at ' + g(e.t * T, 3) + ' \u00B5s)' });
+    });
+    var lastP = parts[parts.length - 1];
+    lastP.tex += '\\ \\text{' + unit + '}'; lastP.plain += ' ' + unit;
+    return [parts];
+  }
+  function sumStr(ws, d, ascii) {
+    if (!ws.length) return '0';
+    var out = '';
+    ws.forEach(function (x, k) { var t = k === 0 ? g(x, d) : sg(x, d); out += ascii ? t.replace('\u2212', '-') : t; });
+    return out;
+  }
+  // voltage or current on each side of the front at time tt (in T)
+  function regionLines(ws, tt, c, dec, sym, unit) {
+    var F = frontOf(tt), done = ws.slice(0, F.kk), S = 0, zfm = F.zf * c.l;
+    done.forEach(function (x) { S += x; });
+    function line(rT, rP, terms, val) {
+      var a = sumStr(terms, dec, true), p = sumStr(terms, dec, false), single = terms.length <= 1;
+      return [{ tex: rT + ':', plain: rP + ':' }, { tex: sym + '=' + (single ? '' : a + '=') + ga(val, dec) + '\\ \\text{' + unit + '}', plain: sym + ' = ' + (single ? '' : p + ' = ') + g(val, dec) + ' ' + unit }];
+    }
+    if (F.fr === 0) return [line('0\\le z\\le' + ga(c.l, 0) + '\\ \\text{m}', '0 \u2264 z \u2264 ' + g(c.l, 0) + ' m', done, S)];
+    var w = ws[F.kk], withW = done.concat([w]), zs = ga(zfm, 1), zp = g(zfm, 1);
+    var A = line('0\\le z<' + zs + '\\ \\text{m}', '0 \u2264 z < ' + zp + ' m', F.fwd ? withW : done, F.fwd ? S + w : S);
+    var B = line(zs + '<z\\le' + ga(c.l, 0) + '\\ \\text{m}', zp + ' < z \u2264 ' + g(c.l, 0) + ' m', F.fwd ? done : withW, F.fwd ? S : S + w);
+    return [A, B];
+  }
+
+  /* ------------------------------------------------------------ scenes */
+  var Zs = 'Z<sub>0</sub>', Rg = 'R<sub>g</sub>', ZLh = 'Z<sub>L</sub>', GL = '\u0393<sub>L</sub>', Gg = '\u0393<sub>g</sub>', UP = 'u<sub>p</sub>';
+  var tu = '\u00B5s';
+  function clock(t, T) { return 't = ' + g(t * T, 2) + ' ' + tu; }
+  function zlOf(idx) { return idx >= 41 ? Infinity : idx * 10; }
+  function exWith(ZL) { return { Vg: 12, Rg: 10, Z0: 50, ZL: ZL, l: 300, up: 2e8, T: 1.5 }; }
+  var M2GIV = 'V_g = 50 V \u00B7 R_g = 5 \u03A9 \u00B7 Z\u2080 = 50 \u03A9 \u00B7 Z_L = 200 \u03A9 \u00B7 l = 400 m \u00B7 u_p = 1\u00D710\u2078 m/s';
+
+  var SC = [
+    { /* 1 */
+      name: 'The switch closes', dur: 10,
+      cap: 'The switch closes. The step has not reached the load yet, so the generator sees only ' + Zs + ': a voltage divider between ' + Rg + ' and ' + Zs + '.',
+      eq: function () {
+        return [[{ tex: 'V_1^+=V_g\\,\\frac{Z_0}{R_g+Z_0}', plain: 'V\u2081\u207A = V_g \u00B7 Z\u2080/(R_g + Z\u2080)' }, { tex: '=12\\cdot\\frac{50}{10+50}=' + ga(EX.v[0]) + '\\ \\text{V}', plain: '= 12 \u00B7 50/(10 + 50) = ' + g(EX.v[0]) + ' V' }]];
+      },
+      draw: function (p, L) {
+        var t = p < 0.25 ? -1 : lerp(0, 0.42, seg(p, 0.25, 0.85));
+        return {
+          top: drawLine(L, { c: EXC, ws: EX.v, sym: 'V', unit: 'V', dec: 2, t: t, nRange: 2, title: 'V along the line', clock: t < 0 ? 'before t = 0' : clock(t, 1.5), dimLoad: true, note: 'load not seen yet' }),
+          zig: drawZig(L, { legs: legLabels(EX.v, 'V', 2, 'V', 4), n: 4, T: 1.5, tu: tu, tNow: t, zR: 'z = 300 m', title: 'bounce diagram', showNow: true, connector: true })
+        };
+      }
+    },
+    { /* 2 */
+      name: 'The step travels', dur: 10,
+      cap: 'The 10 V step runs down the line at ' + UP + ' and reaches the load after one trip time T. Below, the same trip is one leg of the diagram, with time going down.',
+      eq: function () {
+        return [[{ tex: 'T=\\frac{l}{u_p}', plain: 'T = l/u_p' }, { tex: '=\\frac{300\\ \\text{m}}{2\\times10^{8}\\ \\text{m/s}}=' + ga(EXC.T, 3) + '\\ ' + MU, plain: '= 300 m / (2\u00D710\u2078 m/s) = ' + g(EXC.T, 3) + ' \u00B5s' }]];
+      },
+      draw: function (p, L) {
+        var t = lerp(0.42, 0.999, seg(p, 0.05, 0.8));
+        return {
+          top: drawLine(L, { c: EXC, ws: EX.v, sym: 'V', unit: 'V', dec: 2, t: t, nRange: 2, title: 'V along the line', clock: t > 0.99 ? 't = T = 1.5 ' + tu : clock(t, 1.5), mid: L.span >= 200 ? 'Z\u2080 = 50 \u03A9,  ' + sb('u', 'p', ' = ' + EXC.upTxt) : null }),
+          zig: drawZig(L, { legs: legLabels(EX.v, 'V', 2, 'V', 4), n: 4, T: 1.5, tu: tu, tNow: t, zR: 'z = 300 m', title: 'bounce diagram', showNow: true, connector: true })
+        };
+      }
+    },
+    { /* 3 */
+      name: 'At the load', dur: 12,
+      cap: 'At the load, a fraction ' + GL + ' of the step turns around. The load voltage is the arriving step plus the reflected one.',
+      ctl: { key: 'zl', id: 'ctl-zl', label: 'Drag the load ' + ZLh, min: 0, max: 41, step: 1, def: 15, fmt: function (v) { var z = zlOf(v); return z === Infinity ? 'open' : (z === 0 ? '0 \u03A9 (short)' : z + ' \u03A9'); } },
+      eq: function (P) {
+        var ZL = zlOf(P.zl), w = sim(12, 10, 50, ZL, 4);
+        var gl = { tex: '\\Gamma_L=\\frac{Z_L-Z_0}{Z_L+Z_0}', plain: '\u0393_L = (Z_L \u2212 Z\u2080)/(Z_L + Z\u2080)' };
+        if (ZL === Infinity) return [[gl, { tex: '\\to\\ +1\\quad (Z_L\\to\\infty)', plain: '\u2192 +1 as Z_L \u2192 \u221E' }]];
+        return [[gl, { tex: '=\\frac{' + ZL + '-50}{' + ZL + '+50}=' + ga(w.gL, 3), plain: '= (' + ZL + ' \u2212 50)/(' + ZL + ' + 50) = ' + g(w.gL, 3) }]];
+      },
+      chips: function (P) {
+        var ZL = zlOf(P.zl), w = sim(12, 10, 50, ZL, 4);
+        var out = [['V\u2081\u207B = \u0393_L \u00B7 V\u2081\u207A', g(w.v[1]) + ' V'], ['V at the load = V\u2081\u207A(1 + \u0393_L)', g(w.v[0] + w.v[1]) + ' V']];
+        if (ZL === 0) out.push(['short', 'the whole step comes back flipped']);
+        else if (ZL === 50) out.push(['matched', 'nothing reflects']);
+        else if (ZL === Infinity) out.push(['open', 'the whole step comes back']);
+        return out;
+      },
+      draw: function (p, L, P) {
+        var ZL = zlOf(P.zl), w = sim(12, 10, 50, ZL, 6), t = lerp(0.7, 1.6, seg(p, 0.05, 0.85));
+        return {
+          top: drawLine(L, { c: exWith(ZL), ws: w.v, sym: 'V', unit: 'V', dec: 2, t: t, nRange: 2, title: 'V along the line', clock: clock(t, 1.5) }),
+          zig: drawZig(L, { legs: legLabels(w.v, 'V', 2, 'V', 4), n: 4, T: 1.5, tu: tu, tNow: t, zR: 'z = 300 m', title: 'bounce diagram', showNow: true, connector: true })
+        };
+      }
+    },
+    { /* 4 */
+      name: 'Back at the generator', dur: 13,
+      cap: 'The returning step sees ' + Rg + ' and reflects with ' + Gg + '. Every new leg is the last leg times the \u0393 of the wall it just hit.',
+      eq: function () {
+        return [[{ tex: '\\Gamma_g=\\frac{R_g-Z_0}{R_g+Z_0}', plain: '\u0393_g = (R_g \u2212 Z\u2080)/(R_g + Z\u2080)' }, { tex: '=\\frac{10-50}{10+50}=' + ga(EX.gg, 3), plain: '= (10 \u2212 50)/(10 + 50) = ' + g(EX.gg, 3) }]];
+      },
+      chips: function () {
+        return [['V\u2082\u207A = \u0393_g \u00B7 V\u2081\u207B', g(EX.v[2]) + ' V'], ['V\u2082\u207B = \u0393_L \u00B7 V\u2082\u207A', g(EX.v[3]) + ' V'], ['V\u2083\u207A = \u0393_g \u00B7 V\u2082\u207B', g(EX.v[4]) + ' V']];
+      },
+      draw: function (p, L) {
+        var t = lerp(1.6, 4.3, seg(p, 0.03, 0.88));
+        return {
+          top: drawLine(L, { c: EXC, ws: EX.v, sym: 'V', unit: 'V', dec: 2, t: t, nRange: 5, title: 'V along the line', clock: clock(t, 1.5) }),
+          zig: drawZig(L, { legs: legLabels(EX.v, 'V', 2, 'V', 5), n: 5, T: 1.5, tu: tu, tNow: t, zR: 'z = 300 m', title: 'bounce diagram', showNow: true, connector: true })
+        };
+      }
+    },
+    { /* 5 */
+      name: 'Steady state', dur: 13,
+      cap: 'The steps shrink until the line is just two wires, with ' + Rg + ' and ' + ZLh + ' in series. Write this value first, because every answer has to settle toward it.',
+      eq: function () {
+        return [[{ tex: 'V_\\infty=V_g\\,\\frac{Z_L}{R_g+Z_L}', plain: 'V\u221E = V_g \u00B7 Z_L/(R_g + Z_L)' }, { tex: '=12\\cdot\\frac{150}{10+150}=' + ga(vInf(EXC)) + '\\ \\text{V}', plain: '= 12 \u00B7 150/(10 + 150) = ' + g(vInf(EXC)) + ' V' }]];
+      },
+      chips: function () { return [['I\u221E = V_g/(R_g + Z_L)', g(iInf(EXC), 4) + ' A']]; },
+      draw: function (p, L) {
+        var t = p >= 0.9 ? Infinity : lerp(0, 8.999, seg(p, 0.02, 0.86));
+        return {
+          top: drawLine(L, { c: EXC, ws: EX.v, sym: 'V', unit: 'V', dec: 2, t: t, nRange: 9, title: 'V along the line', clock: t === Infinity ? 'after a long time' : clock(t, 1.5), dashY: vInf(EXC), showDash: true, dashLabel: ['V\u221E', g(vInf(EXC)) + ' V'], steadyVal: vInf(EXC) }),
+          zig: drawZig(L, { legs: EX.v.slice(0, 9).map(function (x) { return g(x) + ' V'; }), n: 9, T: 1.5, tu: tu, tNow: t === Infinity ? null : t, zR: 'z = 300 m', title: 'bounce diagram', showNow: true, connector: true })
+        };
+      }
+    },
+    { /* 6 */
+      name: 'One point, all times', dur: 13,
+      cap: 'For V at one place over time, draw a vertical line at that z. Add a leg\u2019s weight each time the line crosses it.',
+      ctl: { key: 'z', id: 'ctl-z', label: 'Drag the voltmeter position z', min: 0, max: 300, step: 10, def: 100, fmt: function (v) { return v + ' m'; } },
+      eq: function (P) { return chain(EX.v, P.z / 300, 1.5, 6.5 / 1.5, 2, 'V'); },
+      chips: function (P) {
+        return [['forward legs arrive z/u_p later', g(P.z / 300 * 1.5, 3) + ' ' + tu], ['returning legs arrive (l \u2212 z)/u_p later', g((1 - P.z / 300) * 1.5, 3) + ' ' + tu]];
+      },
+      draw: function (p, L, P) {
+        var zf = P.z / 300, tEnd = 6.5 / 1.5, t = lerp(0, tEnd, seg(p, 0.05, 0.85));
+        return {
+          top: drawScope(L, { ws: EX.v, zf: zf, T: 1.5, tu: tu, tEnd: tEnd, tNow: t, dec: 2, unit: 'V', title: 'V at z = ' + P.z + ' m, against time', dashY: vInf(EXC), dashText: 'V\u221E = ' + g(vInf(EXC)) + ' V' }),
+          zig: drawZig(L, { legs: legLabels(EX.v, 'V', 2, 'V', 5), n: 5, T: 1.5, tu: tu, tNow: t, zR: 'z = 300 m', showNow: true, cutZ: { f: zf, label: 'voltmeter at z = ' + P.z + ' m', times: true, tMax: tEnd } })
+        };
+      }
+    },
+    { /* 7 */
+      name: 'One instant, whole line', dur: 12,
+      cap: 'For V along the line at one instant, draw a horizontal line at that t. Finished legs count everywhere, and the leg in flight counts only where its front has been.',
+      ctl: { key: 't', id: 'ctl-t', label: 'Drag the time t', min: 0, max: 6, step: 0.25, def: 3.75, fmt: function (v) { return g(v, 2) + ' ' + tu; } },
+      eq: function (P) { return regionLines(EX.v, P.t / 1.5, EXC, 2, 'V', 'V'); },
+      chips: function (P) {
+        var F = frontOf(P.t / 1.5);
+        return [['t / T', g(P.t / 1.5, 3)], ['front', 'z = ' + g(F.zf * 300, 1) + ' m, moving to the ' + (F.fwd ? 'load' : 'generator')]];
+      },
+      draw: function (p, L, P) {
+        var t = lerp(0, P.t / 1.5, seg(p, 0.05, 0.8)), F = frontOf(t);
+        return {
+          top: drawLine(L, { c: EXC, ws: EX.v, sym: 'V', unit: 'V', dec: 2, t: t, nRange: 5, title: 'V along the line', clock: clock(t, 1.5) }),
+          zig: drawZig(L, { legs: legLabels(EX.v, 'V', 2, 'V', 4), n: 4, T: 1.5, tu: tu, tNow: t, zR: 'z = 300 m', connector: true, cutT: { label: (L.W < 430 ? '' : 't = ') + g(t * 1.5, 2) + ' ' + tu, front: 'z = ' + g(F.zf * 300, 0) + ' m' } })
+        };
+      }
+    },
+    { /* 8 */
+      name: 'Current', dur: 12,
+      cap: 'Current uses the same zigzag. Divide each voltage by ' + Zs + ', then flip the sign of every leg heading back to the generator.',
+      eq: function () {
+        return [[{ tex: 'I^+=+\\frac{V^+}{Z_0}', plain: 'I\u207A = +V\u207A/Z\u2080' }, { tex: 'I^-=-\\frac{V^-}{Z_0}', plain: 'I\u207B = \u2212V\u207B/Z\u2080' }]];
+      },
+      chips: function () {
+        return [0, 1, 2, 3].map(function (k) { return [wname('I', k), (k === 3 ? sg(EX.i[k], 4) : g(EX.i[k], 4)) + ' A']; });
+      },
+      draw: function (p, L) {
+        var t = lerp(0, 2.5, seg(p, 0.05, 0.8));
+        return {
+          top: drawLine(L, { c: EXC, ws: EX.i, sym: 'I', unit: 'A', dec: 4, t: t, nRange: 3, title: 'I along the line', clock: clock(t, 1.5) }),
+          zig: drawZig(L, { legs: legLabels(EX.i, 'I', 4, 'A', 4), sub: subs(EX.v, 50, 4), n: 4, T: 1.5, tu: tu, tNow: t, zR: 'z = 300 m', title: 'current legs', showNow: true, connector: true })
+        };
+      }
+    },
+    { /* 9 */
+      name: 'Midterm 2 P1 (a, b)', dur: 14, givens: M2GIV,
+      cap: 'Set up the four numbers, then put a vertical line at z = 100 m. Forward legs get there 1 \u00B5s after they launch, returning legs 3 \u00B5s after.',
+      eq: function () { return chain(M2.v, 0.25, 4, 2.5, 2, 'V'); },
+      chips: function () {
+        return [['\u0393_L', g(M2.gL, 3)], ['\u0393_g', g(M2.gg, 3)], ['V\u2081\u207A', g(M2.v[0]) + ' V'], ['T', g(M2C.T, 3) + ' ' + tu]];
+      },
+      draw: function (p, L) {
+        if (p < 0.42) {
+          var t = lerp(0, 2.3, seg(p, 0.03, 0.38));
+          return {
+            top: drawLine(L, { c: M2C, ws: M2.v, sym: 'V', unit: 'V', dec: 2, t: t, nRange: 3, title: 'V along the line', clock: clock(t, 4) }),
+            zig: drawZig(L, { legs: legLabels(M2.v, 'V', 2, 'V', 3), n: 3, T: 4, tu: tu, tNow: t, zR: 'z = 400 m', title: 'bounce diagram', showNow: true, connector: true })
+          };
+        }
+        var t2 = lerp(0, 2.5, seg(p, 0.48, 0.9));
+        return {
+          top: drawScope(L, { ws: M2.v, zf: 0.25, T: 4, tu: tu, tEnd: 2.5, tNow: t2, dec: 2, unit: 'V', title: 'V at z = 100 m, against time' }),
+          zig: drawZig(L, { legs: legLabels(M2.v, 'V', 2, 'V', 3), n: 3, T: 4, tu: tu, tNow: t2, zR: 'z = 400 m', showNow: true, cutZ: { f: 0.25, label: 'voltmeter at z = 100 m', times: true, tMax: 2.5 } })
+        };
+      }
+    },
+    { /* 10 */
+      name: 'Midterm 2 P1 (c, d)', dur: 14, givens: M2GIV,
+      cap: 'At 5 \u00B5s, which is 1.25 T, the returning front is at z = 300 m, so only the load side has both currents. After a long time the line is a plain divider.',
+      eq: function () {
+        var r = regionLines(M2.i, 1.25, M2C, 3, 'I', 'A');
+        r.push([{ tex: 'V_\\infty=50\\cdot\\frac{200}{5+200}=' + ga(vInf(M2C)) + '\\ \\text{V}', plain: 'V\u221E = 50 \u00B7 200/(5 + 200) = ' + g(vInf(M2C)) + ' V' }, { tex: 'I_\\infty=\\frac{50}{5+200}=' + ga(iInf(M2C), 3) + '\\ \\text{A}', plain: 'I\u221E = 50/(5 + 200) = ' + g(iInf(M2C), 3) + ' A' }]);
+        return r;
+      },
+      chips: function () {
+        var vl = tot(M2.v, 1, 1.25), il = tot(M2.i, 1, 1.25);
+        return [['load check', g(vl) + ' V / ' + g(il, 3) + ' A = ' + g(vl / il, 1) + ' \u03A9 = Z_L']];
+      },
+      draw: function (p, L) {
+        var t = lerp(0, 1.25, seg(p, 0.05, 0.55)), F = frontOf(t);
+        return {
+          top: drawLine(L, { c: M2C, ws: M2.i, sym: 'I', unit: 'A', dec: 3, t: t, nRange: 2, title: 'I along the line', clock: clock(t, 4), dashY: iInf(M2C), showDash: p >= 0.72, dashLabel: ['I\u221E', g(iInf(M2C), 3) + ' A'] }),
+          zig: drawZig(L, { legs: legLabels(M2.i, 'I', 3, 'A', 3), sub: subs(M2.v, 50, 3), n: 3, T: 4, tu: tu, tNow: t, zR: 'z = 400 m', title: 'current legs', connector: true, cutT: { label: (L.W < 430 ? '' : 't = ') + g(t * 4, 2) + ' ' + tu, front: 'z = ' + g(F.zf * 400, 0) + ' m' } })
+        };
+      }
+    }
+  ];
+
+  /* ------------------------------------------------------------ KaTeX with a plain-text fallback */
+  // our own label strings only: escape, then turn X_y into a subscript
+  function hsub(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/_([A-Za-z0-9])/g, '<sub>$1</sub>');
+  }
+  function eqEl(tex, plain, cls) {
+    var e = document.createElement('span');
+    e.className = 'tex' + (cls ? ' ' + cls : '');
+    e.setAttribute('data-tex', tex);
+    e.setAttribute('data-plain', plain);
+    e.textContent = plain;
+    return e;
+  }
+  function typeset(root) {
+    if (!window.katex) return;
+    var els = root.querySelectorAll('.tex[data-tex]');
+    for (var k = 0; k < els.length; k++) {
+      var el = els[k];
+      if (el.getAttribute('data-done') === '1') continue;
+      var plain = el.getAttribute('data-plain') || el.textContent;
+      try {
+        window.katex.render(el.getAttribute('data-tex').replace(/\\frac/g, '\\dfrac'), el, { throwOnError: true, displayMode: false });
+        el.setAttribute('data-done', '1');
+      } catch (err) { el.textContent = plain; }
+    }
+  }
+  window.__kx = function () { typeset(document); };
+
+  /* ------------------------------------------------------------ player */
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), svg = $('stage-svg');
+  var S = { i: 0, p: 0, playing: false, speed: 1, reduced: false, forceW: null, P: {} };
+  var raf = null, last = null;
+  function defaults() { SC.forEach(function (sc) { if (sc.ctl) S.P[sc.ctl.key] = sc.ctl.def; }); }
+  function width() { return clamp(S.forceW || stage.clientWidth || 680, 300, 700); }
+
+  function render() {
+    var L = lay(width()), parts = SC[S.i].draw(S.p, L, S.P), H = TOPH + L.zigH;
+    svg.setAttribute('viewBox', '0 0 ' + L.W + ' ' + H);
+    svg.style.maxWidth = L.W + 'px';
+    svg.innerHTML = parts.top + ln(0, TOPH, L.W, TOPH, 'var(--rule)', 1) + '<g transform="translate(0,' + TOPH + ')">' + parts.zig + '</g>';
+  }
+  function renderLive() {
+    var sc = SC[S.i], eq = $('cap-eq'), ch = $('cap-chips');
+    eq.textContent = '';
+    (sc.eq ? sc.eq(S.P) : []).forEach(function (e) {
+      var d = document.createElement('div'); d.className = 'eqline';
+      e.forEach(function (part) { d.appendChild(eqEl(part.tex, part.plain)); });
+      eq.appendChild(d);
+    });
+    typeset(eq);
+    ch.textContent = '';
+    (sc.chips ? sc.chips(S.P) : []).forEach(function (c) {
+      var d = document.createElement('span'); d.className = 'chip';
+      d.innerHTML = hsub(c[0]) + ': <b>' + hsub(c[1]) + '</b>'; ch.appendChild(d);
+    });
+    if (sc.ctl) { var o = $(sc.ctl.id + '-out'); if (o) o.textContent = sc.ctl.fmt(S.P[sc.ctl.key]); }
+  }
+  function renderCap() {
+    var sc = SC[S.i], ctl = $('cap-ctl'), gv = $('cap-g');
+    $('cap-k').textContent = 'Scene ' + (S.i + 1) + ' \u00B7 ' + sc.name;
+    $('cap-t').innerHTML = sc.cap;
+    gv.hidden = !sc.givens; gv.innerHTML = hsub(sc.givens || '');
+    if (sc.ctl) {
+      var c = sc.ctl;
+      ctl.hidden = false;
+      ctl.innerHTML = '<label for="' + c.id + '">' + c.label + '</label><input type="range" id="' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + S.P[c.key] + '"><output id="' + c.id + '-out" for="' + c.id + '"></output>';
+      $(c.id).addEventListener('input', function (ev) {
+        S.P[c.key] = parseFloat(ev.target.value);
+        S.playing = false; S.p = 1;
+        renderLive(); render(); syncUI();
+      });
+    } else { ctl.hidden = true; ctl.innerHTML = ''; }
+    renderLive();
+  }
+  var PLAY = 'M7 4.5v15l12-7.5z', PAUSE = 'M7 5h4v14H7zM13 5h4v14h-4z';
+  function syncUI() {
+    $('b-play-t').textContent = S.playing ? 'Pause' : 'Play';
+    $('b-play-ic').firstChild.setAttribute('d', S.playing ? PAUSE : PLAY);
+    $('b-play').setAttribute('aria-label', S.playing ? 'Pause' : 'Play');
+    $('b-back').disabled = S.i === 0;
+    $('b-next').disabled = S.i === SC.length - 1;
+    $('count').textContent = (S.i + 1) + ' / ' + SC.length;
+    var ds = $('dots').children;
+    for (var k = 0; k < ds.length; k++) {
+      ds[k].setAttribute('aria-current', k === S.i ? 'true' : 'false');
+      ds[k].className = 'dot' + (k < S.i ? ' done' : '');
+    }
+    svg.setAttribute('aria-label', 'Scene ' + (S.i + 1) + ': ' + SC[S.i].name + '. Transmission line on top, bounce diagram below.');
+  }
+  function setScene(i, p) {
+    S.i = clamp(i, 0, SC.length - 1);
+    S.p = S.reduced ? 1 : p;
+    defaults();
+    renderCap(); syncUI(); render();
+  }
+  function frame(ts) {
+    raf = null;
+    if (!S.playing) return;
+    if (last == null) last = ts;
+    var dt = Math.min(0.1, Math.max(0, (ts - last) / 1000)); last = ts;
+    S.p += dt * S.speed / SC[S.i].dur;
+    if (S.p >= 1) {
+      if (S.i < SC.length - 1) setScene(S.i + 1, 0);
+      else { S.p = 1; S.playing = false; syncUI(); }
+    }
+    render();
+    if (S.playing) raf = requestAnimationFrame(frame);
+  }
+  function play() {
+    if (S.reduced) return;
+    if (S.p >= 1) S.p = 0;
+    S.playing = true; last = null;
+    $('bigplay').hidden = true;
+    syncUI();
+    if (raf == null) raf = requestAnimationFrame(frame);
+  }
+  function pause() { S.playing = false; syncUI(); }
+  function toggle() { if (S.playing) pause(); else play(); }
+  function step(d) {
+    var j = S.i + d;
+    if (j < 0 || j >= SC.length) return;
+    $('bigplay').hidden = true;
+    setScene(j, S.playing ? 0 : 1);
+    last = null;
+  }
+  function jump(j) { $('bigplay').hidden = true; setScene(j, S.playing ? 0 : 1); last = null; }
+  function replay() { if (S.reduced) return; S.p = 0; render(); play(); }
+  function setSpeed(v) {
+    S.speed = v;
+    var bs = $('speed').children;
+    for (var k = 0; k < bs.length; k++) bs[k].setAttribute('aria-pressed', parseFloat(bs[k].getAttribute('data-s')) === v ? 'true' : 'false');
+  }
+  function setReduced(on) {
+    S.reduced = !!on;
+    if (S.reduced) { S.playing = false; S.p = 1; }
+    $('b-play').hidden = S.reduced; $('b-replay').hidden = S.reduced; $('speed').hidden = S.reduced;
+    $('rm-note').hidden = !S.reduced;
+    if (S.reduced) $('bigplay').hidden = true;
+    stage.style.cursor = S.reduced ? 'default' : 'pointer';
+    syncUI(); render();
+  }
+
+  /* ------------------------------------------------------------ static figures in the summary */
+  function drawCompare() {
+    var fv = $('cmp-v'), fi = $('cmp-i'), H = 240;
+    var w = clamp(fv.parentNode.clientWidth ? fv.parentNode.clientWidth - 10 : 340, 250, 380), L = lay(w, 54);
+    fv.setAttribute('viewBox', '0 0 ' + w + ' ' + H); fi.setAttribute('viewBox', '0 0 ' + w + ' ' + H);
+    fv.innerHTML = drawZig(L, { legs: legLabels(EX.v, 'V', 2, 'V', 4), n: 4, T: 1.5, tu: tu, tNow: null, zR: 'z = l', H: H });
+    fi.innerHTML = drawZig(L, { legs: legLabels(EX.i, 'I', 4, 'A', 4), sub: [null, 'sign flipped', null, 'sign flipped'], subFill: 'var(--bad)', n: 4, T: 1.5, tu: tu, tNow: null, zR: 'z = l', H: H });
+    var h = '<tr><th>Leg</th><th>Voltage</th><th>Current</th></tr>';
+    for (var k = 0; k < 4; k++) {
+      h += '<tr><td class="' + (k % 2 ? 'bw' : 'fw') + '">' + (k % 2 ? 'back' : 'out') + '</td><td>' + wname('V', k) + ' = ' + g(EX.v[k]) + ' V</td><td>' +
+        (k % 2 ? '<span class="flip">' + wname('I', k) + ' = ' + sg(EX.i[k], 4) + ' A</span>' : wname('I', k) + ' = ' + g(EX.i[k], 4) + ' A') + '</td></tr>';
+    }
+    $('cmp-t').innerHTML = h;
+  }
+
+  /* ------------------------------------------------------------ wiring */
+  var dots = $('dots');
+  SC.forEach(function (sc, k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'dot'; b.textContent = String(k + 1);
+    b.setAttribute('aria-label', 'Scene ' + (k + 1) + ': ' + sc.name);
+    b.addEventListener('click', function () { jump(k); });
+    dots.appendChild(b);
+  });
+  $('b-play').addEventListener('click', toggle);
+  $('bigplay').addEventListener('click', function (ev) { ev.stopPropagation(); play(); });
+  stage.addEventListener('click', function () { if (!S.reduced) toggle(); });
+  $('b-back').addEventListener('click', function () { step(-1); });
+  $('b-next').addEventListener('click', function () { step(1); });
+  $('b-replay').addEventListener('click', replay);
+  $('speed').addEventListener('click', function (ev) {
+    var s = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-s');
+    if (s) setSpeed(parseFloat(s));
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var tg = ev.target, tag = tg && tg.tagName ? tg.tagName : '';
+    if (ev.key === ' ' || ev.code === 'Space') {
+      if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT') return;
+      ev.preventDefault(); if (!S.reduced) toggle();
+    } else if (ev.key === 'ArrowRight') { if (tag === 'INPUT') return; ev.preventDefault(); step(1); }
+    else if (ev.key === 'ArrowLeft') { if (tag === 'INPUT') return; ev.preventDefault(); step(-1); }
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && S.playing) pause(); });
+  var rz = null;
+  function onResize() { if (rz) return; rz = setTimeout(function () { rz = null; render(); drawCompare(); }, 60); }
+  window.addEventListener('resize', onResize);
+  if (window.ResizeObserver) { try { new ResizeObserver(onResize).observe(stage); } catch (e) { /* resize listener covers it */ } }
+
+  defaults();
+  setScene(0, 0);
+  drawCompare();
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (mq) {
+    setReduced(mq.matches);
+    var onMq = function (e) { setReduced(e.matches); setScene(S.i, S.reduced ? 1 : S.p); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+  }
+  typeset(document);
+
+  window.__bounce = {
+    S: S, SC: SC, sim: sim, tot: tot, g: g, EX: EX, M2: M2, EXC: EXC, M2C: M2C, vInf: vInf, iInf: iInf,
+    setScene: setScene, render: render, renderLive: renderLive, play: play, pause: pause, step: step, frame: frame,
+    setReduced: setReduced, setSpeed: setSpeed, chain: chain, regionLines: regionLines, drawCompare: drawCompare
+  };
+})();
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="window.__kx&amp;&amp;window.__kx()"></script>
+</body>
+</html>

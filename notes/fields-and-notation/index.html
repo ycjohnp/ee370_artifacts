@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fields and Notation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script src="../../assets/lesson.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Week 1 notes · Notation</div>
+  <h1>The Language of Fields</h1>
+  <p class="lede">The first week sets up the words the whole course uses. Gravity comes first as a warm-up, then the same pattern for charges: Coulomb's law and the electric field. Then the other three field quantities and their units, and the formula for a wave that travels.</p>
+  <p class="lede links">Before this: nothing, this is the first lesson (<a href="../../index.html">all EE 370 notes</a>) · After this: <a href="../vector-analysis/">Vectors, Dot, Cross, Del</a> (the maths these fields need)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>A field is force per unit of "stuff", spread through space (gravity's ψ = F/m, the electric field E = F/q), it comes with three partners D, B and H, and a wave is a pattern y = A cos(ωt − βx + φ<sub>0</sub>) that slides along at speed ω/β.</p></div>
+  <p>Your notes for this week are definitions, not problems. So this lesson is mostly pictures of what each symbol means, plus a few numbers of my own to give the symbols some size.</p>
+  <div class="callout"><span class="label">Where this lesson comes from</span>
+    <ul>
+      <li><b>Only your notes.</b> This lesson is built from your three handwritten pages and nothing else. Everything credited to the lecture is written on those pages. The worked numbers, the presets and the extra steps are mine, and I say so where they appear.</li>
+      <li><b>The textbook sections.</b> This is Ulaby chapter 1: section 1-3 (the nature of electromagnetism) and the start of 1-4 (travelling waves).</li>
+      <li><b>Underline or bold.</b> Your notes underline a vector (\(\underline{E}\)). Ulaby, and this page, print it in bold (\(\mathbf{E}\)). Same thing.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>Gravity first<br><span class="t">Two masses drawn in six steps: who pulls whom, and why there is a minus sign</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Coulomb's law<br><span class="t">A lab: change the charges and the distance, watch the forces flip and fall off</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>The electric field<br><span class="t">A probe charge walks around a point charge and maps E</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>D, B and H<br><span class="t">Flux lines through spheres, a wire's magnetic field, and a table of units</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>A wave that travels<br><span class="t">An animated wave with sliders for ω, β and φ<sub>0</sub></span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Wrap up<br><span class="t">Fixes for your notes and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Gravity" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Gravity first</h2>
+  <div class="idea"><span class="label">The idea</span><p>Write every force as a size times a direction. F<sub>21</sub> is the force on mass 2 due to mass 1. The unit vector along R<sub>12</sub> points from 1 to 2, and gravity pulls the other way, so the formula carries a minus sign in front of that unit vector.</p></div>
+  <p>Your page 1 starts with gravity because you already know it. Every idea in it (two subscripts, a unit vector, force divided by the thing feeling it) comes back for charges in the next chapter.</p>
+  <svg class="diagram" viewBox="0 0 360 132" role="img" aria-label="The symbol F with subscript 2 1. An arrow points to the 2 labelled on mass 2, and a curved arrow points to the 1 labelled due to mass 1. Read it as: force on 2, due to 1.">
+    <defs>
+      <marker id="g-mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--muted)"/></marker>
+    </defs>
+    <text x="152" y="64" class="sb" style="font-size:46px">F</text>
+    <text x="180" y="80" class="sb te" style="font-size:26px">2</text>
+    <text x="198" y="80" class="sb th" style="font-size:26px">1</text>
+    <path d="M118 112 C 150 112, 182 110, 186 90" class="guide" marker-end="url(#g-mk)"/>
+    <path d="M262 112 C 232 112, 206 108, 204 90" class="guide" marker-end="url(#g-mk)"/>
+    <text x="112" y="117" text-anchor="end" class="sb te">on mass 2</text>
+    <text x="268" y="117" class="sb th">due to mass 1</text>
+    <text x="180" y="16" text-anchor="middle" class="sl">read it as: "force on 2, due to 1"</text>
+  </svg>
+  <p>That is the pair of little arrows under F<sub>21</sub> on your page 1. The first subscript is who feels the force, the second is who causes it.</p>
+  <div class="walk" id="w-grav" data-label="Two masses m1 and m2 with their position vectors from an origin, the separation vector R12 from m1 to m2, its unit vector, the attracting forces on each mass, and finally the gravitational field arrows around m1"></div>
+  <div class="callout"><span class="label">Why bother with all the hats and subscripts</span><p>For two masses on a line you could just say "they attract". The notation earns its keep later, with many charges scattered in 3D: the force from each one is a vector along its own \(\hat{\mathbf{R}}\), and you add the vectors. Ulaby writes the same law in section 1-3.1 with the same \(-\hat{\mathbf{R}}_{12}\).</p></div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Coulomb" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Coulomb's law</h2>
+  <div class="idea"><span class="label">The idea</span><p>Charges follow the same pattern as masses, with 1/4πε<sub>0</sub> in place of G and no minus sign. The product q<sub>1</sub>q<sub>2</sub> carries the sign itself: like charges push apart, opposite charges pull together.</p></div>
+  <p>This is the "Charges:" section of your page 1. Same two subscripts, same unit vector \(\hat{\mathbf{R}}_{12}\) from 1 to 2, same \(1/R^2\):</p>
+  <div class="eq">\[\mathbf{F}_{21} = \hat{\mathbf{R}}_{12}\,\frac{q_1 q_2}{4\pi\epsilon_0\,|\mathbf{R}_{12}|^2}\]\[\epsilon_0 = 8.85\times10^{-12}\ \text{F/m}\]</div>
+  <p>The highlighted \(1/4\pi\epsilon_0\) is what you labelled "coulombs constant". Charges are in coulombs (C), and its value is</p>
+  <div class="eq">\[\frac{1}{4\pi\epsilon_0} = \frac{1}{4\pi\times8.85\times10^{-12}}\]\[= 8.99\times10^{9}\ \text{N·m}^2/\text{C}^2\]</div>
+
+  <div class="lab" id="clab">
+    <div class="lab-head"><span class="kicker">Lab · two charges</span><span class="muted" style="font-size:13px">arrow lengths to scale up to a cap; the plot is on a log scale</span></div>
+    <div class="btnrow">
+      <button class="btn small" data-preset="like">Two positive</button>
+      <button class="btn small" data-preset="flip">Flip q<sub>2</sub></button>
+      <button class="btn small" data-preset="dbl">Double the distance</button>
+      <button class="btn small" data-preset="zero">q<sub>2</sub> = 0</button>
+    </div>
+    <canvas id="cl-cv" role="img" aria-label="Two point charges on a line with the force on each drawn as an arrow whose length is proportional to the force, and beside them a log-scale plot of the size of the force against the distance between them, which falls off as one over distance squared, with the default charges shown dashed for comparison"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Charge q<sub>1</sub></span> <output id="cl-q1-o"></output><input type="range" id="cl-q1" min="-5" max="5" step="0.5" value="2"></label>
+      <label class="ctrl"><span>Charge q<sub>2</sub></span> <output id="cl-q2-o"></output><input type="range" id="cl-q2" min="-5" max="5" step="0.5" value="1"></label>
+      <label class="ctrl"><span>Distance R</span> <output id="cl-r-o"></output><input type="range" id="cl-r" min="2" max="10" step="0.5" value="3"></label>
+    </div>
+    <div class="readout">
+      <div><b class="f">q<sub>1</sub>q<sub>2</sub></b><span id="cl-prod"></span></div>
+      <div><b class="f">|F<sub>21</sub>| = |F<sub>12</sub>|</b><span id="cl-f"></span></div>
+      <div><b class="f">F<sub>21</sub> =</b><span id="cl-vec"></span></div>
+    </div>
+    <p class="say" id="cl-say"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">The lab and its numbers are mine. The default is \(8.99\times10^{9}\times(2\ \text{nC})(1\ \text{nC})/(0.03\ \text{m})^2\) \(= 2.0\times10^{-5}\ \text{N} = 20\ \mu\text{N}\). Press "Double the distance" and it drops to 5.0 µN, a quarter.</p>
+
+  <div class="pair">
+    <div class="card"><b>Gravity</b><p>Always attracts, so the sign is written in: \(-\hat{\mathbf{R}}_{12}\). Masses are never negative.</p><div class="eq">\[\mathbf{F}_{21} = -\hat{\mathbf{R}}_{12}\,\frac{G m_1 m_2}{R^2}\]</div></div>
+    <div class="card"><b>Coulomb</b><p>Can push or pull, so the sign is left to the charges: \(+\hat{\mathbf{R}}_{12}\) times \(q_1q_2\), which may be negative.</p><div class="eq">\[\mathbf{F}_{21} = \hat{\mathbf{R}}_{12}\,\frac{q_1 q_2}{4\pi\epsilon_0 R^2}\]</div></div>
+  </div>
+  <div class="callout"><span class="label">Underline means vector</span><p>Your green note at the start of this section. From here on your notes underline the vectors: \(\underline{F}\), \(\underline{E}\), \(\underline{D}\), \(\underline{H}\) (\(B\) on page 2 is the one you missed; see the wrap up). Ulaby uses bold instead, and so does this page. A hat (\(\hat{\mathbf{R}}\)) marks a vector of length 1.</p></div>
+  <h3>How much stronger than gravity?</h3>
+  <p>My example, not in your notes. In a hydrogen atom the electron and proton are \(5.29\times10^{-11}\) m apart. The electric pull is \(8.99\times10^{9}\times(1.60\times10^{-19})^2\)<wbr>\(/(5.29\times10^{-11})^2\) \(= 8.2\times10^{-8}\) N. Their gravitational pull is \(3.6\times10^{-47}\) N. The ratio is about \(2\times10^{39}\). That is why this course never needs gravity again after page 1.</p>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="E field" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>The electric field</h2>
+  <div class="idea"><span class="label">The idea</span><p>Divide the force by the charge that feels it and you get something that belongs to the source alone: the electric field E = F/q, an arrow at every point in space. For a point charge it points straight out (or in) and falls off as 1/R².</p></div>
+  <p>This is the second half of your page 1, from \(\mathbf{E}_1 = \mathbf{F}_{21}/q_2\) down to the point-charge formula at the bottom of the page. It is the same move as \(\boldsymbol{\psi} = \mathbf{F}/m\) for gravity.</p>
+  <div class="walk" id="w-ef" data-label="A point charge at the centre, a small test charge that walks around it with the force and then the electric field drawn at its position, and then the field arrows all around the charge">
+    <div class="ctrls">
+      <label class="ctrl"><span>Source charge q</span> <output id="ef-q-o"></output><input type="range" id="ef-q" min="-3" max="3" step="0.5" value="1"></label>
+      <label class="ctrl"><span>Probe distance R</span> <output id="ef-r-o"></output><input type="range" id="ef-r" min="6" max="20" step="1" value="10"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="ef-try"><span class="lbl">Try:</span>
+    <button class="btn small" data-preset="ten">1 nC, 10 cm</button>
+    <button class="btn small" data-preset="twenty">1 nC, 20 cm</button>
+    <button class="btn small" data-preset="neg">−1 nC, 10 cm</button>
+  </div>
+  <h3>Units, and what "field" buys you</h3>
+  <p>From \(\mathbf{E} = \mathbf{F}/q\) the unit is newtons per coulomb. The same unit is also volts per metre (1 N/C = 1 V/m), and V/m is the one Ulaby and the rest of this course use.</p>
+  <p>The point of the field: once you know \(\mathbf{E}\) at a spot, the force on <b>any</b> charge you put there is just \(\mathbf{F} = q\mathbf{E}\). You never need to know what made the field.</p>
+  <div class="callout"><span class="label">A careful reading of the last line</span><p>Your note says "the electric field caused by a point charge that is at distance R away". More exactly: it is the field <b>at a point</b> a distance \(R\) from the charge, and \(\hat{\mathbf{R}}\) points from the charge to that point. Also, \(\epsilon_0\) means empty space (air is very close). Inside a material the \(\epsilon_0\) becomes \(\epsilon\), which comes back in the next chapter.</p></div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="D, B, H" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>D, B and H</h2>
+  <div class="idea"><span class="label">The idea</span><p>The fields come as two pairs. On the electric side, E (V/m) and the flux density D = εE (C/m²). On the magnetic side, H (A/m) and the flux density B = μH (T). The material constants ε and μ are what link each pair.</p></div>
+  <p>Your page 2 defines three new letters with their units. The walkthrough gives each one a picture, using my own numbers for size.</p>
+  <div class="walk" id="w-dbh" data-label="Flux lines from a point charge crossing two spheres, the E and D arrows at a point, the same charge in empty space and in a material, magnetic field circles around a wire carrying current, a loop with B passing through it, and a two by two chart of E, D, H and B"></div>
+  <h3>The four field quantities</h3>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Symbol</th><th>Name in your notes</th><th>Units</th><th>Linked by</th></tr></thead>
+    <tbody>
+      <tr><td>\(\mathbf{E}\)</td><td>electric field intensity</td><td>V/m (= N/C)</td><td rowspan="2">\(\mathbf{D} = \epsilon\mathbf{E} = \epsilon_r\epsilon_0\mathbf{E}\)</td></tr>
+      <tr><td>\(\mathbf{D}\)</td><td>electric flux density (displacement field)</td><td>C/m²</td></tr>
+      <tr><td>\(\mathbf{H}\)</td><td>magnetic field strength</td><td>A/m</td><td rowspan="2">\(\mathbf{B} = \mu\mathbf{H} = \mu_r\mu_0\mathbf{H}\)</td></tr>
+      <tr><td>\(\mathbf{B}\)</td><td>magnetic flux density</td><td>T = Wb/m²</td></tr>
+    </tbody>
+  </table></div>
+  <p>With \(\epsilon_0 = 8.85\times10^{-12}\) F/m and \(\mu_0 = 4\pi\times10^{-7}\) H/m (the F is farads, the H is henries, not the field H). \(\epsilon_r\) and \(\mu_r\) are plain numbers, equal to 1 in empty space. All four come back together in Maxwell's equations; see <a href="../maxwell-to-plane-waves/">Maxwell to Plane Waves</a>.</p>
+  <div class="callout"><span class="label">D = ε₀E is the empty-space version</span><p>Your page 2 writes \(\mathbf{D} = \epsilon_0\mathbf{E}\). That is right in empty space (and in air, to within 0.06%). In a material it is \(\mathbf{D} = \epsilon\mathbf{E} = \epsilon_r\epsilon_0\mathbf{E}\), the same way your \(\mathbf{B}\) line already has \(\mu_r\mu_0\). For a point charge the boxed result \(\mathbf{D} = \dfrac{q}{4\pi R^2}\hat{\mathbf{R}}\) holds in any uniform material, which is step 3 of the walkthrough.</p></div>
+  <p class="muted" style="font-size:14.5px">One more of mine: the two constants together give the speed of light, \(1/\sqrt{\mu_0\epsilon_0}\) \(= 1/\sqrt{4\pi\times10^{-7}\times8.85\times10^{-12}}\) \(= 3.00\times10^{8}\) m/s. That is the first hint that E and H fields can make a wave, which is where the next chapter goes.</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Waves" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>A wave that travels</h2>
+  <div class="idea"><span class="label">The idea</span><p>y = A cos(ωt − βx + φ<sub>0</sub>) is a cosine in time at every spot and a cosine in space at every instant. Put together, the pattern slides along +x at the phase velocity u<sub>p</sub> = ω/β without changing shape.</p></div>
+  <p>The "Waves:" section at the bottom of your page 2, plus the single red line on page 3. Your notes label the three constants and stop there; the walkthrough finishes the story with \(\lambda\), \(T\), the speed and the direction, which are the next lines of Ulaby section 1-4.1.</p>
+  <div class="eq">\[y(x,t) = A\cos(\omega t - \beta x + \phi_0)\]</div>
+  <svg class="diagram" viewBox="0 0 360 200" role="img" aria-label="The wave formula y equals A cos of omega t minus beta x plus phi zero, in large type, with leader arrows: omega is the angular frequency in radians per second, beta is the phase constant in space in radians per metre, phi zero is the initial phase, and omega over beta is the phase velocity u p.">
+    <defs>
+      <marker id="wv-mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--muted)"/></marker>
+    </defs>
+    <g class="sb" style="font-size:24px">
+      <text x="162" y="98" text-anchor="end">y = A cos(</text>
+      <text x="173" y="98" text-anchor="middle" class="te">ω</text>
+      <text x="188" y="98" text-anchor="middle">t</text>
+      <text x="205" y="98" text-anchor="middle">−</text>
+      <text x="222" y="98" text-anchor="middle" class="th">β</text>
+      <text x="237" y="98" text-anchor="middle">x</text>
+      <text x="255" y="98" text-anchor="middle">+</text>
+      <text x="272" y="98" text-anchor="middle" class="ta">φ</text>
+      <text x="280" y="103" class="ta" style="font-size:15px">0</text>
+      <text x="290" y="98">)</text>
+    </g>
+    <path d="M70 32 C 110 36, 166 50, 172 76" class="guide" marker-end="url(#wv-mk)"/>
+    <text x="8" y="22" class="sb te">ω: angular frequency</text>
+    <text x="8" y="38" class="sl">[rad/s]</text>
+    <path d="M296 46 C 286 52, 277 60, 275 74" class="guide" marker-end="url(#wv-mk)"/>
+    <text x="352" y="22" text-anchor="end" class="sb ta">φ₀: initial phase</text>
+    <text x="352" y="38" text-anchor="end" class="sl">[rad or degrees]</text>
+    <path d="M222 158 L 222 112" class="guide" marker-end="url(#wv-mk)"/>
+    <text x="222" y="174" text-anchor="middle" class="sb th">β: phase constant in space</text>
+    <text x="222" y="190" text-anchor="middle" class="sl">[rad/m]</text>
+    <path d="M44 150 C 90 142, 150 126, 170 110" class="guide" marker-end="url(#wv-mk)"/>
+    <path d="M44 150 C 120 152, 196 140, 214 116" class="guide" marker-end="url(#wv-mk)"/>
+    <text x="8" y="166" class="sb ta">ω/β = u<tspan style="font-size:10px" dy="3">p</tspan></text>
+    <text x="8" y="182" class="sl" dy="0">speed of a crest</text>
+  </svg>
+  <p>That is your page 2 with its three red labels, plus a fourth that your notes do not have yet: \(\omega/\beta\) is the speed, step 4 below.</p>
+  <div class="walk" id="w-wave" data-label="A cosine wave plotted against position x from 0 to 8 metres, moving as time runs, with a green dot riding one crest, a marked spot whose height is traced against time in a strip below, and readouts of wavelength, period and phase velocity">
+    <div class="ctrls">
+      <label class="ctrl"><span>Angular frequency ω</span> <output id="wv-w-o"></output><input type="range" id="wv-w" min="0" max="2" step="0.05" value="1"></label>
+      <label class="ctrl"><span>Phase constant β</span> <output id="wv-b-o"></output><input type="range" id="wv-b" min="-1" max="1" step="0.05" value="0.5"></label>
+      <label class="ctrl"><span>Initial phase φ<sub>0</sub></span> <output id="wv-p-o"></output><input type="range" id="wv-p" min="-180" max="180" step="15" value="60"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="wv-try"><span class="lbl">Try:</span>
+    <button class="btn small" data-preset="base">ω = π, β = π/2, φ₀ = 60°</button>
+    <button class="btn small" data-preset="back">Reverse: β = −π/2</button>
+    <button class="btn small" data-preset="fast">Double ω</button>
+    <button class="btn small" data-preset="flat">β = 0</button>
+  </div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Constant</th><th>Your red label</th><th>Gives</th></tr></thead>
+    <tbody>
+      <tr><td>\(\omega\)</td><td>angular frequency [rad/s]</td><td>\(T = \dfrac{2\pi}{\omega}\), \(f = \dfrac{\omega}{2\pi}\) (page 3: \(\omega = 2\pi f = 2\pi/T\))</td></tr>
+      <tr><td>\(\beta\)</td><td>phase constant in space [rad/m]</td><td>\(\lambda = \dfrac{2\pi}{\beta}\)</td></tr>
+      <tr><td>\(\phi_0\)</td><td>initial phase</td><td>where the pattern starts: \(y(0,0) = A\cos\phi_0\)</td></tr>
+      <tr><td>\(\omega/\beta\)</td><td>(not in your notes)</td><td>phase velocity \(u_p = \dfrac{\omega}{\beta} = f\lambda\)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="font-size:14.5px">The slider ranges, the 8 m window and the worked numbers are mine, chosen slow enough to watch. A light wave has the same formula with \(\omega \approx 10^{15}\) rad/s and \(u_p = 3\times10^{8}\) m/s; that is where <a href="../plane-waves-from-zero/">Plane Waves from Zero</a> picks it up, writing the phase constant as \(k\) instead of \(\beta\) (same quantity, \(k = 2\pi/\lambda\)).</p>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>F<sub>21</sub> = force on 2 due to 1, and the unit vector along R<sub>12</sub> points from 1 to 2. Coulomb: F<sub>21</sub> = q<sub>1</sub>q<sub>2</sub> / 4πε<sub>0</sub>R², along that unit vector. E = F/q, and for a point charge E = q / 4πε<sub>0</sub>R² in V/m, pointing straight out from the charge. D = εE in C/m², B = μH in T, H in A/m. y = A cos(ωt − βx + φ<sub>0</sub>): T = 2π/ω, λ = 2π/β, u<sub>p</sub> = ω/β, toward +x.</p></div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Word</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Unit vector</td><td>An arrow of length 1 that only gives a direction, written with a hat: \(\hat{\mathbf{R}}_{12} = \mathbf{R}_{12}/|\mathbf{R}_{12}|\)</td></tr>
+      <tr><td>Field</td><td>An arrow at every point in space: force per unit mass (\(\boldsymbol{\psi}\)) or per unit charge (\(\mathbf{E}\))</td></tr>
+      <tr><td>Flux density</td><td>How much passes through per square metre: \(\mathbf{D}\) in C/m², \(\mathbf{B}\) in Wb/m²</td></tr>
+      <tr><td>Phase velocity</td><td>The speed of a crest, \(u_p = \omega/\beta\)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Four fixes for your notes</h3>
+  <div class="callout bad"><span class="label">Copying slips</span>
+    <ul>
+      <li><b>Page 1, the G line.</b> The units are written \(\text{N}\,\text{m}^2/\text{kg}\). They are \(\text{N·m}^2/\text{kg}^2\), so that \(Gm_1m_2/R^2\) comes out in newtons: \(\frac{\text{N·m}^2}{\text{kg}^2}\cdot\frac{\text{kg}^2}{\text{m}^2} = \text{N}\). A units check is the quick way to catch this.</li>
+      <li><b>Page 2, the "Webers" note.</b> It says webers are a "measure of B field strength". The weber is the unit of magnetic <b>flux</b> \(\Phi\), the total B through an area. B itself, the flux density, is in Wb/m² = T, as your units line [T] = [Wb/m²] says. (Chapter 4, step 6.)</li>
+      <li><b>Page 2, the D line.</b> \(\mathbf{D} = \epsilon_0\mathbf{E}\) is the empty-space case. In general \(\mathbf{D} = \epsilon\mathbf{E} = \epsilon_r\epsilon_0\mathbf{E}\), matching the \(\mu_r\mu_0\) in your B line. Your orange side note, written with plain \(\epsilon\), actually shows the general result: \(\mathbf{D} = \frac{q}{4\pi R^2}\hat{\mathbf{R}}\) in any material.</li>
+      <li><b>Page 2, the B line.</b> \(B\) is not underlined, but it is a vector like the rest: \(\underline{B} = \mu_r\mu_0\underline{H}\).</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>Charge q<sub>1</sub> = +3 nC sits at the origin and q<sub>2</sub> = −2 nC sits at x = 3 cm. What is F<sub>21</sub>, as a vector?</summary><p>\(\hat{\mathbf{R}}_{12} = \hat{\mathbf{x}}\) (from 1 to 2), so</p><div class="eq">\[\mathbf{F}_{21} = \hat{\mathbf{x}}\,(8.99\times10^{9})\]\[\times\frac{(3\times10^{-9})(-2\times10^{-9})}{(0.03)^2}\]\[= -5.99\times10^{-5}\,\hat{\mathbf{x}}\ \text{N}\]</div><p>About 60 µN pointing in \(-x\), toward \(q_1\): opposite charges attract. The minus sign came out of the product \(q_1q_2\).</p></details>
+  <details class="q"><summary>A small charge makes E = 900 V/m at a spot 10 cm away in air. What is D there? Then the whole setup is put in oil with ε<sub>r</sub> = 2: what are E and D at the same spot?</summary><p>In air \(D = \epsilon_0E = 8.85\times10^{-12}\times900\) \(= 7.97\times10^{-9}\ \text{C/m}^2\). In oil \(E = 900/2 = 450\) V/m, and \(D = \epsilon_r\epsilon_0E\) \(= 2\times8.85\times10^{-12}\times450\) \(= 7.97\times10^{-9}\ \text{C/m}^2\), unchanged. D follows the charge; E also feels the material.</p></details>
+  <details class="q"><summary>y(x,t) = 5 cos(6t + 2x − π/4), with x in metres and t in seconds. Which way does it travel, how fast, and what are λ and T?</summary><p>\(\omega t\) and \(\beta x\) have the <b>same</b> sign, so it travels toward \(-x\). \(u_p = \omega/\beta = 6/2 = 3\) m/s. \(\lambda = 2\pi/2 = \pi = 3.14\) m and \(T = 2\pi/6 = 1.05\) s. Check: \(f\lambda = (1/1.05)(3.14) = 3\) m/s. The \(-\pi/4\) only shifts the pattern.</p></details>
+  <details class="q"><summary>In the chapter 2 lab, press "Flip q<sub>2</sub>." Both force arrows turn around, yet Coulomb's law has no minus sign in it like gravity's \(-\hat{\mathbf{R}}_{12}\). Where does the reversal come from?</summary><p>From the charges. With opposite signs \(q_1q_2 < 0\), so \(\mathbf{F}_{21} = \hat{\mathbf{R}}_{12}\times(\text{negative number})\) points along \(-\hat{\mathbf{R}}_{12}\), back toward \(q_1\). Gravity has to write the minus sign in because a mass is never negative, so \(m_1m_2\) can't supply it.</p></details>
+
+  <h3>Next</h3>
+  <p>Your notes go on to the maths these fields need: adding vectors, dot and cross products, and the del operator, in <a href="../vector-analysis/">Vectors, Dot, Cross, Del</a>. The wave formula here comes back as soon as transmission lines start, with voltage in place of y.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your week 1 (late August) handwritten notes.</div></footer>
+
+<script>
+(function(){
+const r = String.raw;
+const D = Lesson.draw;
+const {txt, line, dashed, arrow, dot, ring, curve, labeler, dim, vec, axis, plotFrame, dotOut, crossIn, angleArc, fmt, clamp, RAD} = D;
+
+/* ---------- shared: a filled circle for a mass or a charge ---------- */
+function blob(ctx, x, y, rad, col, fillAlpha) {
+  ctx.save(); ctx.setLineDash([]);
+  ctx.fillStyle = Lesson.C.card; ctx.beginPath(); ctx.arc(x, y, rad, 0, 2 * Math.PI); ctx.fill();
+  ctx.globalAlpha = fillAlpha == null ? 0.18 : fillAlpha; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore();
+}
+
+/* ---------- shared: a label with a hat on its R (canvas fonts put a combining hat in the wrong place) ----------
+ * s contains 'R̂' (R + U+0302) once; it is drawn as a plain R with a small caret stroked above it. */
+function hatTxt(L, ctx, s, x, y, col, align, size, weight) {
+  const i = s.indexOf('R\u0302'), plain = s.replace('R\u0302', 'R');
+  const b = L.txt(ctx, plain, x, y, col, align, size, weight);
+  if (i >= 0) {
+    const pre = D.measure(ctx, plain.slice(0, i), size, weight), rw = D.measure(ctx, 'R', size, weight);
+    const mx = b.x + pre + rw * 0.5, my = b.y + b.h / 2 - size * 0.62, hw = Math.max(3, size * 0.24), hh = size * 0.2;
+    ctx.save(); ctx.setLineDash([]); ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.3, size * 0.11); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(mx - hw, my + hh / 2); ctx.lineTo(mx, my - hh / 2); ctx.lineTo(mx + hw, my + hh / 2); ctx.stroke(); ctx.restore();
+  }
+  return b;
+}
+
+/* ---------- Chapter 1: gravity, the F21 / R12-hat convention ---------- */
+Lesson.walk('w-grav', {
+  animate: false,
+  ratio: w => w < 520 ? 0.95 : 0.56,
+  minH: 260, maxH: 400,
+  steps: [
+    {title: 'Two masses', html: r`<p>Mass \(m_1\) sits on the left, mass \(m_2\) on the right. Each pulls on the other. To talk about one of those two pulls, you need a name that says which mass feels it and which mass causes it.</p><p>That is what the subscripts do: \(\mathbf{F}_{21}\) is the force <b>on</b> 2 <b>due to</b> 1. Nothing is drawn yet except the two masses and that name.</p>`},
+    {title: 'Where they are, and the vector between them', html: r`<p>Pick any origin O. The position vectors \(\mathbf{r}_1\) and \(\mathbf{r}_2\) (grey) point from O to each mass. The vector from mass 1 to mass 2 is the difference, the orange arrow:</p><div class="eq">\[\mathbf{R}_{12} = \mathbf{r}_2 - \mathbf{r}_1\]</div><p>This is your orange note on page 1: "\(R_{12} = r_2 - r_1\), and points \(m_1\) to \(m_2\)". Read the subscripts as "from 1, to 2". Head minus tail.</p>`},
+    {title: 'Keep only the direction', html: r`<p>Split \(\mathbf{R}_{12}\) into a size and a direction. The size is the distance \(|\mathbf{R}_{12}|\). The direction is the <b>unit vector</b>, an arrow of length exactly 1:</p><div class="eq">\[\hat{\mathbf{R}}_{12} = \frac{\mathbf{R}_{12}}{|\mathbf{R}_{12}|}\]</div><p>In the picture it sits at mass 2 and points away from mass 1. The distance goes into the bottom of the formula; the hat only says which way.</p>`},
+    {title: 'Gravity pulls back: the minus sign', html: r`<p>Gravity attracts, so the force on mass 2 points from 2 back <b>toward</b> 1. That is the opposite of \(\hat{\mathbf{R}}_{12}\), hence the boxed \(-\hat{\mathbf{R}}_{12}\) on your page 1 (and your green note: "gravity attracts \(m_2 \to m_1\), which is opposite"):</p><div class="eq">\[\mathbf{F}_{21} = -\hat{\mathbf{R}}_{12}\,\frac{G\,m_1 m_2}{|\mathbf{R}_{12}|^2}\]\[G = 6.67\times10^{-11}\ \text{N·m}^2/\text{kg}^2\]</div><p>Example (mine): two 1 kg masses 1 m apart pull with \(6.67\times10^{-11}\) N. That tiny number is why you never feel your chair pulling you sideways.</p>`},
+    {title: 'Equal and opposite', html: r`<p>Swap the roles and the force on mass 1 due to 2 is \(\mathbf{F}_{12} = -\hat{\mathbf{R}}_{21}\,Gm_1m_2/R^2\). Since \(\hat{\mathbf{R}}_{21} = -\hat{\mathbf{R}}_{12}\), that is \(\mathbf{F}_{12} = -\mathbf{F}_{21}\).</p><p>Same size, opposite direction: Newton's third law falls out of the notation. In the picture the second green arrow, on mass 1, points toward mass 2. (Not on your page; added as a check that the convention works both ways.)</p>`},
+    {title: 'Divide by the mass: the field', html: r`<p>Now take mass 2 away and ask what mass 1 does to the space around it. Divide the force by the mass that feels it:</p><div class="eq">\[\boldsymbol{\psi}_1 = \frac{\mathbf{F}_{21}}{m_2}\]\[= -\hat{\mathbf{R}}_{12}\,\frac{G\,m_1}{|\mathbf{R}_{12}|^2}\quad\left[\tfrac{\text{N}}{\text{kg}}\right]\]</div><p>This is the <b>gravitational field intensity</b> produced by \(m_1\) (your red note): an arrow at every point, all pointing in, shrinking as \(1/R^2\). In general \(\boldsymbol{\psi} = -\hat{\mathbf{R}}\,Gm/R^2\), and your blue note says it is the analogue of \(\mathbf{E} = \mathbf{F}/q\). Check with Earth (my numbers):</p><div class="eq">\[\psi = \frac{(6.67\times10^{-11})(5.97\times10^{24})}{(6.37\times10^{6})^2}\]\[= 9.81\ \tfrac{\text{N}}{\text{kg}} = g\]</div>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const O = narrow ? [26, h - 26] : [w * 0.07, h - 30];
+    const m1 = narrow ? [w * 0.3, h * 0.52] : [w * 0.32, h * 0.56];
+    const m2 = narrow ? [w * 0.76, h * 0.28] : [w * 0.74, h * 0.32];
+    const r1 = 30, r2 = 20;
+    const dx = m2[0] - m1[0], dy = m2[1] - m1[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
+    const cap = ['F_{21}: force on 2, due to 1', 'R_{12} = r_2 − r_1, from 1 to 2', 'R̂_{12}: direction only, length 1',
+      'gravity attracts: F_{21} along −R̂_{12}', 'F_{12} = −F_{21}', 'ψ_1 = F_{21} / m_2: the field of m_1'][step];
+    hatTxt(L, ctx, cap, w / 2, 14, step === 5 ? C.accent : C.ink, 'center', narrow ? 12.5 : 13.5, 700);
+
+    /* masses first in the label map, so no label lands on them */
+    L.reserve(m1[0] - r1, m1[1] - r1, 2 * r1, 2 * r1);
+    if (step < 5) L.reserve(m2[0] - r2, m2[1] - r2, 2 * r2, 2 * r2);
+    const nx = -uy, ny = ux;   /* normal to the 1-to-2 line, pointing below it */
+
+    /* field map around m1 (last step) */
+    if (step === 5) {
+      const rings = narrow ? [52, 78, 110] : [62, 93, 130], K = (narrow ? 20 : 28) * rings[0] * rings[0];
+      rings.forEach((R, i) => {
+        const n = [8, 12, 16][i];
+        for (let k = 0; k < n; k++) {
+          const a = (k + (i % 2) * 0.5) / n * 2 * Math.PI;
+          const px = m1[0] + R * Math.cos(a), py = m1[1] - R * Math.sin(a);
+          if (px < 6 || px > w - 6 || py < 28 || py > h - 6) continue;
+          if (Math.hypot(px - m2[0], py - m2[1]) < r2 + 26) continue;    /* leave room for the bold arrow at m2 */
+          const len = Math.max(6, K / (R * R));   /* low floor, so the outer rings still shrink as 1/R² */
+          arrow(ctx, px, py, px - len * Math.cos(a), py + len * Math.sin(a), C.accent, 2, Math.max(5, Math.min(8, len * 0.6)));
+        }
+      });
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(m2[0], m2[1], r2, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+      L.reserve(m2[0] - r2, m2[1] - r2, 2 * r2, 2 * r2);
+      /* the field at the spot where m2 was: psi1 = F21 / m2, pointing back toward m1 */
+      const pl = narrow ? 40 : 52;
+      arrow(ctx, m2[0], m2[1], m2[0] - ux * pl, m2[1] - uy * pl, C.accent, 4, 12);
+      L.reserve(Math.min(m2[0], m2[0] - ux * pl) - 4, Math.min(m2[1], m2[1] - uy * pl) - 4, Math.abs(ux * pl) + 8, Math.abs(uy * pl) + 8);
+      L.txt(ctx, 'ψ_1 here', m2[0] - ux * pl * 0.5 + nx * 20, m2[1] - uy * pl * 0.5 + ny * 20, C.accent, 'center', 13.5, 700);
+      L.txt(ctx, 'm_2 removed', m2[0] + r2 + 6, m2[1] - 8, C.muted, 'left', 12, 600);
+      L.txt(ctx, 'arrows shrink as 1/R²', narrow ? w / 2 : w * 0.78, h - 18, C.accent, 'center', 12.5, 700);
+    }
+
+    /* position vectors and R12 */
+    if (step === 1) {
+      dot(ctx, O[0], O[1], C.muted, 3.5);
+      L.txt(ctx, 'O', O[0] - 4, O[1] + 12, C.muted, 'right', 12, 700);
+      const s1 = r1 / Math.hypot(m1[0] - O[0], m1[1] - O[1]), s2 = r2 / Math.hypot(m2[0] - O[0], m2[1] - O[1]);
+      arrow(ctx, O[0], O[1], m1[0] - (m1[0] - O[0]) * s1, m1[1] - (m1[1] - O[1]) * s1, C.muted, 1.8, 8);
+      arrow(ctx, O[0], O[1], m2[0] - (m2[0] - O[0]) * s2, m2[1] - (m2[1] - O[1]) * s2, C.muted, 1.8, 8);
+      if (narrow) L.txt(ctx, 'r_1', (O[0] + m1[0]) / 2 - 8, (O[1] + m1[1]) / 2 - 4, C.muted, 'right', 13, 700);   /* narrow: r_1 and r_2 are close, so r_1 goes on the outer side */
+      else L.txt(ctx, 'r_1', (O[0] + m1[0]) / 2 + 12, (O[1] + m1[1]) / 2 + 6, C.muted, 'left', 13, 700);
+      L.txt(ctx, 'r_2', (O[0] + m2[0]) / 2 + 10, (O[1] + m2[1]) / 2 + 12, C.muted, 'left', 13, 700);
+    }
+    if (step >= 1 && step <= 2) {
+      arrow(ctx, m1[0] + ux * r1, m1[1] + uy * r1, m2[0] - ux * (r2 + 2), m2[1] - uy * (r2 + 2), C.e, 3, 11);
+      const ro = narrow && step === 1 ? 30 : 22;   /* the long label needs more room from the sloping arrow on a phone */
+      L.txt(ctx, step === 1 ? 'R_{12} = r_2 − r_1' : 'R_{12}', (m1[0] + m2[0]) / 2 - nx * ro, (m1[1] + m2[1]) / 2 - ny * ro, C.e, 'center', 14, 700);
+    }
+    if (step >= 2 && step <= 4) {
+      const uL = 48;   /* "length 1" drawn as 48 px */
+      const a0 = [m2[0] + ux * r2, m2[1] + uy * r2];
+      arrow(ctx, a0[0], a0[1], a0[0] + ux * uL, a0[1] + uy * uL, C.e, 2.6, 9);
+      hatTxt(L, ctx, 'R̂_{12}', a0[0] + ux * uL * 0.5 - nx * 18, a0[1] + uy * uL * 0.5 - ny * 18, C.e, 'center', 14, 700);
+      if (step === 2) L.txt(ctx, 'length 1', a0[0] + ux * uL * 0.5 + nx * 18, a0[1] + uy * uL * 0.5 + ny * 18, C.e, 'center', 12, 600);
+      if (step === 2) {
+        const off = r1 + (narrow ? 10 : 14);   /* clears the m1 circle */
+        /* the distance, centre to centre, drawn off to the side so it clears both circles */
+        dim(ctx, m1[0], m1[1], m2[0], m2[1], null, {col: C.muted, off: -off, ext: 4});
+        L.txt(ctx, '|R_{12}| = distance', (m1[0] + m2[0]) / 2 - nx * (off + (narrow ? 40 : 22)), (m1[1] + m2[1]) / 2 - ny * (off + (narrow ? 40 : 22)), C.muted, 'center', 12.5, 700);
+      }
+    }
+    const gap = d - r1 - r2, flN = Math.min(64, 0.35 * gap);   /* narrow: two arrows meet no closer than 0.3 of the gap */
+    if (step >= 3 && step <= 4) {
+      const fl = narrow ? flN : 96;
+      const a0 = [m2[0] - ux * r2, m2[1] - uy * r2];
+      arrow(ctx, a0[0], a0[1], a0[0] - ux * fl, a0[1] - uy * fl, C.accent, 4, 13);
+      L.txt(ctx, 'F_{21}', a0[0] - ux * fl * 0.5 + nx * 22, a0[1] - uy * fl * 0.5 + ny * 22, C.accent, 'center', 14, 700);
+      if (step === 3) L.txt(ctx, 'on 2, toward 1', a0[0] - ux * fl * 0.5 + nx * 22, a0[1] - uy * fl * 0.5 + ny * 22 + 20, C.accent, 'center', 12, 600);   /* 20: one label box plus the labeler's padding */
+    }
+    if (step === 4) {
+      const fl = narrow ? flN : 96;
+      const a0 = [m1[0] + ux * r1, m1[1] + uy * r1];
+      arrow(ctx, a0[0], a0[1], a0[0] + ux * fl, a0[1] + uy * fl, C.accent, 4, 13);
+      /* narrow: the short arrow leaves no room beside it, so the label sits up-left of its tail, clear of the head */
+      const fx = narrow ? a0[0] + ux * fl * 0.3 - 4 : a0[0] + ux * fl * 0.5 - nx * 22, fy = narrow ? a0[1] + uy * fl * 0.3 - 24 : a0[1] + uy * fl * 0.5 - ny * 22, fal = narrow ? 'right' : 'center';
+      L.txt(ctx, 'F_{12} = −F_{21}', fx, fy, C.accent, fal, 14, 700);
+      L.txt(ctx, 'on 1, toward 2', fx, fy - 20, C.accent, fal, 12, 600);
+    }
+
+    /* the masses themselves */
+    blob(ctx, m1[0], m1[1], r1, C.ink, 0.12);
+    if (step < 5) blob(ctx, m2[0], m2[1], r2, C.ink, 0.12);
+    txt(ctx, 'm_1', m1[0], m1[1], C.ink, 'center', 14, 700, {halo: false});
+    if (step < 5) txt(ctx, 'm_2', m2[0], m2[1], C.ink, 'center', 13, 700, {halo: false});
+    if (step === 0) {
+      L.txt(ctx, 'mass 1 (causes)', m1[0], m1[1] + r1 + 16, C.h, 'center', 12.5, 700);
+      L.txt(ctx, 'mass 2 (feels)', m2[0], m2[1] - r2 - 14, C.e, 'center', 12.5, 700);
+      L.txt(ctx, 'F_{21} = ?', (m1[0] + m2[0]) / 2, (m1[1] + m2[1]) / 2 + 26, C.muted, 'center', 13, 700);
+    }
+  }
+});
+
+/* ---------- Chapter 2: Coulomb lab ---------- */
+const KC = 8.99e9;                                   /* 1/(4π ε0), N·m²/C² */
+const coul = v => KC * (v.q1 * 1e-9) * (v.q2 * 1e-9) / Math.pow(v.R / 100, 2);   /* signed, N, along R̂12 */
+const uN = F => { const a = Math.abs(F) * 1e6; return (a >= 100 ? a.toFixed(0) : a >= 10 ? a.toFixed(1) : a.toFixed(2)) + ' µN'; };
+const nC = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + ' nC';
+const chargeBlob = (ctx, C, x, y, q, name, rad) => {
+  const col = q > 0 ? C.e : q < 0 ? C.h : C.muted;
+  blob(ctx, x, y, rad, col, 0.16);
+  txt(ctx, q > 0 ? '+' : q < 0 ? '−' : '0', x, y + 1, col, 'center', 18, 700, {halo: false});
+};
+const FMAXUN = KC * 25e-18 / 4e-4 * 1e6;            /* largest force the sliders allow: 5 nC, 5 nC, 2 cm = 562 µN */
+Lesson.fig('cl-cv', {
+  animate: false,
+  ratio: w => w < 520 ? 1.32 : 0.5,
+  minH: 290, maxH: 520,
+  sliders: {q1: {id: 'cl-q1', fmt: nC}, q2: {id: 'cl-q2', fmt: nC}, R: {id: 'cl-r', fmt: v => v.toFixed(1) + ' cm'}},
+  onInput(v) {
+    const F = coul(v), p = v.q1 * v.q2;
+    Lesson.out('cl-prod', (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p).toFixed(2) + ' nC²');
+    Lesson.out('cl-f', uN(F));
+    Lesson.out('cl-vec', F === 0 ? '0' : F > 0 ? uN(F) + ', along R₁₂ (away from q₁)' : uN(F) + ', against R₁₂ (toward q₁)');
+    let say;
+    if (p === 0) say = 'One charge is zero, so there is no force at all. The formula has q₁q₂ on top: no charge, nothing to push on.';
+    else if (p > 0) say = 'Same signs: q₁q₂ is positive, so F₂₁ points along R₁₂, from 1 toward 2, away from q₁. The charges push apart. Flip either sign and both arrows reverse.';
+    else say = 'Opposite signs: q₁q₂ is negative, so F₂₁ points against R₁₂, back toward q₁, exactly like gravity. The minus sign came from the charges, not from the formula.';
+    if (p !== 0) say += ' Each doubling of R cuts the force to a quarter. Raise q₁ or q₂ and the whole green curve lifts; the dashed curve is the default 2 nC and 1 nC.';
+    Lesson.out('cl-say', say);
+  },
+  draw(ctx, env) {
+    const {w, h, C, v, narrow} = env;
+    const L = labeler(env);
+    const F = coul(v), aF = Math.abs(F), aFu = aF * 1e6;
+    /* panel boxes */
+    const P1 = narrow ? {x: 6, y: 30, w: w - 12, h: h * 0.42} : {x: 8, y: 30, w: w * 0.56 - 16, h: h - 60};
+    const P2 = narrow ? {x: 52, y: h * 0.5 + 44, w: w - 70, h: h * 0.5 - 86} : {x: w * 0.56 + 48, y: 54, w: w * 0.44 - 70, h: h - 106};
+    L.txt(ctx, 'the two forces', P1.x + P1.w / 2, 13, C.ink, 'center', 13, 700);
+    L.txt(ctx, '|F| against distance (log scale)', narrow ? w / 2 : P2.x + P2.w / 2, narrow ? P2.y - 22 : 13, C.ink, 'center', 13, 700);
+
+    /* charges: positions to scale, 1 cm = s px; arrows linear in |F| */
+    const rad = 13, maxLen = 60, pxPerUN = 1.5;   /* 20 µN (the default) -> 30 px */
+    const s = (P1.w - 2 * (rad + maxLen + 8)) / 10, yc = P1.y + P1.h * 0.46;
+    const x1 = P1.x + P1.w / 2 - v.R * s / 2, x2 = x1 + v.R * s;   /* the pair is centred; 10 cm still fits */
+    line(ctx, P1.x + 4, yc, P1.x + P1.w - 4, yc, C.rule, 1);
+    dim(ctx, x1, yc + 46, x2, yc + 46, null, {col: C.muted, ext: 4});
+    L.reserve(x1 - rad, yc - rad, 2 * rad, 2 * rad); L.reserve(x2 - rad, yc - rad, 2 * rad, 2 * rad);
+    L.txt(ctx, 'R = ' + v.R.toFixed(1) + ' cm', (x1 + x2) / 2, yc + 62, C.muted, 'center', 12.5, 700);
+    /* unit arrow along R12, small, above the pair */
+    arrow(ctx, (x1 + x2) / 2 - 14, yc - 58, (x1 + x2) / 2 + 14, yc - 58, C.e, 2, 7);
+    hatTxt(L, ctx, 'R̂_{12}', (x1 + x2) / 2 + 20, yc - 58, C.e, 'left', 12.5, 700);
+    const cy0 = yc + (narrow ? 84 : 96);
+    if (aF > 0) {
+      const raw = aFu * pxPerUN, len = clamp(raw, 6, maxLen), capped = raw > maxLen;
+      const d = Math.sign(F);                              /* +1: F21 along +R̂12 (right) */
+      /* both arrows drawn outside the pair: pushing ones start at the charge, pulling ones end at it */
+      if (d > 0) { arrow(ctx, x2 + rad, yc, x2 + rad + len, yc, C.accent, 3.6, 11); arrow(ctx, x1 - rad, yc, x1 - rad - len, yc, C.accent, 3.6, 11); }
+      else { arrow(ctx, x2 + rad + len, yc, x2 + rad + 1, yc, C.accent, 3.6, 11); arrow(ctx, x1 - rad - len, yc, x1 - rad - 1, yc, C.accent, 3.6, 11); }
+      L.txt(ctx, '|F_{21}| = ' + uN(F), x2 - 6, yc - 26, C.accent, 'left', 12.5, 700);
+      L.txt(ctx, '|F_{12}| = ' + uN(F), x1 + 6, yc - 26, C.accent, 'right', 12.5, 700);
+      L.txt(ctx, d > 0 ? 'like charges repel' : 'opposite charges attract', P1.x + P1.w / 2, cy0, C.accent, 'center', 13, 700);
+      L.txt(ctx, capped ? 'arrows capped: too long to draw to scale' : 'arrow length proportional to |F|', P1.x + P1.w / 2, cy0 + 20, C.muted, 'center', 11.5, 600);
+    } else {
+      L.txt(ctx, 'no force', P1.x + P1.w / 2, cy0, C.muted, 'center', 13, 700);
+    }
+    chargeBlob(ctx, C, x1, yc, v.q1, 'q_1', rad);
+    chargeBlob(ctx, C, x2, yc, v.q2, 'q_2', rad);
+    L.txt(ctx, 'q_1', x1, yc + 28, v.q1 > 0 ? C.e : v.q1 < 0 ? C.h : C.muted, 'center', 12.5, 700);
+    L.txt(ctx, 'q_2', x2, yc + 28, v.q2 > 0 ? C.e : v.q2 < 0 ? C.h : C.muted, 'center', 12.5, 700);
+
+    /* |F| against R on a fixed log axis, 0.1 µN to 1000 µN, so bigger charges visibly lift the curve */
+    const lg = Math.log10;
+    const pf = plotFrame(ctx, P2, {xmin: 2, xmax: 10, ymin: -1, ymax: 3, xticks: [2, 4, 6, 8, 10],
+      yticks: [-1, 0, 1, 2, 3], yfmt: y => ['0.1', '1', '10', '100', '1000'][y + 1], xlabel: null, ylabel: null, zero: false});
+    L.reserve(P2.x - 44, P2.y - 8, 42, P2.h + 16);
+    L.reserve(P2.x - 4, P2.y + P2.h + 4, P2.w + 10, 18);
+    L.txt(ctx, 'R (cm)', P2.x + P2.w, P2.y + P2.h + 28, C.muted, 'right', 11.5, 600);
+    L.txt(ctx, '|F| (µN)', P2.x - 40, P2.y - 18, C.muted, 'left', 11.5, 600);
+    const Fof = (p, R) => KC * Math.abs(p) * 1e-18 / Math.pow(R / 100, 2) * 1e6;   /* µN */
+    const plotF = (p, col, lw, dsh) => {
+      ctx.save(); ctx.beginPath(); ctx.rect(P2.x, P2.y - 2, P2.w + 2, P2.h + 2); ctx.clip();
+      curve(ctx, X => pf.Y(lg(Fof(p, 2 + (X - P2.x) / P2.w * 8))), P2.x, P2.x + P2.w, col, lw, {dashed: dsh});
+      ctx.restore();
+    };
+    plotF(2, C.muted, 1.6, [5, 4]);                 /* ghost: the default 2 nC, 1 nC */
+    const p = v.q1 * v.q2;
+    if (p !== 0) {
+      plotF(p, C.accent, 2.6);
+      const y0 = pf.Y(lg(aFu)), xr = pf.X(v.R);
+      if (v.R * 2 <= 10) {           /* show the quarter at 2R */
+        const xq = pf.X(2 * v.R), yq = pf.Y(lg(aFu / 4));
+        dashed(ctx, xq, P2.y + P2.h, xq, yq, C.muted, 1.2);
+        ring(ctx, xq, yq, C.muted, 4);
+        L.reserve(xq - 5, yq - 5, 10, 10);
+        L.txt(ctx, '2R: ¼', xq - 8, yq + 16, C.muted, 'right', 12, 700);
+      }
+      dashed(ctx, xr, P2.y + P2.h, xr, y0, C.muted, 1.2);
+      dot(ctx, xr, y0, C.ink, 5);
+      L.reserve(xr - 6, y0 - 6, 12, 12);
+      L.txt(ctx, uN(F), xr + 9, y0 - 14, C.ink, 'left', 12.5, 700);
+    } else {
+      L.txt(ctx, 'F = 0 at every R', P2.x + P2.w / 2, P2.y + P2.h * 0.72, C.muted, 'center', 13, 700);
+    }
+    L.txt(ctx, 'dashed: 2 nC and 1 nC', P2.x + P2.w - 4, P2.y + 10, C.muted, 'right', 11.5, 600);
+  }
+});
+Lesson.presets('#clab', {
+  like: {'cl-q1': 2, 'cl-q2': 1, 'cl-r': 3},
+  flip: {'cl-q1': 2, 'cl-q2': -1, 'cl-r': 3},
+  dbl:  {'cl-q1': 2, 'cl-q2': 1, 'cl-r': 6},
+  zero: {'cl-q1': 2, 'cl-q2': 0, 'cl-r': 3}
+});
+
+/* ---------- Chapter 3: the electric field of a point charge ---------- */
+const Efield = (qnC, Rcm) => KC * qnC * 1e-9 / Math.pow(Rcm / 100, 2);      /* signed V/m, along R̂ */
+const Vm = E => { const a = Math.abs(E); return (a >= 100 ? a.toFixed(0) : a.toFixed(1)) + ' V/m'; };
+const setSlider = (id, val) => { const el = document.getElementById(id); if (el && +el.value !== val) { el.value = val; el.dispatchEvent(new Event('input', {bubbles: true})); } };
+Lesson.walk('w-ef', {
+  ratio: w => w < 520 ? 1.28 : 0.6,
+  minH: 300, maxH: 500,
+  freezeT: 1.2,
+  sliders: {q: {id: 'ef-q', fmt: v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + ' nC'}, R: {id: 'ef-r', fmt: v => v + ' cm'}},
+  onStep(step, {v}) { if (step === 0 && v.q <= 0) setSlider('ef-q', 1); if (step === 4 && v.q !== -1) setSlider('ef-q', -1); if (step === 5 && v.q !== 1) setSlider('ef-q', 1); },
+  steps: [
+    {title: 'Start from the force', html: r`<p>Put a source charge \(q_1\) at the centre and a small <b>test charge</b> \(q_2\) somewhere nearby. Coulomb's law from chapter 2 gives the force on the test charge, the green arrow:</p><div class="eq">\[\mathbf{F}_{21} = \hat{\mathbf{R}}_{12}\,\frac{q_1 q_2}{4\pi\epsilon_0 |\mathbf{R}_{12}|^2}\]</div><p>Both charges are positive here, so it points straight away from \(q_1\).</p>`},
+    {title: 'Divide by the test charge', html: r`<p>The force depends on \(q_2\), but only as a factor out front. Divide it away:</p><div class="eq">\[\mathbf{E}_1 = \frac{\mathbf{F}_{21}}{q_2} = \frac{1}{4\pi\epsilon_0}\,\frac{q_1}{|\mathbf{R}_{12}|^2}\,\hat{\mathbf{R}}_{12}\]</div><p>That is the line on your page 1 with \(\mathbf{F}_{21}\) highlighted. What is left, the orange arrow, belongs to \(q_1\) alone: double the test charge and the force doubles, but \(\mathbf{E}\) does not change. The test charge is now drawn as a dashed circle because it no longer matters.</p>`},
+    {title: 'Walk the probe around', html: r`<p>Move the probe in a circle around the charge. At every stop \(\mathbf{E}\) has the same size (same \(R\)) and points straight away from the charge, along \(\hat{\mathbf{R}}\) for that spot. The faint arrows mark where it has been.</p><p>Drag the probe distance and watch the arrow and the number change.</p>`},
+    {title: 'The whole field', html: r`<p>Now draw the arrow at many points at once. That picture is the <b>field</b> of the point charge, the last line on your page 1, next to your note "the electric field caused by a point charge":</p><div class="eq">\[\mathbf{E}(R) = \frac{1}{4\pi\epsilon_0}\,\frac{q}{R^2}\,\hat{\mathbf{R}}\quad\left[\tfrac{\text{V}}{\text{m}}\right]\]</div><p>Arrows point out from a positive charge and shrink as \(1/R^2\). The rings are at 10, 14 and 19.5 cm: each is about \(\sqrt2\) times farther out than the last, so its arrows are about half as long. (Arrows are capped if you turn the charge up, so they stay on screen.)</p>`},
+    {title: 'Make the charge negative', html: r`<p>The slider is now at \(q = -1\) nC. With \(q\) negative the formula is a negative number times \(\hat{\mathbf{R}}\), so every arrow turns around and points <b>in</b>.</p><p>That matches what a positive test charge feels: it is pulled toward a negative charge. The field arrow always shows the force on a <b>positive</b> test charge.</p>`},
+    {title: 'Put numbers on it', html: r`<p>My example: a 1 nC charge, probe at 10 cm.</p><div class="eq">\[E = 8.99\times10^{9}\times\frac{1\times10^{-9}}{(0.10)^2}\]\[= 899\ \text{V/m}\]</div><p>Move the probe to 20 cm and it drops to a quarter, 225 V/m. A 2 nC test charge at the 10 cm spot would feel \(F = qE = 2\times10^{-9}\times899\) \(= 1.8\ \mu\text{N}\). The readout in the figure follows the sliders.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, v, narrow, t} = env;
+    const L = labeler(env);
+    const top = 28;                                   /* below the caption */
+    const cx = narrow ? w / 2 : w * 0.4, cy = narrow ? top + (h - top - 94) / 2 : top + (h - top) / 2;
+    const room = narrow ? Math.min(w / 2 - 8, (h - top - 94) / 2) : Math.min(w * 0.4 - 8, (h - top) / 2 - 4);
+    const s = step <= 1 ? room / Math.max(12, v.R + 2) : (room - 34) / 20;   /* px per cm: steps 1-2 zoom in on the probe; later a 20 cm probe and its arrow fit on every side */
+    const q = v.q, Rp = v.R, E = Efield(q, Rp);
+    const lenOf = (qq, Rcm) => Math.min(60, 30 * Math.abs(qq) * Math.pow(10 / Rcm, 2));
+    const probeLen = qq => Math.max(22, lenOf(qq, Rp));   /* the probe's own arrow never hides under the ring */
+    const cap = ['force on a test charge q_2', 'E = F / q_2: the test charge drops out', 'E always points straight away from q',
+      'the field of a point charge', q < 0 ? 'negative q: arrows point in' : q > 0 ? 'positive q: arrows point out' : 'q = 0: no field', 'E = q / 4πε_0R²'][step];   /* step 5 follows the slider if the reader moves it */
+    L.txt(ctx, cap, w / 2, 13, step >= 3 ? C.accent : C.ink, 'center', 13, 700);
+
+    /* readout block: one reserved box, lines in a fixed order */
+    const lines = step === 0 ? ['F_{21} = q_2 E', 'grows with q_2'] :
+      [(q > 0 ? '+' : q < 0 ? '−' : '') + Math.abs(q).toFixed(1) + ' nC at ' + Rp + ' cm', '|E| = ' + Vm(E), E > 0 ? 'points out' : E < 0 ? 'points in' : 'no field'];
+    if (step === 5) lines.push('20 cm → ¼ of 10 cm');
+    const rw = Math.max(...lines.map(sl => D.measure(ctx, sl, 14, 700))) + 8;
+    const rx = narrow ? 10 : w * 0.82, ry = narrow ? h - 10 - 19 * lines.length : h * 0.34;
+    const bx = narrow ? rx - 4 : rx - rw / 2;
+    L.reserve(bx, ry - 12, rw, 19 * lines.length + 4);
+    lines.forEach((sl, i) => txt(ctx, sl, narrow ? rx : rx, ry + 19 * i, i === 3 ? C.muted : i === 1 && step >= 1 ? C.e : C.ink, narrow ? 'left' : 'center', i === 1 ? 14 : 12.5, i === 3 ? 600 : 700));
+
+    /* the probe position */
+    const ang = step >= 2 ? 0.5 + 0.55 * t : -0.35, ca = Math.cos(ang), sa = -Math.sin(ang);
+    const px = cx + Rp * s * ca, py = cy + Rp * s * sa;
+
+    /* the source charge's name first, so the moving R and E labels make way for it rather than pushing it onto the dashed line */
+    const qName = () => { L.reserve(cx - 16, cy - 16, 32, 32); const qr = (step === 2 || step === 5) && ca < -0.3;   /* probe on the left: name q on the right, out of the R label's way */
+      L.txt(ctx, step === 0 ? 'q_1' : 'q', qr ? cx + 16 + 6 : cx - 16 - 6, cy + 16 + 4, q > 0 ? C.e : q < 0 ? C.h : C.muted, qr ? 'left' : 'right', 13, 700); };
+    if (step !== 3 && step !== 4) qName();          /* steps 4-5 (the ring labels' steps): named last, so the ring labels keep their order */
+
+
+    /* field map; in step 6 it is drawn after the probe and its labels, and leaves out any arrow that would cross a label */
+    const hitsLabel = (x0, y0, x1, y1) => L.boxes.some(o => Math.min(x0, x1) - 2 < o.x + o.w && Math.max(x0, x1) + 2 > o.x && Math.min(y0, y1) - 2 < o.y + o.h && Math.max(y0, y1) + 2 > o.y);
+    const fieldMap = () => {
+      [10, 14, 19.5].forEach((Rc, i) => {
+        const n = [12, 16, 22][i], Rpx = Rc * s, len = Math.max(8, Math.min(lenOf(q, Rc), [34, 30, 26][i]));
+        for (let k = 0; k < n; k++) {
+          const a = (k + (i % 2) * 0.5) / n * 2 * Math.PI, ca2 = Math.cos(a), sa2 = -Math.sin(a);
+          const qx = cx + Rpx * ca2, qy = cy + Rpx * sa2;
+          if (qy < 26 || qy > h - 4 || qx < 4 || qx > w - 4) continue;
+          if ((step === 3 || step === 4) && Math.hypot(qx - (cx + Rpx * Math.cos(1.25 * Math.PI)), qy - (cy - Rpx * Math.sin(1.25 * Math.PI))) < 24) continue;   /* room for this ring's radius label */
+          if (step === 5 && (Math.hypot(qx - px, qy - py) < 34 || Math.hypot(qx - (px + Math.sign(q) * ca * (probeLen(q) + 40)), qy - (py + Math.sign(q) * sa * (probeLen(q) + 40))) < 40)) continue;     /* keep the probe's own arrow and its label clear */
+          const sg = Math.sign(q);
+          const x0 = qx - sg * ca2 * len / 2, y0 = qy - sg * sa2 * len / 2;
+          if (step === 5 && hitsLabel(x0, y0, x0 + sg * ca2 * len, y0 + sg * sa2 * len)) continue;
+          arrow(ctx, x0, y0, x0 + sg * ca2 * len, y0 + sg * sa2 * len, C.e, 1.8, Math.max(5, Math.min(8, len * 0.5)));
+        }
+        if (step === 3 || step === 4) {               /* ring radius labels at 45 degrees, down-left */
+          const la = 1.25 * Math.PI, lx = cx + Rpx * Math.cos(la), ly = cy - Rpx * Math.sin(la);
+          ctx.save(); ctx.setLineDash([2, 4]); ctx.strokeStyle = C.rule; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(cx, cy, Rpx, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+          L.txt(ctx, Rc + ' cm', lx, ly, C.muted, 'center', 11.5, 700);
+        }
+      });
+    };
+    if ((step === 3 || step === 4) && q !== 0) fieldMap();
+    /* the probe */
+    if (step === 2) {
+      ctx.save(); ctx.setLineDash([3, 5]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(cx, cy, Rp * s, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+    }
+    if (step === 2 && q !== 0) {      /* trail of earlier arrows */
+      for (let k = 1; k <= 10; k++) {
+        const a = ang - k * 0.55, c2 = Math.cos(a), s2 = -Math.sin(a), len = probeLen(q), sg = Math.sign(q);
+        const bx2 = cx + Rp * s * c2, by2 = cy + Rp * s * s2;
+        ctx.save(); ctx.globalAlpha = 0.35 * (1 - k / 11);
+        arrow(ctx, bx2, by2, bx2 + sg * c2 * len, by2 + sg * s2 * len, C.e, 2, 8); ctx.restore();
+      }
+    }
+    if (step <= 2 || step === 5) {
+      /* the line from the charge to the probe, with its length */
+      dashed(ctx, cx, cy, px, py, C.muted, 1.2);
+      const lf = narrow ? 0.66 : 0.6, nxl = sa, nyl = -ca;            /* normal to the line, on the side away from the field arrows below it */
+      const steep = Math.abs(nxl) > 0.3, off = steep ? 12 : 22;       /* steep line: anchor the label by its near edge */
+      L.txt(ctx, 'R = ' + Rp + ' cm', cx + (px - cx) * lf + nxl * off, cy + (py - cy) * lf + nyl * off, C.muted, steep ? (nxl < 0 ? 'right' : 'left') : 'center', 12.5, 700);
+      const sg = Math.sign(q);
+      if (step === 0 && q !== 0) {
+        const fl = Math.max(28, lenOf(q, Rp) * 1.15);   /* like probeLen: a far probe still gets a visible arrow */
+        arrow(ctx, px + sg * ca * 10, py + sg * sa * 10, px + sg * ca * (10 + fl), py + sg * sa * (10 + fl), C.accent, 3.6, 11);
+        /* under the middle of the arrow (the R label is on the other side of the line); 'q_2 (test)' sits down-left of the probe */
+        L.txt(ctx, 'F_{21}', px + sg * ca * (10 + fl / 2) - sa * 18, py + sg * sa * (10 + fl / 2) + ca * 18, C.accent, 'center', 14, 700);
+      }
+      if (step >= 1 && q !== 0) {
+        const len = probeLen(q);
+        arrow(ctx, px + sg * ca * 7, py + sg * sa * 7, px + sg * ca * (7 + len), py + sg * sa * (7 + len), C.e, 3.6, 11);
+        const tx = px + sg * ca * (len + 18), ty = py + sg * sa * (len + 18);
+        const lab = 'E = ' + Vm(E), lw = D.measure(ctx, lab, 13.5, 700);
+        const lx = tx + (sg * ca >= 0 ? 4 : -4), ly = ty + sg * sa * 10;
+        const fits = ly > top + 16 && ly < h - 12 && (sg * ca >= 0 ? lx + lw < w - 6 : lx - lw > 6);
+        if (fits) L.txt(ctx, lab, lx, ly, C.e, sg * ca >= 0 ? 'left' : 'right', 13.5, 700);
+        else {                                         /* near an edge: beside the arrow, on the side away from the R label */
+          const mx = px + sg * ca * (7 + len / 2), my = py + sg * sa * (7 + len / 2), nx = -sa, ny = ca;
+          const side = Math.abs(nx) > 0.5;             /* arrow mostly vertical: label beside it; mostly horizontal: centred under or over it */
+          L.txt(ctx, lab, mx + nx * (side ? 14 : 24), my + ny * (side ? 14 : 24), C.e, side ? (nx >= 0 ? 'left' : 'right') : 'center', 13.5, 700);
+        }
+      }
+      if (step === 0) { blob(ctx, px, py, 9, C.e, 0.16); txt(ctx, '+', px, py + 1, C.e, 'center', 13, 700, {halo: false}); L.reserve(px - 9, py - 9, 18, 18); L.txt(ctx, 'q_2 (test)', px - 12, py + 16, C.e, 'right', 12.5, 700); }
+      else {
+        ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.8; ctx.fillStyle = C.card;
+        ctx.beginPath(); ctx.arc(px, py, 7, 0, 2 * Math.PI); ctx.fill(); ctx.stroke(); ctx.restore();
+        L.reserve(px - 8, py - 8, 16, 16);
+        if (step === 1) L.txt(ctx, 'any q_2: same E', px, py + 22, C.muted, 'center', 12, 700);
+      }
+    }
+    if (step === 5 && q !== 0) fieldMap();
+    /* source charge */
+    if (step === 3 || step === 4) qName();
+    const rad = 16, col = q > 0 ? C.e : q < 0 ? C.h : C.muted;
+    blob(ctx, cx, cy, rad, col, 0.18);
+    txt(ctx, q > 0 ? '+' : q < 0 ? '−' : '0', cx, cy + 1, col, 'center', 18, 700, {halo: false});
+  }
+});
+Lesson.presets('#ef-try', {ten: {'ef-q': 1, 'ef-r': 10}, twenty: {'ef-q': 1, 'ef-r': 20}, neg: {'ef-q': -1, 'ef-r': 10}});
+
+/* ---------- Chapter 4: D, B and H ---------- */
+function chargeWithLines(ctx, C, cx, cy, n, r0, r1, lw, off) {
+  for (let k = 0; k < n; k++) {
+    const a = (k + (off == null ? 0.25 : off)) / n * 2 * Math.PI, ca = Math.cos(a), sa = -Math.sin(a);
+    line(ctx, cx + ca * r0, cy + sa * r0, cx + ca * r1, cy + sa * r1, C.e, lw || 1.4);
+    const m = r0 + (r1 - r0) * 0.62;
+    arrow(ctx, cx + ca * (m - 6), cy + sa * (m - 6), cx + ca * m, cy + sa * m, C.e, lw || 1.4, 7);
+  }
+  blob(ctx, cx, cy, r0, C.e, 0.18);
+  txt(ctx, '+', cx, cy + 1, C.e, 'center', 17, 700, {halo: false});
+}
+function circleDash(ctx, C, cx, cy, R, col) {
+  ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = col || C.muted; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+}
+Lesson.walk('w-dbh', {
+  animate: false,
+  ratio: w => w < 520 ? 1.3 : 0.56,
+  minH: 300, maxH: 470,
+  steps: [
+    {title: 'D counts lines, per square metre', html: r`<p>Draw the charge's field as lines going out. The number of lines stands for the charge: here 16 lines. Every one of them crosses the small sphere, and every one crosses the sphere twice as far out.</p><p>The big sphere has 4 times the area, so it has a quarter as many lines per square metre. (The drawing is a flat slice, so the dots there only look half as dense; on the real spheres the area grows 4×, so D drops to ¼.) "How much per unit area" (your red note) is exactly what <b>D</b> measures:</p><div class="eq">\[\mathbf{D} = \frac{q}{4\pi R^2}\,\hat{\mathbf{R}}\quad\left[\tfrac{\text{C}}{\text{m}^2}\right]\]</div>`},
+    {title: 'From E to D: the constant cancels', html: r`<p>Your orange side note on page 2 does the algebra. Multiply the point-charge \(\mathbf{E}\) by \(\epsilon_0\):</p><div class="eq">\[\mathbf{D} = \epsilon_0\left(\frac{1}{4\pi\epsilon_0}\frac{q}{R^2}\hat{\mathbf{R}}\right)\]\[= \frac{1}{4\pi}\frac{q}{R^2}\hat{\mathbf{R}}\]</div><p>Same direction as \(\mathbf{E}\), different units. With chapter 3's numbers (1 nC, 10 cm): \(D = 8.85\times10^{-12}\times899\) \(= 7.96\times10^{-9}\ \text{C/m}^2\). Check: \(10^{-9}/(4\pi\times0.1^2) = 7.96\times10^{-9}\).</p>`},
+    {title: 'Fill the space with a material', html: r`<p>Not on your page; this is why D gets its own letter. Surround the same charge with a material of \(\epsilon_r = 4\) (the shaded panel). Then \(\epsilon_0\) becomes \(\epsilon = 4\epsilon_0\) and the field is weaker:</p><div class="eq">\[E = \frac{q}{4\pi\epsilon R^2} = \frac{899}{4} = 225\ \text{V/m}\]</div><p>But \(D = \epsilon E = 4\epsilon_0\times\frac{899}{4}\) is unchanged, \(7.96\times10^{-9}\) C/m². D depends only on the charge; E also depends on the material.</p>`},
+    {title: 'H: circles around a current', html: r`<p>The magnetic side. A current makes a magnetic field that circles around it. Here a long straight wire carries \(I = 10\) A out of the page (the dot), and \(\mathbf{H}\) (blue) runs counter-clockwise around it.</p><p>Its units are amperes per metre, the big "\(\mathbf{H} \to \text{A/m}\)" on your page 2. For a straight wire \(H = I/2\pi r\) (Ulaby chapter 5, not in your notes yet): at \(r = 5\) cm, \(H = 10/(2\pi\times0.05) = 31.8\) A/m. Arrows shrink as \(1/r\).</p>`},
+    {title: 'B = μH', html: r`<p>The magnetic flux density is \(\mathbf{B} = \mu_r\mu_0\mathbf{H}\), measured in teslas. \(\mu_0 = 4\pi\times10^{-7}\) H/m is the permeability of free space and \(\mu_r\) is the unit-less relative permeability (1 for air).</p><div class="eq">\[B = 4\pi\times10^{-7}\times31.8\]\[= 4.0\times10^{-5}\ \text{T} = 40\ \mu\text{T}\]</div><p>In the picture \(\mathbf{H}\) fades and \(\mathbf{B}\) gets its own green arrows on the 5 cm ring: same direction as \(\mathbf{H}\), different units. 40 µT is about the strength of Earth's magnetic field. Put the wire inside iron with \(\mu_r \approx 1000\) and \(B\) would be 1000 times larger for the same \(H\).</p>`},
+    {title: 'What a weber measures', html: r`<p>A tesla is a weber per square metre, \(\text{T} = \text{Wb}/\text{m}^2\). So the <b>weber</b> is the unit of magnetic <b>flux</b> \(\Phi\): the total amount of \(\mathbf{B}\) passing through a surface, B times the area for a uniform B square on.</p><div class="eq">\[\Phi = B\,A\]\[= (4.0\times10^{-5})(1\times10^{-4}\ \text{m}^2)\]\[= 4.0\times10^{-9}\ \text{Wb}\]</div><p>That is the flux of the 40 µT field (blue crosses, pointing into the page) through a 1 cm × 1 cm loop. B is the flux <b>density</b>, measured in Wb/m² = T. The weber measures the total flux Φ through an area, not how strong B is at a point.</p>`},
+    {title: 'Four fields, two pairs', html: r`<p>Put it together. Top row, electric: \(\mathbf{E}\) and \(\mathbf{D}\), linked by \(\epsilon\). Bottom row, magnetic: \(\mathbf{H}\) and \(\mathbf{B}\), linked by \(\mu\). The left column are the "intensity / strength" fields, the right column the "flux density" fields, which is what "per m²" in their units says.</p><p>The table under this figure lists the same four with their units.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const cap = ['same 16 lines, 4× the area', 'D = ε_0 E (same direction)', 'D stays, E drops by ε_r',
+      'H circles the current', 'B = μ_0 H', 'flux Φ = B × area, in Wb', 'two pairs, linked by ε and μ'][step];
+    L.txt(ctx, cap, w / 2, 13, step === 6 ? C.accent : C.ink, 'center', 13, 700);
+    const cx = w / 2, cy0 = h / 2 + 10, cy = cy0, M = Math.min(w, narrow ? h - 120 : h - 30);
+
+    if (step <= 1) {
+      const a = M * 0.18, rq = 15;
+      const cy = narrow ? 26 + 2 * a + 14 : cy0;   /* narrow: leave the bottom band for the text */
+      chargeWithLines(ctx, C, cx, cy, 16, rq, narrow ? 2 * a + 12 : M * 0.47, 1.4);
+      circleDash(ctx, C, cx, cy, a);
+      circleDash(ctx, C, cx, cy, 2 * a);
+      L.reserve(cx - rq, cy - rq, 2 * rq, 2 * rq);
+      if (step === 0) {
+        for (let k = 0; k < 16; k++) {
+          const an = (k + 0.25) / 16 * 2 * Math.PI;
+          dot(ctx, cx + a * Math.cos(an), cy - a * Math.sin(an), C.ink, 3);
+          dot(ctx, cx + 2 * a * Math.cos(an), cy - 2 * a * Math.sin(an), C.ink, 3);
+        }
+        const lx = cx + M * 0.47 + 10;
+        const rows = [['R: area 4πR²', C.muted], ['2R: area 4× bigger', C.muted], ['sphere area 4× → D ¼', C.e], ['(this flat slice shows ½)', C.muted]];
+        rows.forEach((r0, i) => txt(ctx, r0[0], narrow ? 8 : lx, narrow ? h - 74 + 19 * i : cy - 30 + 22 * i, r0[1], 'left', i === 3 ? 12 : 12.5, i === 3 ? 600 : 700));
+        if (narrow) L.reserve(0, h - 86, w, 86); else L.reserve(lx - 4, cy - 44, w - lx, 92);
+        const ang = 2.2;
+        L.txt(ctx, 'R', cx + a * Math.cos(ang) - 4, cy - a * Math.sin(ang) - 10, C.muted, 'center', 13, 700);
+        L.txt(ctx, '2R', cx + 2 * a * Math.cos(ang) - 6, cy - 2 * a * Math.sin(ang) - 10, C.muted, 'center', 13, 700);
+      } else {
+        /* probe exactly on the inner ring (the 10 cm sphere), halfway between two field lines */
+        const an = (2 + 0.75) / 16 * 2 * Math.PI, px = cx + a * Math.cos(an), py = cy - a * Math.sin(an);
+        const ux = Math.cos(an), uy = -Math.sin(an), nx = -uy, ny = ux;
+        ring(ctx, px, py, C.ink, 5, 2);
+        L.reserve(px - 6, py - 6, 12, 12);
+        const al = a - 22;   /* tip labels stay inside the 2R ring */
+        arrow(ctx, px - nx * 7, py - ny * 7, px - nx * 7 + ux * al, py - ny * 7 + uy * al, C.e, 3.6, 11);
+        ctx.save(); ctx.globalAlpha = 0.55; arrow(ctx, px + nx * 7, py + ny * 7, px + nx * 7 + ux * al, py + ny * 7 + uy * al, C.e, 3.6, 11); ctx.restore();
+        txt(ctx, 'E', px - nx * 7 + ux * (al + 9), py - ny * 7 + uy * (al + 9), C.e, 'center', 13.5, 700);
+        txt(ctx, 'D', px + nx * 7 + ux * (al + 9), py + ny * 7 + uy * (al + 9), C.e, 'center', 13.5, 700);
+        L.txt(ctx, 'R', cx + a * Math.cos(2.2) - 4, cy - a * Math.sin(2.2) - 10, C.muted, 'center', 13, 700);   /* as in step 1, in a gap; the number is in the readout */
+        /* the numbers in a reserved box outside the outer ring */
+        const rows = [['1 nC at R = 10 cm, empty space', C.muted], ['E = 899 V/m', C.e], ['D = ε_0E = 7.96 nC/m²', C.e], ['(faint arrow: D)', C.muted]];
+        const bx = narrow ? 8 : cx + M * 0.47 + 10, by = narrow ? h - 74 : cy - 30;
+        if (narrow) L.reserve(0, h - 86, w, 86); else L.reserve(bx - 4, by - 14, w - bx, 92);
+        rows.forEach((r0, i) => txt(ctx, r0[0], bx, by + 20 * i, r0[1], 'left', i === 1 || i === 2 ? 13.5 : 12, 700));
+      }
+    }
+    if (step === 2) {
+      const half = narrow ? h / 2 : w / 2;
+      const boxes = narrow ? [[0, 26, w, h / 2 - 22], [0, h / 2 + 4, w, h / 2 - 4]] : [[0, 26, w / 2 - 4, h - 26], [w / 2 + 4, 26, w / 2 - 4, h - 26]];
+      boxes.forEach((b, i) => {
+        const bx = b[0] + b[2] / 2, by = b[1] + b[3] / 2 + 6, m = Math.min(b[2], b[3]);
+        if (i === 1) { ctx.save(); ctx.fillStyle = C.accentSoft; ctx.fillRect(b[0] + 2, b[1] + 2, b[2] - 4, b[3] - 4); ctx.restore(); }
+        chargeWithLines(ctx, C, bx - m * 0.12, by, 12, 12, m * (narrow ? 0.42 : 0.3), 1.2, 0.5);   /* lines at ±15°: the probe and its arrows sit in the horizontal gap; wide, they stop short of the labels */
+        const px = bx + m * 0.2, py = by;
+        const eLen = i === 0 ? 64 : 16;
+        arrow(ctx, px, py - 9, px + eLen, py - 9, C.e, 3.6, 11);
+        ctx.save(); ctx.globalAlpha = 0.55; arrow(ctx, px, py + 9, px + 44, py + 9, C.e, 3.6, 11); ctx.restore();
+        ring(ctx, px, py, C.ink, 4, 2);
+        L.txt(ctx, i === 0 ? 'E = 899 V/m' : 'E = 225 V/m', px + 4, py - 31, C.e, 'left', 13, 700);
+        L.txt(ctx, 'D = 7.96 nC/m²', px + 4, py + 31, C.e, 'left', 13, 700);
+        L.txt(ctx, i === 0 ? 'empty space, ε_0' : 'material, ε = 4ε_0', b[0] + 10, b[1] + 14, i === 0 ? C.muted : C.accent, 'left', 12.5, 700);
+      });
+      if (!narrow) line(ctx, w / 2, 30, w / 2, h - 6, C.rule, 1.5);
+    }
+    if (step === 3 || step === 4) {
+      /* narrow: the rings sit above the readout box at the bottom */
+      const wx = narrow ? w / 2 : w * 0.36, wy = narrow ? 26 + (h - 26 - 112) / 2 : cy;
+      const sc = (narrow ? Math.min(w / 2 - 14, (h - 26 - 112) / 2 - 4) : Math.min(w * 0.36 - 14, h / 2 - 30)) / 8.2;   /* px per cm, 8 cm fits */
+      const hAlpha = step === 4 ? 0.3 : 1;
+      [3, 5, 7.5].forEach(rc => {
+        const R = rc * sc;
+        ctx.save(); ctx.globalAlpha = hAlpha; circleDash(ctx, C, wx, wy, R, C.h);
+        const len = 30 * 3 / rc;
+        for (let k = 0; k < 8; k++) {
+          const a = k / 8 * 2 * Math.PI + (rc === 5 ? 0.39 : 0);
+          const px = wx + R * Math.cos(a), py = wy - R * Math.sin(a);
+          const tx = -Math.sin(a), ty = -Math.cos(a);           /* counter-clockwise tangent, canvas coords */
+          arrow(ctx, px - tx * len / 2, py - ty * len / 2, px + tx * len / 2, py + ty * len / 2, C.h, 2.6, Math.min(9, len * 0.6));
+        }
+        ctx.restore();
+        /* ring radius labels, down-left at 225 degrees */
+        const la = 1.25 * Math.PI;
+        L.txt(ctx, rc + ' cm', wx + R * Math.cos(la) - 4, wy - R * Math.sin(la) + 4, C.muted, 'right', 11.5, 700);
+      });
+      /* the point the readout quotes: r = 5 cm, straight up */
+      const R5 = 5 * sc, pa = Math.PI / 2 + 0.2, p5x = wx + R5 * Math.cos(pa), p5y = wy - R5 * Math.sin(pa);
+      if (step === 4) {
+        /* B gets its own layer: thick green arrows along the 5 cm ring */
+        for (let k = 0; k < 8; k++) {
+          const a = k / 8 * 2 * Math.PI + 0.39 + Math.PI / 8;
+          const px = wx + R5 * Math.cos(a), py = wy - R5 * Math.sin(a), tx = -Math.sin(a), ty = -Math.cos(a), bl = 26;
+          arrow(ctx, px - tx * bl / 2, py - ty * bl / 2, px + tx * bl / 2, py + ty * bl / 2, C.accent, 4, 11);
+        }
+      }
+      dot(ctx, p5x, p5y, C.ink, 5);
+      L.reserve(p5x - 6, p5y - 6, 12, 12);
+      L.txt(ctx, step === 4 ? 'B = μ_0H here' : 'r = 5 cm', p5x + 10, p5y - 14, step === 4 ? C.accent : C.ink, 'left', 12.5, 700);
+      dotOut(ctx, wx, wy, C.ink, 10);
+      L.reserve(wx - 11, wy - 11, 22, 22);
+      L.txt(ctx, 'I', wx + 15, wy - 15, C.ink, 'left', 14, 700);
+      /* readout box: right column when wide, bottom band when narrow */
+      const rows = [['I = 10 A, out of page', C.ink, 12.5], ['at r = 5 cm:', C.muted, 12.5], ['H = 31.8 A/m', C.h, 14],
+        step === 4 ? ['B = μ_0H = 40 µT', C.accent, 14] : ['H = I / 2πr', C.muted, 12.5]];
+      const nRows = narrow && step === 4 ? 5 : 4;
+      const rx = narrow ? 10 : w * 0.7, ry = narrow ? h - 12 - 21 * (nRows - 1) : h * 0.2, al = 'left';
+      if (narrow) L.reserve(0, ry - 12, w, h - ry + 12); else L.reserve(rx - 4, ry - 12, w - rx, 92);
+      rows.forEach((r0, i) => txt(ctx, r0[0], rx, ry + 21 * i, r0[1], al, r0[2], 700));
+      if (step === 4 && !narrow) {
+        /* side panel: B in air and in iron for the same H, on a log axis */
+        const bx0 = rx, bw = w - rx - 20, byA = ry + 110, bh = 16, lgx = val => bx0 + (Math.log10(val) + 6) / 5 * bw;   /* 1 µT .. 0.1 T */
+        txt(ctx, 'same H, log scale:', bx0, byA - 16, C.muted, 'left', 12, 600);
+        [[40e-6, 'air: 40 µT'], [40e-3, 'iron (μ_r ≈ 1000): 40 mT']].forEach((b0, i) => {
+          const y = byA + i * 44;
+          ctx.save(); ctx.fillStyle = C.accent; ctx.globalAlpha = 0.85; ctx.fillRect(bx0, y, lgx(b0[0]) - bx0, bh); ctx.restore();
+          txt(ctx, b0[1], bx0, y + bh + 11, C.accent, 'left', 12, 700);
+        });
+        const ay = byA + 2 * 44 + 6;
+        line(ctx, bx0, ay, bx0 + bw, ay, C.muted, 1);
+        [[1e-6, '1 µT'], [1e-4, '0.1 mT'], [1e-2, '10 mT']].forEach(tk => { const x = lgx(tk[0]); line(ctx, x, ay - 3, x, ay + 3, C.muted, 1); txt(ctx, tk[1], x, ay + 12, C.muted, 'center', 11, 600); });
+        L.reserve(bx0 - 4, byA - 26, bw + 8, 2 * 44 + 50);
+      } else if (step === 4) {
+        txt(ctx, '(in iron, μ_r ≈ 1000: 40 mT)', rx, ry + 21 * 4, C.muted, al, 12, 600);
+      }
+    }
+    if (step === 5) {
+      const gx0 = 16, gx1 = narrow ? w - 16 : w * 0.62, gy0 = 34, gy1 = narrow ? h - 70 : h - 14, sp = narrow ? 32 : 38;
+      const nxC = Math.floor((gx1 - gx0 - 12) / sp) + 1, nyC = Math.floor((gy1 - gy0 - 12) / sp) + 1;
+      const X0 = gx0 + 8, Y0 = gy0 + 8;
+      /* a 3 x 3 block of crosses in the middle; the loop's edges fall halfway between crosses */
+      const i0 = Math.floor((nxC - 3) / 2), j0 = Math.floor((nyC - 3) / 2);
+      const lx = X0 + (i0 - 0.5) * sp, ly = Y0 + (j0 - 0.5) * sp, lw = 3 * sp;
+      ctx.save(); ctx.fillStyle = C.accentSoft; ctx.fillRect(lx, ly, lw, lw); ctx.restore();
+      for (let i = 0; i < nxC; i++) for (let j = 0; j < nyC; j++) {
+        const inside = i >= i0 && i < i0 + 3 && j >= j0 && j < j0 + 3;
+        crossIn(ctx, X0 + i * sp, Y0 + j * sp, inside ? C.accent : C.h, 7);
+      }
+      ctx.save(); ctx.strokeStyle = C.accent; ctx.lineWidth = 3; ctx.strokeRect(lx, ly, lw, lw); ctx.restore();
+      L.reserve(gx0 - 8, gy0 - 8, gx1 - gx0 + 16, gy1 - gy0 + 16);
+      const bx = narrow ? w / 2 : w * 0.81;
+      const ty = narrow ? h - 52 : cy - 50;
+      const rows = narrow ? [['B = 40 µT into page; loop A = 1 cm²', C.h], ['green crosses = the flux Φ', C.accent], ['Φ = B·A = 4.0×10^{-9} Wb', C.accent]]
+        : [['B = 40 µT, into page', C.h], ['green square: loop, A = 1 cm²', C.accent], ['green crosses inside it:', C.accent], ['these are the flux Φ', C.accent], ['Φ = B·A = 4.0×10^{-9} Wb', C.accent]];
+      rows.forEach((p, i) => txt(ctx, p[0], bx, ty + (narrow ? 17 : 22) * i, p[1], 'center', narrow ? 12.5 : 13.5, 700));
+    }
+    if (step === 6) {
+      const gw = Math.min(narrow ? w * 0.36 : w * 0.24, 190), gh = Math.min(h * 0.22, 74);
+      const xs = [w / 2 - gw - (narrow ? 22 : 50), w / 2 + (narrow ? 22 : 50)], ys = [h * 0.3, h * 0.66];
+      const cells = [[0, 0, 'E', 'V/m', C.e], [1, 0, 'D', 'C/m²', C.e], [0, 1, 'H', 'A/m', C.h], [1, 1, 'B', 'T = Wb/m²', C.h]];
+      cells.forEach(c => {
+        const x = xs[c[0]], y = ys[c[1]] - gh / 2;
+        ctx.save(); ctx.strokeStyle = c[4]; ctx.lineWidth = 2.4; ctx.fillStyle = C.card;
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, gw, gh, 10) : ctx.rect(x, y, gw, gh); ctx.fill(); ctx.stroke(); ctx.restore();
+        txt(ctx, c[2], x + gw / 2, y + gh * 0.38, c[4], 'center', 24, 700);
+        txt(ctx, c[3], x + gw / 2, y + gh * 0.76, C.muted, 'center', 12.5, 600, {font: 'mono'});
+        L.reserve(x, y, gw, gh);
+      });
+      [[0, 'ε'], [1, 'μ']].forEach(p => {
+        const y = ys[p[0]];
+        arrow(ctx, xs[0] + gw + 4, y, xs[1] - 4, y, C.accent, 2.6, 10);
+        L.txt(ctx, p[1], (xs[0] + gw + xs[1]) / 2, y - 13, C.accent, 'center', 16, 700);
+      });
+      L.txt(ctx, 'intensity', xs[0] + gw / 2, ys[1] + gh / 2 + 16, C.muted, 'center', 12.5, 700);
+      L.txt(ctx, 'flux density', xs[1] + gw / 2, ys[1] + gh / 2 + 16, C.muted, 'center', 12.5, 700);
+      L.txt(ctx, 'electric', narrow ? 8 : xs[0] - 12, ys[0] - gh / 2 - 10, C.e, 'left', 12.5, 700);
+      L.txt(ctx, 'magnetic', narrow ? 8 : xs[0] - 12, ys[1] - gh / 2 - 10, C.h, 'left', 12.5, 700);
+    }
+  }
+});
+
+/* ---------- Chapter 5: the travelling wave ---------- */
+const PI = Math.PI;
+const piFmt = (v, unit) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + 'π ' + unit;
+const wavePars = v => {
+  const om = v.w * PI, be = v.b * PI, ph = v.p * RAD;
+  return {om, be, ph, lam: be !== 0 ? 2 * PI / Math.abs(be) : Infinity, T: om > 0 ? 2 * PI / om : Infinity,
+          up: be !== 0 ? om / be : NaN};
+};
+const num2 = x => isFinite(x) ? fmt(x) : '∞';
+Lesson.walk('w-wave', {
+  ratio: w => w < 520 ? 1.15 : 0.64,
+  minH: 320, maxH: 470,
+  freezeT: 0.5,
+  sliders: {w: {id: 'wv-w', fmt: v => piFmt(v, 'rad/s')}, b: {id: 'wv-b', fmt: v => piFmt(v, 'rad/m')}, p: {id: 'wv-p', fmt: v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '°'}},
+  onStep(step, {v}) {
+    if (step === 4 && v.b >= 0) setSlider('wv-b', -0.5);
+    if (step === 5) { if (v.b <= 0) setSlider('wv-b', 0.5); setSlider('wv-p', 60); }
+    if (step === 6) { setSlider('wv-w', 1); setSlider('wv-b', 0.5); setSlider('wv-p', 60); }
+  },
+  steps: [
+    {title: 'Freeze time: a snapshot in space', html: r`<p>Stop the clock at \(t = 0\). What is left, \(y = A\cos(-\beta x + \phi_0)\), is an ordinary cosine in \(x\). It repeats each time \(\beta x\) grows by \(2\pi\), so the repeat distance, the <b>wavelength</b>, is</p><div class="eq">\[\lambda = \frac{2\pi}{\beta}\]</div><p>That is why \(\beta\) is the "phase constant in space [rad/m]": radians of phase per metre. Here \(\beta = 0.5\pi\) rad/m, so \(\lambda = 2\pi/0.5\pi = 4\) m, the dimension in the picture. The strip below plots the phase \(-\beta x + \phi_0\) itself: a straight line that drops by \(2\pi\) every wavelength.</p>`},
+    {title: 'Stand still: a cosine in time', html: r`<p>Now let time run, but watch one spot, \(x = 1\) m (the black dot). It just goes up and down: at fixed \(x\) the formula is a cosine in \(t\), traced in the strip below. It repeats each time \(\omega t\) grows by \(2\pi\):</p><div class="eq">\[T = \frac{2\pi}{\omega},\qquad \omega = 2\pi f = \frac{2\pi}{T}\]</div><p>The second part is the red line on your page 3. With \(\omega = \pi\) rad/s: \(T = 2\) s and \(f = 0.5\) Hz.</p>`},
+    {title: 'Follow one crest', html: r`<p>A crest is where the whole phase is a whole number of turns, \(\omega t - \beta x + \phi_0 = 2\pi n\). Solve for its position:</p><div class="eq">\[x_{crest} = \frac{\omega t + \phi_0 - 2\pi n}{\beta}\]</div><p>As \(t\) grows, \(x_{crest}\) grows: the green dot rides to the right, and the whole shape slides with it, unchanged. That is a <b>travelling wave</b>. (The dot hops back one wavelength when its crest leaves the middle, and picks up the next one.)</p>`},
+    {title: 'How fast: the phase velocity', html: r`<p>Every second, \(x_{crest}\) grows by \(\omega/\beta\). That is the speed of the pattern, the <b>phase velocity</b>:</p><div class="eq">\[u_p = \frac{\omega}{\beta} = f\lambda\]</div><p>The dashed curve is the wave one second ago and the green arrow is how far the crest moved since. Here \(u_p = \pi/0.5\pi = 2\) m/s, and \(f\lambda = 0.5\times4 = 2\) m/s agrees. Try "Double ω": the wave moves twice as fast, but \(\lambda\) stays 4 m.</p>`},
+    {title: 'Which way: the sign in front of βx', html: r`<p>The slider is now at \(\beta = -0.5\pi\), so the phase is \(\omega t + 0.5\pi x\). The crest now sits where \(x\) <b>decreases</b> as \(t\) grows, so the wave (now blue) moves toward \(-x\).</p><p>The rule: <b>opposite signs</b> on \(\omega t\) and \(\beta x\) mean travel toward \(+x\); <b>same signs</b> mean \(-x\). Your notes stop before this; it is the next idea in Ulaby 1-4.1. Press "β = 0" too: every point bobs in step and nothing travels. Formally \(\omega/\beta \to \infty\), but that is not a speed: every point reaches its peak at the same instant, so no crest moves along \(x\), and the readout calls \(u_p\) undefined.</p>`},
+    {title: 'The initial phase', html: r`<p>Back to \(\beta = +0.5\pi\), and the clock is stopped at \(t = 0\) again. The "initial phase" (red label) sets where the pattern starts: at \(x = 0, t = 0\), \(y = A\cos\phi_0 = A\cos 60° = 0.5A\) (the black dot).</p><p>Rewrite \(\omega t - \beta x + \phi_0 = \omega t - \beta(x - \phi_0/\beta)\): \(\phi_0\) slides the whole wave along \(x\) by \(\phi_0/\beta = (\pi/3)/(\pi/2) = 0.667\) m. The dashed curve is \(\phi_0 = 0\). It changes nothing about the speed, the wavelength or the direction.</p>`},
+    {title: 'One example, start to finish', html: r`<p>Mine, with the sliders reset: \(y = \cos\!\left(\pi t - \tfrac{\pi}{2}x + \tfrac{\pi}{3}\right)\), \(x\) in metres, \(t\) in seconds.</p><div class="eq">\[f = \tfrac{\pi}{2\pi} = 0.5\ \text{Hz},\quad T = 2\ \text{s},\]\[\lambda = \tfrac{2\pi}{\pi/2} = 4\ \text{m}\]\[u_p = \tfrac{\pi}{\pi/2} = 2\ \text{m/s, toward } +x\]</div><p>Check by following a crest: at \(t = 0\) it is at \(x = (\pi/3)/(\pi/2) = 0.667\) m; at \(t = 1\) s, at \((\pi + \pi/3)/(\pi/2) = 2.667\) m. It moved 2 m in 1 s: the picture freezes \(t = 0\) and draws the \(t = 1\) s wave dashed, with the arrow between the two crests.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, v, narrow} = env;
+    const still = step === 0 || step === 5 || step === 6;      /* clock stopped at t = 0 */
+    const t = still ? 0 : env.t;
+    const L = labeler(env);
+    const P = wavePars(v), A = 1;
+    const col = P.be > 0 ? C.e : P.be < 0 ? C.h : C.ink;
+    const yfun = (x, tt, ph) => A * Math.cos(P.om * tt - P.be * x + (ph == null ? P.ph : ph));
+    const dflt = v.w === 1 && v.b === 0.5 && v.p === 60;      /* the worked example's caption only while its numbers are on the sliders */
+    const cap = ['t = 0: a cosine in x', 'one spot: a cosine in t', 'the crest moves', 'u_p = ω / β', 'opposite or same signs?', 'φ_0 slides the pattern', dflt ? 'y = cos(πt − πx/2 + π/3)' : 'y = cos(ωt − βx + φ_0)'][step];
+    L.txt(ctx, cap, w / 2, 13, step === 6 ? C.accent : C.ink, 'center', 13, 700);
+    /* readout line */
+    const upTxt = P.be === 0 ? (narrow ? 'u_p undefined: all points in step' : 'u_p undefined (β = 0): every point in phase, nothing travels')
+      : P.om === 0 ? 'u_p = 0: standing still (ω = 0)'
+      : 'u_p = ω/β = ' + fmt(P.up) + ' m/s  ' + (P.up > 0 ? '→ toward +x' : '← toward −x');
+    const ro = narrow ? ['λ = ' + num2(P.lam) + ' m   T = ' + num2(P.T) + ' s', upTxt]
+                      : ['λ = ' + num2(P.lam) + ' m    T = ' + num2(P.T) + ' s    ' + upTxt];
+    ro.forEach((sx, i) => { const b = txt(ctx, sx, w / 2, 33 + 18 * i, C.muted, 'center', 12.5, 700); L.reserve(b.x, b.y, b.w, b.h); });
+
+    /* main plot: y against x */
+    const top = narrow ? 92 : 78, bot = narrow ? h * 0.56 : h * 0.58;
+    const box = {x: 34, y: top, w: w - 58, h: bot - top};
+    const pf = plotFrame(ctx, box, {xmin: 0, xmax: 8, ymin: -1.3, ymax: 1.3, xticks: [0, 2, 4, 6, 8], yticks: [-1, 0, 1], yfmt: y => y === 0 ? '0' : (y > 0 ? 'A' : '−A'), xlabel: null});
+    L.reserve(box.x - 30, box.y - 4, 28, box.h + 8);
+    L.reserve(box.x - 6, box.y + box.h + 4, box.w + 12, 18);
+    txt(ctx, 'x (m)', pf.X(7), box.y + box.h + 14, C.muted, 'center', 11.5, 600);   /* in the tick row between 6 and 8, where the moving curve never reaches */
+    const plotWave = (tt, ph, c, lw, dsh) => {
+      ctx.save(); ctx.beginPath(); ctx.rect(box.x, box.y - 4, box.w + 2, box.h + 8); ctx.clip();
+      curve(ctx, X => pf.Y(yfun((X - box.x) / box.w * 8, tt, ph)), box.x, box.x + box.w, c, lw, {dashed: dsh});
+      ctx.restore();
+    };
+    if (step === 3 && P.om > 0) plotWave(t - 1, null, C.muted, 1.6, [5, 4]);
+    if (step === 5) plotWave(t, 0, C.muted, 1.6, [5, 4]);
+    if (step === 6) plotWave(1, null, C.muted, 1.6, [5, 4]);
+    plotWave(t, null, col, 3);
+
+    /* legend row: under the x tick labels, never on top of the curves */
+    const rowY = bot + 32;
+    const legend = step === 3 ? (P.om > 0 ? 'dashed: 1 s ago' : null) : step === 5 ? 'dashed: φ_0 = 0' : step === 6 ? 'dashed: t = 1 s' : null;
+    if (legend) txt(ctx, legend, box.x, rowY, C.muted, 'left', 12, 600);
+    if ((step === 3 || step === 4) && P.be !== 0 && P.om > 0) {
+      const dl = 36 * Math.sign(P.up);
+      const lab = step === 4 ? (P.up > 0 ? 'ωt − βx: toward +x' : 'ωt + |β|x: toward −x') : (P.up > 0 ? 'toward +x' : 'toward −x');
+      const lw2 = lab ? D.measure(ctx, lab, 12.5, 700) : 0;
+      const ax = box.x + box.w - lw2 - 30;
+      arrow(ctx, ax - dl / 2, rowY, ax + dl / 2, rowY, col, 3, 10);
+      L.reserve(ax - 20, rowY - 8, 40, 16);
+      if (lab) txt(ctx, lab, box.x + box.w, rowY, col, 'right', 12.5, 700);
+    }
+
+    /* crest positions in the window */
+    const crests = [];
+    if (P.be !== 0) {
+      const n0 = Math.ceil((P.om * t + P.ph - P.be * 8 * (P.be > 0 ? 1 : 0)) / (2 * PI)) - 2;
+      for (let n = n0; n < n0 + 40; n++) { const xc = (P.om * t + P.ph - 2 * PI * n) / P.be; if (xc >= 0 && xc <= 8) crests.push(xc); }
+      crests.sort((a, b) => a - b);
+    }
+    /* wavelength dimension: over the crests in step 1, between two troughs at the bottom in the worked example */
+    if ((step === 0 || step === 6) && crests.length >= 1 && P.lam <= 8) {
+      let xa = crests[0], yd = pf.Y(1) - 14, ly = yd - 12;
+      if (step === 6) { xa = crests[0] + P.lam / 2; if (xa + P.lam > 8) xa -= P.lam; yd = pf.Y(-1) + 12; ly = yd + 12; }
+      if (xa >= 0 && xa + P.lam <= 8) {
+        dim(ctx, pf.X(xa), yd, pf.X(xa + P.lam), yd, null, {col: C.ink, ext: 4});
+        const mid = xa + P.lam / 2, odd = 2 * Math.round((mid - 1) / 2) + 1;   /* narrow, under the line: centre it between two tick labels */
+        const xl = narrow && step === 6 && odd > xa && odd < xa + P.lam ? odd : mid;
+        txt(ctx, 'λ = ' + num2(P.lam) + ' m', pf.X(xl), ly, C.ink, 'center', 13, 700);
+        L.reserve(pf.X(xa) - 6, Math.min(yd, ly) - 10, pf.X(xa + P.lam) - pf.X(xa) + 12, Math.abs(ly - yd) + 20);
+      }
+    }
+    /* the crest rider */
+    let xc = null;
+    if (step >= 2 && step <= 4 && P.be !== 0 && isFinite(P.lam)) {
+      const target = 4;
+      const n = Math.round((P.om * t + P.ph - P.be * target) / (2 * PI));
+      xc = (P.om * t + P.ph - 2 * PI * n) / P.be;
+      if (xc >= 0 && xc <= 8) {
+        dot(ctx, pf.X(xc), pf.Y(A), C.accent, 6.5);
+        L.reserve(pf.X(xc) - 7, pf.Y(A) - 7, 14, 14);
+        if (step === 2) L.txt(ctx, 'crest', pf.X(xc) + 10, pf.Y(A) - 12, C.accent, 'left', 12.5, 700);
+      } else xc = null;
+    }
+    if (step === 3 && xc != null && P.om > 0 && Math.abs(P.up) <= 7) {
+      const x0 = xc - P.up;
+      if (x0 >= 0 && x0 <= 8) {
+        ring(ctx, pf.X(x0), pf.Y(A), C.muted, 5);
+        const ya = pf.Y(A) - 18;
+        arrow(ctx, pf.X(x0), ya, pf.X(xc), ya, C.accent, 3, 10);
+        const mt = 'moved ' + fmt(Math.abs(P.up)) + ' m in 1 s';
+        /* above the arrow at every width (inside the plot the moving curves always crossed it on a phone) */
+        txt(ctx, mt, pf.X((x0 + xc) / 2), ya - 13, C.accent, 'center', 12.5, 700);
+      }
+    }
+    if (step === 6 && P.be !== 0 && P.om > 0) {
+      /* the crest at t = 0 and the same crest at t = 1 s */
+      const xa = P.ph / P.be, xb = (P.om + P.ph) / P.be;
+      if (xa >= 0 && xb <= 8 && xb >= 0) {
+        ring(ctx, pf.X(xa), pf.Y(A), C.muted, 5);
+        dot(ctx, pf.X(xb), pf.Y(A), C.accent, 6.5);
+        const ya = pf.Y(A) - 18;
+        arrow(ctx, pf.X(xa), ya, pf.X(xb), ya, C.accent, 3, 10);
+        L.reserve(pf.X(xa) - 6, ya - 6, pf.X(xb) - pf.X(xa) + 12, 30);
+        txt(ctx, fmt(xb - xa) + ' m in 1 s', pf.X((xa + xb) / 2), ya - 13, C.accent, 'center', 12.5, 700);
+        const cl = narrow ? 30 : 26;   /* far enough under each crest to clear its own curve's shoulders */
+        L.txt(ctx, (xa).toFixed(3) + ' m', pf.X(xa), pf.Y(A) + cl, C.muted, 'center', 11.5, 700);
+        L.txt(ctx, (xb).toFixed(3) + ' m', pf.X(xb), pf.Y(A) + cl, C.accent, 'center', 11.5, 700);
+      }
+    }
+    if (step === 5 && P.be !== 0) {
+      const sh = P.ph / P.be;     /* metres */
+      const ref0 = (P.om * t) / P.be, nref = Math.round((ref0 - 4) / P.lam);
+      const xr = ref0 - nref * P.lam;                         /* a crest of the φ0 = 0 wave near x = 4 */
+      if (xr >= 0 && xr <= 8 && xr + sh >= 0 && xr + sh <= 8 && Math.abs(sh) > 0.05) {
+        const ya = pf.Y(1) - 16;
+        arrow(ctx, pf.X(xr), ya, pf.X(xr + sh), ya, C.accent, 2.6, 9);
+        txt(ctx, (narrow ? 'φ_0/β = ' : 'shift φ_0/β = ') + fmt(sh) + ' m', pf.X(xr + sh / 2), ya - 12, C.accent, 'center', 12.5, 700);
+        L.reserve(Math.min(pf.X(xr), pf.X(xr + sh)) - 60, ya - 22, Math.abs(pf.X(xr + sh) - pf.X(xr)) + 120, 30);
+      }
+      const y00 = yfun(0, 0), dx0 = pf.X(0), dy0 = pf.Y(y00);
+      dot(ctx, dx0, dy0, C.ink, 5.5);
+      /* label in the empty band above A, with a leader to the dot */
+      const lyy = pf.Y(1.2), lxx = pf.X(0.25);
+      line(ctx, dx0 + 3, dy0 - 5, lxx + 6, lyy + 7, C.ink, 1.2);
+      txt(ctx, (narrow ? 'y(0,0) = ' : 'y(0,0) = A cos φ_0 = ') + fmt(y00, 2) + 'A', lxx + 4, lyy, C.ink, 'left', 12.5, 700);
+    }
+
+    /* lower strip */
+    const xs = 1;
+    const sTop = bot + (narrow ? 72 : 70), sBot = h - 22;
+    const sbox = {x: 34, y: sTop, w: w - 58, h: sBot - sTop};
+    if (step === 0 && P.be !== 0) {
+      /* the phase −βx + φ0 against x, in radians: it drops by 2π every wavelength */
+      const ph0 = P.ph, ph8 = P.ph - P.be * 8, lo = Math.min(ph0, ph8), hi = Math.max(ph0, ph8);
+      const kLo = Math.ceil(lo / (2 * PI)), kHi = Math.floor(hi / (2 * PI)), ticks = [];
+      for (let k = kLo; k <= kHi; k++) ticks.push(k * 2 * PI);
+      const pfx = plotFrame(ctx, sbox, {xmin: 0, xmax: 8, ymin: lo - 0.6, ymax: hi + 0.6, xticks: [], yticks: ticks, zero: false,
+        yfmt: y => { const k = Math.round(y / (2 * PI)); return k === 0 ? '0' : (k < 0 ? '−' : '') + (Math.abs(k) === 1 ? '' : Math.abs(k)) + '2π'; }, xlabel: null});
+      L.reserve(sbox.x - 32, sbox.y - 4, 30, sbox.h + 8);
+      line(ctx, pfx.X(0), pfx.Y(ph0), pfx.X(8), pfx.Y(ph8), col, 2.4);
+      L.txt(ctx, narrow ? 'phase −βx + φ_0 (rad)' : 'the phase −βx + φ_0 (rad) at t = 0: it drops 2π every λ', sbox.x + 4, sTop - 14, C.muted, 'left', 12, 600);
+      ticks.forEach(tk => { const xx = (P.ph - tk) / P.be; if (xx >= 0 && xx <= 8) { dashed(ctx, pfx.X(xx), sbox.y + sbox.h, pfx.X(xx), pfx.Y(tk), C.rule, 1); dot(ctx, pfx.X(xx), pfx.Y(tk), col, 4); } });
+    } else if (step >= 1 && step <= 4 || step === 6) {
+      const mx = pf.X(xs), my = pf.Y(yfun(xs, t));
+      if (step !== 6) {
+        dashed(ctx, mx, box.y, mx, box.y + box.h, C.rule, 1);
+        dot(ctx, mx, my, C.ink, 5.5);
+        L.reserve(mx - 6, my - 6, 12, 12);
+        if (step === 1) L.txt(ctx, 'x = 1 m', mx + 8, box.y + 4, C.ink, 'left', 12, 700);
+      }
+      const span = 6;   /* seconds shown */
+      const sf = plotFrame(ctx, sbox, {xmin: -span, xmax: 0, ymin: -1.3, ymax: 1.3, xticks: [], yticks: [-1, 0, 1], yfmt: y => y === 0 ? '0' : (y > 0 ? 'A' : '−A'), xlabel: null, grid: false});
+      L.reserve(sbox.x - 30, sbox.y - 4, 28, sbox.h + 8);
+      L.txt(ctx, narrow ? 'dot at x = 1 m vs time' : 'height of the dot at x = 1 m, last 6 s', sbox.x + 6, sTop - 14, C.muted, 'left', 12, 600);
+      ctx.save(); ctx.beginPath(); ctx.rect(sbox.x, sbox.y - 4, sbox.w + 2, sbox.h + 8); ctx.clip();
+      curve(ctx, X => sf.Y(yfun(xs, t + (X - sbox.x) / sbox.w * span - span)), sbox.x, sbox.x + sbox.w, C.ink, 2);
+      ctx.restore();
+      dot(ctx, sbox.x + sbox.w, sf.Y(yfun(xs, t)), C.ink, 5);
+      L.txt(ctx, step === 6 ? 't = 0' : 'now', sbox.x + sbox.w - 4, narrow ? sTop - 14 : sbox.y + sbox.h + 10, C.muted, 'right', 11.5, 600);
+      if (P.om > 0 && P.T <= span * 0.9 && (step === 1 || step === 6)) {
+        /* mark one period between two peaks of the trace */
+        const tp = (2 * PI * Math.floor((P.om * t - P.be * xs + P.ph) / (2 * PI)) - P.ph + P.be * xs) / P.om;   /* latest peak time */
+        const t2 = tp - t, t1 = t2 - P.T;
+        if (t1 >= -span) {
+          const X1 = sbox.x + (t1 + span) / span * sbox.w, X2 = sbox.x + (t2 + span) / span * sbox.w;
+          const yy = narrow ? sf.Y(-1) + 12 : sf.Y(1) - 10, lyT = narrow ? yy + 12 : yy - 12;
+          dim(ctx, X1, yy, X2, yy, null, {col: C.ink, ext: 4});
+          txt(ctx, 'T = ' + num2(P.T) + ' s', (X1 + X2) / 2, lyT, C.ink, 'center', 12.5, 700);
+        }
+      }
+    } else {
+      L.txt(ctx, 'clock stopped at t = 0', w / 2, (sTop + sBot) / 2, C.muted, 'center', 13, 600);
+    }
+  }
+});
+Lesson.presets('#wv-try', {
+  base: {'wv-w': 1, 'wv-b': 0.5, 'wv-p': 60},
+  back: {'wv-w': 1, 'wv-b': -0.5, 'wv-p': 60},
+  fast: {'wv-w': 2, 'wv-b': 0.5, 'wv-p': 60},
+  flat: {'wv-w': 1, 'wv-b': 0, 'wv-p': 60}
+});
+
+})();
+</script>
+</body>
+</html>

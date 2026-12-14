@@ -1,0 +1,622 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Stub Matching</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+/* Layout: sticky Smith chart on the left, a stepper card on the right; stacks to one column on phones. */
+:root{
+  --bg:#F2F4F6; --surface:#FFFFFF; --ink:#17202A; --muted:#5A6572;
+  --grid:#C9D1D9; --grid-strong:#8E9AA6; --chip:#E7EBEF;
+  --load:#7B3FE4; --line:#1D6BCC; --stub:#D2480E; --match:#17895A;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F141A; --surface:#161D25; --ink:#E4E9EE; --muted:#97A3AF;
+  --grid:#2B3641; --grid-strong:#52606D; --chip:#212A34;
+  --load:#B593FF; --line:#5EA6FF; --stub:#FF8B4D; --match:#4DC48D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F141A; --surface:#161D25; --ink:#E4E9EE; --muted:#97A3AF;
+  --grid:#2B3641; --grid-strong:#52606D; --chip:#212A34;
+  --load:#B593FF; --line:#5EA6FF; --stub:#FF8B4D; --match:#4DC48D; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+h1{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1.05;margin:0;letter-spacing:.01em;text-wrap:balance}
+.sub{font-family:var(--display);color:var(--muted);font-size:1rem;margin:4px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font-family:var(--display);font-weight:600;font-size:.95rem;border:1px solid var(--grid);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tab .n{font-family:var(--mono);font-weight:500;opacity:.7;margin-right:6px}
+.stage{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:26px;align-items:start}
+@media (max-width:880px){.stage{grid-template-columns:minmax(0,1fr)}}
+.chartbox{background:var(--surface);border:1px solid var(--grid);border-radius:12px;padding:10px 10px 12px;position:sticky;top:max(12px,env(safe-area-inset-top,0px))}
+@media (max-width:880px){.chartbox{position:static}}
+#chart{display:block;width:100%;height:auto;max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:6px 8px 0;font-family:var(--display);font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:12px;padding:16px 20px 22px;min-width:0}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--grid);margin-bottom:14px}
+.btn{font-family:var(--display);font-weight:600;font-size:.95rem;border:1px solid var(--grid-strong);background:var(--surface);color:var(--ink);padding:6px 14px;border-radius:8px;cursor:pointer;min-width:64px}
+.btn.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.dot:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-offset:2px}
+.counter{margin-left:auto;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.dots{display:flex;gap:5px;flex-wrap:wrap;width:100%;padding-top:4px}
+.dot{width:22px;height:6px;border-radius:3px;background:var(--chip);border:0;padding:0;cursor:pointer}
+.dot.on{background:var(--ink)}
+.dot.done{background:var(--grid-strong)}
+.timer{height:2px;background:transparent;width:100%;border-radius:2px;overflow:hidden}
+.timer b{display:block;height:100%;width:0;background:var(--line)}
+.eyebrow{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:var(--muted);margin:0 0 2px}
+h2{font-family:var(--display);font-weight:700;font-size:1.45rem;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+.body p{margin:0 0 .8em;max-width:62ch}
+.eq{background:var(--bg);border-radius:8px;padding:10px 12px;margin:12px 0;overflow-x:auto;text-align:center;min-height:2.2em}
+.eq:empty{display:none}
+#sch{display:block;width:100%;max-width:420px;height:auto;margin:10px 0 0}
+table.starts{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0 4px}
+.tablewrap{overflow-x:auto}
+table.starts th,table.starts td{border-bottom:1px solid var(--grid);padding:6px 8px;text-align:left;vertical-align:top}
+table.starts th{font-family:var(--display);font-weight:600;color:var(--muted);font-size:.85rem}
+table.starts td.m{font-family:var(--mono);font-size:.85rem}
+.q{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 12px}
+.ans{background:var(--bg);border-radius:8px;padding:10px 14px;margin-top:10px}
+.ans p{margin:0 0 .6em}
+.ans p:last-child{margin:0}
+.practice-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 12px}
+.practice-form label{display:flex;flex-direction:column;gap:3px;font-family:var(--display);font-size:.85rem;color:var(--muted)}
+.practice-form input,.practice-form select{font-family:var(--mono);font-size:.95rem;padding:6px 8px;border:1px solid var(--grid-strong);border-radius:6px;background:var(--surface);color:var(--ink);min-width:0}
+.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;font-family:var(--display);font-size:.85rem;color:var(--muted)}
+.chipbtn{font-family:var(--mono);font-size:.82rem;border:1px solid var(--grid);background:var(--chip);color:var(--ink);padding:4px 10px;border-radius:999px;cursor:pointer}
+.err{color:var(--stub);font-family:var(--display);margin:0 0 10px}
+.panel-practice{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--grid)}
+mjx-container{max-width:100%}
+/* chart */
+.g-grid circle,.g-grid line,.g-grid path{fill:none;stroke:var(--grid);stroke-width:1}
+.g-grid .rim{stroke:var(--grid-strong);stroke-width:1.5}
+.g-grid .axis{stroke:var(--grid-strong)}
+.lbl{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+.wtgl{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.tick{stroke:var(--grid-strong);stroke-width:1}
+.modebadge{font-family:var(--display);font-weight:600;font-size:13px;fill:var(--ink)}
+.modebadge-sub{font-family:var(--display);font-size:11px;fill:var(--muted)}
+.endlbl{font-family:var(--display);font-weight:600;font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.plbl{font-family:var(--display);font-weight:600;font-size:13px;paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round}
+.badge-t{font-family:var(--mono);font-size:11px;font-weight:500}
+.parked{opacity:.2}
+.faded{opacity:.35}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s ease-in-out forwards}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s ease-out both}
+.fade{animation:fade .6s ease-out both}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion: reduce){.draw,.pop,.fade,.pulse{animation:none;stroke-dashoffset:0}}
+.note{font-family:var(--display);color:var(--muted);font-size:.85rem;margin-top:18px}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Stub Matching</h1>
+      <p class="sub">Single-stub matching on the Smith chart, from zero. EE 370, Midterm 2.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Parts">
+      <button class="tab" role="tab" id="tab-stub" data-part="stub"><span class="n">1</span>The stub by itself</button>
+      <button class="tab" role="tab" id="tab-match" data-part="match"><span class="n">2</span>A full shunt match</button>
+      <button class="tab" role="tab" id="tab-practice" data-part="practice"><span class="n">3</span>Practice cold</button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="chartbox">
+      <svg id="chart" viewBox="0 0 520 520" role="img" aria-label="Smith chart"></svg>
+      <div class="legend">
+        <span><i style="background:var(--load)"></i>load</span>
+        <span><i style="background:var(--line)"></i>main line (d)</span>
+        <span><i style="background:var(--stub)"></i>stub (ℓ)</span>
+        <span><i style="background:var(--match)"></i>real part = 1 / matched</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="practicePanel" class="panel-practice" hidden>
+        <div class="presets">Try:
+          <button class="chipbtn" data-preset="0">25 − j50 Ω</button>
+          <button class="chipbtn" data-preset="1">150 + j50 Ω</button>
+          <button class="chipbtn" data-preset="2">35 − j47.5 Ω</button>
+          <button class="chipbtn" data-preset="3">20 + j30 Ω, open stub</button>
+        </div>
+        <form class="practice-form" id="pform">
+          <label for="pZ0">Z₀ (Ω)<input id="pZ0" type="number" step="any" value="50"></label>
+          <label for="pR">Re Z_L (Ω)<input id="pR" type="number" step="any" value="25"></label>
+          <label for="pX">Im Z_L (Ω)<input id="pX" type="number" step="any" value="-50"></label>
+          <label for="pType">Shunt stub<select id="pType"><option value="short">short-circuited</option><option value="open">open-circuited</option></select></label>
+          <button class="btn primary" type="submit" style="align-self:end">Load problem</button>
+        </form>
+        <p class="err" id="perr" hidden></p>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="back">Back</button>
+        <button class="btn" id="play">Play</button>
+        <button class="btn primary" id="next">Next</button>
+        <span class="counter" id="counter"></span>
+        <div class="dots" id="dots"></div>
+        <div class="timer"><b id="timerbar"></b></div>
+      </div>
+
+      <p class="eyebrow" id="eyebrow"></p>
+      <h2 id="title"></h2>
+      <div class="body" id="body"></div>
+      <div class="eq" id="eq"></div>
+      <div id="practiceQA"></div>
+      <svg id="sch" viewBox="0 0 400 130" aria-hidden="true"></svg>
+      <p class="note">Arrow keys move between steps. All readings use the “wavelengths toward generator” scale.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+const CX=260, CY=260, R=200;
+const PI=Math.PI;
+
+/* ---------- complex helpers ---------- */
+const c=(re,im)=>({re,im:im||0});
+const add=(a,b)=>c(a.re+b.re,a.im+b.im);
+const sub=(a,b)=>c(a.re-b.re,a.im-b.im);
+const mul=(a,b)=>c(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);
+const div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return c((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d)};
+const cabs=a=>Math.hypot(a.re,a.im);
+const ONE=c(1,0);
+const gam=z=>div(sub(z,ONE),add(z,ONE));
+const mod=(a,m)=>((a%m)+m)%m;
+const wtg=G=>{let w=mod(0.25-Math.atan2(G.im,G.re)/(4*PI),0.5);if(w>0.49995)w=0;return w};
+const thetaOf=w=>PI-4*PI*w;
+const onCircle=(rho,w)=>c(rho*Math.cos(thetaOf(w)),rho*Math.sin(thetaOf(w)));
+const px=G=>[CX+R*G.re,CY-R*G.im];
+const r3=x=>Math.round(x*1000)/1000;
+const f3=x=>r3(x).toFixed(3);
+const nice=x=>{const v=Math.round(x*1000)/1000;return (Object.is(v,-0)?0:v).toString()};
+const fmtC=(z)=>{const a=nice(z.re),b=Math.abs(z.im);return a+(z.im<0?" - ":" + ")+"j"+nice(b)};
+const fmtJ=(b)=>(b<0?"-":"")+"j"+nice(Math.abs(b));
+const fmtCU=(z)=>{const a=nice(z.re),b=Math.abs(z.im);return a+(z.im<0?" − ":" + ")+"j"+nice(b)};
+function diffTex(s,e){
+  s=r3(s);e=r3(e);
+  if(e>=s-1e-9) return f3(e)+" - "+f3(s)+" = "+f3(e-s);
+  return "(0.5 - "+f3(s)+") + "+f3(e)+" = "+f3(0.5-s+e);
+}
+function diffVal(s,e){s=r3(s);e=r3(e);return r3(e>=s-1e-9?e-s:0.5-s+e)}
+
+/* ---------- svg helpers ---------- */
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function richText(t,str){
+  // supports x_{sub}
+  const re=/_\{([^}]*)\}/g;let last=0,m;
+  while((m=re.exec(str))){
+    if(m.index>last){const s=el("tspan",{},t);s.textContent=str.slice(last,m.index)}
+    const s=el("tspan",{dy:"3","font-size":"0.75em"},t);s.textContent=m[1];
+    const s2=el("tspan",{dy:"-3"},t);s2.textContent="\u200b";
+    last=re.lastIndex;
+  }
+  if(last<str.length){const s=el("tspan",{},t);s.textContent=str.slice(last)}
+}
+
+const svg=document.getElementById("chart");
+let modeTxt, modeSub, endL, endR, endDots, ov;
+
+function buildChart(){
+  const defs=el("defs",{},svg);
+  const cp=el("clipPath",{id:"unitclip"},defs);
+  el("circle",{cx:CX,cy:CY,r:R},cp);
+  const g=el("g",{class:"g-grid"},svg);
+  // r circles
+  [0.2,0.5,1,2,5].forEach(r=>{el("circle",{cx:CX+R*(r/(1+r)),cy:CY,r:R/(1+r)},g)});
+  // x arcs
+  const ga=el("g",{"clip-path":"url(#unitclip)"},g);
+  [0.2,0.5,1,2,5].forEach(x=>{[x,-x].forEach(xx=>{el("circle",{cx:CX+R,cy:CY-R/xx,r:R/Math.abs(xx)},ga)})});
+  el("line",{x1:CX-R,y1:CY,x2:CX+R,y2:CY,class:"axis"},g);
+  el("circle",{cx:CX,cy:CY,r:R,class:"rim"},g);
+  // r labels
+  [0.2,0.5,1,2,5].forEach(r=>{const u=(r-1)/(r+1);const t=el("text",{x:CX+R*u+2,y:CY-4,class:"lbl"},svg);t.textContent=nice(r)});
+  // x labels
+  [0.2,0.5,1,2,5].forEach(x=>{[x,-x].forEach(xx=>{
+    const G=gam(c(0,xx));const a=Math.atan2(G.im,G.re);const rr=R-13;
+    const t=el("text",{x:CX+rr*Math.cos(a),y:CY-rr*Math.sin(a)+3.5,class:"lbl","text-anchor":"middle"},svg);
+    t.textContent=(xx>0?"+":"−")+nice(Math.abs(xx));
+  })});
+  // WTG ring
+  el("circle",{cx:CX,cy:CY,r:R+12,fill:"none",class:"tick"},svg);
+  for(let i=0;i<50;i++){
+    const w=i/100;const th=thetaOf(w);const big=i%5===0;
+    const r1=R+12,r2=R+12+(big?9:4);
+    el("line",{x1:CX+r1*Math.cos(th),y1:CY-r1*Math.sin(th),x2:CX+r2*Math.cos(th),y2:CY-r2*Math.sin(th),class:"tick"},svg);
+    if(big){const rl=R+34;const t=el("text",{x:CX+rl*Math.cos(th),y:CY-rl*Math.sin(th)+3.5,class:"wtgl","text-anchor":"middle"},svg);t.textContent=(i===0?"0 / 0.5":(w).toFixed(2))}
+  }
+  // mode badge
+  modeTxt=el("text",{x:8,y:18,class:"modebadge"},svg);
+  modeSub=el("text",{x:8,y:33,class:"modebadge-sub"},svg);
+  const tg=el("text",{x:512,y:18,class:"modebadge-sub","text-anchor":"end"},svg);tg.textContent="outer scale: λ toward generator";
+  const tg2=el("text",{x:512,y:33,class:"modebadge-sub","text-anchor":"end"},svg);tg2.textContent="↻ toward generator = clockwise";
+  // end labels
+  endDots=el("g",{},svg);
+  el("circle",{cx:CX-R,cy:CY,r:4.5,fill:"var(--surface)",stroke:"var(--ink)","stroke-width":1.5},endDots);
+  el("circle",{cx:CX+R,cy:CY,r:4.5,fill:"var(--surface)",stroke:"var(--ink)","stroke-width":1.5},endDots);
+  endL=el("text",{x:CX-R+8,y:CY+17,class:"endlbl","text-anchor":"start"},endDots);
+  endR=el("text",{x:CX+R-8,y:CY+17,class:"endlbl","text-anchor":"end"},endDots);
+  ov=el("g",{},svg);
+}
+
+function setMode(mode,showEnds,animate){
+  modeTxt.textContent=mode==="y"?"Reading as admittance  y":"Reading as impedance  z";
+  modeSub.textContent=mode==="y"?"labels are g (real) and b (imag)":"labels are r (real) and x (imag)";
+  endDots.style.display=showEnds===false?"none":"";
+  const l=mode==="y"?"open · y = 0":"short · z = 0";
+  const r=mode==="y"?"short · y = ∞":"open · z = ∞";
+  const changed=endL.textContent!==l;
+  endL.textContent=l;endR.textContent=r;
+  if(changed&&animate){[endL,endR].forEach(e=>{e.classList.remove("fade");e.getBoundingClientRect();e.classList.add("fade")})}
+}
+
+/* scene builder */
+function makeS(g,anim){
+  let t=0;
+  const A=(e,cls,step)=>{if(anim){e.classList.add(cls);e.style.animationDelay=t+"s";t+=step===undefined?0.35:step}return e};
+  const S={
+    swr(rho,color,o){o=o||{};const e=el("circle",{cx:CX,cy:CY,r:R*rho,fill:"none",stroke:`var(--${color})`,"stroke-width":o.w||1.8,"stroke-dasharray":o.solid?"":"6 5",opacity:o.op||0.9},g);A(e,"fade",0.4);return S},
+    gcircle(color){const e=el("circle",{cx:CX+R/2,cy:CY,r:R/2,fill:"none",stroke:`var(--${color})`,"stroke-width":3,opacity:.85},g);A(e,"fade",0.5);return S},
+    rim(color){const e=el("circle",{cx:CX,cy:CY,r:R,fill:"none",stroke:`var(--${color})`,"stroke-width":4,opacity:.55},g);A(e,"fade",0.5);return S},
+    point(G,label,color,o){o=o||{};const [x,y]=px(G);
+      const gg=el("g",{class:o.faded?"faded":""},g);
+      if(o.pulse){el("circle",{cx:x,cy:y,r:9,fill:"none",stroke:`var(--${color})`,"stroke-width":2,class:"pulse"},gg)}
+      const d=el("circle",{cx:x,cy:y,r:o.r||6,fill:`var(--${color})`,stroke:"var(--surface)","stroke-width":2},gg);
+      A(d,"pop",0.15);
+      if(label){
+        let ux=G.re,uy=G.im;const m=Math.hypot(ux,uy);if(m<0.05){ux=0;uy=1}else{ux/=m;uy/=m}
+        let dx=o.dx!==undefined?o.dx:ux*14,dy=o.dy!==undefined?o.dy:-uy*14;
+        const anchor=o.anchor||(dx>5?"start":dx<-5?"end":"middle");
+        const t=el("text",{x:x+dx,y:y+dy+4,class:"plbl","text-anchor":anchor,fill:`var(--${color})`},gg);
+        richText(t,label);A(t,"fade",0.25);
+      }
+      return S},
+    ring(G,color){const [x,y]=px(G);const e=el("circle",{cx:x,cy:y,r:11,fill:"none",stroke:`var(--${color})`,"stroke-width":2.5},g);A(e,"pop",0.2);return S},
+    arc(rho,w1,w2,color,o){o=o||{};const dw=mod(w2-w1,0.5);if(dw<1e-5)return S;
+      const t1=thetaOf(w1),dt=4*PI*dw,N=Math.max(12,Math.ceil(dt*40));let d="";
+      for(let i=0;i<=N;i++){const th=t1-dt*i/N;const x=CX+R*rho*Math.cos(th),y=CY-R*rho*Math.sin(th);d+=(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2)}
+      const e=el("path",{d,fill:"none",stroke:`var(--${color})`,"stroke-width":o.w||4,"stroke-linecap":"round",pathLength:1,opacity:o.op||1},g);
+      if(anim){e.classList.add("draw");e.style.animationDelay=t+"s";t+=1.5}
+      // arrowhead
+      const th=t1-dt,tx=Math.sin(th),ty=Math.cos(th); // clockwise tangent in svg coords
+      const ex=CX+R*rho*Math.cos(th),ey=CY-R*rho*Math.sin(th);
+      const s=8;const ah=el("path",{d:`M${ex+tx*s*0} ${ey+ty*s*0} L${ex-tx*s - ty*s*0.6} ${ey-ty*s + tx*s*0.6} L${ex-tx*s + ty*s*0.6} ${ey-ty*s - tx*s*0.6} Z`,fill:`var(--${color})`,opacity:o.op||1},g);
+      // rotate so arrow points along travel: travel direction (clockwise) in svg = (sin th, cos th)
+      ah.setAttribute("d",`M${ex+tx*4} ${ey+ty*4} L${ex-tx*s-ty*s*0.6} ${ey-ty*s+tx*s*0.6} L${ex-tx*s+ty*s*0.6} ${ey-ty*s-tx*s*0.6} Z`);
+      A(ah,"fade",0.2);
+      return S},
+    read(w,color,o){o=o||{};const th=thetaOf(w);
+      const x2=CX+(R+22)*Math.cos(th),y2=CY-(R+22)*Math.sin(th);
+      const e=el("line",{x1:CX,y1:CY,x2,y2,stroke:`var(--${color})`,"stroke-width":1.3,"stroke-dasharray":"3 3"},g);A(e,"fade",0.1);
+      const rr=o.rr||R-30;const bx=CX+rr*Math.cos(th),by=CY-rr*Math.sin(th);
+      const txt=o.text||f3(w);const wdt=txt.length*6.9+12;
+      const bg=el("g",{},g);
+      el("rect",{x:bx-wdt/2,y:by-9,width:wdt,height:18,rx:4,fill:"var(--surface)",stroke:`var(--${color})`,"stroke-width":1.3},bg);
+      const t=el("text",{x:bx,y:by+4,class:"badge-t","text-anchor":"middle",fill:`var(--${color})`},bg);t.textContent=txt;
+      A(bg,"fade",0.3);
+      return S},
+    diam(G1,G2,color){const [x1,y1]=px(G1),[x2,y2]=px(G2);const e=el("line",{x1,y1,x2,y2,stroke:`var(--${color})`,"stroke-width":1.6,"stroke-dasharray":"2 4"},g);A(e,"fade",0.4);return S},
+    wait(s){t+=s;return S}
+  };
+  return S;
+}
+
+/* ---------- schematic ---------- */
+const sch=document.getElementById("sch");
+function drawSch(s){
+  sch.innerHTML="";
+  if(!s){sch.setAttribute("hidden","");return}
+  sch.removeAttribute("hidden");
+  const ink="var(--ink)",muted="var(--muted)";
+  const T=(x,y,str,o)=>{o=o||{};const t=el("text",{x,y,"text-anchor":o.a||"start","font-family":"IBM Plex Sans Condensed, Arial Narrow, sans-serif","font-size":o.fs||13,"font-weight":o.fw||600,fill:o.fill||ink},sch);richText(t,str);return t};
+  const dim=(x1,y1,x2,y2,color,bold)=>{const w=bold?2.4:1.3;el("line",{x1,y1,x2,y2,stroke:color,"stroke-width":w},sch);
+    if(y1===y2){el("line",{x1,y1:y1-5,x2:x1,y2:y1+5,stroke:color,"stroke-width":w},sch);el("line",{x1:x2,y1:y2-5,x2,y2:y2+5,stroke:color,"stroke-width":w},sch)}
+    else{el("line",{x1:x1-5,y1,x2:x1+5,y2:y1,stroke:color,"stroke-width":w},sch);el("line",{x1:x2-5,y1:y2,x2:x2+5,y2,stroke:color,"stroke-width":w},sch)}};
+  const endMark=(x,y,end,horiz)=>{
+    if(end==="short"){ if(horiz){el("line",{x1:x,y1:y-12,x2:x,y2:y+12,stroke:"var(--stub)","stroke-width":4},sch);T(x+8,y+4,"short",{fs:11,fill:muted,fw:500})}
+      else{el("line",{x1:x-12,y1:y,x2:x+12,y2:y,stroke:"var(--stub)","stroke-width":4},sch);T(x+16,y+4,"short",{fs:11,fill:muted,fw:500})}}
+    else{el("circle",{cx:x,cy:y,r:4,fill:"var(--surface)",stroke:"var(--stub)","stroke-width":2},sch);T(horiz?x+8:x+10,y+4,"open",{fs:11,fill:muted,fw:500})}
+  };
+  if(s.type==="stub"){
+    el("line",{x1:70,y1:70,x2:300,y2:70,stroke:"var(--stub)","stroke-width":4},sch);
+    el("circle",{cx:70,cy:70,r:4.5,fill:"var(--surface)",stroke:ink,"stroke-width":2},sch);
+    T(70,96,s.inLabel||"input sees a pure jx",{a:"middle",fs:12,fw:500,fill:muted});
+    endMark(300,70,s.end,true);
+    dim(70,38,300,38,s.hi==="l"?"var(--stub)":muted,s.hi==="l");
+    T(185,30,"ℓ = "+(s.l||"?"),{a:"middle",fill:s.hi==="l"?"var(--stub)":ink});
+    return;
+  }
+  // full single-stub schematic (single-line drawing)
+  T(6,62,"◀ to generator",{fs:11,fw:500,fill:muted});
+  el("line",{x1:90,y1:58,x2:320,y2:58,stroke:ink,"stroke-width":3},sch);
+  el("rect",{x:320,y:44,width:48,height:28,rx:4,fill:"var(--surface)",stroke:"var(--load)","stroke-width":2.2},sch);
+  T(344,63,"Z_{L}",{a:"middle",fill:"var(--load)"});
+  el("line",{x1:170,y1:58,x2:170,y2:112,stroke:"var(--stub)","stroke-width":4},sch);
+  el("circle",{cx:170,cy:58,r:4,fill:ink},sch);
+  endMark(170,114,s.end,false);
+  const dc=s.hi==="d"?"var(--line)":muted;
+  dim(170,26,320,26,dc,s.hi==="d");
+  T(245,19,"d = "+(s.d||"?"),{a:"middle",fill:s.hi==="d"?"var(--line)":ink});
+  const lc=s.hi==="l"?"var(--stub)":muted;
+  dim(132,62,132,112,lc,s.hi==="l");
+  T(124,92,"ℓ = "+(s.l||"?"),{a:"end",fill:s.hi==="l"?"var(--stub)":ink});
+}
+
+/* ---------- PART 1: the stub by itself ---------- */
+const J14=gam(c(0,1.4)), W14=wtg(J14);
+const MJ1=gam(c(0,-1)), WMJ1=wtg(MJ1);
+const PART1=[
+ {title:"A stub is just a dead-end piece of line", mode:"z", ends:false,
+  body:String.raw`<p>A stub is a short length of transmission line, usually the same kind as your main line, with its far end either <b>shorted</b> or left <b>open</b>. Neither a short nor an open can absorb any power. Whatever goes into the stub comes right back out.</p><p>That means a stub can never add a real part. All it can give you is a purely imaginary value: a reactance $jx$ if you're thinking in impedance, or a susceptance $jb$ if you're thinking in admittance. That's the whole reason it's useful. The last job in any matching problem is cancelling an imaginary part, and a stub does that without wasting power.</p>`,
+  eq:String.raw`$$|\Gamma| = 1 \quad\Longrightarrow\quad z_{in} = jx \;\;\text{(no real part, ever)}$$`,
+  sch:{type:"stub",end:"short"},
+  add(S){S.rim("stub")}},
+ {title:"Where the short and the open sit", mode:"z",
+  body:String.raw`<p>You don't need to memorize this. Plug into the reflection coefficient formula, the same trick from lecture. A short has $Z_L = 0$, so $\Gamma = -1$, the far left point of the chart. An open has $Z_L = \infty$, so $\Gamma = +1$, the far right point.</p><p>Both have $|\Gamma| = 1$, so both sit on the outer rim. Since nothing is ever absorbed, that rim is the SWR circle for every stub. A stub can only ever move around the edge of the chart.</p>`,
+  eq:String.raw`$$\Gamma_{sc} = \frac{0 - Z_0}{0 + Z_0} = -1 \qquad\qquad \Gamma_{oc} = \lim_{Z_L\to\infty}\frac{Z_L - Z_0}{Z_L + Z_0} = +1$$`,
+  sch:{type:"stub",end:"short"},
+  add(S){S.ring(c(-1,0),"stub").ring(c(1,0),"stub")}},
+ {title:"Walking down a shorted stub", mode:"z",
+  body:String.raw`<p>Say you need a reactance of $+j1.4$, the number from lecture. Start at the end of the stub. For a short, that's the left point.</p><p>Going from the end of a line toward its input is moving <b>toward the generator</b>, and on the Smith chart that's always <b>clockwise</b>. Because $|\Gamma| = 1$ the whole way, you never leave the rim. Clockwise from the left point takes you up into the top half, where the positive reactances are. Keep sliding until you land on the $x = +1.4$ arc.</p>`,
+  eq:String.raw`$$\text{toward generator} \;=\; \text{clockwise}, \quad \text{staying on } |\Gamma| = 1$$`,
+  sch:{type:"stub",end:"short",l:"?",hi:"l"},
+  add(S){S.arc(1,0,W14,"stub").point(J14,"+j1.4","stub")}},
+ {title:"Read the length off the outer scale", mode:"z",
+  body:String.raw`<p>The outer ring, labeled <i>wavelengths toward generator</i>, converts angle into distance. Draw a line from the center through your point out to that ring and read it: about $0.151$. The short started at $0$ on the same scale.</p><p>The stub length is the difference between the two readings: $\ell = 0.151 - 0 = 0.151\lambda$. That's the $0.15\lambda$ from class. You can check it with the formula for a shorted line, $z = j\tan\beta\ell$, which gives the same number.</p>`,
+  eq:String.raw`$$z_{sc} = j\tan\beta\ell = j1.4 \;\;\Rightarrow\;\; \ell = \frac{\tan^{-1}(1.4)}{2\pi}\,\lambda = 0.151\lambda$$`,
+  sch:{type:"stub",end:"short",l:"0.151λ",hi:"l"},
+  add(S){S.read(0,"muted",{text:"0.000"}).read(W14,"stub")}},
+ {title:"Same chart, read as admittance", mode:"y", park:true,
+  body:String.raw`<p>When a stub is wired in <b>parallel</b> (a shunt stub), you work in admittance, because parallel admittances just add. This is where people get confused, so go slow.</p><p>The chart itself doesn't change. A point on it is just a complex number, and the chart doesn't care whether you call that number $z$ or $y$. What changes is where the short and the open land. A short has $y = 1/0 = \infty$, and infinity lives on the <b>right</b>. An open has $y = 0$, which lives on the <b>left</b>. That's the "short and open swap roles" line in your notes.</p>`,
+  eq:String.raw`$$\text{short: } z = 0 \;\Rightarrow\; y = \infty \;(\text{right}) \qquad \text{open: } z = \infty \;\Rightarrow\; y = 0 \;(\text{left})$$`,
+  sch:{type:"stub",end:"short",inLabel:"input sees a pure jb (shunt)"},
+  add(S){S.ring(c(1,0),"stub").ring(c(-1,0),"muted")}},
+ {title:"A shorted shunt stub", mode:"y",
+  body:String.raw`<p>Now say the main line needs $-j1$ of susceptance. In admittance mode, a short starts on the <b>right</b>, which reads $0.25$ on the outer scale. Walk clockwise. From the right end, clockwise takes you down into the bottom half, where the negative values are. You hit $b = -1$ at the very bottom of the chart, which reads $0.375$.</p><p>So $\ell = 0.375 - 0.25 = 0.125\lambda$. The classic exam mistake is starting the short at $0$ out of habit. In admittance mode its starting reading is $0.25$.</p>`,
+  eq:String.raw`$$y_{sc} = -j\cot\beta\ell, \qquad \cot\!\left(\tfrac{\pi}{4}\right) = 1 \;\Rightarrow\; \ell = \tfrac{\lambda}{8} = 0.125\lambda$$`,
+  sch:{type:"stub",end:"short",l:"0.125λ",hi:"l",inLabel:"input sees −j1 (shunt)"},
+  add(S){S.arc(1,0.25,WMJ1,"stub").point(MJ1,"−j1","stub").read(0.25,"muted").read(WMJ1,"stub")}},
+ {title:"Where every stub starts", mode:"y", park:true,
+  body:String.raw`<p>That's the whole stub procedure. Decide the mode from how the stub is wired. Find the starting point. Walk clockwise around the rim until you reach the value you need. Subtract the two outer-scale readings, and if the subtraction comes out negative, add $0.5$, because the scale repeats every half wavelength.</p>
+  <div class="tablewrap"><table class="starts"><thead><tr><th>Stub wired</th><th>Work in</th><th>Short starts</th><th>Open starts</th></tr></thead><tbody>
+  <tr><td>in series</td><td>impedance $z$</td><td class="m">left, 0</td><td class="m">right, 0.25</td></tr>
+  <tr><td>in parallel (shunt)</td><td>admittance $y$</td><td class="m">right, 0.25</td><td class="m">left, 0</td></tr>
+  </tbody></table></div><p>Your professor said 99% of real designs use the shunt version. Part 2 puts it to work on a full problem.</p>`,
+  eq:"",
+  add(S){S.point(c(1,0),"shorted shunt starts here (0.25)","stub",{dx:-10,dy:-16,anchor:"end"}).point(c(-1,0),"open shunt starts here (0)","muted",{dx:10,dy:-16,anchor:"start"})}}
+];
+
+/* ---------- PART 2: worked example ---------- */
+function solve(Z0,RL,XL,stub){
+  const z=c(RL/Z0,XL/Z0), y=div(ONE,z);
+  const Gz=gam(z), Gy=gam(y), rho=cabs(Gz);
+  const out={z,y,Gz,Gy,rho,swr:(1+rho)/(1-rho),wz:wtg(Gz),wy:wtg(Gy),stub,sols:[]};
+  if(rho<1e-6){out.matched=true;return out}
+  [1,-1].forEach(s=>{
+    const G=c(rho*rho,s*rho*Math.sqrt(1-rho*rho));const yy=div(add(ONE,G),sub(ONE,G));
+    const b=yy.im, w=wtg(G);
+    const Gt=gam(c(0,-b)), wt=wtg(Gt), ws=stub==="short"?0.25:0;
+    out.sols.push({G,y:yy,b,w,d:diffVal(out.wy,w),Gt,wt,ws,l:diffVal(ws,wt),
+      lShort:diffVal(0.25,wt),lOpen:diffVal(0,wt)});
+  });
+  out.sols.sort((a,b)=>a.d-b.d);
+  return out;
+}
+const EX=solve(50,100,50,"short");
+const s1=EX.sols[0], s2=EX.sols[1];
+const PART2=[
+ {title:"The problem, and the plan", mode:"z", ends:false,
+  body:String.raw`<p>Match a $Z_L = 100 + j50\ \Omega$ load to a $50\ \Omega$ line using a <b>short-circuited shunt stub</b>. You need two numbers: $d$, how far from the load to attach the stub, and $\ell$, how long the stub is.</p><p>The plan is two moves. First, slide along the main line until the real part of the admittance is exactly 1. Second, attach a stub that cancels whatever imaginary part is left over. We work in admittance because the stub is in parallel, and parallel admittances add directly.</p>`,
+  eq:String.raw`$$y_{in} \;=\; \underbrace{(1 + jb)}_{\text{main line at } d} \;+\; \underbrace{(-jb)}_{\text{stub}} \;=\; 1$$`,
+  sch:{type:"full",end:"short"},
+  add(){}},
+ {title:"Normalize the load and draw its SWR circle", mode:"z",
+  body:String.raw`<p>Everything on the Smith chart is normalized to $Z_0$, so divide first: $z_L = 2 + j1$. Plot it.</p><p>Now draw the circle centered on the chart that passes through $z_L$. That's the SWR circle. On a lossless line $|\Gamma|$ never changes as you move along it, so every value the main line can show you lives somewhere on this circle. Moving along the line just slides you around it.</p>`,
+  eq:String.raw`$$z_L = \frac{100 + j50}{50} = 2 + j1, \qquad |\Gamma| = 0.447, \qquad \text{SWR} = 2.62$$`,
+  sch:{type:"full",end:"short"},
+  add(S,cx){S.swr(EX.rho,"line").point(EX.Gz,"z_{L} = 2 + j1","load",{faded:cx.cur>cx.k})}},
+ {title:"Flip to admittance", mode:"y",
+  body:String.raw`<p>To get $y_L$, go straight through the center to the opposite side of the SWR circle. This works because a quarter wavelength of line inverts a normalized impedance, and a quarter wavelength is exactly half a lap around the chart.</p><p>You can also just do the math, which is a good check. From here on, read every number on the chart as an admittance. Notice the short and open labels at the ends just swapped.</p>`,
+  eq:String.raw`$$y_L = \frac{1}{2 + j1} = \frac{2 - j1}{(2 + j1)(2 - j1)} = \frac{2 - j1}{5} = 0.4 - j0.2$$`,
+  sch:{type:"full",end:"short"},
+  add(S){S.diam(EX.Gz,EX.Gy,"load").point(EX.Gy,"y_{L} = 0.4 − j0.2","load",{dx:-12,dy:16,anchor:"end"})}},
+ {title:"Find where the real part is exactly 1", mode:"y",
+  body:String.raw`<p>The $g = 1$ circle is every admittance whose real part is exactly 1. It's the circle that passes through the center of the chart and touches the right edge.</p><p>Your SWR circle crosses it in two places: $1 + j1$ on top and $1 - j1$ on the bottom. Either one works as a stub location. We'll take the top one, since it's the first one you reach going clockwise from $y_L$, and come back for the other at the end.</p>`,
+  eq:String.raw`$$\{g = 1 \text{ circle}\} \;\cap\; \{\text{SWR circle}\} \;=\; \{\,1 + j1,\;\; 1 - j1\,\}$$`,
+  sch:{type:"full",end:"short"},
+  add(S){S.gcircle("match").point(s1.G,"1 + j1","match",{dx:10,dy:-12,anchor:"start"}).point(s2.G,"1 − j1","match",{dx:10,dy:16,anchor:"start"})}},
+ {title:"Read where you start", mode:"y",
+  body:String.raw`<p>Draw a line from the center through $y_L$ out to the <i>wavelengths toward generator</i> scale. It reads $0.463$. That's your starting reading.</p><p>We use the toward-generator scale because the stub goes somewhere between the load and the source, so you're moving away from the load. One reading on its own means nothing. Distances always come from the difference between two readings.</p>`,
+  eq:String.raw`$$\text{start reading at } y_L:\;\; 0.463$$`,
+  sch:{type:"full",end:"short"},
+  add(S){S.read(EX.wy,"load")}},
+ {title:"Walk to the first crossing. That's d.", mode:"y",
+  body:String.raw`<p>Move clockwise along the SWR circle from $y_L$ to $1 + j1$. Watch the left end of the chart as you pass it: the scale hits $0.5$ and starts over at $0$. Your end reading is $0.162$.</p><p>Since you passed the wrap point, the distance is the leftover piece up to $0.5$ plus the new reading. If you just did $0.162 - 0.463$ you'd get a negative length. This wrap is where a lot of exam points get lost.</p>`,
+  eq:String.raw`$$d = (0.5 - 0.463) + 0.162 = 0.199\lambda$$`,
+  sch:{type:"full",end:"short",d:"0.199λ",hi:"d"},
+  add(S){S.arc(EX.rho,EX.wy,s1.w,"line").read(s1.w,"line")}},
+ {title:"What the stub has to cancel", mode:"y", park:true,
+  body:String.raw`<p>At $d = 0.199\lambda$ from the load, the main line shows $y = 1 + j1$. The real part is already right. The $+j1$ is the only problem, so the stub has to supply $-j1$.</p><p>Now set the main line aside completely. Like your professor said, this is a separate little problem. The stub has its own SWR circle, and it's the outer rim. Mark the target $-j1$, which sits at the very bottom of the chart.</p>`,
+  eq:String.raw`$$y_{stub} = -j1$$`,
+  sch:{type:"full",end:"short",d:"0.199λ"},
+  add(S){S.rim("stub").point(s1.Gt,"target: −j1","stub",{dx:0,dy:22,anchor:"middle"})}},
+ {title:"Size the stub. That's ℓ.", mode:"y",
+  body:String.raw`<p>It's a <b>shorted</b> stub in <b>admittance</b> mode, so it starts on the right, at $0.25$. Walk clockwise around the rim to $-j1$ at the bottom, which reads $0.375$.</p><p>The stub length is the difference: $\ell = 0.375 - 0.25 = 0.125\lambda$. This is the exact move from Part 1, step 6. Nothing about the main line matters for this part.</p>`,
+  eq:String.raw`$$\ell = 0.375 - 0.25 = 0.125\lambda$$`,
+  sch:{type:"full",end:"short",d:"0.199λ",l:"0.125λ",hi:"l"},
+  add(S){S.arc(1,0.25,s1.wt,"stub").read(0.25,"muted",{rr:R-30}).read(s1.wt,"stub",{rr:R-58})}},
+ {title:"Check that it's actually matched", mode:"y",
+  body:String.raw`<p>Plug it back in. A shorted stub $\lambda/8$ long has $y = -j\cot(\pi/4) = -j1$. Put it in parallel with the line's $1 + j1$ and the admittances add to exactly 1, which is the center of the chart.</p><p>At the center $\Gamma = 0$, so nothing reflects back toward the generator. <b>Answer:</b> attach the stub $0.199\lambda$ from the load and make it $0.125\lambda$ long.</p>`,
+  eq:String.raw`$$y_{in} = (1 + j1) + (-j1) = 1 \;\;\Rightarrow\;\; \Gamma = \frac{1 - 1}{1 + 1} = 0$$`,
+  sch:{type:"full",end:"short",d:"0.199λ",l:"0.125λ"},
+  add(S){S.point(c(0,0),"y = 1, matched","match",{pulse:true,dx:0,dy:-18,anchor:"middle",r:7})}},
+ {title:"The other answer", mode:"y", park:true,
+  body:String.raw`<p>The bottom crossing works too. Keep walking clockwise to $1 - j1$, which reads $0.338$. That's not past the wrap, so $d = 0.338 - 0.463 + 0.5 = 0.375\lambda$. (Counting from $y_L$: up to $0.5$ is $0.037$, then $0.338$ more.)</p><p>Now the stub needs $+j1$, at the top of the rim, reading $0.125$. A shorted stub starts at $0.25$ and has to go all the way around through the wrap: $\ell = 0.375\lambda$. An open stub starts at $0$ in admittance mode and only needs $0.125\lambda$. If the problem doesn't say which to use, pick the shortest lengths and say why. Shorted stubs are usually preferred because open ones can radiate at high frequencies.</p>`,
+  eq:String.raw`$$d_2 = 0.375\lambda, \qquad \ell_{2,\text{short}} = 0.375\lambda, \qquad \ell_{2,\text{open}} = 0.125\lambda$$`,
+  sch:{type:"full",end:"short",d:"0.375λ",l:"0.375λ"},
+  add(S){S.point(EX.Gy,"y_{L}","load",{dx:-12,dy:16,anchor:"end"}).arc(EX.rho,EX.wy,s2.w,"line").point(s2.G,"1 − j1","match",{dx:10,dy:16,anchor:"start"})
+    .arc(1,0.25,s2.wt,"stub").point(s2.Gt,"+j1","stub",{dx:0,dy:-14,anchor:"middle"})}}
+];
+
+/* ---------- PART 3: practice ---------- */
+const PRESETS=[[50,25,-50,"short"],[50,150,50,"short"],[50,35,-47.5,"short"],[50,20,30,"open"]];
+let PB=null; // current practice problem
+let PRACTICE=[];
+let revealed={};
+function buildPractice(Z0,RL,XL,stub){
+  const P=solve(Z0,RL,XL,stub);PB={Z0,RL,XL,stub,P};revealed={};
+  const t1=P.sols[0],t2=P.sols[1];
+  const st=stub==="short"?"shorted":"open";
+  const startW=stub==="short"?"0.25":"0";
+  const startSide=stub==="short"?"right":"left";
+  const zl=fmtC(P.z), yl=fmtC(P.y);
+  const zlu=fmtCU(P.z), ylu=fmtCU(P.y);
+  const ZLs=nice(RL)+(XL<0?" - ":" + ")+"j"+nice(Math.abs(XL));
+  const steps=[
+   {title:"Normalize, then flip to admittance", mode:"y",
+    q:String.raw`<p>Match $Z_L = ${ZLs}\ \Omega$ to a $${nice(Z0)}\ \Omega$ line with a <b>${st} shunt stub</b>. First: what are $z_L$ and $y_L$? On the chart, plot $z_L$, draw its SWR circle, then hop through the center.</p>`,
+    a:String.raw`<p>$z_L = ${zl}$ and $y_L = 1/z_L = ${yl}$.</p><p>$|\Gamma| = ${f3(P.rho)}$, SWR $= ${nice(P.swr)}$. The point $y_L$ sits directly opposite $z_L$ on the same circle.</p>`,
+    add(S){S.swr(P.rho,"line").point(P.Gz,"z_{L}","load",{faded:true}).diam(P.Gz,P.Gy,"load").point(P.Gy,"y_{L} = "+ylu,"load")}},
+   {title:"Your starting reading", mode:"y",
+    q:String.raw`<p>Draw a line from the center through $y_L$ to the wavelengths-toward-generator scale. What does it read?</p>`,
+    a:String.raw`<p>$${f3(P.wy)}$. Every distance on the main line is measured from this number.</p>`,
+    add(S){S.read(P.wy,"load")}},
+   {title:"Where does the SWR circle cross g = 1?", mode:"y",
+    q:String.raw`<p>Find both points where your SWR circle crosses the $g = 1$ circle. What are the two admittances there?</p>`,
+    a:String.raw`<p>$1 + j${nice(Math.abs(t1.b))}$ and $1 - j${nice(Math.abs(t1.b))}$. They're mirror images across the horizontal axis, so their imaginary parts always have the same size and opposite signs.</p><p>Closed-form check: $b = \pm\dfrac{2|\Gamma|}{\sqrt{1 - |\Gamma|^2}} = \pm ${nice(2*P.rho/Math.sqrt(1-P.rho*P.rho))}$.</p>`,
+    add(S){S.gcircle("match").point(t1.G,fmtCU(t1.y),"match",{dx:10,dy:t1.b>0?-12:16,anchor:"start"}).point(t2.G,fmtCU(t2.y),"match",{dx:10,dy:t2.b>0?-12:16,anchor:"start"})}},
+   {title:"Distance to the first crossing", mode:"y",
+    q:String.raw`<p>Walk clockwise from $y_L$ to the first crossing you hit. Which point is it, what does it read, and what's $d$? Watch for the wrap at $0.5$.</p>`,
+    a:String.raw`<p>Going clockwise you hit $${fmtC(t1.y)}$ first. It reads $${f3(t1.w)}$.</p><p>$$d = ${diffTex(P.wy,t1.w)}\,\lambda$$</p>`,
+    add(S){S.arc(P.rho,P.wy,t1.w,"line").read(t1.w,"line",{rr:R-58})}},
+   {title:"Size the stub", mode:"y", park:true,
+    q:String.raw`<p>At that spot the line shows $${fmtC(t1.y)}$. What does the stub need to supply, where does a ${st} shunt stub start, and how long is it?</p>`,
+    a:String.raw`<p>The stub supplies $${t1.b>0?"-":"+"}j${nice(Math.abs(t1.b))}$ to cancel the imaginary part. A ${st} stub in admittance mode starts on the <b>${startSide}</b>, reading $${startW}$. The target reads $${f3(t1.wt)}$.</p><p>$$\ell = ${diffTex(t1.ws,t1.wt)}\,\lambda$$</p><p>Formula check: ${stub==="short"?String.raw`$y_{sc} = -j\cot\beta\ell = -j\cot(2\pi \cdot ${f3(t1.l)}) = ${fmtJ(-1/Math.tan(2*PI*t1.l))}$`:String.raw`$y_{oc} = j\tan\beta\ell = j\tan(2\pi \cdot ${f3(t1.l)}) = ${fmtJ(Math.tan(2*PI*t1.l))}$`}, which matches to chart accuracy.</p>`,
+    add(S){S.rim("stub").arc(1,t1.ws,t1.wt,"stub").point(t1.Gt,(t1.b>0?"−":"+")+"j"+nice(Math.abs(t1.b)),"stub").read(t1.ws,"muted",{rr:R-30}).read(t1.wt,"stub",{rr:R-58})}},
+   {title:"The second solution", mode:"y", park:true,
+    q:String.raw`<p>Now do the other crossing. What are $d_2$ and $\ell_2$? Which solution would you pick, and why?</p>`,
+    a:String.raw`<p>The other crossing is $${fmtC(t2.y)}$, reading $${f3(t2.w)}$, so $d_2 = ${diffTex(P.wy,t2.w)}\,\lambda$.</p><p>The stub there supplies $${t2.b>0?"-":"+"}j${nice(Math.abs(t2.b))}$, which reads $${f3(t2.wt)}$. A shorted stub would be $${f3(t2.lShort)}\lambda$ and an open stub $${f3(t2.lOpen)}\lambda$.</p><p>Solution 1 with a ${st} stub: $d = ${f3(t1.d)}\lambda$, $\ell = ${f3(t1.l)}\lambda$. Solution 2 with a ${st} stub: $d = ${f3(t2.d)}\lambda$, $\ell = ${f3(t2.l)}\lambda$. Unless the problem says otherwise, pick the shorter total and say so.</p>`,
+    add(S){S.point(P.Gy,"y_{L}","load").arc(P.rho,P.wy,t2.w,"line").point(t2.G,fmtCU(t2.y),"match",{dx:10,dy:t2.b>0?-12:16,anchor:"start"}).arc(1,t2.ws,t2.wt,"stub").point(t2.Gt,(t2.b>0?"−":"+")+"j"+nice(Math.abs(t2.b)),"stub")}}
+  ];
+  PRACTICE=steps;
+}
+
+/* ---------- stepper ---------- */
+const parts={stub:PART1,match:PART2,practice:null};
+const pos={stub:0,match:0,practice:0};
+let part="stub";
+const $=id=>document.getElementById(id);
+function steps(){return part==="practice"?PRACTICE:parts[part]}
+
+function typeset(nodes){
+  const MJ=window.MathJax;
+  if(!MJ||!MJ.typesetPromise||!MJ.startup)return;
+  MJ.startup.promise.then(()=>{try{MJ.typesetClear(nodes)}catch(e){};return MJ.typesetPromise(nodes)}).catch(()=>{});
+}
+
+function render(animate){
+  const list=steps();const i=pos[part];const st=list[i];
+  // chart
+  ov.innerHTML="";
+  let parkAt=0;for(let k=0;k<=i;k++)if(list[k].park)parkAt=k;
+  setMode(st.mode,st.ends,animate);
+  for(let k=0;k<=i;k++){
+    if(part==="practice"&&k===i&&!revealed[i])break;
+    const g=el("g",{class:k<parkAt?"parked":""},ov);
+    const S=makeS(g,animate&&k===i);
+    list[k].add&&list[k].add(S,{cur:i,k});
+  }
+  // text
+  $("eyebrow").textContent=(part==="stub"?"Part 1 · ":part==="match"?"Part 2 · ":"Practice · ")+"Step "+(i+1)+" of "+list.length;
+  $("title").textContent=st.title;
+  const body=$("body"),eq=$("eq"),qa=$("practiceQA");
+  if(part==="practice"){
+    body.innerHTML='<div class="q">'+st.q+'</div>';eq.innerHTML="";
+    qa.innerHTML=revealed[i]?'<div class="ans" id="ans">'+st.a+'</div>':'<button class="btn" id="reveal">Show answer</button>';
+    const rb=$("reveal");if(rb)rb.addEventListener("click",()=>{revealed[i]=true;render(true)});
+    drawSch(null);
+  }else{
+    body.innerHTML=st.body;eq.innerHTML=st.eq||"";qa.innerHTML="";
+    drawSch(st.sch);
+  }
+  typeset([body,eq,qa]);
+  $("counter").textContent=(i+1)+" / "+list.length;
+  $("back").disabled=i===0;$("next").disabled=i===list.length-1;
+  const dots=$("dots");dots.innerHTML="";
+  list.forEach((_,k)=>{const b=document.createElement("button");b.className="dot"+(k===i?" on":k<i?" done":"");b.setAttribute("aria-label","Go to step "+(k+1));b.addEventListener("click",()=>{go(k)});dots.appendChild(b)});
+}
+function go(k){const list=steps();k=Math.max(0,Math.min(list.length-1,k));if(k===pos[part]&&!playing)return;pos[part]=k;render(true);if(playing)armTimer()}
+
+/* play */
+let playing=false,timer=null;
+const STEP_MS=13000;
+function armTimer(){
+  clearTimeout(timer);const bar=$("timerbar");
+  bar.style.transition="none";bar.style.width="0";void bar.offsetWidth;
+  bar.style.transition="width "+STEP_MS+"ms linear";bar.style.width="100%";
+  timer=setTimeout(()=>{const list=steps();if(pos[part]<list.length-1){pos[part]++;if(part==="practice")revealed[pos[part]]=true;render(true);armTimer()}else stop()},STEP_MS);
+}
+function stop(){playing=false;clearTimeout(timer);$("play").textContent="Play";const bar=$("timerbar");bar.style.transition="none";bar.style.width="0"}
+$("play").addEventListener("click",()=>{if(playing){stop();return}playing=true;$("play").textContent="Pause";if(part==="practice"&&!revealed[pos[part]]){revealed[pos[part]]=true;render(true)}else render(true);armTimer()});
+$("next").addEventListener("click",()=>go(pos[part]+1));
+$("back").addEventListener("click",()=>go(pos[part]-1));
+document.addEventListener("keydown",e=>{
+  if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="SELECT"))return;
+  if(e.key==="ArrowRight")go(pos[part]+1);else if(e.key==="ArrowLeft")go(pos[part]-1);
+});
+
+/* tabs + routing */
+function setPart(p,fromHash){
+  if(!["stub","match","practice"].includes(p))p="stub";
+  stop();part=p;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.part===p?"true":"false"));
+  $("practicePanel").hidden=p!=="practice";
+  if(!fromHash){try{history.replaceState(null,"","#"+p)}catch(e){location.hash=p}}
+  render(true);
+}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>setPart(t.dataset.part)));
+window.addEventListener("hashchange",()=>setPart(location.hash.slice(1),true));
+
+/* practice form */
+function loadPractice(Z0,RL,XL,stub){
+  const err=$("perr");err.hidden=true;
+  if(!(Z0>0)){err.textContent="Z₀ has to be a positive number.";err.hidden=false;return false}
+  if(!(RL>0)){err.textContent="The load needs a positive real part. A purely reactive load can't be matched with a single lossless stub.";err.hidden=false;return false}
+  const P=solve(Z0,RL,XL,stub);
+  if(P.matched){err.textContent="That load already equals Z₀, so it's matched with no stub at all.";err.hidden=false;return false}
+  buildPractice(Z0,RL,XL,stub);pos.practice=0;return true;
+}
+$("pform").addEventListener("submit",e=>{e.preventDefault();
+  if(loadPractice(parseFloat($("pZ0").value),parseFloat($("pR").value),parseFloat($("pX").value),$("pType").value)){stop();render(true)}});
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{
+  const p=PRESETS[+b.dataset.preset];$("pZ0").value=p[0];$("pR").value=p[1];$("pX").value=p[2];$("pType").value=p[3];
+  if(loadPractice(...p)){stop();render(true)}}));
+
+buildChart();
+buildPractice(...PRESETS[0]);
+setPart(location.hash.slice(1)||"stub",true);
+})();
+</script>
+
+</body></html>

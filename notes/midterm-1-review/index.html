@@ -1,0 +1,955 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>EE 370 Midterm 1 Review</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: one reading column on cool engineering-paper white. Figures and interactive panels break out wider.
+   Red marks highlight common slips. Blue is voltage, orange is current, everywhere. */
+:root{
+  --bg:#f3f5f8; --paper:#ffffff; --ink:#161b22; --ink-2:#434c59; --ink-3:#5f6977; --rule:#d5dae3; --grid:#e7ebf1;
+  --pen:#c2283c; --pen-2:#de7d89; --pen-3:#f0bcc3; --pen-soft:#fbe9ec;
+  --volt:#2a78d6; --amp:#eb6834; --accent:#1f62b5; --ok:#197a48; --ok-soft:#e2f3e8; --hl:#fff0b3;
+  --f-body:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-ui:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --f-pen:"Caveat", "Segoe Print", "Bradley Hand", cursive;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101318; --paper:#181c23; --ink:#e8ebf0; --ink-2:#b6bdc9; --ink-3:#8f99a8; --rule:#2c323d; --grid:#232831;
+    --pen:#ff7482; --pen-2:#b54a56; --pen-3:#6e2f37; --pen-soft:#33181d;
+    --volt:#3987e5; --amp:#d95926; --accent:#6aa9f2; --ok:#4cc38a; --ok-soft:#14301f; --hl:#4d4212;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101318; --paper:#181c23; --ink:#e8ebf0; --ink-2:#b6bdc9; --ink-3:#8f99a8; --rule:#2c323d; --grid:#232831;
+  --pen:#ff7482; --pen-2:#b54a56; --pen-3:#6e2f37; --pen-soft:#33181d;
+  --volt:#3987e5; --amp:#d95926; --accent:#6aa9f2; --ok:#4cc38a; --ok-soft:#14301f; --hl:#4d4212;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav-in{max-width:1040px;margin-inline:auto;padding-inline:20px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav a{font:500 13px/1 var(--f-ui);color:var(--ink-2);text-decoration:none;padding:14px 10px;display:inline-block}
+.nav a:hover{color:var(--ink)}
+
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:20px;padding-block:36px 96px}
+section{scroll-margin-top:56px;margin-top:72px}
+section:first-of-type{margin-top:0}
+.col{display:flex;flex-direction:column;gap:18px}
+.col > p,.col > h2,.col > h3,.col > ul,.col > ol,.col > .part,.col > .eq,.col > header,.col > details,.col > .given{max-width:43rem;margin:0}
+.col > .wide{max-width:none}
+
+.eyebrow{font:500 12px/1.3 var(--f-ui);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin:0}
+h1{font:600 clamp(32px,5.4vw,46px)/1.08 var(--f-ui);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font:600 clamp(23px,3.4vw,29px)/1.2 var(--f-ui);letter-spacing:-.012em;text-wrap:balance}
+h3{font:600 18px/1.3 var(--f-ui);text-wrap:balance}
+h4{font:600 13px/1.3 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0}
+.lede{font-size:19px;color:var(--ink-2)}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.sec-head h2{margin:0;flex:1 1 16rem;min-width:0}
+
+.note{font:400 14px/1.5 var(--f-ui);color:var(--ink-3)}
+
+/* exam parts */
+.given{font:400 15px/1.5 var(--f-ui);color:var(--ink-2);border:1px dashed var(--rule);padding:10px 14px;background:var(--paper)}
+.given b{color:var(--ink);font-weight:600}
+.part{display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:1px solid var(--rule)}
+.part > *{margin:0}
+.part-h{display:flex;align-items:baseline;gap:10px}
+.part-h .l{font:500 15px/1 var(--f-mono);color:var(--ink-3);flex:none}
+.part-h h3{margin:0;flex:1;min-width:0}
+.part-h .pts{font:500 13px/1 var(--f-ui);color:var(--ink-3);flex:none;white-space:nowrap}
+.tag{font:600 11px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;display:inline-block;padding:4px 6px;border-radius:3px;margin-right:6px;vertical-align:.1em;white-space:nowrap}
+.tag.sheet{background:var(--ok-soft);color:var(--ok)}
+.tag.own{background:var(--hl);color:var(--ink)}
+.tag.yours{background:var(--pen-soft);color:var(--pen)}
+.tag.chk{background:var(--grid);color:var(--ink-2)}
+.yours-box{background:var(--pen-soft);padding:12px 14px;border-radius:4px}
+.yours-box.fine{background:var(--ok-soft)}
+.yours-box.fine .tag.yours{background:transparent;color:var(--ok);padding-left:0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.2em 0 !important;padding-block:2px}
+mjx-container{color:var(--ink)}
+.eq{overflow-x:auto}
+ul.tight,ol.tight{padding-left:1.25em;display:flex;flex-direction:column;gap:8px}
+ul.tight li,ol.tight li{padding-left:2px}
+mark{background:var(--hl);color:var(--ink);padding:0 3px;border-radius:2px}
+
+/* interactive panels */
+.lab{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.lab-title{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lab-title h3{margin:0}
+.lab-title span{font:400 14px/1.4 var(--f-ui);color:var(--ink-3)}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media (min-width:860px){.lab-grid{grid-template-columns:300px minmax(0,1fr)}}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figcaption{font:400 13.5px/1.45 var(--f-ui);color:var(--ink-3)}
+#gp{width:100%;max-width:300px;height:auto;display:block;margin-inline:auto}
+#sw{width:100%;height:270px;display:block;touch-action:pan-y;cursor:ew-resize}
+#wv{width:100%;height:200px;display:block}
+.legend{display:flex;gap:6px 18px;flex-wrap:wrap;font:400 13px/1.3 var(--f-ui);color:var(--ink-2)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;font:400 14px/1.3 var(--f-ui);color:var(--ink-2)}
+.ctl output{font:500 14px/1 var(--f-mono);color:var(--ink);min-width:5.5em;text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 13px/1 var(--f-ui);color:var(--ink);background:var(--paper);border:1px solid var(--ink-3);border-radius:999px;padding:8px 12px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.red{color:var(--pen);border-color:var(--pen)}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0}
+.readout div{background:var(--paper);padding:9px 12px;min-width:0}
+.readout dt{font:500 12.5px/1.25 var(--f-ui);color:var(--ink-3)}
+@media (max-width:760px){.readout{grid-template-columns:repeat(2,minmax(0,1fr))}.readout.r3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.readout{grid-template-columns:minmax(0,1fr)}}
+.readout dd{margin:4px 0 0;font:500 15px/1.35 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.readout dd small{font-size:.86em;color:var(--ink-2);font-weight:400}
+.sheetline{font:400 14.5px/1.55 var(--f-ui);color:var(--ink-2);margin:0;background:var(--ok-soft);padding:10px 12px;border-radius:4px}
+.sheetline b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.expr{font:500 16px/1.9 var(--f-mono);color:var(--ink);margin:0}
+.expr mark{white-space:nowrap}
+.expr small{font:400 12px/1 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:block}
+
+/* svg vocabulary */
+.ax{stroke:var(--ink-3);stroke-width:1;fill:none}
+.gr{stroke:var(--grid);stroke-width:1;fill:none}
+.gr2{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 4;fill:none}
+.lb{fill:var(--ink-2);font:12px var(--f-ui)}
+.lb-s{fill:var(--ink-3);font:11px var(--f-ui)}
+.lb-b{fill:var(--ink);font:600 12.5px var(--f-ui)}
+.cv{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.cv-v{stroke:var(--volt)} .cv-i{stroke:var(--amp)}
+.dot-v{fill:var(--volt);stroke:var(--paper);stroke-width:2} .dot-i{fill:var(--amp);stroke:var(--paper);stroke-width:2}
+.ring-v{fill:var(--paper);stroke:var(--volt);stroke-width:2} .ring-i{fill:var(--paper);stroke:var(--amp);stroke-width:2}
+.cur{stroke:var(--ink);stroke-width:1;fill:none}
+.wire{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-linecap:round}
+.el{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.el.new{stroke:var(--accent);stroke-width:2.2}
+.lb.new{fill:var(--accent);font-weight:600}
+.node{fill:var(--ink);stroke:none}
+.term{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.arr{fill:var(--ink);stroke:none}
+.tl{stroke:var(--ink);stroke-width:5;fill:none;stroke-linecap:round}
+.box{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.ov{opacity:0;transition:opacity .18s}
+.ov path,.ov circle{fill:none;stroke:var(--accent);stroke-width:2.5}
+.ov path.dash{stroke-dasharray:7 5}
+.ov polygon{fill:var(--accent);stroke:none}
+.ov text{fill:var(--accent);font:600 13px var(--f-ui)}
+.circ[data-step="kvl"] .ov-kvl,.circ[data-step="kcla"] .ov-a,.circ[data-step="kclb"] .ov-b{opacity:1}
+@media (prefers-reduced-motion: reduce){.ov{transition:none}}
+.scroll-x{overflow-x:auto}
+.scroll-x svg{display:block;width:100%;height:auto}
+.scroll-x.c svg{min-width:600px}
+.scroll-x.c1 svg{min-width:540px}
+.netfig svg{display:block;width:100%;max-width:560px;height:auto}
+.lb.n14,.lb-b.n14{font-size:14px}.lb-s.n13{font-size:13px}
+
+/* problem 3 split */
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.split > *{min-width:0}
+@media (min-width:1040px){
+  .split{grid-template-columns:minmax(0,1fr) 580px;align-items:start}
+  .split .stick{position:sticky;top:60px;order:2}
+}
+.split .stick{max-width:620px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.steps li{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--rule);padding-top:14px}
+.steps li > *{margin:0}
+.steps li:first-child{border-top:0;padding-top:0}
+.stepbtn{align-self:flex-start;font:600 15px/1.25 var(--f-ui);color:var(--ink);background:transparent;border:0;padding:0;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:baseline}
+.stepbtn .k{font:500 12px/1 var(--f-mono);color:var(--ink-3);border:1px solid var(--ink-3);border-radius:3px;padding:4px 6px;white-space:nowrap}
+.stepbtn[aria-pressed="true"] .k{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.stepbtn:hover .k{border-color:var(--ink)}
+
+/* tables */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font:400 14.5px/1.45 var(--f-ui)}
+th{text-align:left;font:600 12px/1.2 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:8px 10px;border-bottom:1.5px solid var(--ink)}
+td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+td:first-child{color:var(--ink);font-weight:500}
+
+details{border:1px solid var(--rule);background:var(--paper);border-radius:4px}
+details > summary{font:600 14px/1.3 var(--f-ui);padding:11px 14px;cursor:pointer;color:var(--accent)}
+details > div{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px}
+details > div > *{margin:0}
+.prac{display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid var(--rule)}
+.prac > *{margin:0;max-width:43rem}
+.prac h3 span{font:500 13px/1 var(--f-mono);color:var(--ink-3);margin-right:8px}
+.habits{counter-reset:h;list-style:none;padding:0;display:flex;flex-direction:column;gap:14px}
+.habits li{counter-increment:h;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:4px}
+.habits li::before{content:counter(h);font:600 20px/1.3 var(--f-ui);color:var(--ink-3)}
+.habits b{font-family:var(--f-ui);font-weight:600}
+</style>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { V: '\\tilde{V}', I: '\\tilde{I}', G: '\\Gamma', dz: '\\Delta z', zin: 'Z_{\\text{in}}' } },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false, ignoreHtmlClass: 'mj-defer' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" defer></script>
+
+<nav class="nav" aria-label="Sections"><div class="nav-in">
+  <a href="#overview">Overview</a>
+  <a href="#core">Core picture</a>
+  <a href="#p1">Problem 1</a>
+  <a href="#p2">Problem 2</a>
+  <a href="#p3">Problem 3</a>
+  <a href="#p4">Problem 4</a>
+  <a href="#practice">Practice</a>
+  <a href="#sheet">Sheet map</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview"><div class="col">
+  <p class="eyebrow">EE 370L · Fall 2026 · Term Test #1 · October 5</p>
+  <h1>Midterm 1 Review</h1>
+  <p class="lede">A worked walkthrough of the four problems on Term Test #1, with a short check for each part and five fresh practice problems on the same skills.</p>
+
+  <p>This page spends most of its time on Problems 3 and 4, the longer derivation and the two-antenna feed-line problem. Problems 1 and 2 get a shorter pass that shows where points are commonly lost and a check that catches it.</p>
+  <p class="note">I don't have the official solution key. Every answer here is my own working, checked numerically. Formulas tagged <span class="tag sheet">Sheet</span> come straight from your exam's formula page. Ones tagged <span class="tag own">Not on sheet</span> are ones to carry in your head or on your note sheet.</p>
+</div></section>
+
+<!-- ============ CORE PICTURE ============ -->
+<section id="core"><div class="col">
+  <header class="sec-head"><h2>One picture covers Problems 1 and 4</h2></header>
+  <p>On a lossless line the voltage is a forward wave plus a reflected wave. \(\G_L\) tells you how big the reflected wave is compared with the forward one at the load, and how far it is shifted in phase. Step back a distance \(l\) toward the generator and the forward wave is earlier by \(\beta l\) while the reflected wave is later by \(\beta l\). The ratio between them turns by \(2\beta l\):</p>
+  <div class="eq">\[ \G(l) = \G_L\,e^{-j2\beta l} \]</div>
+  <p><span class="tag sheet">Sheet</span>This is already on your formula page. It is the \(\G e^{-2j\beta l}\) sitting inside the first form of \(\zin\). Everything else follows from it:</p>
+  <div class="eq">\[ \begin{aligned} |\V(l)| &amp;= |V_0^+|\;\bigl|1+\G(l)\bigr| \\[4pt] |\I(l)| &amp;= \frac{|V_0^+|}{Z_0}\;\bigl|1-\G(l)\bigr| \\[4pt] \zin(l) &amp;= Z_0\,\frac{1+\G(l)}{1-\G(l)} \end{aligned} \]</div>
+  <p>In the left diagram below, \(\G(l)\) is a point moving clockwise around a circle of radius \(|\G|\). The voltage is the length of the blue line, measured from \(-1\). The current is the length of the orange line, measured from \(+1\). Voltage peaks when the point crosses the positive real axis. Current peaks half a turn later on the negative real axis, and half a turn is \(2\beta l=\pi\), which is \(l=\lambda/4\).</p>
+
+  <div class="lab wide" id="line-lab">
+    <div class="lab-title"><h3>Line explorer</h3><span>Loaded with Problem 1: Z₀ = 50 Ω, λ = 3 m, |V₀⁺| = 10 V</span></div>
+    <div class="lab-grid">
+      <figure>
+        <svg id="gp" viewBox="0 0 300 300" role="img" aria-label="Reflection coefficient plotted in the complex plane. The point rotates clockwise as distance from the load increases."></svg>
+        <figcaption>Γ plane. Hollow ring is Γ at the load. Solid dot is Γ at your chosen distance.</figcaption>
+      </figure>
+      <figure>
+        <div class="legend">
+          <span><i style="background:var(--volt)"></i>voltage, |V(l)| / |V₀⁺|</span>
+          <span><i style="background:var(--amp)"></i>current, |I(l)|·Z₀ / |V₀⁺|</span>
+        </div>
+        <svg id="sw" role="img" aria-label="Standing wave pattern: voltage and current magnitude against distance from the load"></svg>
+        <div class="ctl">
+          <label for="le-l">Distance from load</label>
+          <input type="range" id="le-l" min="0" max="5" step="0.001" value="1.331">
+          <output id="le-l-out" for="le-l">1.331 m</output>
+        </div>
+      </figure>
+    </div>
+    <div class="chips" id="le-presets">
+      <button class="chip" type="button" data-p="load">At the load</button>
+      <button class="chip" type="button" data-p="imax">First I max</button>
+      <button class="chip" type="button" data-p="vmax">First V max</button>
+      <button class="chip" type="button" data-p="3">3 m, part (e)</button>
+      <button class="chip" type="button" data-p="5">5 m, part (f)</button>
+      <button class="chip red" type="button" data-p="yc">Slip (c): 1.669 m</button>
+      <button class="chip red" type="button" data-p="yd">Slip (d): 0.919 m</button>
+    </div>
+    <dl class="readout" id="le-read"></dl>
+    <p class="sheetline" id="le-sheet"></p>
+    <div class="ctl">
+      <label for="le-r">Load resistance R</label><input type="range" id="le-r" min="0" max="200" step="1" value="75"><output id="le-r-out" for="le-r">75 Ω</output>
+      <label for="le-x">Load reactance X</label><input type="range" id="le-x" min="-150" max="150" step="1" value="-75"><output id="le-x-out" for="le-x">−75 Ω</output>
+    </div>
+    <div class="chips"><button class="chip" type="button" id="le-reset">Reset to the exam load, 75 − j75 Ω</button></div>
+  </div>
+
+  <h3>Three things to try</h3>
+  <ul class="tight">
+    <li>Drag the distance up from zero. The point starts at −40.6° and has to travel most of a full turn clockwise before it reaches the positive real axis. That is why your sheet says \(n\) starts at 1 when \(\theta_r\) is negative.</li>
+    <li>Slide X up to +75. Now \(\theta_r\) is positive, the point reaches the positive real axis first, and \(n=0\) works. The first maximum now comes before the first minimum.</li>
+    <li>Press <em>Slip (c)</em>. At 1.669 m the point has already passed the positive real axis and the voltage has fallen back to about 12.1 V.</li>
+  </ul>
+</div></section>
+
+<!-- ============ PROBLEM 1 ============ -->
+<section id="p1"><div class="col">
+  <header class="sec-head"><h2>Problem 1: standing waves on a mismatched line</h2></header>
+  <p class="given"><b>Given.</b> Lossless line, Z₀ = 50 Ω, Z<sub>L</sub> = 75 − j75 Ω, f = 100 MHz, u<sub>p</sub> = 3×10⁸ m/s.</p>
+  <p>Before any part, get the two numbers every part needs.</p>
+  <div class="eq">\[ \lambda=\frac{u_p}{f}=\frac{3\times10^{8}}{100\times10^{6}}=3\ \text{m}, \qquad \beta=\frac{2\pi}{\lambda}=\frac{2\pi}{3}\ \text{rad/m} \]</div>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(a)</span><h3>Reflection coefficient at the load</h3></div>
+    <p><span class="tag sheet">Sheet</span>\(\G_L=\dfrac{Z_L-Z_0}{Z_L+Z_0}\)</p>
+    <div class="eq">\[ \begin{aligned} \G_L &amp;=\frac{25-j75}{125-j75}=\frac{7}{17}-j\frac{6}{17} \\[4pt] &amp;=0.412-j0.353=0.5423\,\angle{-40.60^\circ} \end{aligned} \]</div>
+    <p>In radians the angle is \(\theta_r=-0.7086\). Keep that minus sign in view. It matters in (c) and (d).</p>
+    <p class="yours-box fine"><span class="tag yours">Note</span>Γ is a ratio of two voltages, so it has no units. Do not write Ω after it.</p>
+  </article>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(b)</span><h3>Standing wave ratio</h3></div>
+    <p><span class="tag sheet">Sheet</span>\(S=\dfrac{1+|\G|}{1-|\G|}=\dfrac{1.5423}{0.4577}=3.37\)</p>
+    <div class="eq">\[ |\V|_{max}=|V_0^+|\,(1+|\G|)=10\,(1.5423)=15.42\ \text{V} \]</div>
+    <p><span class="tag sheet">Sheet</span>For the location, \(l_{max}=\dfrac{\theta_r\lambda}{4\pi}+\dfrac{n\lambda}{2}\). Here \(\theta_r\lt 0\), so the first valid choice is \(n=1\):</p>
+    <div class="eq">\[ l_{max}=\frac{(-0.7086)(3)}{4\pi}+\frac{3}{2}=-0.169+1.5=1.331\ \text{m} \]</div>
+    <p class="yours-box"><span class="tag yours">Common slip</span>The value is 15.42 V. For the distance, adding 2π to the angle and dividing by 2β is the same equation as the sheet's with \(n=1\). A common slip is to use the angle +0.7086 instead of −0.7086, which gives 1.669 m (1.5 <em>plus</em> 0.169) where it should be 1.5 <em>minus</em> 0.169. The arctangent of the positive ratio is easy to carry over with its sign lost, so write the minus sign into the stored value.</p>
+    <p><span class="tag chk">Check</span>Maxima repeat every λ/2 = 1.5 m, so the first one is always closer than 1.5 m to the load. A first maximum at 1.669 m can't happen.</p>
+  </article>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(d)</span><h3>Current maximum, and how far the first one is from the load</h3></div>
+    <p><span class="tag sheet">Sheet</span>\(V^+=Z_0I^+\) and \(V^-=-Z_0I^-\). That minus sign on the reflected current is why the current pattern is the voltage pattern shifted by λ/4. Current is largest where voltage is smallest.</p>
+    <p><span class="tag own">Not on sheet</span>The size of the current maximum is the voltage maximum divided by \(Z_0\):</p>
+    <div class="eq">\[ |\I|_{max}=\frac{|V_0^+|\,(1+|\G|)}{Z_0}=\frac{15.42}{50}=0.308\ \text{A} \]</div>
+    <p><span class="tag sheet">Sheet</span>It sits at the first voltage minimum. Since \(l_{max}\ge\lambda/4\), the sheet says to subtract:</p>
+    <div class="eq">\[ l_{min}=l_{max}-\frac{\lambda}{4}=1.331-0.75=0.581\ \text{m} \]</div>
+    <p class="yours-box"><span class="tag yours">Common slip</span>The opening line, "current maximum is at voltage minimum," is right. Two slips are common. First, V<sub>min</sub> = 4.58 V is correct, but it is a voltage, and the question asks for a current: 0.308 A. Second, the distance picks up the same sign slip as (c): (+0.7086 + π)/2β where it should be (−0.7086 + π)/2β.</p>
+    <p><span class="tag chk">Check</span>The two wrong distances, 0.919 and 1.669, are λ/4 apart and in the right order, so they look consistent with each other. The λ/2 bound in (c) is the check that exposes them.</p>
+  </article>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(e)</span><h3>Input impedance 3 m from the load</h3></div>
+    <p><span class="tag sheet">Sheet</span>\(\zin=Z_0\dfrac{Z_L+jZ_0\tan\beta l}{Z_0+jZ_L\tan\beta l}\). At 3 m, \(\beta l=2\pi\) and \(\tan 2\pi=0\), so \(\zin=Z_L=75-j75\ \Omega\).</p>
+    <p class="yours-box fine"><span class="tag yours">Shortcut</span>3 m is one full wavelength, and \(\zin\) repeats every λ/2, so the answer can be written down without the formula.</p>
+  </article>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(f)</span><h3>Reflection coefficient 5 m from the load</h3></div>
+    <p>Use the core line from the section above. Only the angle changes:</p>
+    <div class="eq">\[ 2\beta l=2\cdot\frac{2\pi}{3}\cdot5=\frac{20\pi}{3}\ \text{rad}=1200^\circ=3\ \text{full turns}+120^\circ \]</div>
+    <div class="eq">\[ \begin{aligned} \G(5\ \text{m}) &amp;=0.5423\,\angle\,(-40.60^\circ-120^\circ) \\ &amp;=0.5423\,\angle{-160.60^\circ}=-0.512-j0.180 \end{aligned} \]</div>
+    <p class="yours-box"><span class="tag yours">Common slip</span>Z<sub>in</sub>(5 m) = 15.23 − j7.77 Ω is correct, but it answers a different question. One more line finishes it: Γ = (Z<sub>in</sub> − Z₀)/(Z<sub>in</sub> + Z₀) = −0.512 − j0.180.</p>
+    <p><span class="tag chk">Check</span>On a lossless line the magnitude of Γ is the same everywhere. If the answer at 5 m doesn't have magnitude 0.5423, something went wrong.</p>
+  </article>
+</div></section>
+
+<!-- ============ PROBLEM 2 ============ -->
+<section id="p2"><div class="col">
+  <header class="sec-head"><h2>Problem 2: reading a traveling wave</h2></header>
+  <p class="given"><b>Given.</b> v₁(x, t) = 200 e<sup>0.02x</sup> sin(π·10⁹ t + 100x) V</p>
+  <p><span class="tag sheet">Sheet</span>Your formula page has \(V_s(z)=V_0^+e^{-\gamma z}+V_0^-e^{\gamma z}\) with \(\gamma=\alpha+j\beta\). The first term travels toward +z and the second toward −z. In the time domain those two terms look like this:</p>
+  <div class="eq">\[ \begin{aligned} \text{toward }+x:&amp;\quad A\,e^{-\alpha x}\cos(\omega t-\beta x+\phi) \\ \text{toward }-x:&amp;\quad A\,e^{+\alpha x}\cos(\omega t+\beta x+\phi) \end{aligned} \]</div>
+  <p>The exam wave matches the second line, so you can read everything off by matching: α = 0.02, β = 100, ω = π×10⁹. The signs on αx and βx always flip together.</p>
+
+  <div class="lab wide" id="wave-lab">
+    <div class="lab-title"><h3>Wave reader</h3><span>Flip the direction and the loss, and watch which terms change</span></div>
+    <figure>
+      <svg id="wv" role="img" aria-label="Animated traveling wave with its amplitude envelope"></svg>
+      <figcaption id="wv-cap"></figcaption>
+    </figure>
+    <div class="chips">
+      <button class="chip" type="button" data-dir="-1" aria-pressed="true">Toward −x (exam)</button>
+      <button class="chip" type="button" data-dir="1" aria-pressed="false">Toward +x</button>
+      <button class="chip" type="button" data-loss="1" aria-pressed="true">Lossy (exam)</button>
+      <button class="chip" type="button" data-loss="0" aria-pressed="false">Lossless</button>
+      <button class="chip" type="button" id="wv-play" aria-pressed="true">Pause</button>
+    </div>
+    <p class="expr"><small>Time domain</small><span id="wv-time"></span></p>
+    <p class="expr"><small>Phasor</small><span id="wv-ph"></span></p>
+    <p class="note" style="margin:0">The loss is exaggerated in the drawing. With the exam's numbers the amplitude changes by about 0.13% per wavelength, which would be invisible here.</p>
+  </div>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(a) to (d)</span><h3>Lossy or lossless, direction, frequency, α, phase velocity</h3></div>
+    <ul class="tight">
+      <li><b>Lossy.</b> The amplitude 200e<sup>0.02x</sup> depends on position. In a lossless medium it would be a constant.</li>
+      <li><b>Toward −x.</b> To stay on one crest, π·10⁹t + 100x must stay constant, so x has to decrease as t increases.</li>
+      <li><b>f = 500 MHz</b>, from \(\omega=2\pi f=\pi\times10^{9}\).</li>
+      <li><b>α = 0.02 Np/m.</b> Write the unit. The cover page asks for units on every answer.</li>
+      <li><b>u<sub>p</sub> = 3.14×10⁷ m/s.</b> <span class="tag sheet">Sheet</span>\(\beta=\omega/u_p\), so \(u_p=\omega/\beta=\pi\times10^{9}/100\).</li>
+    </ul>
+    <p class="yours-box fine"><span class="tag yours">Note</span>Good reasoning for (a): the wave shrinks in the direction it travels.</p>
+  </article>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(e)</span><h3>Phasor form</h3></div>
+    <p>Phasors are defined against cosine, so convert first using \(\sin\theta=\cos(\theta-\pi/2)\). Then write the cosine as the real part of a complex exponential and drop the \(e^{j\omega t}\):</p>
+    <div class="eq">\[ v_1=200\,e^{0.02x}\cos\!\Bigl(\pi10^{9}t+100x-\tfrac{\pi}{2}\Bigr) \]</div>
+    <div class="eq">\[ \V_1(x)=200\,e^{0.02x}\,e^{j100x}\,e^{-j\pi/2}=-j\,200\,e^{0.02x}\,e^{j100x}\ \text{V} \]</div>
+    <p class="yours-box fine"><span class="tag yours">Note</span>Watch for a dropped x in the last line (e<sup>j(100)</sup> instead of e<sup>j100x</sup>). It is the same kind of copying slip as in (f).</p>
+  </article>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(f)</span><h3>Same wave, lossless medium, traveling toward +x</h3></div>
+    <p>Two changes. Lossless removes the exponential envelope. Travel toward +x flips the sign on βx.</p>
+    <div class="eq">\[ v_1(x,t)=200\sin(\pi10^{9}t-100x)\ \text{V} \]</div>
+    <div class="eq">\[ \V_1(x)=200\,e^{-j100x}\,e^{-j\pi/2}=-j\,200\,e^{-j100x}\ \text{V} \]</div>
+    <p class="yours-box"><span class="tag yours">Common slip</span>The time-domain answer and the first phasor line, 200e<sup>j(−100x − π/2)</sup>, are right. A common slip comes on the next line: when splitting the exponent into two factors, the minus on 100x disappears and the result reads e<sup>j100x</sup>.</p>
+    <p><span class="tag chk">Check</span>For a wave traveling toward +x, the phasor must contain e<sup>−jβx</sup>. Look at the final line and ask which way it travels.</p>
+  </article>
+</div></section>
+
+<!-- ============ PROBLEM 3 ============ -->
+<section id="p3"><div class="col">
+  <header class="sec-head"><h2>Problem 3: deriving the telegrapher's equations</h2></header>
+  <p>This circuit looks new, but it is the standard derivation of the telegrapher's equations with L and C each split into two halves. The whole problem is one KVL loop, two KCL nodes, and a limit. Writing the two impedances and the word KVL is the right first move. Parts (a) through (c) are 18 points for about six lines.</p>
+  <p class="given"><b>Given.</b> A section of line Δz long. Each inductor is (L/2)Δz and each capacitor is (C/2)Δz, where L and C are per unit length.</p>
+
+  <div class="split wide">
+    <figure class="stick circ" id="circ1" data-step="kvl">
+      <div class="scroll-x c1"><svg id="c1" viewBox="0 0 620 280" role="img" aria-label="The exam circuit: shunt capacitor at node A, series inductors in the top and bottom conductors, shunt capacitor at node B"></svg></div>
+      <figcaption id="c1-cap">Press a step to highlight it on the circuit.</figcaption>
+    </figure>
+    <ol class="steps" id="p3-steps">
+      <li>
+        <button class="stepbtn" type="button" data-step="none" aria-pressed="false"><span class="k">setup</span>Turn the elements into phasor quantities</button>
+        <p>Each inductor has impedance \(j\omega\frac{L}{2}\dz\). For the capacitors use admittance, \(j\omega\frac{C}{2}\dz\), because then the current through a capacitor is admittance times voltage with no fractions.</p>
+      </li>
+      <li>
+        <button class="stepbtn" type="button" data-step="kvl" aria-pressed="true"><span class="k">(a) KVL</span>Walk the loop</button>
+        <p>Go clockwise. Up across the left capacitor is a rise of \(\V(z)\). Across the top inductor is a drop. Down across the right capacitor is a drop of \(\V(z+\dz)\). Back through the bottom inductor is another drop. The same current \(\I(z+\dz/2)\) flows in both inductors.</p>
+        <div class="eq">\[ \begin{aligned} \V(z) &amp;-j\omega\tfrac{L}{2}\dz\,\I\!\left(z+\tfrac{\dz}{2}\right)-\V(z+\dz) \\ &amp;-j\omega\tfrac{L}{2}\dz\,\I\!\left(z+\tfrac{\dz}{2}\right)=0 \end{aligned} \]</div>
+        <div class="eq">\[ \V(z)-\V(z+\dz)=j\omega L\,\dz\;\I\!\left(z+\tfrac{\dz}{2}\right) \]</div>
+        <p>The two half inductors add up to one whole L. That is the answer to (a).</p>
+      </li>
+      <li>
+        <button class="stepbtn" type="button" data-step="kcla" aria-pressed="false"><span class="k">(b) KCL at A</span>Current in equals current out</button>
+        <p>\(\I(z)\) arrives. Some goes down through the left capacitor and the rest continues into the inductor.</p>
+        <div class="eq">\[ \I(z)=j\omega\tfrac{C}{2}\dz\,\V(z)+\I\!\left(z+\tfrac{\dz}{2}\right) \]</div>
+      </li>
+      <li>
+        <button class="stepbtn" type="button" data-step="kclb" aria-pressed="false"><span class="k">(b) KCL at B</span>Same thing at the other node</button>
+        <div class="eq">\[ \I\!\left(z+\tfrac{\dz}{2}\right)=j\omega\tfrac{C}{2}\dz\,\V(z+\dz)+\I(z+\dz) \]</div>
+        <p>Substitute this into the node A equation to remove the middle current. That is the answer to (b):</p>
+        <div class="eq">\[ \I(z)-\I(z+\dz)=j\omega\tfrac{C}{2}\dz\,\bigl[\V(z)+\V(z+\dz)\bigr] \]</div>
+      </li>
+      <li>
+        <button class="stepbtn" type="button" data-step="none" aria-pressed="false"><span class="k">(c) limit</span>Divide by Δz and let it shrink to zero</button>
+        <p>The left sides become derivatives with a minus sign. On the right, \(\I(z+\dz/2)\to\I(z)\) and \(\V(z)+\V(z+\dz)\to2\V(z)\).</p>
+        <div class="eq">\[ \begin{aligned} -\frac{d\V}{dz} &amp;=j\omega L\,\I(z) \\[4pt] -\frac{d\I}{dz} &amp;=j\omega C\,\V(z) \end{aligned} \]</div>
+        <p><span class="tag own">Not on sheet</span>These are the phasor telegrapher's equations for a lossless line. The general pair is \(-d\V/dz=(R+j\omega L)\I\) and \(-d\I/dz=(G+j\omega C)\V\), and these are that pair with \(R=G=0\). The same two groups, \(R+j\omega L\) and \(G+j\omega C\), are what appear inside \(\gamma\) and \(Z_0\) on your sheet.</p>
+      </li>
+    </ol>
+  </div>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(d)</span><h3>Add the losses and sketch the new circuit</h3></div>
+    <p>A real inductor has some series resistance, so put (R/2)Δz in series with each inductor. A real capacitor leaks, so put a conductance (G/2)Δz in parallel with each capacitor. The additions are drawn in blue.</p>
+    <figure>
+      <div class="scroll-x c"><svg id="c2" viewBox="0 0 700 290" role="img" aria-label="Lossy version of the circuit: a resistor in series with each inductor and a conductance in parallel with each capacitor"></svg></div>
+      <figcaption>Lossy section. Repeating steps (a) to (c) on this circuit just swaps \(j\omega L\) for \(R+j\omega L\) and \(j\omega C\) for \(G+j\omega C\), which gives the general telegrapher's equations.</figcaption>
+    </figure>
+  </article>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(e)</span><h3>Bonus: swap the inductors and capacitors</h3></div>
+    <figure>
+      <div class="scroll-x c"><svg id="c3" viewBox="0 0 700 290" role="img" aria-label="Swapped circuit: capacitors in series in the top and bottom conductors, inductors in shunt at nodes A and B"></svg></div>
+      <figcaption>Swapped section. Capacitors are now in series and inductors are in shunt.</figcaption>
+    </figure>
+    <p>Same loop, same nodes. Each series capacitor has impedance \(1/(j\omega\frac{C}{2}\dz)\) and each shunt inductor has admittance \(1/(j\omega\frac{L}{2}\dz)\):</p>
+    <div class="eq">\[ \begin{aligned} \V(z)-\V(z+\dz) &amp;=\frac{4}{j\omega C\,\dz}\,\I\!\left(z+\tfrac{\dz}{2}\right) \\[4pt] \I(z)-\I(z+\dz) &amp;=\frac{2}{j\omega L\,\dz}\bigl[\V(z)+\V(z+\dz)\bigr] \end{aligned} \]</div>
+    <p>Now try the limit. Δz is in the denominator on the right, so dividing by Δz leaves 1/Δz², which blows up as Δz goes to zero. There is no finite derivative equation, so this does not reduce to the telegrapher's equations.</p>
+    <p>Physically it fails for two reasons. Series capacitors block DC and shunt inductors short it, while a real pair of wires carries DC fine. And in a real line a shorter piece has less series impedance, while here a shorter piece has more. So no, this is not a model of a traditional transmission line. A traditional line passes low frequencies. This structure blocks them.</p>
+    <p class="note">I don't know exactly what the key wanted for the bonus. The limit blowing up and the DC argument are the two standard justifications.</p>
+  </article>
+</div></section>
+
+<!-- ============ PROBLEM 4 ============ -->
+<section id="p4"><div class="col">
+  <header class="sec-head"><h2>Problem 4: two antennas on a feed line</h2></header>
+  <p>The right plan is: find \(Z_{in1}\), put the two branches in parallel, then apply the \(\zin\) formula again down the feed line. The step that stalls most people is β, because the problem gives lengths in wavelengths and no frequency.</p>
+  <p><span class="tag sheet">Sheet</span>\(\beta=2\pi/\lambda\), so a length given in wavelengths is already an angle:</p>
+  <div class="eq">\[ \beta l=\frac{2\pi}{\lambda}\,l=2\pi\,\frac{l}{\lambda} \qquad\Rightarrow\qquad 0.2\lambda\to72^\circ,\quad 0.3\lambda\to108^\circ \]</div>
+  <p>One more thing. A common idea is that a lossless line leaves the impedance unchanged (Z<sub>in</sub> = Z), and that is the idea to fix. Lossless means the line dissipates no power. It still transforms the impedance, unless the load equals Z₀ or the length is a multiple of λ/2.</p>
+
+  <div class="lab wide" id="net-lab">
+    <div class="lab-title"><h3>Antenna feed network</h3><span>All lines 50 Ω and lossless. Work from the antennas back toward the input.</span></div>
+    <figure>
+      <div class="netfig"><svg viewBox="0 0 460 250" role="img" aria-label="A feed line splits at a junction into two branch lines, each ending in an antenna">
+        <line class="ax" x1="8" y1="125" x2="30" y2="125"/><polygon class="arr" points="30,120 40,125 30,130"/>
+        <text class="lb-b n14" x="8" y="109">Z<tspan font-size="10" dy="3">in</tspan></text>
+        <line class="tl" x1="50" y1="125" x2="220" y2="125"/>
+        <circle class="node" cx="50" cy="125" r="4.5"/>
+        <text class="lb n14" x="135" y="152" text-anchor="middle">feed line, 50 Ω, <tspan id="n-l2" font-weight="600">0.300λ</tspan></text>
+        <line class="tl" x1="220" y1="125" x2="350" y2="65"/>
+        <line class="tl" x1="220" y1="125" x2="350" y2="185"/>
+        <circle class="node" cx="220" cy="125" r="6"/>
+        <rect class="box" x="350" y="47" width="80" height="36" rx="2"/><text class="lb-b n14" x="390" y="70" text-anchor="middle" id="n-r1">75 Ω</text>
+        <rect class="box" x="350" y="167" width="80" height="36" rx="2"/><text class="lb-b n14" x="390" y="190" text-anchor="middle" id="n-r2">75 Ω</text>
+        <text class="lb-s n13" x="390" y="36" text-anchor="middle">antenna 1</text>
+        <text class="lb-s n13" x="390" y="222" text-anchor="middle">antenna 2</text>
+        <text class="lb n14" x="292" y="72" text-anchor="end">50 Ω, <tspan id="n-l1a" font-weight="600">0.200λ</tspan></text>
+        <text class="lb n14" x="292" y="192" text-anchor="end">50 Ω, <tspan id="n-l1b" font-weight="600">0.200λ</tspan></text>
+        <text class="lb-b n14" x="306" y="116">Z<tspan font-size="10" dy="3">in1</tspan></text>
+        <text class="lb-b n14" x="306" y="143">Z<tspan font-size="10" dy="3">in2</tspan></text>
+        <text class="lb-b n14" x="212" y="106" text-anchor="end">Z<tspan font-size="10" dy="3">L</tspan><tspan dy="-3">′</tspan></text>
+      </svg></div>
+      <figcaption>Z<sub>in1</sub> and Z<sub>in2</sub> are what the junction sees looking into each branch. Z<sub>L</sub>′ is the two of them in parallel, and it becomes the load for the feed line.</figcaption>
+    </figure>
+    <dl class="readout r3" id="n-read"></dl>
+    <div class="ctl">
+      <label for="n-b">Branch length</label><input type="range" id="n-b" min="0" max="0.5" step="0.005" value="0.2"><output id="n-b-out" for="n-b">0.200 λ</output>
+      <label for="n-f">Feed length</label><input type="range" id="n-f" min="0" max="0.5" step="0.005" value="0.3"><output id="n-f-out" for="n-f">0.300 λ</output>
+      <label for="n-r">Antenna impedance</label><input type="range" id="n-r" min="25" max="150" step="1" value="75"><output id="n-r-out" for="n-r">75 Ω</output>
+    </div>
+    <div class="chips" id="n-presets">
+      <button class="chip" type="button" data-n="exam">Exam values</button>
+      <button class="chip" type="button" data-n="quarter">Quarter-wave branches</button>
+      <button class="chip" type="button" data-n="half">Half-wave branches</button>
+      <button class="chip" type="button" data-n="match">Matched antennas, 50 Ω</button>
+    </div>
+  </div>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(a)</span><h3>Input impedance of one antenna branch</h3><span class="pts">8 points</span></div>
+    <p><span class="tag sheet">Sheet</span>\(\zin=Z_0\dfrac{Z_L+jZ_0\tan\beta l}{Z_0+jZ_L\tan\beta l}\) with \(Z_L=75\), \(Z_0=50\), and \(\tan72^\circ=3.078\):</p>
+    <div class="eq">\[ \begin{aligned} Z_{in1} &amp;=50\,\frac{75+j(50)(3.078)}{50+j(75)(3.078)} \\[4pt] &amp;=50\,\frac{75+j153.9}{50+j230.8}=35.20-j8.62\ \Omega \end{aligned} \]</div>
+    <p>The second branch is identical, so \(Z_{in2}=Z_{in1}\).</p>
+  </article>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(b)</span><h3>Combine the two branches</h3><span class="pts">7 points</span></div>
+    <p>Two equal impedances in parallel give half of one:</p>
+    <div class="eq">\[ Z_L'=\frac{Z_{in1}Z_{in2}}{Z_{in1}+Z_{in2}}=\frac{Z_{in1}}{2}=17.60-j4.31\ \Omega \]</div>
+  </article>
+
+  <article class="part">
+    <div class="part-h"><span class="l">(c)</span><h3>Input impedance of the feed line</h3><span class="pts">10 points</span></div>
+    <p>Same formula, new load \(Z_L'\), new angle. \(\tan108^\circ=-3.078\):</p>
+    <div class="eq">\[ \begin{aligned} \zin &amp;=50\,\frac{(17.60-j4.31)+j(50)(-3.078)}{50+j(17.60-j4.31)(-3.078)} \\[4pt] &amp;=50\,\frac{17.60-j158.2}{36.73-j54.17}=107.6-j56.7\ \Omega \end{aligned} \]</div>
+    <p class="yours-box"><span class="tag yours">Common slip</span>Writing Z<sub>in1</sub> ∥ Z<sub>in2</sub> = Z<sub>L</sub> and the tangent formula shows the plan and earns partial credit. Part (a) is one substitution into a formula already written down, worth 8. Even without finishing (b) and (c), writing "βl = 2π(0.2) = 72°" and plugging in banks most of those points.</p>
+    <p><span class="tag chk">Check</span>Slide the branch length to 0.25λ in the panel above. Z<sub>in1</sub> becomes exactly 50²/75 = 33.3 Ω, the quarter-wave transformer line on your sheet. At 0.5λ it returns to 75 Ω.</p>
+  </article>
+</div></section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice"><div class="col">
+  <header class="sec-head"><h2>Now you try</h2></header>
+  <p>Five fresh problems on the same four skills. Work each one on paper before you open the answer. The numbers are chosen so that a sign slip or a wrong quantity gives a visibly different result.</p>
+
+  <div class="prac">
+    <h3><span>P1</span>Standing waves with an inductive load</h3>
+    <p>A lossless 50 Ω line ends in Z<sub>L</sub> = 100 + j50 Ω. f = 300 MHz, u<sub>p</sub> = 3×10⁸ m/s, |V₀⁺| = 5 V. Find Γ<sub>L</sub>, S, the first voltage maximum (value and distance), the first current maximum (value and distance), and Γ at 0.6 m from the load.</p>
+    <details><summary>Show the worked answer</summary><div class="mj-defer">
+      <p>\(\lambda=1\) m. \(\G_L=\dfrac{50+j50}{150+j50}=0.4+j0.2=0.447\,\angle26.57^\circ\), which is 0.4636 rad. \(S=2.62\).</p>
+      <p>\(\theta_r\gt0\), so \(n=0\): \(l_{max}=\dfrac{(0.4636)(1)}{4\pi}=0.037\) m, and \(|\V|_{max}=5(1.447)=7.24\) V.</p>
+      <p>\(l_{max}\lt\lambda/4\), so add: \(l_{min}=0.037+0.25=0.287\) m, and \(|\I|_{max}=7.24/50=0.145\) A.</p>
+      <p>At 0.6 m, \(2\beta l=2.4\pi\) rad \(=432^\circ=360^\circ+72^\circ\), so \(\G=0.447\,\angle(26.57^\circ-72^\circ)=0.447\,\angle{-45.43^\circ}=0.314-j0.319\).</p>
+      <p>Notice the order flipped compared with the exam. With an inductive load the maximum comes first.</p>
+    </div></details>
+  </div>
+
+  <div class="prac">
+    <h3><span>P2</span>Read this wave</h3>
+    <p>v(z, t) = 12 e<sup>−0.05z</sup> sin(2π·10⁸ t − 3z) V. Is the medium lossy? Which way does the wave travel? Find f, α, u<sub>p</sub> and the phasor. Then write the time-domain and phasor forms for the same amplitude, β and f in a lossless medium traveling toward −z.</p>
+    <details><summary>Show the worked answer</summary><div class="mj-defer">
+      <p>Lossy, because the amplitude depends on z. Travels toward +z, because the signs on αz and βz are both negative. \(f=100\) MHz. \(\alpha=0.05\) Np/m. \(u_p=\omega/\beta=2\pi\times10^{8}/3=2.09\times10^{8}\) m/s.</p>
+      <p>Phasor: \(\V(z)=12\,e^{-0.05z}e^{-j3z}e^{-j\pi/2}=-j12\,e^{-0.05z}e^{-j3z}\) V.</p>
+      <p>Lossless, toward −z: \(v=12\sin(2\pi10^{8}t+3z)\) V and \(\V(z)=-j12\,e^{+j3z}\) V.</p>
+    </div></details>
+  </div>
+
+  <div class="prac">
+    <h3><span>P3</span>Derive it from a T section</h3>
+    <p>A section Δz long is built as a T: (L/2)Δz in series, then CΔz in shunt, then (L/2)Δz in series, with a plain wire as the return conductor. Call the voltage at the middle node Ṽ<sub>m</sub>. Derive the two phasor relations and take the limit as Δz goes to zero.</p>
+    <details><summary>Show the worked answer</summary><div class="mj-defer">
+      <p>KVL on the left half: \(\V(z)-\V_m=j\omega\frac{L}{2}\dz\,\I(z)\). KVL on the right half: \(\V_m-\V(z+\dz)=j\omega\frac{L}{2}\dz\,\I(z+\dz)\). Add them:</p>
+      <p>\[ \V(z)-\V(z+\dz)=j\omega\tfrac{L}{2}\dz\,\bigl[\I(z)+\I(z+\dz)\bigr] \]</p>
+      <p>KCL at the middle node: \(\I(z)-\I(z+\dz)=j\omega C\,\dz\,\V_m\).</p>
+      <p>Divide by Δz and take the limit. \(\V_m\to\V(z)\) and the bracket becomes \(2\I(z)\), which gives the same pair as the exam: \(-d\V/dz=j\omega L\,\I\) and \(-d\I/dz=j\omega C\,\V\).</p>
+      <p>The exam's circuit averaged the two voltages. This one averages the two currents. Both give the same equations in the limit.</p>
+    </div></details>
+  </div>
+
+  <div class="prac">
+    <h3><span>P4</span>A two-branch network with clean numbers</h3>
+    <p>Two 100 Ω loads each sit at the end of a λ/8 length of 50 Ω line. The two lines join in parallel, and the junction is fed through a λ/4 length of 50 Ω line. Find Z<sub>in1</sub>, the junction impedance Z<sub>L</sub>′, and Z<sub>in</sub> of the feed line.</p>
+    <details><summary>Show the worked answer</summary><div class="mj-defer">
+      <p>\(\beta l=2\pi/8=45^\circ\) and \(\tan45^\circ=1\): \(Z_{in1}=50\,\dfrac{100+j50}{50+j100}=40-j30\ \Omega\).</p>
+      <p>\(Z_L'=Z_{in1}/2=20-j15\ \Omega\).</p>
+      <p>The feed is a quarter wave, so use the transformer line from the sheet: \(\zin=\dfrac{Z_0^2}{Z_L'}=\dfrac{2500}{20-j15}=80+j60\ \Omega\).</p>
+    </div></details>
+  </div>
+
+  <div class="prac">
+    <h3><span>P5</span>Three quick checks</h3>
+    <p>(i) Γ<sub>L</sub> = 0.5∠−90°. Where are the first voltage maximum and minimum, in wavelengths? (ii) A classmate reports a first voltage maximum 0.7λ from the load. Without knowing the load, why must that be wrong? (iii) At which distances from the load does Z<sub>in</sub> equal Z<sub>L</sub> exactly?</p>
+    <details><summary>Show the worked answer</summary><div class="mj-defer">
+      <p>(i) \(\theta_r=-\pi/2\lt0\), so \(n=1\): \(l_{max}=\dfrac{(-\pi/2)\lambda}{4\pi}+\dfrac{\lambda}{2}=0.375\lambda\). Then \(l_{min}=0.375\lambda-0.25\lambda=0.125\lambda\).</p>
+      <p>(ii) Maxima repeat every λ/2, so there is always one within 0.5λ of the load. If one sits at 0.7λ, there is an earlier one at 0.2λ.</p>
+      <p>(iii) At every multiple of λ/2, because \(\tan\beta l=0\) there.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<!-- ============ SHEET MAP ============ -->
+<section id="sheet"><div class="col">
+  <header class="sec-head"><h2>Your formula sheet, matched to what the question asks</h2></header>
+  <div class="tbl wide"><table>
+    <thead><tr><th>When the question asks for</th><th>Use this line</th><th>Watch for</th></tr></thead>
+    <tbody>
+      <tr><td>Γ at the load</td><td>\(\G_L=\dfrac{Z_L-Z_0}{Z_L+Z_0}\)</td><td>No units. Keep the sign of the angle.</td></tr>
+      <tr><td>Γ at a distance l</td><td>The \(\G e^{-2j\beta l}\) inside the first \(\zin\) form</td><td>Magnitude stays the same. Subtract \(2\beta l\) from the angle.</td></tr>
+      <tr><td>VSWR</td><td>\(S=\dfrac{1+|\G|}{1-|\G|}\)</td><td>Uses the magnitude only.</td></tr>
+      <tr><td>Voltage max, value</td><td>\(|V_0^+|(1+|\G|)\), from the \(S\) line</td><td>Min is \(|V_0^+|(1-|\G|)\).</td></tr>
+      <tr><td>Voltage max, location</td><td>\(l_{max}=\dfrac{\theta_r\lambda}{4\pi}+\dfrac{n\lambda}{2}\)</td><td>\(\theta_r\) in radians. \(n=1\) if \(\theta_r\lt0\). Answer must be under λ/2.</td></tr>
+      <tr><td>Current max</td><td>The \(l_{min}\) rule for location</td><td>Value is \(|V|_{max}/Z_0\), which is not on the sheet. Answer in amps.</td></tr>
+      <tr><td>Input impedance</td><td>The \(\tan\beta l\) form of \(\zin\)</td><td>\(\beta l=2\pi\,(l/\lambda)\). No frequency needed.</td></tr>
+      <tr><td>A quarter-wave section</td><td>\(\zin=Z_0^2/Z_L\)</td><td>At a half wave, \(\zin=Z_L\).</td></tr>
+      <tr><td>Direction, α and β from a waveform</td><td>\(V_s(z)=V_0^+e^{-\gamma z}+V_0^-e^{\gamma z}\)</td><td>Both signs negative means +z. Both positive means −z.</td></tr>
+      <tr><td>Phase velocity</td><td>\(\beta=\omega/u_p\)</td><td>Rearranged: \(u_p=\omega/\beta\).</td></tr>
+      <tr><td>Telegrapher's equations</td><td>Not on the sheet in first-order form</td><td>Carry \(-d\V/dz=(R+j\omega L)\I\) and \(-d\I/dz=(G+j\omega C)\V\) on your note sheet.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Three habits before the next test</h3>
+  <ol class="habits">
+    <li><p style="margin:0"><b>Keep the sign with the number.</b> Store \(\theta_r\) in a calculator memory the moment you compute it, and recall it from there. The classic sign slip is a minus that exists on one line and is gone on the next.</p></li>
+    <li><p style="margin:0"><b>Underline the noun in the question.</b> 1(d) asks for a current and 1(f) asks for a reflection coefficient. A voltage and an impedance are easy to produce instead, and both are correct answers to a different question.</p></li>
+    <li><p style="margin:0"><b>Bank the plug-in parts first.</b> 4(a) and 3(a) together are 14 points for one substitution and one loop. With 80 minutes and four problems, give each about 20 and move on when the time is up.</p></li>
+  </ol>
+</div></section>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+/* ---------- complex helpers ---------- */
+function C(re, im){ return {re:re, im:im||0}; }
+function add(a,b){ return C(a.re+b.re, a.im+b.im); }
+function sub(a,b){ return C(a.re-b.re, a.im-b.im); }
+function mul(a,b){ return C(a.re*b.re-a.im*b.im, a.re*b.im+a.im*b.re); }
+function div(a,b){ var d=b.re*b.re+b.im*b.im; return C((a.re*b.re+a.im*b.im)/d, (a.im*b.re-a.re*b.im)/d); }
+function mag(a){ return Math.sqrt(a.re*a.re+a.im*a.im); }
+function arg(a){ return Math.atan2(a.im, a.re); }
+function expj(t){ return C(Math.cos(t), Math.sin(t)); }
+function fx(v, d){ var s=(Math.abs(v) < 0.5*Math.pow(10,-d) ? 0 : v).toFixed(d); return s.replace('-', '−'); }
+function fc(z, d){ return fx(z.re,d)+' '+(z.im<0 && Math.abs(z.im) >= 0.5*Math.pow(10,-d) ? '−':'+')+' j'+fx(Math.abs(z.im),d); }
+function deg(r){ return r*180/Math.PI; }
+function zinLine(ZL, Z0, bl){ var c=Math.cos(bl), s=Math.sin(bl);
+  return mul(C(Z0), div(add(mul(ZL,C(c)), C(0,Z0*s)), add(C(Z0*c), mul(C(0,s),ZL)))); }
+
+/* ================= LINE EXPLORER ================= */
+(function(){
+  var S = { Z0:50, R:75, X:-75, lam:3, V0:10, l:1.331, L:5 };
+  var gp=$('#gp'), sw=$('#sw'), inL=$('#le-l'), inR=$('#le-r'), inX=$('#le-x');
+  if(!gp || !sw) return;
+
+  function model(){
+    var ZL=C(S.R,S.X), G=div(sub(ZL,C(S.Z0)), add(ZL,C(S.Z0)));
+    var m=mag(G), th=arg(G), beta=2*Math.PI/S.lam;
+    var lmax = m<1e-6 ? null : th*S.lam/(4*Math.PI) + (th<-1e-9 ? S.lam/2 : 0);
+    var lmin = lmax===null ? null : (lmax < S.lam/4 - 1e-9 ? lmax+S.lam/4 : lmax-S.lam/4);
+    return {ZL:ZL, G:G, m:m, th:th, beta:beta, lmax:lmax, lmin:lmin};
+  }
+  function at(M, l){ var g=mul(M.G, expj(-2*M.beta*l));
+    return { g:g, v:mag(add(C(1),g)), i:mag(sub(C(1),g)) }; }
+
+  function drawGP(M){
+    var cx=150, cy=150, R=108, h='';
+    var P=function(z){ return [cx+R*z.re, cy-R*z.im]; };
+    h+='<line class="gr" x1="'+(cx-R-14)+'" y1="'+cy+'" x2="'+(cx+R+14)+'" y2="'+cy+'"/>';
+    h+='<line class="gr" x1="'+cx+'" y1="'+(cy-R-14)+'" x2="'+cx+'" y2="'+(cy+R+14)+'"/>';
+    h+='<circle class="ax" cx="'+cx+'" cy="'+cy+'" r="'+R+'"/>';
+    h+='<circle class="gr2" cx="'+cx+'" cy="'+cy+'" r="'+(R*M.m).toFixed(1)+'"/>';
+    h+='<text class="lb-s" x="'+(cx-R-6)+'" y="'+(cy+16)+'" text-anchor="end">−1</text>';
+    h+='<text class="lb-s" x="'+(cx+R+6)+'" y="'+(cy+16)+'">+1</text>';
+    h+='<text class="lb-s" x="'+(cx+6)+'" y="'+(cy-R-4)+'">Im</text>';
+    // clockwise hint
+    var a1=58*Math.PI/180, a2=32*Math.PI/180, r2=R+13;
+    var x1=cx+r2*Math.cos(a1), y1=cy-r2*Math.sin(a1), x2=cx+r2*Math.cos(a2), y2=cy-r2*Math.sin(a2);
+    h+='<path class="ax" d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+' A'+r2+' '+r2+' 0 0 1 '+x2.toFixed(1)+' '+y2.toFixed(1)+'"/>';
+    var ta=a2-Math.PI/2, ux=Math.cos(ta), uy=-Math.sin(ta), nx=-uy, ny=ux;
+    h+='<polygon class="arr" points="'+(x2+ux*8).toFixed(1)+','+(y2+uy*8).toFixed(1)+' '+(x2+nx*4.5).toFixed(1)+','+(y2+ny*4.5).toFixed(1)+' '+(x2-nx*4.5).toFixed(1)+','+(y2-ny*4.5).toFixed(1)+'"/>';
+    h+='<text class="lb-s" x="296" y="20" text-anchor="end">toward generator</text>';
+    // axis crossing labels
+    if(M.m>0.12){
+      h+='<text class="lb-s" x="'+(cx+R*M.m+7)+'" y="'+(cy-7)+'">V max</text>';
+      h+='<text class="lb-s" x="'+(cx-R*M.m-7)+'" y="'+(cy-7)+'" text-anchor="end">I max</text>';
+    }
+    var A=at(M,S.l), p=P(A.g), pl=P(M.G);
+    h+='<line class="cv cv-v" x1="'+(cx-R)+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>';
+    h+='<line class="cv cv-i" x1="'+(cx+R)+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>';
+    h+='<circle class="node" cx="'+(cx-R)+'" cy="'+cy+'" r="3"/><circle class="node" cx="'+(cx+R)+'" cy="'+cy+'" r="3"/>';
+    h+='<circle class="term" cx="'+pl[0].toFixed(1)+'" cy="'+pl[1].toFixed(1)+'" r="5.5"/>';
+    var lr=M.m>1e-3 ? 1+20/(R*M.m) : 1; var lx=cx+R*M.G.re*lr, ly=cy-R*M.G.im*lr+4;
+    if(M.m<=1e-3){ lx=cx+14; ly=cy+18; }
+    h+='<text class="lb" x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle">Γ<tspan font-size="9" dy="3">L</tspan></text>';
+    h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="6" style="fill:var(--ink);stroke:var(--paper);stroke-width:2"/>';
+    gp.innerHTML=h;
+  }
+
+  function drawSW(M){
+    var W=Math.max(280, Math.round(sw.clientWidth||640)), H=270;
+    sw.setAttribute('viewBox','0 0 '+W+' '+H);
+    var ml=34, mr=12, mt=30, mb=40, pw=W-ml-mr, ph=H-mt-mb;
+    var xs=function(l){ return ml+l/S.L*pw; }, ys=function(v){ return mt+ph-(v/2)*ph; };
+    var h='', k;
+    for(k=0;k<=4;k++){ var yv=k*0.5; h+='<line class="gr" x1="'+ml+'" y1="'+ys(yv)+'" x2="'+(W-mr)+'" y2="'+ys(yv)+'"/>';
+      h+='<text class="lb-s" x="'+(ml-6)+'" y="'+(ys(yv)+4)+'" text-anchor="end">'+(k%2?yv.toFixed(1):yv.toFixed(0))+'</text>'; }
+    var names=['','λ/2','λ','3λ/2','2λ','5λ/2','3λ'];
+    for(k=1;k*S.lam/2<=S.L+1e-9;k++){ var xl=xs(k*S.lam/2);
+      h+='<line class="gr2" x1="'+xl+'" y1="'+mt+'" x2="'+xl+'" y2="'+(mt+ph)+'"/>';
+      h+='<text class="lb-s" x="'+xl+'" y="'+(mt-9)+'" text-anchor="middle">'+names[k]+'</text>'; }
+    h+='<line class="ax" x1="'+ml+'" y1="'+(mt+ph)+'" x2="'+(W-mr)+'" y2="'+(mt+ph)+'"/>';
+    for(k=0;k<=S.L;k++){ h+='<line class="ax" x1="'+xs(k)+'" y1="'+(mt+ph)+'" x2="'+xs(k)+'" y2="'+(mt+ph+4)+'"/>';
+      h+='<text class="lb-s" x="'+xs(k)+'" y="'+(mt+ph+17)+'" text-anchor="'+(k===0?'start':'middle')+'">'+(k===0?'0 (load)':k)+'</text>'; }
+    h+='<text class="lb-s" x="'+(W-mr)+'" y="'+(H-5)+'" text-anchor="end">distance from load, l (m), toward generator →</text>';
+    var n=Math.max(160, Math.round(pw)), pv='', pi='', j;
+    for(j=0;j<=n;j++){ var l=j/n*S.L, a=at(M,l);
+      pv+=(j?' ':'')+xs(l).toFixed(1)+','+ys(a.v).toFixed(1); pi+=(j?' ':'')+xs(l).toFixed(1)+','+ys(a.i).toFixed(1); }
+    h+='<polyline class="cv cv-i" points="'+pi+'"/><polyline class="cv cv-v" points="'+pv+'"/>';
+    if(M.lmax!==null){
+      var top=ys(1+M.m);
+      var lab=function(l, cls, txt){ var x=xs(l), anc=(x<ml+22)?'start':(x>W-mr-22?'end':'middle');
+        return '<circle class="'+cls+'" cx="'+x.toFixed(1)+'" cy="'+top.toFixed(1)+'" r="5"/><text class="lb-s" x="'+x.toFixed(1)+'" y="'+(top-10).toFixed(1)+'" text-anchor="'+anc+'">'+txt+'</text>'; };
+      h+=lab(M.lmax,'ring-v','V max')+lab(M.lmin,'ring-i','I max');
+    }
+    var A=at(M,S.l), xc=xs(S.l);
+    h+='<line class="cur" x1="'+xc.toFixed(1)+'" y1="'+mt+'" x2="'+xc.toFixed(1)+'" y2="'+(mt+ph)+'"/>';
+    h+='<circle class="dot-i" cx="'+xc.toFixed(1)+'" cy="'+ys(A.i).toFixed(1)+'" r="5"/><circle class="dot-v" cx="'+xc.toFixed(1)+'" cy="'+ys(A.v).toFixed(1)+'" r="5"/>';
+    sw.innerHTML=h;
+    sw._geom={ml:ml, pw:pw};
+  }
+
+  function readout(M){
+    var A=at(M,S.l), rot=deg(2*M.beta*S.l), turns=Math.floor(rot/360+1e-9), rem=rot-360*turns;
+    var ang=deg(arg(A.g)); if(M.m<1e-6) ang=0;
+    var den=sub(C(1),A.g), zin = mag(den)<1e-9 ? null : mul(C(S.Z0), div(add(C(1),A.g), den));
+    var rows=[
+      ['Distance from load', fx(S.l,3)+' m <small>= '+fx(S.l/S.lam,3)+' λ</small>'],
+      ['Rotation', '2βl = '+fx(rot,1)+'° <small>= '+turns+(turns===1?' turn':' turns')+' + '+fx(rem,1)+'°</small>'],
+      ['Γ at this point', fx(M.m,4)+' ∠ '+fx(ang,2)+'° <small>= '+fc(A.g,3)+'</small>'],
+      ['Voltage, |V|', fx(S.V0*A.v,2)+' V <small>max '+fx(S.V0*(1+M.m),2)+'</small>'],
+      ['Current, |I|', fx(1000*S.V0*A.i/S.Z0,1)+' mA <small>max '+fx(1000*S.V0*(1+M.m)/S.Z0,1)+'</small>'],
+      ['Input impedance, Z<sub>in</sub>', zin ? fc(zin,2)+' Ω' : 'open circuit']
+    ];
+    $('#le-read').innerHTML=rows.map(function(r){ return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'; }).join('');
+    var s;
+    if(M.lmax===null){ s='This load is matched. There is no reflected wave, so the voltage and current are flat along the line.'; }
+    else {
+      var neg=M.th<-1e-9;
+      s='<span class="tag sheet">Sheet</span>θ<sub>r</sub> = <b>'+fx(deg(M.th),2)+'°</b> ('+fx(M.th,4)+' rad) is '+(neg?'negative, so n = 1':'not negative, so n = 0')+': '+
+        'l<sub>max</sub> = θ<sub>r</sub>λ/4π'+(neg?' + λ/2':'')+' = <b>'+fx(M.lmax,3)+' m</b>. '+
+        'That is '+(M.lmax<S.lam/4-1e-9?'less than λ/4, so l<sub>min</sub> = l<sub>max</sub> + λ/4':'at least λ/4, so l<sub>min</sub> = l<sub>max</sub> − λ/4')+' = <b>'+fx(M.lmin,3)+' m</b>.';
+    }
+    $('#le-sheet').innerHTML=s;
+    $('#le-l-out').textContent=fx(S.l,3)+' m';
+    $('#le-r-out').textContent=S.R+' Ω';
+    $('#le-x-out').textContent=fx(S.X,0)+' Ω';
+  }
+  function render(){ var M=model(); drawGP(M); drawSW(M); readout(M); }
+  function setL(l){ S.l=Math.min(S.L, Math.max(0, l)); inL.value=S.l; render(); }
+  function examLoad(){ S.R=75; S.X=-75; inR.value=75; inX.value=-75; }
+
+  inL.addEventListener('input', function(){ S.l=parseFloat(inL.value); render(); });
+  inR.addEventListener('input', function(){ S.R=parseFloat(inR.value); render(); });
+  inX.addEventListener('input', function(){ S.X=parseFloat(inX.value); render(); });
+  $('#le-reset').addEventListener('click', function(){ examLoad(); render(); });
+  $('#le-presets').addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b) return; var p=b.getAttribute('data-p'), M;
+    if(p==='yc'){ examLoad(); setL(1.669); return; }
+    if(p==='yd'){ examLoad(); setL(0.919); return; }
+    M=model();
+    if(p==='load') setL(0);
+    else if(p==='imax') setL(M.lmin===null?0:M.lmin);
+    else if(p==='vmax') setL(M.lmax===null?0:M.lmax);
+    else setL(parseFloat(p));
+  });
+  var dragging=false;
+  function scrub(e){ var g=sw._geom; if(!g) return; var r=sw.getBoundingClientRect(); setL((e.clientX-r.left-g.ml)/g.pw*S.L); }
+  sw.addEventListener('pointerdown', function(e){ dragging=true; try{ sw.setPointerCapture(e.pointerId); }catch(_){ } scrub(e); });
+  sw.addEventListener('pointermove', function(e){ if(dragging) scrub(e); });
+  sw.addEventListener('pointerup', function(){ dragging=false; });
+  sw.addEventListener('pointercancel', function(){ dragging=false; });
+  if(window.ResizeObserver){ new ResizeObserver(function(){ drawSW(model()); }).observe(sw); }
+  setL(model().lmax);
+})();
+
+/* ================= WAVE READER ================= */
+(function(){
+  var wv=$('#wv'); if(!wv) return;
+  var lab=$('#wave-lab'), st={dir:-1, loss:1, play:true, tau:0.6};
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) st.play=false;
+  var K=2*Math.PI*4, visible=true, last=null;
+
+  function env(u){ if(!st.loss) return 1; return st.dir<0 ? Math.exp(1.7*(u-1)) : Math.exp(-1.7*u); }
+  function draw(){
+    var W=Math.max(280, Math.round(wv.clientWidth||640)), H=200;
+    wv.setAttribute('viewBox','0 0 '+W+' '+H);
+    var ml=10, mr=10, pw=W-ml-mr, mid=108, amp=66, n=Math.max(200, Math.round(pw)), j, u, d='', e1='', e2='';
+    var s = st.dir<0 ? 1 : -1;
+    for(j=0;j<=n;j++){ u=j/n; var x=(ml+u*pw).toFixed(1), a=env(u);
+      d+=(j?' ':'')+x+','+(mid-amp*a*Math.sin(st.tau+s*K*u)).toFixed(1);
+      e1+=(j?' ':'')+x+','+(mid-amp*a).toFixed(1); e2+=(j?' ':'')+x+','+(mid+amp*a).toFixed(1); }
+    var h='<line class="ax" x1="'+ml+'" y1="'+mid+'" x2="'+(W-mr)+'" y2="'+mid+'"/>';
+    h+='<text class="lb-s" x="'+(W-mr)+'" y="'+(H-6)+'" text-anchor="end">position x →</text>';
+    h+='<polyline class="gr2" style="stroke:var(--ink-3)" points="'+e1+'"/><polyline class="gr2" style="stroke:var(--ink-3)" points="'+e2+'"/>';
+    h+='<polyline class="cv cv-v" points="'+d+'"/>';
+    // crest marker
+    var uc=((Math.PI/2-st.tau)/(s*K)); uc=uc-Math.floor(uc);
+    h+='<circle class="dot-v" cx="'+(ml+uc*pw).toFixed(1)+'" cy="'+(mid-amp*env(uc)).toFixed(1)+'" r="5"/>';
+    // direction arrow
+    var ax1=W/2-46, ax2=W/2+46, ay=16;
+    h+='<line class="ax" style="stroke:var(--ink);stroke-width:1.5" x1="'+ax1+'" y1="'+ay+'" x2="'+ax2+'" y2="'+ay+'"/>';
+    h+= st.dir<0 ? '<polygon class="arr" points="'+(ax1-9)+','+ay+' '+ax1+','+(ay-5)+' '+ax1+','+(ay+5)+'"/>'
+                 : '<polygon class="arr" points="'+(ax2+9)+','+ay+' '+ax2+','+(ay-5)+' '+ax2+','+(ay+5)+'"/>';
+    wv.innerHTML=h;
+  }
+  function text(){
+    var sg = st.dir<0 ? '+' : '−';
+    var envT = st.loss ? ' <mark>e<sup>'+sg+'0.02x</sup></mark>' : '';
+    $('#wv-time').innerHTML='v(x,t) = 200'+envT+' sin(π·10<sup>9</sup>t <mark>'+sg+' 100x</mark>) V';
+    $('#wv-ph').innerHTML='Ṽ(x) = −j200'+envT+' <mark>e<sup>'+sg+'j100x</sup></mark> V';
+    var c;
+    if(st.dir<0 && st.loss) c='The exam wave. It travels toward −x and shrinks as it goes. Both exponents are positive.';
+    else if(st.dir>0 && st.loss) c='Lossy, toward +x. It still shrinks in the direction it travels, so both exponents turn negative.';
+    else if(st.dir<0) c='Lossless, toward −x. The envelope is flat. Only the phase term is left, with a plus sign.';
+    else c='Part (f). Lossless and toward +x. The envelope is flat and the phase term carries a minus sign.';
+    $('#wv-cap').textContent=c;
+    $$('[data-dir]',lab).forEach(function(b){ b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-dir'),10)===st.dir)); });
+    $$('[data-loss]',lab).forEach(function(b){ b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-loss'),10)===st.loss)); });
+    var pb=$('#wv-play'); pb.textContent=st.play?'Pause':'Play'; pb.setAttribute('aria-pressed', String(st.play));
+  }
+  function tick(t){
+    if(st.play && visible){ if(last!==null) st.tau+=(t-last)/1000*2.4; last=t; draw(); } else { last=null; }
+    window.requestAnimationFrame(tick);
+  }
+  lab.addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.hasAttribute('data-dir')) st.dir=parseInt(b.getAttribute('data-dir'),10);
+    else if(b.hasAttribute('data-loss')) st.loss=parseInt(b.getAttribute('data-loss'),10);
+    else if(b.id==='wv-play') st.play=!st.play;
+    text(); draw();
+  });
+  if(window.IntersectionObserver){ new IntersectionObserver(function(en){ visible=en[0].isIntersecting; }).observe(wv); }
+  if(window.ResizeObserver){ new ResizeObserver(draw).observe(wv); }
+  text(); draw(); window.requestAnimationFrame(tick);
+})();
+
+/* ================= CIRCUITS (Problem 3) ================= */
+(function(){
+  var YT=70, YB=220;
+  function wire(x1,y1,x2,y2){ return '<line class="wire" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>'; }
+  function coilH(x1,x2,y,cls){ var n=4, w=(x2-x1)/n, r=w/2, d='M'+x1+' '+y, i; for(i=0;i<n;i++) d+=' a'+r+' '+r+' 0 0 1 '+w+' 0'; return '<path class="el '+(cls||'')+'" d="'+d+'"/>'; }
+  function coilV(x,y1,y2,cls){ var len=64, m=(y1+y2)/2, a=m-len/2, n=4, w=len/n, r=w/2, d='M'+x+' '+a, i; for(i=0;i<n;i++) d+=' a'+r+' '+r+' 0 0 1 0 '+w;
+    return wire(x,y1,x,a)+'<path class="el '+(cls||'')+'" d="'+d+'"/>'+wire(x,a+len,x,y2); }
+  function capV(x,y1,y2,cls){ var m=(y1+y2)/2; return wire(x,y1,x,m-5)+'<line class="el '+(cls||'')+'" x1="'+(x-15)+'" y1="'+(m-5)+'" x2="'+(x+15)+'" y2="'+(m-5)+'"/><line class="el '+(cls||'')+'" x1="'+(x-15)+'" y1="'+(m+5)+'" x2="'+(x+15)+'" y2="'+(m+5)+'"/>'+wire(x,m+5,x,y2); }
+  function capH(x1,x2,y,cls){ var m=(x1+x2)/2; return wire(x1,y,m-5,y)+'<line class="el '+(cls||'')+'" x1="'+(m-5)+'" y1="'+(y-15)+'" x2="'+(m-5)+'" y2="'+(y+15)+'"/><line class="el '+(cls||'')+'" x1="'+(m+5)+'" y1="'+(y-15)+'" x2="'+(m+5)+'" y2="'+(y+15)+'"/>'+wire(m+5,y,x2,y); }
+  function resH(x1,x2,y,cls){ var n=6, w=(x2-x1)/n, p=x1+','+y, i; for(i=0;i<n;i++){ p+=' '+(x1+w*(i+0.25)).toFixed(1)+','+(y-7)+' '+(x1+w*(i+0.75)).toFixed(1)+','+(y+7); } p+=' '+x2+','+y; return '<polyline class="el '+(cls||'')+'" points="'+p+'"/>'; }
+  function resV(x,y1,y2,cls){ var len=60, m=(y1+y2)/2, a=m-len/2, n=6, w=len/n, p=x+','+a, i; for(i=0;i<n;i++){ p+=' '+(x-7)+','+(a+w*(i+0.25)).toFixed(1)+' '+(x+7)+','+(a+w*(i+0.75)).toFixed(1); } p+=' '+x+','+(a+len);
+    return wire(x,y1,x,a)+'<polyline class="el '+(cls||'')+'" points="'+p+'"/>'+wire(x,a+len,x,y2); }
+  function node(x,y){ return '<circle class="node" cx="'+x+'" cy="'+y+'" r="4"/>'; }
+  function term(x,y){ return '<circle class="term" cx="'+x+'" cy="'+y+'" r="4.5"/>'; }
+  function arrR(x,y){ return '<polygon class="arr" points="'+(x-6)+','+(y-5)+' '+(x+6)+','+y+' '+(x-6)+','+(y+5)+'"/>'; }
+  function arrL(x,y){ return '<polygon class="arr" points="'+(x+6)+','+(y-5)+' '+(x-6)+','+y+' '+(x+6)+','+(y+5)+'"/>'; }
+  function tx(x,y,s,anc,cls){ return '<text class="'+(cls||'lb')+'" x="'+x+'" y="'+y+'" text-anchor="'+(anc||'middle')+'">'+s+'</text>'; }
+  var Vz='Ṽ(z)', Vzd='Ṽ(z+Δz)', Iz='Ĩ(z)', Izh='Ĩ(z+Δz/2)', Izd='Ĩ(z+Δz)';
+  function ports(xl,xr){ return term(xl,YT)+term(xl,YB)+term(xr,YT)+term(xr,YB)+
+    tx(xl,(YT+YB)/2+4,Vz,'middle','lb-b')+tx(xl,YT+26,'+')+tx(xl,YB-16,'−')+
+    tx(xr,(YT+YB)/2+4,Vzd,'middle','lb-b')+tx(xr,YT+26,'+')+tx(xr,YB-16,'−'); }
+
+  /* exam circuit */
+  var c1=$('#c1');
+  if(c1){
+    var h='';
+    h+=wire(44,YT,255,YT)+coilH(255,365,YT)+wire(365,YT,576,YT);
+    h+=wire(44,YB,255,YB)+coilH(255,365,YB)+wire(365,YB,576,YB);
+    h+=capV(150,YT,YB)+capV(470,YT,YB);
+    h+=node(150,YT)+node(150,YB)+node(470,YT)+node(470,YB)+ports(44,576);
+    h+=tx(310,44,'(L/2)\u0394z')+tx(310,YB+26,'(L/2)\u0394z');
+    h+=tx(130,(YT+YB)/2+4,'(C/2)\u0394z','end')+tx(490,(YT+YB)/2+4,'(C/2)\u0394z','start');
+    h+=tx(150,YT-12,'A','middle','lb-b')+tx(470,YT-12,'B','middle','lb-b');
+    h+=arrR(97,YT)+tx(97,YT-12,Iz)+arrR(205,YT)+tx(207,YT-12,Izh)+arrR(523,YT)+tx(525,YT-12,Izd);
+    h+=arrL(205,YB)+tx(207,YB+22,Izh);
+    // overlays
+    h+='<g class="ov ov-kvl"><path class="dash" d="M204 104 H416 a18 18 0 0 1 18 18 V168 a18 18 0 0 1 -18 18 H204 a18 18 0 0 1 -18 -18 V122 a18 18 0 0 1 18 -18 Z"/><polygon points="303,97 317,104 303,111"/><text x="310" y="150" text-anchor="middle">KVL loop, clockwise</text></g>';
+    h+='<g class="ov ov-a"><circle cx="150" cy="'+YT+'" r="30"/><text x="150" y="22" text-anchor="middle">KCL at A</text></g>';
+    h+='<g class="ov ov-b"><circle cx="470" cy="'+YT+'" r="30"/><text x="470" y="22" text-anchor="middle">KCL at B</text></g>';
+    c1.innerHTML=h;
+  }
+  /* lossy circuit */
+  var c2=$('#c2');
+  if(c2){
+    var g='';
+    g+=wire(40,YT,236,YT)+resH(236,306,YT,'new')+wire(306,YT,338,YT)+coilH(338,442,YT)+wire(442,YT,660,YT);
+    g+=wire(40,YB,236,YB)+resH(236,306,YB,'new')+wire(306,YB,338,YB)+coilH(338,442,YB)+wire(442,YB,660,YB);
+    g+=resV(112,YT,YB,'new')+capV(184,YT,YB)+capV(508,YT,YB)+resV(580,YT,YB,'new');
+    g+=node(112,YT)+node(112,YB)+node(184,YT)+node(184,YB)+node(508,YT)+node(508,YB)+node(580,YT)+node(580,YB);
+    g+=term(40,YT)+term(40,YB)+term(660,YT)+term(660,YB);
+    g+=tx(40,(YT+YB)/2+4,Vz,'middle','lb-b')+tx(660,(YT+YB)/2+4,Vzd,'middle','lb-b');
+    g+=tx(271,44,'(R/2)Δz','middle','lb new')+tx(390,44,'(L/2)Δz');
+    g+=tx(271,YB+28,'(R/2)Δz','middle','lb new')+tx(390,YB+28,'(L/2)Δz');
+    g+=tx(112,YT-12,'(G/2)Δz','middle','lb new')+tx(204,(YT+YB)/2+4,'(C/2)Δz','start');
+    g+=tx(488,(YT+YB)/2+4,'(C/2)Δz','end')+tx(580,YT-12,'(G/2)Δz','middle','lb new');
+    c2.innerHTML=g;
+  }
+  /* swapped circuit */
+  var c3=$('#c3');
+  if(c3){
+    var s='';
+    s+=capH(170,530,YT)+capH(170,530,YB)+wire(50,YT,170,YT)+wire(530,YT,650,YT)+wire(50,YB,170,YB)+wire(530,YB,650,YB);
+    s+=coilV(170,YT,YB)+coilV(530,YT,YB);
+    s+=node(170,YT)+node(170,YB)+node(530,YT)+node(530,YB)+ports(50,650);
+    s+=tx(350,40,'(C/2)Δz')+tx(350,YB+34,'(C/2)Δz');
+    s+=tx(148,(YT+YB)/2+4,'(L/2)Δz','end')+tx(552,(YT+YB)/2+4,'(L/2)Δz','start');
+    s+=tx(170,YT-12,'A','middle','lb-b')+tx(530,YT-12,'B','middle','lb-b');
+    c3.innerHTML=s;
+  }
+  var steps=$('#p3-steps'), fig=$('#circ1'), cap=$('#c1-cap');
+  var caps={ kvl:'Step (a): one loop through both capacitors and both inductors.', kcla:'Step (b): current arriving at A splits between the left capacitor and the inductor.', kclb:'Step (b): current arriving at B splits between the right capacitor and the output.', none:'The exam circuit, one section Δz long.' };
+  if(steps && fig){
+    cap.textContent=caps.kvl;
+    steps.addEventListener('click', function(e){
+      var b=e.target.closest('.stepbtn'); if(!b) return;
+      var k=b.getAttribute('data-step'); fig.setAttribute('data-step', k); cap.textContent=caps[k];
+      $$('.stepbtn',steps).forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+    });
+  }
+})();
+
+/* ================= ANTENNA NETWORK (Problem 4) ================= */
+(function(){
+  var b=$('#n-b'), f=$('#n-f'), r=$('#n-r'); if(!b) return;
+  function tanTxt(bl){ return Math.abs(Math.cos(bl))<1e-9 ? '∞' : fx(Math.tan(bl),3); }
+  function render(){
+    var l1=parseFloat(b.value), l2=parseFloat(f.value), R=parseFloat(r.value), Z0=50;
+    var bl1=2*Math.PI*l1, bl2=2*Math.PI*l2;
+    var z1=zinLine(C(R),Z0,bl1), zl=C(z1.re/2,z1.im/2), zin=zinLine(zl,Z0,bl2);
+    $('#n-b-out').textContent=fx(l1,3)+' λ'; $('#n-f-out').textContent=fx(l2,3)+' λ'; $('#n-r-out').textContent=R+' Ω';
+    $('#n-l1a').textContent=fx(l1,3)+'λ'; $('#n-l1b').textContent=fx(l1,3)+'λ'; $('#n-l2').textContent=fx(l2,3)+'λ';
+    $('#n-r1').textContent=R+' Ω'; $('#n-r2').textContent=R+' Ω';
+    var rows=[
+      ['1. Each branch', fc(z1,2)+' Ω <small>βl = '+fx(deg(bl1),1)+'°, tan = '+tanTxt(bl1)+'</small>'],
+      ['2. In parallel, Z<sub>L</sub>′', fc(zl,2)+' Ω <small>half of one branch</small>'],
+      ['3. Feed line, Z<sub>in</sub>', fc(zin,2)+' Ω <small>βl = '+fx(deg(bl2),1)+'°, tan = '+tanTxt(bl2)+'</small>']
+    ];
+    $('#n-read').innerHTML=rows.map(function(x){ return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'; }).join('');
+  }
+  [b,f,r].forEach(function(el){ el.addEventListener('input', render); });
+  $('#n-presets').addEventListener('click', function(e){
+    var x=e.target.closest('button'); if(!x) return; var k=x.getAttribute('data-n');
+    if(k==='exam'){ b.value=0.2; f.value=0.3; r.value=75; }
+    else if(k==='quarter'){ b.value=0.25; }
+    else if(k==='half'){ b.value=0.5; }
+    else if(k==='match'){ r.value=50; }
+    render();
+  });
+  render();
+})();
+
+/* ---------- typeset practice answers when first opened ---------- */
+$$('details').forEach(function(d){
+  d.addEventListener('toggle', function(){
+    var box=$('.mj-defer', d); if(!d.open || !box) return;
+    box.classList.remove('mj-defer');
+    if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise([box]).catch(function(){}); }
+  });
+});
+})();
+</script>
+
+</body></html>

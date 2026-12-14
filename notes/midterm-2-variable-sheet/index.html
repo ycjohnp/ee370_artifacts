@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EE 370 Midterm 2 Variable Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}', kh:'\\hat{\\mathbf{k}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+/* Reference sheet: one scroll, no chapters. Sticky section nav, four-column variable tables that
+   stack into labelled rows on phones, recipe cards A to H, and print rules. */
+html{scroll-behavior:smooth}
+.asof{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--muted);margin:10px 0 0}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a .n{font-family:var(--f-mono);margin-right:4px;opacity:.75}
+nav.toc a[aria-current="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main section{scroll-margin-top:62px;padding-top:18px}
+main section + section{border-top:1px solid var(--rule);margin-top:18px}
+.intro{margin-top:4px}
+.intro p:last-child{margin-bottom:0}
+
+/* variable tables */
+table.vars{table-layout:fixed;background:var(--card);border:1px solid var(--rule);border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden}
+table.vars th{background:var(--card)}
+table.vars tr:last-child td{border-bottom:0}
+table.vars col.c1{width:19%} table.vars col.c2{width:29%} table.vars col.c3{width:15%} table.vars col.c4{width:37%}
+table.vars td:nth-child(1){font-weight:600}
+table.vars td:nth-child(3){font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+table.vars td{overflow-wrap:anywhere}
+table.vars mjx-container{overflow-wrap:normal}
+
+/* recipe cards */
+.recipe{margin:16px 0;scroll-margin-top:62px}
+.recipe h3{margin:2px 0 10px;display:flex;gap:10px;align-items:baseline}
+.recipe h3 .tag{font-family:var(--f-mono);font-size:13px;font-weight:500;background:var(--ink);color:var(--paper);border-radius:6px;padding:2px 7px;flex:none}
+.recipe ol,.recipe ul{margin:0 0 8px;padding-left:22px}
+.recipe li{margin-bottom:7px;max-width:68ch}
+.recipe li::marker{font-family:var(--f-mono);color:var(--accent);font-weight:500}
+.recipe p.sub{font-family:var(--f-display);font-weight:600;font-size:17.5px;margin:18px 0 8px;padding-top:12px;border-top:1px dashed var(--rule)}
+.recipe p.sub:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.src{color:var(--muted);font-size:.93em}
+.recipe li .eq{display:block;margin:4px 0 6px}
+
+/* phones: each table row becomes a labelled block, so nothing scrolls sideways */
+@media (max-width:600px){
+  table.vars,table.vars tbody,table.vars tr,table.vars td{display:block;width:100%}
+  table.vars thead,table.vars colgroup{display:none}
+  table.vars tr{border-bottom:1px solid var(--rule);padding:9px 12px 8px}
+  table.vars tr:last-child{border-bottom:0}
+  table.vars td{border:0;padding:2px 0}
+  table.vars td:nth-child(1){font-size:16px;padding-bottom:4px}
+  table.vars td:nth-child(n+2){display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px}
+  table.vars td:nth-child(n+2)::before{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px;font-weight:500}
+  table.vars td:nth-child(2)::before{content:"Meaning"}
+  table.vars td:nth-child(3)::before{content:"Units"}
+  table.vars td:nth-child(4)::before{content:"Relation"}
+  table.vars td:nth-child(3){font-size:12.5px}
+  .recipe{padding:12px 13px}
+  .recipe ol,.recipe ul{padding-left:20px}
+}
+
+@media print{
+  :root,:root[data-theme="dark"]{
+    --paper:#fff; --grid:transparent; --card:#fff; --ink:#17202e; --muted:#5a6579; --rule:#cfd5df;
+    --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6; color-scheme:light}
+  body{background:#fff;font-size:10.5pt;line-height:1.4}
+  nav.toc{display:none!important}
+  header.top .wrap{padding-block:4px 6px}
+  h1{font-size:24pt}
+  h2{font-size:17pt;margin-bottom:8px}
+  .wrap{max-width:none}
+  main section{padding-top:8px}
+  main section + section{margin-top:10px}
+  table.sum{font-size:9.5pt}
+  table.sum th,table.sum td{padding:4px 6px}
+  table.vars{break-inside:auto}
+  table.vars tr{break-inside:avoid}
+  .recipe{break-inside:auto;padding:8px 10px}
+  .recipe li{break-inside:avoid;margin-bottom:3px}
+  .recipe h3{break-after:avoid}
+  .lede.links{display:none}
+}
+</style>
+</head>
+<body data-deeplinks="#covers #tl #pw #iface #steps #rA #rB #rC #rD #rE #rF #rG #rH #notes">
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Midterm 2 · symbols and recipes</div>
+  <h1>EE 370 Midterm 2 Variable Sheet</h1>
+  <p class="lede">Every symbol you will meet on Midterm 2, with its meaning and units, plus a step-by-step recipe for each problem type.</p>
+  <p class="lede links">Related: <a href="../midterm-2-playbook/">Midterm 2 Playbook</a> · <a href="../smith-chart-basics/">Smith Chart Basics</a> · <a href="../stub-matching/">Stub Matching</a> · <a href="../bounce-diagrams/">Bounce Diagrams</a> · <a href="../final-sheet-layout/">Final Sheet Layout</a> · <a href="../final-playbook/">Final Playbook</a></p>
+  <p class="asof">As of Oct 31, 2026</p>
+</div></header>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#covers">Exam covers</a><a href="#tl">Line variables</a><a href="#pw">Plane waves</a><a href="#iface">Interface</a><a href="#rA"><span class="n">A</span>H from E</a><a href="#rB"><span class="n">B</span>Polarization</a><a href="#rC"><span class="n">C</span>Lossy</a><a href="#rD"><span class="n">D</span>Power</a><a href="#rE"><span class="n">E</span>Boundary</a><a href="#rF"><span class="n">F</span>Smith chart</a><a href="#rG"><span class="n">G</span>Matching</a><a href="#rH"><span class="n">H</span>Bounce</a><a href="#notes">Sources</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<div class="intro card">
+  <p>The equations come with the exam, so this sheet holds what the equation sheet won't: what each symbol means, its units, and the steps for each problem type. Midterm 2 is Nov 4, 2026 at 2:00 PM (DMC102 per Hermes). Bring a ruler and a compass. The sheet can be written front and back.</p>
+</div>
+
+<!-- ===================== WHAT THE EXAM COVERS ===================== -->
+<section id="covers">
+  <h2>What the exam covers</h2>
+  <div class="callout insight"><span class="label">Likely topics</span>
+    <p>From the Oct 28 lecture, the professor named these as likely: linear vs circular vs elliptical polarization (and left vs right hand), Smith charts, matching with the Smith chart, bounce diagrams, transmission lines, and reflection/transmission at a media interface. The cheat sheet this time builds on the Midterm 1 sheet. </p>
+  </div>
+</section>
+
+<!-- ===================== TRANSMISSION LINE VARIABLES ===================== -->
+<section id="tl">
+  <h2>Transmission line variables</h2>
+  <div class="tblwrap"><table class="sum vars">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+    <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th><th>Typical relation / note</th></tr></thead>
+    <tbody>
+      <tr><td><span>\(R',\ L',\ G',\ C'\)</span></td><td><span>Per-unit-length resistance, inductance, conductance, capacitance</span></td><td><span>Ω/m, H/m, S/m, F/m</span></td><td><span>Lossless: \(R' = G' = 0\)</span></td></tr>
+      <tr><td><span>\(Z_0\)</span></td><td><span>Characteristic impedance of the line</span></td><td><span>Ω</span></td><td><span>Lossless: \(\sqrt{L'/C'}\). Your lab coax: 50&nbsp;Ω</span></td></tr>
+      <tr><td><span>\(\gamma = \alpha + j\beta\)</span></td><td><span>Propagation constant</span></td><td><span>1/m</span></td><td><span>\(\alpha\) in Np/m (loss), \(\beta\) in rad/m (phase)</span></td></tr>
+      <tr><td><span>\(u_p\)</span></td><td><span>Phase velocity</span></td><td><span>m/s</span></td><td><span>\(\omega/\beta\); \(c/\sqrt{\epsilon_r}\) in a filled line</span></td></tr>
+      <tr><td><span>\(\lambda\)</span></td><td><span>Wavelength on the line</span></td><td><span>m</span></td><td><span>\(u_p/f = 2\pi/\beta\)</span></td></tr>
+      <tr><td><span>\(l,\ d\)</span></td><td><span>Line length; distance from the load toward the generator</span></td><td><span>m (or λ on the Smith chart)</span></td><td><span>Smith chart scales are in \(d/\lambda\)</span></td></tr>
+      <tr><td><span>\(Z_L,\ z_L\)</span></td><td><span>Load impedance; normalized load</span></td><td><span>Ω; none</span></td><td><span>\(z_L = Z_L/Z_0\)</span></td></tr>
+      <tr><td><span>\(z = r + jx\)</span></td><td><span>Normalized impedance (red circles)</span></td><td><span>none</span></td><td><span>\(x &gt; 0\) inductive, \(x &lt; 0\) capacitive</span></td></tr>
+      <tr><td><span>\(y = g + jb\)</span></td><td><span>Normalized admittance (blue circles)</span></td><td><span>none</span></td><td><span>\(y = 1/z\), sits opposite \(z\) on the chart</span></td></tr>
+      <tr><td><span>\(\Gamma_L = |\Gamma|e^{j\theta_r}\)</span></td><td><span>Load reflection coefficient</span></td><td><span>none (complex)</span></td><td><span>\((z_L - 1)/(z_L + 1)\); \(|\Gamma| \le 1\) for passive loads</span></td></tr>
+      <tr><td><span>\(\Gamma(d)\)</span></td><td><span>Reflection coefficient a distance d from the load</span></td><td><span>none</span></td><td><span>\(\Gamma_L e^{-j2\beta d}\): same \(|\Gamma|\), angle turns</span></td></tr>
+      <tr><td><span>\(Z_{in}(d)\)</span></td><td><span>Input impedance looking toward the load</span></td><td><span>Ω</span></td><td><span>Read off the chart, then multiply \(z\) by \(Z_0\)</span></td></tr>
+      <tr><td><span>\(S\) (VSWR)</span></td><td><span>Voltage standing wave ratio</span></td><td><span>none, 1&nbsp;to&nbsp;∞</span></td><td><span>\((1 + |\Gamma|)/(1 - |\Gamma|)\)</span></td></tr>
+      <tr><td><span>\(d_{\text{max}},\ d_{\text{min}}\)</span></td><td><span>Distance from load to first voltage max / min</span></td><td><span>m</span></td><td><span>\(d_{\text{min}} = d_{\text{max}} \pm \lambda/4\)</span></td></tr>
+      <tr><td><span>\(V_0^+,\ V_0^-\)</span></td><td><span>Incident and reflected voltage amplitudes</span></td><td><span>V</span></td><td><span>\(V_0^- = \Gamma_L V_0^+\)</span></td></tr>
+      <tr><td><span>\(P_{av}\)</span></td><td><span>Average power delivered to the load</span></td><td><span>W</span></td><td><span>\(\left(|V_0^+|^2/2Z_0\right)(1 - |\Gamma|^2)\)</span></td></tr>
+      <tr><td><span>\(V_g,\ R_g,\ \Gamma_g\)</span></td><td><span>Source voltage, source resistance, source-end reflection coefficient</span></td><td><span>V, Ω, none</span></td><td><span>\(\Gamma_g = (R_g - Z_0)/(R_g + Z_0)\)</span></td></tr>
+      <tr><td><span>\(T\)</span></td><td><span>One-way travel time on the line</span></td><td><span>s</span></td><td><span>\(l/u_p\)</span></td></tr>
+      <tr><td><span>\(V_1^+\)</span></td><td><span>First wave launched at t = 0</span></td><td><span>V</span></td><td><span>\(V_g Z_0/(R_g + Z_0)\)</span></td></tr>
+      <tr><td><span>\(V_\infty\)</span></td><td><span>Steady-state (DC) voltage</span></td><td><span>V</span></td><td><span>\(V_g R_L/(R_g + R_L)\)</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ===================== PLANE WAVE VARIABLES ===================== -->
+<section id="pw">
+  <h2>Plane wave variables</h2>
+  <div class="tblwrap"><table class="sum vars">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+    <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th><th>Typical relation / note</th></tr></thead>
+    <tbody>
+      <tr><td><span>\(\mathbf{E},\ \mathbf{H}\)</span></td><td><span>Electric and magnetic field phasors</span></td><td><span>V/m, A/m</span></td><td><span>Time domain: \(\text{Re}\{\mathbf{E}\,e^{j\omega t}\}\)</span></td></tr>
+      <tr><td><span>\(\omega,\ f\)</span></td><td><span>Angular frequency; frequency</span></td><td><span>rad/s; Hz</span></td><td><span>\(\omega = 2\pi f\)</span></td></tr>
+      <tr><td><span>\(\mu = \mu_r\mu_0\)</span></td><td><span>Permeability</span></td><td><span>H/m</span></td><td><span>\(\mu_0 = 4\pi\times10^{-7}\)</span></td></tr>
+      <tr><td><span>\(\epsilon = \epsilon_r\epsilon_0\)</span></td><td><span>Permittivity</span></td><td><span>F/m</span></td><td><span>\(\epsilon_0 \approx 8.854\times10^{-12}\)</span></td></tr>
+      <tr><td><span>\(\epsilon',\ \epsilon''\)</span></td><td><span>Real and imaginary permittivity</span></td><td><span>F/m</span></td><td><span>\(\epsilon'' = \sigma/\omega\); complex \(\epsilon_c = \epsilon' - j\epsilon''\)</span></td></tr>
+      <tr><td><span>\(\sigma\)</span></td><td><span>Conductivity</span></td><td><span>S/m</span></td><td><span>Sets \(\epsilon''\)</span></td></tr>
+      <tr><td><span>\(\epsilon''/\epsilon'\)</span></td><td><span>Loss ratio (picks the regime)</span></td><td><span>none</span></td><td><span>\(\ll 1\) low loss, \(&gt; 100\) good conductor</span></td></tr>
+      <tr><td><span>\(k\)</span></td><td><span>Wavenumber, lossless</span></td><td><span>rad/m</span></td><td><span>\(\omega\sqrt{\mu\epsilon}\); same role as \(\beta\)</span></td></tr>
+      <tr><td><span>\(\kh\)</span></td><td><span>Unit vector in the propagation direction</span></td><td><span>none</span></td><td><span>\(e^{-jkz}\) means \(+\zh\), \(e^{+jkz}\) means \(-\zh\)</span></td></tr>
+      <tr><td><span>\(\eta\)</span></td><td><span>Intrinsic impedance</span></td><td><span>Ω</span></td><td><span>\(\sqrt{\mu/\epsilon}\); free space \(\eta_0 = 120\pi \approx 377\ \Omega\)</span></td></tr>
+      <tr><td><span>\(\theta_\eta\)</span></td><td><span>Phase angle of a complex \(\eta\)</span></td><td><span>rad</span></td><td><span>E and H are out of phase by \(\theta_\eta\) in lossy media</span></td></tr>
+      <tr><td><span>\(\alpha\)</span></td><td><span>Attenuation constant</span></td><td><span>Np/m</span></td><td><span>Field \(\propto e^{-\alpha z}\), power \(\propto e^{-2\alpha z}\)</span></td></tr>
+      <tr><td><span>\(\beta\)</span></td><td><span>Phase constant</span></td><td><span>rad/m</span></td><td><span>\(\lambda = 2\pi/\beta\), \(u_p = \omega/\beta\)</span></td></tr>
+      <tr><td><span>\(\delta_s\)</span></td><td><span>Skin depth</span></td><td><span>m</span></td><td><span>\(1/\alpha\); field at \(1/e\) (37%), power at about 14%, field about 0 by \(3\delta_s\)</span></td></tr>
+      <tr><td><span>\(a_x,\ a_y\)</span></td><td><span>Amplitudes of the x and y field components</span></td><td><span>V/m</span></td><td><span>\(a_x = a_y\) needed for circular</span></td></tr>
+      <tr><td><span>\(\delta\)</span></td><td><span>Phase of the y component relative to x</span></td><td><span>rad</span></td><td><span>Decides the polarization type</span></td></tr>
+      <tr><td><span>\(\psi\)</span></td><td><span>Direction of E in the xy plane at an instant</span></td><td><span>rad</span></td><td><span>\(\tan\psi = E_y/E_x\)</span></td></tr>
+      <tr><td><span>\(\mathbf{S}\)</span></td><td><span>Poynting vector, power density</span></td><td><span>W/m²</span></td><td><span>\(\mathbf{E}\times\mathbf{H}\), points along \(\kh\)</span></td></tr>
+      <tr><td><span>\(\mathbf{S}_{av}\)</span></td><td><span>Time-average power density</span></td><td><span>W/m²</span></td><td><span>\(\tfrac12\,\text{Re}(\mathbf{E}\times\mathbf{H}^*)\)</span></td></tr>
+      <tr><td><span>\(P\)</span></td><td><span>Power through an aperture of area A</span></td><td><span>W</span></td><td><span>\(S_{av}\,A\cos\theta\), \(\theta\) measured from the normal</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ===================== INTERFACE VARIABLES ===================== -->
+<section id="iface">
+  <h2>Interface (normal incidence) variables</h2>
+  <div class="tblwrap"><table class="sum vars">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+    <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th><th>Typical relation / note</th></tr></thead>
+    <tbody>
+      <tr><td><span>\(\eta_1,\ \eta_2;\ k_1,\ k_2\)</span></td><td><span>Impedance and wavenumber in medium 1 (incident side) and 2</span></td><td><span>Ω; rad/m</span></td><td><span>Compute both first</span></td></tr>
+      <tr><td><span>\(E_0^i,\ E_0^r,\ E_0^t\)</span></td><td><span>Incident, reflected, transmitted E amplitudes at z = 0</span></td><td><span>V/m</span></td><td><span>\(E_0^r = \Gamma E_0^i\), \(E_0^t = \tau E_0^i\)</span></td></tr>
+      <tr><td><span>\(\Gamma\) (lecture writes gamma)</span></td><td><span>Reflection coefficient at the boundary</span></td><td><span>none</span></td><td><span>\((\eta_2 - \eta_1)/(\eta_2 + \eta_1)\). Same form as the TL \(\Gamma_L\) with \(Z\) swapped for \(\eta\)</span></td></tr>
+      <tr><td><span>\(\tau\)</span></td><td><span>Transmission coefficient</span></td><td><span>none</span></td><td><span>\(2\eta_2/(\eta_2 + \eta_1) = 1 + \Gamma\)</span></td></tr>
+      <tr><td><span>\(\rho_s,\ J_s\)</span></td><td><span>Surface charge; surface current</span></td><td><span>C/m²; A/m</span></td><td><span>Zero at an ordinary dielectric boundary</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><span class="label">Two gammas</span>
+    <p>Watch the letter: the Oct 21 notes call the propagation constant gamma (\(\gamma = \alpha + j\beta\)), and the Oct 28 notes call the reflection coefficient gamma too. Label which one you mean.</p>
+  </div>
+</section>
+
+<!-- ===================== SOLVING STEPS ===================== -->
+<section id="steps">
+  <h2>Solving steps</h2>
+
+  <div class="card recipe" id="rA">
+    <h3><span class="tag">A</span><span>Find H from E (or E from H)</span></h3>
+    <ol>
+      <li>Read the propagation direction from the exponent: \(e^{-jkz}\) is \(+\zh\), \(e^{+jkz}\) is \(-\zh\). The sign of \(\kh\) follows the direction, not just the axis.</li>
+      <li>Get \(\eta\) for the medium (377 Ω in free space, else \(\sqrt{\mu/\epsilon}\)).</li>
+      <li>\(\mathbf{H} = \dfrac{1}{\eta}\,\kh\times\mathbf{E}\), or \(\mathbf{E} = -\eta\,\kh\times\mathbf{H}\). Do each component: \(\zh\times\xh = \yh\), \(\zh\times\yh = -\xh\), \(\xh\times\yh = \zh\).</li>
+      <li>Check with the right-hand rule or the determinant: \(\mathbf{E}\times\mathbf{H}\) must point along \(\kh\).</li>
+      <li>Keep the same exponent. For the time domain, multiply by \(e^{j\omega t}\) and take the real part.</li>
+    </ol>
+  </div>
+
+  <div class="card recipe" id="rB">
+    <h3><span class="tag">B</span><span>Name the polarization</span></h3>
+    <ol>
+      <li>Rewrite as <span class="eq">\[\begin{aligned}\mathbf{E} &= \xh\,a_x\cos(\omega t - kz)\\ &\quad + \yh\,a_y\cos(\omega t - kz + \delta).\end{aligned}\]</span> Turn sines into cosines with \(\sin(u) = \cos(u - \pi/2)\). A negative amplitude adds \(\pi\) to its phase.</li>
+      <li>\(\delta = 0\) or \(\pi\): linear, whatever \(a_x\) and \(a_y\) are.</li>
+      <li>\(\delta = \pm\pi/2\) and \(a_x = a_y\): circular. Anything else: elliptical.</li>
+      <li>Handedness: point your thumb along the propagation direction. The hand whose fingers curl the way E rotates names it. For a \(+z\) wave, \(\delta = +\pi/2\) is LHCP and \(\delta = -\pi/2\) is RHCP <span class="src">(Oct 21 lecture)</span>.</li>
+      <li>Check by plugging in \(\omega t = 0\) and \(\omega t = \pi/2\) at \(z = 0\) and seeing which way the tip moves.</li>
+      <li>For a \(-z\) wave the thumb flips, so the same \(\delta\) gives the opposite hand. <span class="src">(Derived, not stated in your notes.)</span></li>
+    </ol>
+  </div>
+
+  <div class="card recipe" id="rC">
+    <h3><span class="tag">C</span><span>Lossy medium: α, β, η, skin depth</span></h3>
+    <ol>
+      <li>Compute \(\epsilon'' = \sigma/\omega\), then \(\epsilon''/\epsilon'\).</li>
+      <li>Pick the regime. Low loss (\(\ll 1\)): \(\alpha \approx \dfrac{\sigma}{2}\sqrt{\dfrac{\mu}{\epsilon}}\), \(\beta \approx \omega\sqrt{\mu\epsilon'}\). Good conductor (\(&gt; 100\)): \(\alpha = \beta = \sqrt{\pi f\mu\sigma}\). In between: the full \(\alpha\) and \(\beta\) formulas from the equation sheet.</li>
+      <li>Get the complex \(\eta\) and its angle \(\theta_\eta\) from the equation sheet.</li>
+      <li>\(\delta_s = 1/\alpha\). Field \(\propto e^{-\alpha z}\), power \(\propto e^{-2\alpha z}\).</li>
+      <li>To express loss in dB: power \(10\log_{10}(P_1/P_2)\), field \(20\log_{10}(E_1/E_2)\).</li>
+    </ol>
+  </div>
+
+  <div class="card recipe" id="rD">
+    <h3><span class="tag">D</span><span>Power and the Poynting vector</span></h3>
+    <ol>
+      <li>Get E and H phasors (recipe A).</li>
+      <li>\(\mathbf{S}_{av} = \tfrac12\,\text{Re}(\mathbf{E}\times\mathbf{H}^*)\). Lossless: \(\mathbf{S}_{av} = \kh\,\dfrac{|E_{x0}|^2 + |E_{y0}|^2}{2\eta}\).</li>
+      <li>Lossy: add \(e^{-2\alpha z}\) and a \(\cos\theta_\eta\) factor, and use \(|\eta|\).</li>
+      <li>Through an area A tilted \(\theta\) from the wave: \(P = S_{av}\,A\cos\theta\). Maximum when the wave hits the aperture straight on.</li>
+    </ol>
+  </div>
+
+  <div class="card recipe" id="rE">
+    <h3><span class="tag">E</span><span>Reflection and transmission at a boundary (normal incidence)</span></h3>
+    <ol>
+      <li>Sketch three waves. Incident: E in \(\xh\), H in \(\yh\), k in \(+\zh\). Reflected: E stays \(\xh\), k flips to \(-\zh\), H flips to \(-\yh\). Transmitted: same directions as incident, in medium 2.</li>
+      <li>Compute \(\eta_1\) and \(\eta_2\) (and \(k_1\), \(k_2\) for the exponents).</li>
+      <li>\(\Gamma = \dfrac{\eta_2 - \eta_1}{\eta_2 + \eta_1}\), \(\tau = 1 + \Gamma\). These come from tangential E continuous and tangential H continuous (no surface current) at \(z = 0\).</li>
+      <li>Amplitudes: \(E_0^r = \Gamma E_0^i\), \(E_0^t = \tau E_0^i\). H amplitudes are \(E/\eta\), with a minus sign on the reflected one.</li>
+      <li>Power: incident \(|E_0^i|^2/(2\eta_1)\), reflected \(\Gamma^2\) times that, transmitted \(\tau^2|E_0^i|^2/(2\eta_2)\). Check that transmitted equals incident minus reflected.</li>
+      <li>Sanity check: \(E_0^t\) can be bigger than \(E_0^i\). Power is conserved, not field amplitude (like a transformer). Lossless non-magnetic media give real \(\Gamma\) and \(\tau\), so no phase shift.</li>
+    </ol>
+  </div>
+
+  <div class="card recipe" id="rF">
+    <h3><span class="tag">F</span><span>Smith chart: Γ, Z<sub>in</sub>, VSWR, d<sub>max</sub> and d<sub>min</sub></span></h3>
+    <ol>
+      <li>Normalize: \(z_L = Z_L/Z_0\). Plot it where the \(r\) circle meets the \(x\) arc.</li>
+      <li>\(|\Gamma|\) = distance from the center divided by the chart radius (ruler). \(\theta_r\) is read on the outer angle scale.</li>
+      <li>Draw the constant-\(|\Gamma|\) circle with the compass, centered on the chart center, through \(z_L\).</li>
+      <li>VSWR = the \(r\) value where that circle crosses the real axis to the right of center.</li>
+      <li>Toward the generator is clockwise (WTG scale). Rotate by \(d/\lambda\), read \(z_{in}\), multiply by \(Z_0\). Half a wavelength is a full circle.</li>
+      <li>Voltage max is the right real-axis crossing, voltage min the left one. Read \(d_{\text{max}}\) and \(d_{\text{min}}\) on the WTG scale starting from \(z_L\).</li>
+      <li>\(y_L\) is straight across the center from \(z_L\) on the same circle (a \(\lambda/4\) turn).</li>
+    </ol>
+  </div>
+
+  <div class="card recipe" id="rG">
+    <h3><span class="tag">G</span><span>Matching with the Smith chart</span></h3>
+
+    <p class="sub">Lumped two-element match (the Lab 4 method):</p>
+    <ol>
+      <li>Normalize and plot \(z_L\).</li>
+      <li>Pick the first element. Inside the \(g = 1\) circle: series first, sliding along constant \(r\) to the \(g = 1\) circle. Inside the \(r = 1\) circle: shunt first, sliding along constant \(g\) to the \(r = 1\) circle. <span class="src">(Standard rule, not from the notes. The Lab 4 load, \(z_L = 0.445 - j1.028\), was series first.)</span></li>
+      <li>The slide hits the second circle twice. The lower crossing leaves \(+b\), which a shunt inductor cancels. The upper crossing leaves \(-b\), which a shunt capacitor cancels. <span class="src">(Lab 4, 4.3)</span></li>
+      <li>Series step: \(\Delta x = x_{\text{(new)}} - x_{\text{(old)}}\), \(X = \Delta x\,Z_0\). \(X &gt; 0\) is an inductor, \(L = X/\omega\). \(X &lt; 0\) is a capacitor, \(C = -1/(\omega X)\).</li>
+      <li>Shunt step: switch to \(y\), \(\Delta b = 0 - b_{\text{(current point)}}\), \(B = \Delta b/Z_0\). \(B &gt; 0\) is a capacitor, \(C = B/\omega\). \(B &lt; 0\) is an inductor, \(L = -1/(\omega B)\).</li>
+      <li>On the chart, series L moves up (clockwise on constant \(r\)), series C moves down. Shunt C adds \(+b\), shunt L adds \(-b\).</li>
+      <li>Check a series-first match without the chart: the series element must bring the reactance to \(X = -\sqrt{R(Z_0 - R)}\) for the lower crossing (+ for the upper), with \(R\) the load resistance. <span class="src">(Lab 4, 4.3: the chart and this check agree within about 1%.)</span></li>
+    </ol>
+
+    <p class="sub">Single shunt stub (Lab 4 Section 5 used an open stub):</p>
+    <ol>
+      <li>Normalize to the stub line's own \(Z_0\). If that differs from the system's (Lab 4: a 120 Ω line matched to 50 Ω), the target conductance is \(g = Z_{0\text{(line)}}/Z_{0\text{(system)}}\), 2.4 in Lab 4, not 1. The matched point then sits on the real axis at that \(g\), not at the chart center.</li>
+      <li>Plot \(z_L\), go straight across to \(y_L\), and read its WTG position.</li>
+      <li>Rotate toward the generator (clockwise) on the \(|\Gamma|\) circle until you hit the target \(g\) circle. Line length \(d = \text{WTG}(P_2) - \text{WTG}(P_1)\).</li>
+      <li>Pick the crossing by stub type. Lower half (\(-b\)) needs \(+jb\), which an open stub shorter than \(\lambda/4\) gives. Upper half (\(+b\)) needs \(-jb\), which a shorted stub shorter than \(\lambda/4\) gives. Compare total length (line plus stub), not just \(d\): Lab 4 took the longer line because its stub came out much shorter.</li>
+      <li>Open stub length: \(y = j\tan(\beta l_s)\), so \(l_s = \arctan(b)/(2\pi)\) wavelengths. On the chart, start at the far left (\(y = 0\)) and go toward the generator round the rim to the needed \(b\). Shorted stub: start at the far right (\(y = \infty\)), \(y = -j\cot(\beta l_s)\). <span class="src">(The shorted case is standard, not from Lab 4.)</span></li>
+      <li>Check \(P_2\) before adding the stub: the parallel-equivalent resistance \((R^2 + X^2)/R\) should equal the system \(Z_0\) (50 Ω), since a shunt stub can't change it. <span class="src">(Lab 4, 5.2 and 5.5)</span></li>
+    </ol>
+
+    <p class="sub">Quarter-wave facts:</p>
+    <ul>
+      <li>A \(\lambda/4\) line is a half turn on the chart. It turns \(z\) into \(y\) (\(Z_{in} = Z_0^2/Z_L\)), so an open end looks like a short and a short looks like an open. <span class="src">(Lab 4, 2.3 used this to find VF.)</span></li>
+      <li>A very short open stub (\(\beta l \ll 1\)) acts as a capacitor: \(Y_{in} \approx j\tan(\beta l)/Z_0 \approx j\omega C\), with \(C \approx l/(Z_0 u_p)\). <span class="src">(Lab 4, 4.2)</span></li>
+      <li>Quarter-wave transformer <span class="src">(standard, not in the notes or Lab 4)</span>: it only matches a real load. Use a \(\lambda/4\) section with \(Z_1 = \sqrt{Z_0 R_L}\). For a complex load, first move along the line to a voltage max or min, where \(z\) is real.</li>
+    </ul>
+  </div>
+
+  <div class="card recipe" id="rH">
+    <h3><span class="tag">H</span><span>Bounce diagram</span></h3>
+    <ol>
+      <li>Compute \(T = l/u_p\), \(\Gamma_g\) and \(\Gamma_L\).</li>
+      <li>First wave at \(t = 0\): \(V_1^+ = V_g Z_0/(R_g + Z_0)\), a divider between \(R_g\) and \(Z_0\).</li>
+      <li>Draw position across (0 to \(l\)) and time down. Each line takes \(T\). Use the ruler.</li>
+      <li>Multiply by \(\Gamma_L\) at every load arrival and by \(\Gamma_g\) at every source arrival. Label each segment with its value.</li>
+      <li>V at position \(z\) and time \(t\) = the sum of every segment that has passed \(z\) by time \(t\).</li>
+      <li>Current diagram: \(I_1^+ = V_1^+/Z_0\), and each reflection multiplies current by \(-\Gamma\).</li>
+      <li>Check the final value against \(V_\infty = V_g R_L/(R_g + R_L)\).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== NOT FROM YOUR NOTES ===================== -->
+<section id="notes">
+  <h2>Not from your notes</h2>
+  <div class="callout"><span class="label">Where this sheet comes from</span>
+    <p>Sources: lecture notes from Oct 19 onward, standard textbook notation for the transmission line and bounce diagram sections, and the Lab 4 matching procedure (sections 2, 4 and 5). Check the formulas against your Midterm 1 sheet before you copy them over. Items inferred rather than taken from the notes: the \(-z\) handedness flip (B6), the series-vs-shunt starting rule (G2), the shorted-stub formula and the quarter-wave transformer.</p>
+  </div>
+  <p class="note">Related pages: <a href="../midterm-2-playbook/">Midterm 2 Playbook</a> · <a href="../midterm-2-sample-problems/">Midterm 2 Sample Problems</a> · <a href="../smith-chart-moves/">Smith Chart Moves</a> · <a href="../stub-matching/">Stub Matching</a> · <a href="../bounce-diagrams/">Bounce Diagrams</a> · <a href="../final-sheet-layout/">Final Sheet Layout</a></p>
+</section>
+
+</div></main>
+
+<script>
+(function(){
+  // Highlight the nav chip for the section in view and keep it scrolled into the chip row.
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  if(!('IntersectionObserver' in window)) return;
+  var current=null;
+  function set(id){
+    if(id===current) return; current=id;
+    links.forEach(function(a){a.removeAttribute('aria-current');});
+    var a=map[id]; if(!a) return;
+    a.setAttribute('aria-current','true');
+    var row=a.parentNode; var x=a.offsetLeft-row.clientWidth/2+a.offsetWidth/2;
+    row.scrollTo({left:x,behavior:'auto'});
+  }
+  var seen={};
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){seen[e.target.id]=e.isIntersecting?e.boundingClientRect.top:null;});
+    var best=null,bt=Infinity;
+    targets.forEach(function(t){var v=seen[t.id]; if(v!=null && v<bt){bt=v;best=t.id;}});
+    if(best) set(best);
+  },{rootMargin:'-60px 0px -55% 0px'});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>

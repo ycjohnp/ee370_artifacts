@@ -1,0 +1,646 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Plane Waves, Part Five</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same graph-paper lesson column as Parts One to Four; "the idea" card opens each chapter; beats reveal one at a time. Incident orange, reflected blue, transmitted green, medium 2 shaded */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --loss:#9c3d1f; --m2:rgba(43,91,208,.10);
+  --ok:#0f7d4c; --ok-soft:#e1f3e9; --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --loss:#ff9d7a; --m2:rgba(134,168,255,.12);
+    --ok:#4fd1a2; --ok-soft:#15332b; --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --loss:#ff9d7a; --m2:rgba(134,168,255,.12);
+  --ok:#4fd1a2; --ok-soft:#15332b; --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+header.top .wrap{padding-block:28px 16px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+h1 .e{color:var(--e)} h1 .h{color:var(--h)}
+.lede{color:var(--muted);margin:0 0 14px;max-width:56ch}
+a{color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;background:var(--card);padding:3px;gap:2px}
+.seg button{font:500 13px/1 var(--f-body);padding:7px 12px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+nav.chapters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.chapters .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.chapters .wrap::-webkit-scrollbar{display:none}
+.prog{height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip .n{font-family:var(--f-mono);margin-right:5px;opacity:.75}
+.chip.done{color:var(--ink)}
+.chip[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .wrap{padding-block:24px 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(27px,6vw,35px);line-height:1.12;margin:4px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:65ch}
+.big{font-size:19px;line-height:1.55}
+.muted{color:var(--muted)}
+.ci{color:var(--e);font-weight:600} .cr{color:var(--h);font-weight:600} .ct{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 16px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.35em 0 !important}
+.idea{background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:4px 0 20px}
+.idea .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.idea p{margin:0;font-size:18px;line-height:1.45;font-weight:500}
+.beat{scroll-margin-top:72px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.beat.reveal,.ch.enter{animation:fadeUp .4s ease-out both}
+.cont{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;font:600 15px/1.2 var(--f-body);padding:13px 16px;border-radius:12px;border:1.5px dashed var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer;margin:6px 0 22px}
+.cont:hover{border-style:solid}
+.callout{border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout ul{margin:0;padding-left:20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:20px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px}
+.check input{accent-color:var(--accent);width:18px;height:18px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.btnrow .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.quiz{border:1.5px dashed var(--rule);border-radius:14px;padding:16px;margin:28px 0 8px}
+.quiz .kicker{color:var(--accent)}
+.quiz .q{font-weight:600;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:400 15px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-size:14.5px;margin:12px 0 0}
+.fb strong{font-weight:600}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;counter-reset:s}
+.step{counter-increment:s;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-width:0}
+.step::before{content:"Step " counter(s);display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step .why{color:var(--muted);font-size:14.5px;margin:0}
+.step.reveal{animation:fadeUp .35s ease-out both}
+.stepper-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.s-count{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.result{border:2px solid var(--ink);border-radius:12px;padding:6px 14px;background:var(--card);margin:18px 0}
+.road{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.road button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;font:400 15.5px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.road .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:20px}
+.road .t{color:var(--muted);font-size:14px}
+details{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:12px 0}
+details summary{cursor:pointer;font-weight:600}
+details summary .kicker{display:block;margin-bottom:2px}
+details[open] summary{margin-bottom:8px}
+details .sol{border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
+.diagram{display:block;width:100%;max-width:520px;margin:14px auto}
+.diagram text{font-family:var(--f-body)}
+.pager .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:22px 44px;border-top:1px solid var(--rule)}
+.pager .btn{max-width:48%}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+.split{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
+.split .card{min-width:0}
+.split h4{margin:0 0 6px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.split .card p{font-size:15.5px;margin:0}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
+.tblwrap{overflow-x:auto;margin:12px 0 18px}
+.bars{display:grid;gap:6px;margin-top:12px}
+.bar{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;font-size:13.5px}
+.bar .tr{height:14px;border-radius:7px;background:var(--rule);overflow:hidden}
+.bar .fl{height:100%;border-radius:7px;transition:width .2s}
+.bar .v{font-family:var(--f-mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Oct 28 lecture</div>
+  <h1>Plane <span class="e">W</span>a<span class="h">v</span>es, Part Five</h1>
+  <p class="lede">The payoff lecture: Monday's setup gets solved, and the answer is the reflection coefficient you already know from transmission lines. Earlier parts: <a href="../plane-waves-from-zero/">One</a> · <a href="../plane-waves-2/">Two</a> · <a href="../plane-waves-3/">Three</a> · <a href="../plane-waves-4/">Four</a> · <a href="../crash-sheet/">Crash sheet</a></p>
+  <div class="seg" role="group" aria-label="Pacing"><button id="pace-on" aria-pressed="true">Step by step</button><button id="pace-off" aria-pressed="false">Show whole chapter</button></div>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Start">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in two sentences</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The whole lecture</span><p>A wave hits a wall between two materials. How much bounces back is Γ = (η₂ − η₁)/(η₂ + η₁), how much goes through is τ = 1 + Γ, and the thing that's conserved is power, not field size.</p></div>
+  <p>If that Γ looks familiar, it should: it's the transmission-line formula with η in place of Z. Everything today is the wave version of something you did with transmission lines.</p>
+  <div class="callout"><span class="label">Midterm 2 notes from the start of class</span>
+    <ul>
+      <li>He said "see you on Monday" and that he'll send an announcement with details. Watch for it.</li>
+      <li><b>Bring a ruler and a compass.</b> Smith charts are "definitely" on it. Bounce diagrams are "good candidates."</li>
+      <li>Plane waves: expect polarization questions (what makes it linear, circular, left or right hand).</li>
+      <li>Cheat sheet: one page, front and back, handwritten. Plus his equation sheet, which is longer this time (it adds to the previous one).</li>
+      <li>His words: "all the problems are pretty much the same" as homework and class examples. "Practice, practice, practice."</li>
+    </ul>
+  </div>
+  <p>Chapter map. Tap to jump or hit Next.</p>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>Write down the three waves<br><span class="t">Each one gets its own k and η</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Which rules apply at the wall?<br><span class="t">Two tangential conditions, two equations</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Solve for Γ<br><span class="t">Two equations, two unknowns, step by step</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>τ, and "can the field get bigger?"<br><span class="t">Yes. The reflection explorer.</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Standing waves and SWR</span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Power is what's conserved<br><span class="t">S₁ = S₂, and the Re{} trick</span></span></button></li>
+    <li><button data-go="7"><span class="n">7</span><span>Practice, cheat sheet, exam prep</span></button></li>
+  </ol>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Three waves" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Write down the three waves</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>Before solving anything, write each of the three waves as a formula. Each one uses the k and η of the material it lives in, and the reflected wave uses +jk₁z and a flipped H.</p></div>
+  <p>Monday's diagram (Part Four, chapter 6), now with formulas attached. Same axes: x up, z right, y toward you.</p>
+  <svg class="diagram" viewBox="0 0 520 220" role="img" aria-label="Medium 1 on the left with incident and reflected waves, medium 2 on the right with the transmitted wave; each labeled with its k and eta">
+    <style>.ot{fill:var(--ink);font-size:13.5px;font-weight:600}.ol{fill:var(--muted);font-size:12px}.om{font-family:var(--f-mono);font-size:12px}</style>
+    <rect x="280" y="20" width="230" height="180" fill="var(--m2)" rx="6"/><line x1="280" y1="20" x2="280" y2="200" stroke="var(--ink)" stroke-width="2.5"/>
+    <text class="ot" x="20" y="38">① medium 1</text><text class="om" x="20" y="56" fill="var(--muted)">k₁ = ω√(μ₁ε₁)   η₁ = √(μ₁/ε₁)</text>
+    <text class="ot" x="292" y="38">② medium 2</text><text class="om" x="292" y="56" fill="var(--muted)">k₂ = ω√(μ₂ε₂)   η₂ = √(μ₂/ε₂)</text>
+    <path d="M40 100 q 10 -12 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0" fill="none" stroke="var(--e)" stroke-width="2.5"/><polygon points="270,100 258,94 258,106" fill="var(--e)"/>
+    <text class="ot" x="150" y="82" text-anchor="middle" style="fill:var(--e)">incident: e⁻ʲᵏ¹ᶻ, E up, H ⊙</text>
+    <path d="M260 160 q -10 -10 -20 0 t -20 0 t -20 0 t -20 0 t -20 0 t -20 0 t -20 0 t -20 0" fill="none" stroke="var(--h)" stroke-width="2.5"/><polygon points="90,160 102,154 102,166" fill="var(--h)"/>
+    <text class="ot" x="175" y="188" text-anchor="middle" style="fill:var(--h)">reflected: e⁺ʲᵏ¹ᶻ, E up, H ⊗</text>
+    <path d="M296 130 q 8 -10 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0" fill="none" stroke="var(--accent)" stroke-width="2.5"/><polygon points="500,130 488,124 488,136" fill="var(--accent)"/>
+    <text class="ot" x="395" y="112" text-anchor="middle" style="fill:var(--accent)">transmitted: e⁻ʲᵏ²ᶻ, E up, H ⊙</text>
+    <text class="ol" x="280" y="214" text-anchor="middle">z = 0</text>
+  </svg>
+  <div class="tblwrap"><table class="sum">
+    <tr><th>Wave</th><th>Ẽ(z)</th><th>H̃(z)</th><th>Known?</th></tr>
+    <tr><td><span class="ci">Incident</span></td><td class="m">x̂ E₀ⁱ e⁻ʲᵏ¹ᶻ</td><td class="m">ŷ (E₀ⁱ/η₁) e⁻ʲᵏ¹ᶻ</td><td>Yes, it's given</td></tr>
+    <tr><td><span class="cr">Reflected</span></td><td class="m">x̂ E₀ʳ e⁺ʲᵏ¹ᶻ</td><td class="m">−ŷ (E₀ʳ/η₁) e⁺ʲᵏ¹ᶻ</td><td>No, find E₀ʳ</td></tr>
+    <tr><td><span class="ct">Transmitted</span></td><td class="m">x̂ E₀ᵗ e⁻ʲᵏ²ᶻ</td><td class="m">ŷ (E₀ᵗ/η₂) e⁻ʲᵏ²ᶻ</td><td>No, find E₀ᵗ</td></tr>
+  </table></div>
+  <ul class="facts">
+    <li><b>Subscript 1 or 2</b> on k and η says which material the wave is in. The reflected wave is still in medium 1, so it uses k₁ and η₁. "The first thing you need to pay attention to."</li>
+    <li><b>The reflected H has a minus sign</b> because k̂ʳ = −ẑ and (−ẑ) × x̂ = −ŷ. Same as Part Two chapter 6, Part Four chapter 6. That minus is the whole reason the math works out the way it does in chapter 3.</li>
+    <li><b>Only z, never x or y:</b> uniform plane wave, so nothing depends on x or y. "In the exam, you're not going to be writing (x, y, z) here."</li>
+    <li>Two unknowns: E₀ʳ and E₀ᵗ. So we need two equations.</li>
+  </ul>
+  </div>
+  <div class="beat">
+  <div class="callout insight"><span class="label">A purist's objection he answered</span><p>"How do you know the transmitted E stays along x̂?" Strictly, you could write all three components and let the math decide. But the boundary condition (tangential E matches) forces it: an x-only field on side 1 can't create a y or z piece on side 2. Only exotic "chiral" materials rotate polarization, and we don't have those.</p></div>
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">Which k and η does the reflected wave use?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">k₂ and η₂, because it came from the wall</button>
+      <button class="opt" data-opt="b">k₁ and η₁, because it lives in medium 1</button>
+      <button class="opt" data-opt="c">The average of the two</button>
+    </div>
+    <p class="fb" data-for="a" hidden>The reflected wave never enters medium 2. It bounces off the wall and travels back through medium 1.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> It's in medium 1 the whole time. Only the transmitted wave gets k₂ and η₂.</p>
+    <p class="fb" data-for="c" hidden>Each wave is entirely inside one material. No averaging.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Which rules" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Which rules apply at the wall?</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>Of the four boundary conditions, only the two "tangential" ones do anything here, because every field in this problem runs along the wall. They give exactly the two equations we need.</p></div>
+  <p>He asked the class twice: <i>do we have any normal components?</i> The wall is the x-y plane. E is along x̂, H is along ŷ. Both are <b>in</b> the plane of the wall, so they're entirely tangential. There is nothing normal to the wall. So the two "normal" rules (D<sub>n</sub> and B<sub>n</sub>) say nothing useful, and we use:</p>
+  <div class="split">
+    <div class="card"><h4>Rule 1: tangential E matches</h4><p>E<sub>t1</sub> = E<sub>t2</sub> at z = 0</p></div>
+    <div class="card"><h4>Rule 2: tangential H matches (no surface current)</h4><p>n̂ × (H₁ − H₂) = J<sub>s</sub>, and J<sub>s</sub> = 0 here, so H<sub>t1</sub> = H<sub>t2</sub> at z = 0</p></div>
+  </div>
+  <p class="muted">J<sub>s</sub> is a surface current. It only shows up if you put one there, or on a perfect conductor (where it's forced to exist so that the fields inside are zero). Two ordinary materials: J<sub>s</sub> = 0.</p>
+  </div>
+  <div class="beat">
+  <h3>Turning each rule into an equation</h3>
+  <p>At z = 0 every exponential is e⁰ = 1, so they all drop out. "Who is E<sub>t1</sub>?" was Monday's question: the total field on side 1, incident plus reflected.</p>
+  <div class="eq">\[\text{Rule 1:}\quad E_0^{i} + E_0^{r} = E_0^{t}\]</div>
+  <p>Rule 2 is the same idea for H, with one catch. The reflected H points along −ŷ, so it enters with a <b>minus</b>:</p>
+  <div class="eq">\[\text{Rule 2:}\quad \frac{E_0^{i}}{\eta_1} - \frac{E_0^{r}}{\eta_1} = \frac{E_0^{t}}{\eta_2}\]</div>
+  <div class="callout"><span class="label">Where people go wrong</span><p>Writing + instead of − in rule 2. The sign is not optional: it's there because the reflected wave travels backward, so its H flipped. If you forget it, you get Γ with the wrong sign and τ comes out wrong too.</p></div>
+  <div class="quiz" data-answer="c">
+    <div class="kicker">Quick check</div>
+    <p class="q">Why doesn't the "normal D" boundary condition help in this problem?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">Because the materials are lossless</button>
+      <button class="opt" data-opt="b">Because there's no surface charge</button>
+      <button class="opt" data-opt="c">Because E has no component normal to the wall, so the rule says 0 = 0</button>
+    </div>
+    <p class="fb" data-for="a" hidden>Loss has nothing to do with which components exist.</p>
+    <p class="fb" data-for="b" hidden>That would make the rule D<sub>1n</sub> = D<sub>2n</sub>, but both sides are zero anyway since E is purely tangential.</p>
+    <p class="fb" data-for="c" hidden><strong>Right.</strong> E is along x̂, which lies in the wall. No normal piece, so the normal rule is empty. It'll matter for oblique incidence later.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Solve Γ" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Solve for Γ</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>Two equations, two unknowns. Substitute one into the other and the reflected amplitude comes out as a fixed fraction of the incident one. That fraction is Γ.</p></div>
+  <div class="stepper">
+    <ol class="steps">
+      <li class="step"><div class="eq">\[E_0^{i} + E_0^{r} = E_0^{t} \qquad\qquad \frac{E_0^{i}}{\eta_1} - \frac{E_0^{r}}{\eta_1} = \frac{E_0^{t}}{\eta_2}\]</div><p class="why">The two equations from chapter 2. Unknowns: E₀ʳ and E₀ᵗ.</p></li>
+      <li class="step"><div class="eq">\[\frac{E_0^{i}}{\eta_1} - \frac{E_0^{r}}{\eta_1} = \frac{E_0^{i} + E_0^{r}}{\eta_2} = \frac{E_0^{i}}{\eta_2} + \frac{E_0^{r}}{\eta_2}\]</div><p class="why">Plug the first equation into the second, replacing E₀ᵗ. Now there's only one unknown, E₀ʳ.</p></li>
+      <li class="step"><div class="eq">\[\eta_2 E_0^{i} - \eta_2 E_0^{r} = \eta_1 E_0^{i} + \eta_1 E_0^{r}\]</div><p class="why">Multiply everything by η₁η₂ to clear the fractions. (Your notes do this as a common denominator; same thing.)</p></li>
+      <li class="step"><div class="eq">\[E_0^{r}(\eta_1 + \eta_2) = E_0^{i}(\eta_2 - \eta_1)\]</div><p class="why">Move the E₀ʳ terms to the left and the E₀ⁱ terms to the right, then factor.</p></li>
+      <li class="step"><div class="eq">\[E_0^{r} = \underbrace{\frac{\eta_2 - \eta_1}{\eta_2 + \eta_1}}_{\Gamma}\,E_0^{i} \qquad\Rightarrow\qquad \boxed{\ \Gamma = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1},\qquad E_0^{r} = \Gamma\,E_0^{i}\ }\]</div><p class="why">Divide. The fraction in front gets the name Γ (capital gamma), the <b>reflection coefficient</b>. Transmission lines had Γ = (Z₂ − Z₁)/(Z₂ + Z₁). Identical, with η playing Z.</p></li>
+    </ol>
+    <div class="stepper-controls"><button class="btn primary s-next">Show next step</button><button class="btn s-reset">Start over</button><span class="s-count"></span></div>
+  </div>
+  <div class="callout"><span class="label">Small fix for your notes</span><p>Page 3, first lines: it says E₀² = Γ E₀ⁱ. That superscript should be <b>r</b>: E₀ʳ = Γ E₀ⁱ.</p></div>
+  </div>
+  <div class="beat">
+  <h3>Reading Γ</h3>
+  <ul class="facts">
+    <li><b>Γ is between −1 and +1</b> for lossless materials (both η real and positive). Its size is how much reflects. Its sign says whether E flips.</li>
+    <li><b>Γ = 0</b> when η₂ = η₁. Same impedance, nothing reflects. "Matched."</li>
+    <li><b>Γ &lt; 0</b> when η₂ &lt; η₁ (going into a denser material, like air to glass). The reflected E points the opposite way from what we assumed in the diagram. That's all the minus sign means.</li>
+    <li><b>Γ = −1</b> for a perfect conductor (η₂ = 0). Everything reflects, flipped. E at the wall is zero.</li>
+    <li><b>Non-magnetic materials</b> (μ = μ₀, the usual case): η = η₀/√ε<sub>r</sub>, and the η₀'s cancel:</li>
+  </ul>
+  <div class="eq">\[\Gamma = \frac{\sqrt{\epsilon_{r1}} - \sqrt{\epsilon_{r2}}}{\sqrt{\epsilon_{r1}} + \sqrt{\epsilon_{r2}}}\]</div>
+  <p class="muted">Notice the order flipped: ε<sub>r1</sub> first. That's because η goes like 1/√ε<sub>r</sub>, so a bigger ε gives a smaller η. This is the form optics uses, with the index of refraction n = √ε<sub>r</sub>.</p>
+  <div class="quiz" data-answer="a">
+    <div class="kicker">Quick check</div>
+    <p class="q">Air (ε<sub>r</sub> = 1) into glass (ε<sub>r</sub> = 4). What is Γ?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">−1/3</button>
+      <button class="opt" data-opt="b">+1/3</button>
+      <button class="opt" data-opt="c">−3/5</button>
+    </div>
+    <p class="fb" data-for="a" hidden><strong>Right.</strong> (1 − 2)/(1 + 2) = −1/3. Or with η: η₂ = 377/2 = 188.5, so (188.5 − 377)/(188.5 + 377) = −1/3. Negative: the reflected E flips.</p>
+    <p class="fb" data-for="b" hidden>Sign check: into a denser material, η₂ &lt; η₁, so η₂ − η₁ is negative.</p>
+    <p class="fb" data-for="c" hidden>Use the square roots: √4 = 2, not 4. (1 − 2)/(1 + 2).</p>
+  </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="τ" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>τ, and "can the field get bigger?"</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>The transmitted amplitude is τ = 1 + Γ times the incident one. τ can be bigger than 1, which looks impossible until you remember that field size isn't conserved. Power is.</p></div>
+  <p>Go back to rule 1 and plug in E₀ʳ = ΓE₀ⁱ:</p>
+  <div class="eq">\[E_0^{t} = E_0^{i} + E_0^{r} = (1+\Gamma)\,E_0^{i} = \left(1 + \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1}\right)E_0^{i} = \frac{\eta_2 + \eta_1 + \eta_2 - \eta_1}{\eta_2 + \eta_1}\,E_0^{i}\]</div>
+  <div class="result"><div class="eq">\[\tau = \frac{2\eta_2}{\eta_2 + \eta_1} = 1 + \Gamma \qquad E_0^{t} = \tau\,E_0^{i}\]</div></div>
+  <p>τ (lowercase tau) is the <b>transmission coefficient</b>. Same as transmission lines: τ = 1 + Γ. Since all the η's are real here, Γ and τ are real too: no phase shift at the wall, just a size change and maybe a flip.</p>
+  </div>
+  <div class="beat">
+  <h3>The question someone asked</h3>
+  <p>"If η₂ &gt; η₁, then τ &gt; 1, so the transmitted field is <i>bigger</i> than the incident one. Did you make a mistake?"</p>
+  <p>No. His answer: <b>there is no conservation of field, only conservation of power.</b> A transformer makes the voltage bigger on one side and nobody panics, because the current gets smaller and V·I stays put. Same here: if E gets bigger going into medium 2, H gets smaller (it's E/η₂, and η₂ is bigger), and E·H balances. Chapter 6 proves it.</p>
+  <p>Here is the whole thing live. Both sliders, every wave, and the power bars that always balance:</p>
+  <div class="lab" id="rx">
+    <div class="lab-head"><span class="kicker">Try it · the reflection explorer</span><button class="btn small play">Pause</button></div>
+    <div class="btnrow" id="rx-pre"><span class="lbl">Presets</span><button class="btn small" data-a="1" data-b="4">air → glass</button><button class="btn small" data-a="4" data-b="1">glass → air</button><button class="btn small" data-a="1" data-b="81">air → water</button><button class="btn small" data-a="1" data-b="0">air → metal</button><button class="btn small" data-a="4" data-b="4">matched</button></div>
+    <canvas id="rx-cv" aria-label="Medium 1 on the left with the incident and reflected waves and their total; medium 2 on the right with the transmitted wave. Amplitudes follow Gamma and tau"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>incident</span><span><i class="sw" style="background:var(--h)"></i>reflected (Γ × incident)</span><span><i class="sw" style="background:var(--accent)"></i>transmitted (τ × incident)</span><span><i class="sw" style="background:var(--ink)"></i>total in medium 1</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="rx-a">ε<sub>r1</sub> (medium 1)</label><output id="rx-ao"></output><input type="range" id="rx-a" min="1" max="81" step="1" value="1"></div>
+      <div class="ctrl"><label for="rx-b">ε<sub>r2</sub> (medium 2, 0 = perfect conductor)</label><output id="rx-bo"></output><input type="range" id="rx-b" min="0" max="81" step="1" value="4"></div>
+      <label class="check"><input type="checkbox" id="rx-sep"> Show the three waves separately</label>
+    </div>
+    <div class="readout">
+      <div><b>η₁</b><span id="rx-e1"></span></div><div><b>η₂</b><span id="rx-e2"></span></div>
+      <div><b>Γ</b><span id="rx-g"></span></div><div><b>τ = 1 + Γ</b><span id="rx-t"></span></div>
+    </div>
+    <div class="bars">
+      <div class="bar"><span>Incident power</span><span class="tr"><span class="fl" style="width:100%;background:var(--e)"></span></span><span class="v">100%</span></div>
+      <div class="bar"><span>Reflected |Γ|²</span><span class="tr"><span class="fl" id="rx-br" style="background:var(--h)"></span></span><span class="v" id="rx-vr"></span></div>
+      <div class="bar"><span>Transmitted</span><span class="tr"><span class="fl" id="rx-bt" style="background:var(--accent)"></span></span><span class="v" id="rx-vt"></span></div>
+    </div>
+    <p class="fb" id="rx-say" style="margin-bottom:0"></p>
+  </div>
+  <ul class="facts">
+    <li><b>glass → air:</b> τ = 1.33. The green wave is taller than the orange one. The bars still add to 100%.</li>
+    <li><b>air → glass:</b> Γ = −1/3. The blue wave is upside down relative to the orange one (that's the negative sign).</li>
+    <li><b>air → metal:</b> Γ = −1, τ = 0. Nothing gets through, and the total in medium 1 is a pure standing wave with E = 0 at the wall.</li>
+    <li><b>matched:</b> Γ = 0. No blue wave at all.</li>
+  </ul>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">τ = 1.5. Is something wrong?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">Yes, τ can't exceed 1</button>
+      <button class="opt" data-opt="b">No. The transmitted E is bigger, but H is smaller, and power balances</button>
+      <button class="opt" data-opt="c">Yes, Γ must be negative then</button>
+    </div>
+    <p class="fb" data-for="a" hidden>τ = 2η₂/(η₂ + η₁) is bigger than 1 whenever η₂ &gt; η₁. Nothing wrong. Field isn't conserved.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> It's the transformer situation. τ = 1.5 means Γ = 0.5, which is fine. What can't happen is |Γ| &gt; 1.</p>
+    <p class="fb" data-for="c" hidden>τ = 1 + Γ, so τ = 1.5 means Γ = +0.5. Positive, and allowed.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="SWR" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Standing waves and SWR</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>In medium 1 the incident and reflected waves add up to a pattern whose peaks stay in place. The ratio of the biggest peak to the smallest is the standing wave ratio, same formula as transmission lines.</p></div>
+  <div class="result"><div class="eq">\[\text{SWR} = \frac{|\tilde E_1|_{\max}}{|\tilde E_1|_{\min}} = \frac{1 + |\Gamma|}{1 - |\Gamma|}\]</div></div>
+  <p>Where it comes from: the total field in medium 1 is E₀ⁱ(e⁻ʲᵏ¹ᶻ + Γe⁺ʲᵏ¹ᶻ). At some z the two pieces line up and add (size 1 + |Γ|). A quarter wavelength away they're opposite and subtract (size 1 − |Γ|). Divide.</p>
+  <div class="lab" id="sw">
+    <div class="lab-head"><span class="kicker">Try it · how much reflection</span><button class="btn small play">Pause</button></div>
+    <canvas id="sw-cv" aria-label="The total field in medium 1 over time, with its envelope; the envelope's maximum and minimum are marked and their ratio is the SWR"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--ink)"></i>total E in medium 1</span><span><i class="sw" style="background:var(--h)"></i>envelope (max and min of the wiggle at each z)</span></div>
+    <div class="ctrls"><div class="ctrl"><label for="sw-g">|Γ|</label><output id="sw-go"></output><input type="range" id="sw-g" min="0" max="1" step="0.05" value="0.33"></div></div>
+    <div class="readout"><div><b>max = 1 + |Γ|</b><span id="sw-mx"></span></div><div><b>min = 1 − |Γ|</b><span id="sw-mn"></span></div><div><b>SWR</b><span id="sw-s"></span></div></div>
+  </div>
+  <ul class="facts">
+    <li>|Γ| = 0: no reflection, the envelope is flat, SWR = 1. A pure traveling wave.</li>
+    <li>|Γ| = 1: total reflection, the envelope touches zero, SWR = ∞. A pure standing wave (the "air → metal" case).</li>
+    <li>In between: a traveling wave with a ripple on top. SWR measures the ripple.</li>
+  </ul>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="c">
+    <div class="kicker">Quick check</div>
+    <p class="q">Γ = −1/3 (air into glass). SWR?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">1/3</button>
+      <button class="opt" data-opt="b">0.5</button>
+      <button class="opt" data-opt="c">2</button>
+    </div>
+    <p class="fb" data-for="a" hidden>SWR is a ratio of max to min, always ≥ 1. Use (1 + |Γ|)/(1 − |Γ|).</p>
+    <p class="fb" data-for="b" hidden>That's (1 − |Γ|)/(1 + |Γ|), upside down. SWR is max over min.</p>
+    <p class="fb" data-for="c" hidden><strong>Right.</strong> (1 + 1/3)/(1 − 1/3) = (4/3)/(2/3) = 2. The sign of Γ doesn't matter for SWR, only its size.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Power" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Power is what's conserved</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>Compute the average power on each side with Part Four's formula. Side 1 is incident minus reflected. Side 2 is transmitted. They come out equal, which is the proof that τ &gt; 1 is fine.</p></div>
+  <h3>Side 1</h3>
+  <div class="stepper">
+    <ol class="steps">
+      <li class="step"><div class="eq">\[\Et_1 = \xh\,E_0^{i}\left(e^{-jk_1z} + \Gamma e^{jk_1z}\right) \qquad \Ht_1 = \yh\,\frac{E_0^{i}}{\eta_1}\left(e^{-jk_1z} - \Gamma e^{jk_1z}\right)\]</div><p class="why">Total fields on side 1: incident plus reflected, with E₀ʳ = ΓE₀ⁱ. Remember the minus on the reflected H.</p></li>
+      <li class="step"><div class="eq">\[\mathbf{S}_{av1} = \tfrac{1}{2}\text{Re}\{\Et_1\times\Ht_1^{*}\} = \tfrac{1}{2}\text{Re}\left\{\xh\,E_0^{i}\left(e^{-jk_1z} + \Gamma e^{jk_1z}\right)\times\yh\,\frac{E_0^{i*}}{\eta_1}\left(e^{jk_1z} - \Gamma^{*}e^{-jk_1z}\right)\right\}\]</div><p class="why">Part Four's formula. Conjugating H flips every j: e⁻ʲᵏ¹ᶻ → e⁺ʲᵏ¹ᶻ and Γ → Γ*. (Γ is real here, but keep the star to be safe.)</p></li>
+      <li class="step"><div class="eq">\[= \zh\,\frac{|E_0^{i}|^2}{2\eta_1}\,\text{Re}\left\{1 - \Gamma^{*}e^{-j2k_1z} + \Gamma e^{j2k_1z} - |\Gamma|^2\right\}\]</div><p class="why">x̂ × ŷ = ẑ. Multiply out the two brackets: four terms. The 1 and the |Γ|² are real. The two middle ones have z in them.</p></li>
+      <li class="step"><div class="eq">\[\Gamma e^{j2k_1z} - \Gamma^{*}e^{-j2k_1z} = (a + jb) - (a + jb)^{*} = (a+jb) - (a - jb) = 2jb \quad\Rightarrow\quad \text{Re}\{2jb\} = 0\]</div><p class="why">The red memo in your notes. The two middle terms are a number minus its own conjugate. That's always purely imaginary, so its real part is zero. They vanish.</p></li>
+      <li class="step"><div class="eq">\[\boxed{\ \mathbf{S}_{av1} = \zh\,\frac{|E_0^{i}|^2}{2\eta_1}\left(1 - |\Gamma|^2\right)\ } = \underbrace{\zh\frac{|E_0^{i}|^2}{2\eta_1}}_{\text{incident}} - \underbrace{\zh\,|\Gamma|^2\frac{|E_0^{i}|^2}{2\eta_1}}_{\text{reflected}}\]</div><p class="why">What's left. Net power on side 1 is incident power minus reflected power. |Γ|² is the fraction of power reflected.</p></li>
+    </ol>
+    <div class="stepper-controls"><button class="btn primary s-next">Show next step</button><button class="btn s-reset">Start over</button><span class="s-count"></span></div>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>Side 2, and the check</h3>
+  <div class="stepper">
+    <ol class="steps">
+      <li class="step"><div class="eq">\[\mathbf{S}_{av2} = \tfrac{1}{2}\text{Re}\left\{\xh\,\tau E_0^{i}e^{-jk_2z}\times\yh\,\frac{\tau^{*}E_0^{i*}}{\eta_2}e^{jk_2z}\right\} = \zh\,\frac{|\tau|^2|E_0^{i}|^2}{2\eta_2}\]</div><p class="why">Only one wave on side 2, so it's the plain Part Four result with τE₀ⁱ as the amplitude and η₂ as the impedance.</p></li>
+      <li class="step"><div class="eq">\[\tau^2 = \frac{4\eta_2^2}{(\eta_1+\eta_2)^2} \qquad\qquad 1 - \Gamma^2 = \frac{(\eta_2+\eta_1)^2 - (\eta_2-\eta_1)^2}{(\eta_2+\eta_1)^2} = \frac{4\eta_1\eta_2}{(\eta_1+\eta_2)^2}\]</div><p class="why">Square τ. Then compute 1 − Γ². The photo on page 5: expand both squares, the η₁² and η₂² cancel, the cross terms add to 4η₁η₂.</p></li>
+      <li class="step"><div class="eq">\[\frac{\tau^2}{\eta_2} = \frac{4\eta_2}{(\eta_1+\eta_2)^2} = \frac{1}{\eta_1}\cdot\frac{4\eta_1\eta_2}{(\eta_1+\eta_2)^2} = \frac{1-\Gamma^2}{\eta_1}\]</div><p class="why">Divide τ² by η₂ and compare with (1 − Γ²)/η₁. They're the same thing. (The last line on page 5.)</p></li>
+      <li class="step"><div class="eq">\[\boxed{\ \mathbf{S}_{av1} = \mathbf{S}_{av2}\ }\]</div><p class="why">So the net power flowing in medium 1 equals the power flowing in medium 2. Nothing is lost or created at the wall. The field sizes can do "whatever they want" to make this happen, including τ &gt; 1.</p></li>
+    </ol>
+    <div class="stepper-controls"><button class="btn primary s-next">Show next step</button><button class="btn s-reset">Start over</button><span class="s-count"></span></div>
+  </div>
+  <div class="callout insight"><span class="label">What to take from this</span><p>Three numbers describe a boundary: |Γ|² of the power reflects, 1 − |Γ|² transmits, and the two add to 1. Scroll back to the explorer in chapter 4 and watch the bars: that's this chapter.</p></div>
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">Γ = 0.5. What fraction of the incident power gets through?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">50%</button>
+      <button class="opt" data-opt="b">75%</button>
+      <button class="opt" data-opt="c">150%, since τ = 1.5</button>
+    </div>
+    <p class="fb" data-for="a" hidden>Reflected power is |Γ|² = 0.25, not 0.5. The rest gets through.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> 1 − |Γ|² = 1 − 0.25 = 0.75. (Check: τ²/η₂ with τ = 1.5 gives the same thing once you put in the η's.)</p>
+    <p class="fb" data-for="c" hidden>τ is a field ratio, not a power ratio. Power through is 1 − |Γ|², which can never exceed 100%.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="ch" data-short="Practice" hidden>
+  <div class="kicker">Chapter 7</div>
+  <h2>Practice, cheat sheet, exam prep</h2>
+  <div class="beat">
+  <p>These are the shape of problem he said to expect. Paper first.</p>
+  <details><summary><span class="kicker">Problem 1</span>A 1 V/m wave in air hits glass (ε<sub>r</sub> = 4, non-magnetic) head-on. Find Γ, τ, the reflected and transmitted amplitudes, and the fraction of power reflected.</summary>
+    <div class="sol"><p>η₁ = 377 Ω, η₂ = 377/2 = 188.5 Ω. Γ = (188.5 − 377)/(188.5 + 377) = −1/3. τ = 1 + Γ = 2/3. E₀ʳ = −0.333 V/m (flipped), E₀ᵗ = 0.667 V/m. Power reflected = |Γ|² = 1/9 ≈ 11%. Power through = 89%.</p></div></details>
+  <details><summary><span class="kicker">Problem 2</span>Same wave, but going from glass into air. Then write the transmitted H.</summary>
+    <div class="sol"><p>Now η₁ = 188.5, η₂ = 377. Γ = +1/3, τ = 4/3. E₀ᵗ = 1.333 V/m, bigger than the incident. H̃ᵗ = ŷ (1.333/377) e⁻ʲᵏ²ᶻ ≈ ŷ 0.00354 e⁻ʲᵏ²ᶻ A/m. Power through is still 1 − 1/9 = 89%: the bigger E is paid for by a smaller H.</p></div></details>
+  <details><summary><span class="kicker">Problem 3</span>Wave in air hits a perfect conductor. Γ, τ, SWR, and the total E at the wall?</summary>
+    <div class="sol"><p>η₂ = 0, so Γ = −1, τ = 0. SWR = (1+1)/(1−1) = ∞. At z = 0 the total is E₀ⁱ(1 + Γ) = 0. The field is zero on the metal surface and a pure standing wave in front of it.</p></div></details>
+  <details><summary><span class="kicker">Problem 4</span>Write the total Ẽ₁(z) and H̃₁(z) in medium 1 for Problem 1.</summary>
+    <div class="sol"><div class="eq">\[\Et_1 = \xh\,\left(e^{-jk_1z} - \tfrac{1}{3}e^{+jk_1z}\right)\ \text{V/m} \qquad \Ht_1 = \yh\,\frac{1}{377}\left(e^{-jk_1z} + \tfrac{1}{3}e^{+jk_1z}\right)\ \text{A/m}\]</div><p>Note the sign pattern: E gets +Γ on the reflected term, H gets −Γ. With Γ = −1/3 that makes E's reflected term negative and H's positive.</p></div></details>
+  <details><summary><span class="kicker">Problem 5</span>Γ = 0.2. Find SWR and the transmitted power fraction.</summary>
+    <div class="sol"><p>SWR = 1.2/0.8 = 1.5. Transmitted power = 1 − 0.04 = 96%.</p></div></details>
+  </div>
+  <div class="beat">
+  <h3>Cheat sheet</h3>
+  <div class="card">
+    <div class="eq">\[\Gamma = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1} \qquad \tau = \frac{2\eta_2}{\eta_2 + \eta_1} = 1 + \Gamma \qquad E_0^{r} = \Gamma E_0^{i},\ \ E_0^{t} = \tau E_0^{i}\]</div>
+    <div class="eq">\[\text{non-magnetic: } \Gamma = \frac{\sqrt{\epsilon_{r1}} - \sqrt{\epsilon_{r2}}}{\sqrt{\epsilon_{r1}} + \sqrt{\epsilon_{r2}}} \qquad \text{SWR} = \frac{1 + |\Gamma|}{1 - |\Gamma|}\]</div>
+    <div class="eq">\[\mathbf{S}_{av1} = \zh\frac{|E_0^{i}|^2}{2\eta_1}(1 - |\Gamma|^2) = \mathbf{S}_{av2} = \zh\frac{|\tau|^2|E_0^{i}|^2}{2\eta_2} \qquad \text{power: } |\Gamma|^2 \text{ reflects},\ 1-|\Gamma|^2 \text{ transmits}\]</div>
+    <div class="eq">\[\text{at } z = 0:\quad E_0^{i} + E_0^{r} = E_0^{t} \qquad \frac{E_0^{i}}{\eta_1} - \frac{E_0^{r}}{\eta_1} = \frac{E_0^{t}}{\eta_2} \qquad \text{Re}\{c - c^{*}\} = 0\]</div>
+  </div>
+  <h3>Exam prep, in his words</h3>
+  <ul class="facts">
+    <li>Smith charts and transmission lines: "definitely." Ruler and compass in your bag the night before.</li>
+    <li>Bounce diagrams: "good candidates."</li>
+    <li>Plane waves: polarization (what makes it linear, circular, which hand), and the expressions. "Make sure we know the expression."</li>
+    <li>Handwritten cheat sheet, one page front and back. His equation sheet is longer this time.</li>
+    <li>"Practice, practice, practice." The problems look like the homework and class examples.</li>
+  </ul>
+  <p>The <a href="../crash-sheet/">crash sheet</a> has the whole plane-wave unit on one page if you want a starting point for the handwritten sheet.</p>
+  <p style="margin-top:18px">Stuck on a chapter? Bring the chapter number back to chat.</p>
+  </div>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Oct 28 EE 370 notes and the lecture recording.</div></footer>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'{\\tilde{\\mathbf{E}}}', Ht:'{\\tilde{\\mathbf{H}}}', xh:'{\\hat{\\mathbf{x}}}', yh:'{\\hat{\\mathbf{y}}}', zh:'{\\hat{\\mathbf{z}}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MONO="'Spline Sans Mono', ui-monospace, Menlo, monospace";
+const BODY="'Spline Sans', system-ui, sans-serif";
+const ETA0=376.73;
+
+const colors={};
+function readColors(){const cs=getComputedStyle(document.documentElement);['ink','muted','rule','e','h','accent','card','paper','m2'].forEach(k=>colors[k]=cs.getPropertyValue('--'+k).trim());}
+readColors();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);}catch(e){}
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* pacing */
+let paced=true; try{paced=localStorage.getItem('pw5-pace')!=='off';}catch(e){}
+const paceOn=$('#pace-on'),paceOff=$('#pace-off');
+function setPace(v){paced=v;paceOn.setAttribute('aria-pressed',String(v));paceOff.setAttribute('aria-pressed',String(!v));try{localStorage.setItem('pw5-pace',v?'on':'off');}catch(e){}renderBeats(chapters[cur],false);}
+paceOn.addEventListener('click',()=>setPace(true));paceOff.addEventListener('click',()=>setPace(false));
+const shown=new Map();
+function renderBeats(sec,scrollNew){
+  const beats=$$(':scope > .beat',sec);let n=shown.get(sec)||1;if(!paced)n=beats.length;
+  let btn=sec.querySelector(':scope > .cont');
+  beats.forEach((b,i)=>{const was=b.hidden;b.hidden=i>=n;if(was&&!b.hidden&&scrollNew){b.classList.add('reveal');b.addEventListener('animationend',()=>b.classList.remove('reveal'),{once:true});}});
+  if(n<beats.length){if(!btn){btn=document.createElement('button');btn.className='cont';btn.type='button';btn.addEventListener('click',()=>{shown.set(sec,(shown.get(sec)||1)+1);renderBeats(sec,true);});}
+    btn.textContent='Continue ↓';beats[n-1].after(btn);}
+  else if(btn)btn.remove();
+  if(scrollNew&&n>1&&n<=beats.length){beats[n-1].scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});}
+}
+
+/* chapters */
+const chapters=$$('.ch'); const chipsEl=$('#chips'); let cur=0; const prog=$('#prog');
+const chips=chapters.map((c,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<span class="n">'+i+'</span>'+c.dataset.short;b.addEventListener('click',()=>go(i));chipsEl.appendChild(b);return b;});
+const prev=$('#prev'), next=$('#next');
+function go(i,scroll=true){
+  const from=cur;cur=Math.max(0,Math.min(chapters.length-1,i));
+  chapters.forEach((c,k)=>{c.hidden=k!==cur;});
+  if(scroll&&from!==cur){const c=chapters[cur];c.classList.add('enter');c.addEventListener('animationend',()=>c.classList.remove('enter'),{once:true});}
+  renderBeats(chapters[cur],false);
+  chips.forEach((b,k)=>{b.setAttribute('aria-current',k===cur?'step':'false');b.classList.toggle('done',k<cur);});
+  prog.style.width=((cur+1)/chapters.length*100)+'%';
+  prev.disabled=cur===0;next.disabled=cur===chapters.length-1;
+  next.textContent=cur===chapters.length-1?'You made it':'Next: '+chapters[cur+1].dataset.short+' →';
+  const ch=chips[cur]; chipsEl.scrollLeft=ch.offsetLeft-chipsEl.clientWidth/2+ch.offsetWidth/2;
+  try{localStorage.setItem('pw5-ch',String(cur));}catch(e){}
+  if(scroll){const navH=$('nav.chapters').offsetHeight;window.scrollTo({top:Math.max(0,$('#main').offsetTop-navH-4),behavior:'auto'});}
+}
+prev.addEventListener('click',()=>go(cur-1)); next.addEventListener('click',()=>go(cur+1));
+$$('#road button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+let start=0;
+const hm=/^#ch(\d+)$/.exec(location.hash||''); if(hm) start=+hm[1];
+else { try{const s=localStorage.getItem('pw5-ch'); if(s!==null&&+s<chapters.length) start=+s;}catch(e){} }
+paceOn.setAttribute('aria-pressed',String(paced));paceOff.setAttribute('aria-pressed',String(!paced));
+go(start,false);
+
+/* quizzes */
+$$('.quiz').forEach(q=>{const ans=q.dataset.answer;const opts=$$('.opt',q);opts.forEach(b=>b.addEventListener('click',()=>{opts.forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.dataset.opt===ans?'right':'wrong');$$('.fb',q).forEach(f=>f.hidden=f.dataset.for!==b.dataset.opt);}));});
+
+/* steppers */
+$$('.stepper').forEach(s=>{const steps=$$('.step',s);let n=1;const nx=$('.s-next',s),rs=$('.s-reset',s),cnt=$('.s-count',s);
+  function render(anim){steps.forEach((st,i)=>{const was=st.hidden;st.hidden=i>=n;if(anim&&was&&!st.hidden){st.classList.add('reveal');st.addEventListener('animationend',()=>st.classList.remove('reveal'),{once:true});}});
+    cnt.textContent='Step '+n+' of '+steps.length;nx.disabled=n>=steps.length;nx.textContent=n>=steps.length?'All steps shown':'Show next step';}
+  nx.addEventListener('click',()=>{if(n<steps.length){n++;render(true);steps[n-1].scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});}});
+  rs.addEventListener('click',()=>{n=1;render(false);});render(false);});
+
+/* canvas helpers */
+function setupCanvas(cv,hOf){const ctx=cv.getContext('2d');const st={cv,ctx,w:0,h:0};
+  st.size=function(){const w=cv.parentElement.clientWidth;if(!w)return;const h=Math.round(hOf(w));const d=window.devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);st.w=w;st.h=h;};
+  st.size();return st;}
+function line(ctx,x1,y1,x2,y2,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function label(ctx,txt,x,y,color,align,size,font){ctx.fillStyle=color;ctx.font=(size||12)+'px '+(font||MONO);ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(txt,x,y);}
+function plot(ctx,xa,xb,f,col,lw,alpha,dash){ctx.globalAlpha=alpha==null?1:alpha;ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();const n=Math.max(2,Math.round(Math.abs(xb-xa)/2));for(let i=0;i<=n;i++){const x=xa+(xb-xa)*i/n;const y=f(x);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
+
+const widgets=[];
+function addWidget(root,cv,hOf,draw){const w={st:setupCanvas(cv,hOf),t:0,playing:!reduce,draw};
+  const pb=root.querySelector('.play'); if(pb){const sync=()=>pb.textContent=w.playing?'Pause':'Play';sync();pb.addEventListener('click',()=>{w.playing=!w.playing;sync();});}
+  widgets.push(w);return w;}
+
+/* ---- Reflection explorer (ch4) ---- */
+(function(){const root=$('#rx');const A=$('#rx-a'),B=$('#rx-b'),SEP=$('#rx-sep');
+  function vals(){const a=+A.value,b=+B.value;const e1=ETA0/Math.sqrt(a);const e2=b===0?0:ETA0/Math.sqrt(b);const G=(e2-e1)/(e2+e1);return {a,b,e1,e2,G,T:1+G,n:b===0?1:Math.sqrt(b/a)};}
+  function txt(){const v=vals();$('#rx-ao').textContent=v.a;$('#rx-bo').textContent=v.b===0?'conductor':v.b;$('#rx-e1').textContent=v.e1.toFixed(0)+' Ω';$('#rx-e2').textContent=v.e2.toFixed(0)+' Ω';$('#rx-g').textContent=(v.G>=0?'+':'')+v.G.toFixed(3);$('#rx-t').textContent=v.T.toFixed(3);
+    const R=v.G*v.G;$('#rx-br').style.width=(R*100)+'%';$('#rx-vr').textContent=(R*100).toFixed(1)+'%';$('#rx-bt').style.width=((1-R)*100)+'%';$('#rx-vt').textContent=((1-R)*100).toFixed(1)+'%';
+    let s;if(v.b===0)s='Perfect conductor: Γ = −1, τ = 0. Everything bounces, flipped. E is zero at the wall.';else if(Math.abs(v.G)<1e-9)s='Matched: Γ = 0. No reflected wave. All the power goes through.';else if(v.G<0)s='Γ is negative: the reflected E is upside down compared to the incident (medium 2 is denser, η₂ < η₁). τ = '+v.T.toFixed(2)+' < 1, so the transmitted wave is shorter.';else s='Γ is positive and τ = '+v.T.toFixed(2)+' > 1: the transmitted E is TALLER than the incident. Not a mistake. Power still adds up to 100% in the bars.';$('#rx-say').textContent=s;}
+  [A,B].forEach(i=>i.addEventListener('input',txt));$$('#rx-pre button').forEach(b=>b.addEventListener('click',()=>{A.value=b.dataset.a;B.value=b.dataset.b;txt();}));txt();
+  const om=2*Math.PI*0.3;
+  addWidget(root,$('#rx-cv'),w=>Math.max(260,Math.min(320,w*0.52)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const v=vals();const bx=w*0.55;const mid=h*0.5;const amp=h*0.2;const k1=2*Math.PI/80;const k2=k1*v.n;
+    ctx.fillStyle=colors.m2;ctx.fillRect(bx,0,w-bx,h);line(ctx,bx,0,bx,h,colors.ink,2.5);
+    label(ctx,'medium 1  η₁ = '+v.e1.toFixed(0)+' Ω',14,16,colors.ink,'left',12.5,BODY);label(ctx,v.b===0?'perfect conductor':'medium 2  η₂ = '+v.e2.toFixed(0)+' Ω',bx+12,16,colors.ink,'left',12.5,BODY);
+    line(ctx,10,mid,w-10,mid,colors.rule,1);
+    const z1=x=>x-bx;
+    const inc=x=>Math.cos(om*t-k1*z1(x)),ref=x=>v.G*Math.cos(om*t+k1*z1(x)),tot=x=>inc(x)+ref(x),tra=x=>v.T*Math.cos(om*t-k2*z1(x));
+    if(SEP.checked){plot(ctx,10,bx,x=>mid-amp*inc(x),colors.e,2.2,1);plot(ctx,10,bx,x=>mid-amp*ref(x),colors.h,2.2,1);}
+    else{const env=x=>Math.sqrt(1+v.G*v.G+2*v.G*Math.cos(2*k1*z1(x)));plot(ctx,10,bx,x=>mid-amp*env(x),colors.h,1.1,0.6,[4,4]);plot(ctx,10,bx,x=>mid+amp*env(x),colors.h,1.1,0.6,[4,4]);
+      plot(ctx,10,bx,x=>mid-amp*inc(x),colors.e,1.2,0.35);plot(ctx,10,bx,x=>mid-amp*tot(x),colors.ink,2.6,1);}
+    if(v.b!==0)plot(ctx,bx,w-10,x=>mid-amp*tra(x),colors.accent,2.6,1);
+    label(ctx,'z = 0',bx,h-10,colors.muted,'center',11);label(ctx,'→ incident travels this way',14,h-10,colors.muted,'left',11);
+  });})();
+
+/* ---- SWR (ch5) ---- */
+(function(){const root=$('#sw');const G=$('#sw-g');
+  function txt(){const g=+G.value;$('#sw-go').textContent=g.toFixed(2);$('#sw-mx').textContent=(1+g).toFixed(2);$('#sw-mn').textContent=(1-g).toFixed(2);$('#sw-s').textContent=g>=0.999?'∞':((1+g)/(1-g)).toFixed(2);}
+  G.addEventListener('input',txt);txt();
+  const om=2*Math.PI*0.3;
+  addWidget(root,$('#sw-cv'),w=>Math.max(220,Math.min(260,w*0.46)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const g=+G.value;const bx=w-40;const mid=h*0.5,amp=h*0.2;const k=2*Math.PI/90;
+    ctx.fillStyle=colors.m2;ctx.fillRect(bx,0,w-bx,h);line(ctx,bx,0,bx,h,colors.ink,2.5);label(ctx,'wall',bx+20,16,colors.muted,'center',11);
+    line(ctx,10,mid,bx,mid,colors.rule,1);
+    const z=x=>x-bx;const env=x=>Math.sqrt(1+g*g+2*g*Math.cos(2*k*z(x)));
+    plot(ctx,10,bx,x=>mid-amp*env(x),colors.h,1.6,0.9,[5,4]);plot(ctx,10,bx,x=>mid+amp*env(x),colors.h,1.6,0.9,[5,4]);
+    plot(ctx,10,bx,x=>mid-amp*(Math.cos(om*t-k*z(x))+g*Math.cos(om*t+k*z(x))),colors.ink,2.4,1);
+    line(ctx,10,mid-amp*(1+g),bx,mid-amp*(1+g),colors.muted,1,[2,4]);line(ctx,10,mid-amp*(1-g),bx,mid-amp*(1-g),colors.muted,1,[2,4]);
+    label(ctx,'max = '+(1+g).toFixed(2),14,mid-amp*(1+g)-9,colors.muted,'left',11);label(ctx,'min = '+(1-g).toFixed(2),14,mid-amp*(1-g)+10,colors.muted,'left',11);
+    label(ctx,'the peaks don’t move; only the height wiggles',bx-10,h-10,colors.muted,'right',11);
+  });})();
+
+/* animation loop */
+let last=performance.now();
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+  for(const w of widgets){const cv=w.st.cv;if(!cv.offsetParent)continue;const pw=cv.parentElement.clientWidth;if(pw&&pw!==w.st.w)w.st.size();if(!w.st.w)continue;if(w.playing)w.t+=dt;w.draw();}
+  requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

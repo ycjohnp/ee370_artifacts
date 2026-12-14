@@ -1,0 +1,816 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Bounce Diagrams</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same graph-paper family as the Plane Waves lessons and Crash Sheet. One short chapter on screen at a time, a pager on top, one shared lab that moves into whichever chapter needs it. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --fwd:#cf5126; --bwd:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6; --px:#7a3fc4;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --fwd:#ff8a5e; --bwd:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15; --px:#c49bff;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --fwd:#ff8a5e; --bwd:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15; --px:#c49bff;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{padding-block:26px 12px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:6px 0 8px;text-wrap:balance}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav.pager{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.pager .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.pager .wrap::-webkit-scrollbar{display:none}
+nav.pager button{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.pager button[aria-current="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav.pager button.done{border-color:var(--accent)}
+.progress{height:3px;background:var(--rule)}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+main .wrap{padding-block:22px 40px}
+section.ch{display:flex;flex-direction:column;gap:14px}
+section.ch > *{margin:0}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,6vw,34px);line-height:1.1;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+p{max-width:64ch}
+.idea{background:var(--accent-soft);border-radius:12px;padding:14px 16px}
+.idea b{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:4px}
+.idea p{margin:0;font-size:17.5px;font-weight:500;line-height:1.45}
+.warn{background:var(--warn-soft);border-radius:12px;padding:12px 16px}
+.warn b{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);font-weight:500;margin-bottom:4px}
+.warn p{margin:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;min-width:0}
+.eq{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.25em 0 !important}
+svg.fig{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+svg.fig text{font-family:var(--f-body);fill:var(--ink)}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--f-mono);font-size:14px}
+.chain span{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:5px 9px}
+.chain span.f{border-color:var(--fwd);color:var(--fwd)}
+.chain span.b{border-color:var(--bwd);color:var(--bwd)}
+.chain em{font-style:normal;color:var(--muted);font-size:12.5px}
+details{background:var(--card);border:1px solid var(--rule);border-radius:12px}
+details > summary{cursor:pointer;padding:11px 14px;font-weight:600;color:var(--accent);font-size:15px}
+details > div{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+details > div > *{margin:0}
+details.check > summary::before{content:"Check yourself · ";color:var(--muted);font-weight:500}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:480px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.btn{font:600 14px/1.2 var(--f-body);padding:10px 16px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* lab */
+#lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.lab-top{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 13px/1 var(--f-body);padding:7px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-size:13.5px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ctrl input{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:0}
+.ctrl.tcut output{color:var(--accent)} .ctrl.zcut output{color:var(--px)}
+.ctrl.tcut input{accent-color:var(--accent)} .ctrl.zcut input{accent-color:var(--px)}
+canvas{display:block;width:100%}
+#cvB{height:340px}
+.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.plots figure{margin:0;min-width:0}
+.plots canvas{height:150px;background:var(--paper);border-radius:8px}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.readout{display:flex;flex-wrap:wrap;gap:6px}
+.readout div{background:var(--paper);border-radius:8px;padding:6px 10px;font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.readout div.big{background:var(--accent-soft);color:var(--ink);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+/* walkthrough */
+#walk{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.w-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.w-cap{background:var(--paper);border-radius:10px;padding:10px 12px;min-height:84px}
+.w-cap p{margin:0;font-size:16px;line-height:1.5}
+.w-n{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+#wD{display:block;width:100%;height:320px}
+.w-total{font-family:var(--f-mono);font-size:17px;font-variant-numeric:tabular-nums;background:var(--accent-soft);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.w-total:empty{display:none}
+.w-plot{margin:0;min-width:0}
+.w-plot canvas{display:block;width:100%;height:190px;background:var(--paper);border-radius:8px}
+.w-ctl{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+/* practice */
+.prob{display:flex;flex-direction:column;gap:10px}
+.prob .given{font-family:var(--f-mono);font-size:14px;background:var(--paper);border-radius:8px;padding:8px 10px}
+.prob ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.recipe{border:2px solid var(--ink)}
+footer .wrap{padding-block:10px 40px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{GL:'\\Gamma_L',Gg:'\\Gamma_g'}},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" defer></script>
+
+<header><div class="wrap">
+  <div class="eyebrow">EE 370 · Midterm 2 · Transients</div>
+  <h1>Bounce Diagrams</h1>
+  <p class="lede">One recipe, ten short pieces. Do one at a time. Every piece ends with a question: answer it on paper before you open it.</p>
+</div></header>
+
+<nav class="pager" aria-label="Chapters"><div class="wrap" id="pager"></div><div class="progress"><i id="prog"></i></div></nav>
+
+<main><div class="wrap">
+
+<!-- 1 -->
+<section class="ch" id="ch1" data-name="Setup">
+  <div class="kicker">1 of 10</div>
+  <h2>What happens when the switch closes</h2>
+  <div class="idea"><b>The idea</b><p>The voltage doesn't show up everywhere at once. It travels down the line as a step, and it bounces off each end.</p></div>
+  <svg class="fig" viewBox="0 0 600 210" role="img" aria-label="Circuit: source Vg with resistor Rg, a switch that closes at t equals 0, a transmission line of impedance Z0 and length l, and load RL">
+    <g fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round">
+      <path d="M60 50 V160 H170"/><path d="M60 50 H82 l6 -10 l12 20 l12 -20 l12 20 l12 -20 l6 10 H150"/>
+      <path d="M150 50 L172 36"/><path d="M178 50 H190"/>
+      <rect x="190" y="38" width="290" height="22" rx="3"/><rect x="190" y="150" width="290" height="22" rx="3"/>
+      <path d="M170 160 H190"/><path d="M480 50 H530 V78 l-10 6 l20 12 l-20 12 l20 12 l-10 6 V161 H480"/>
+      <path d="M40 92 H80 M48 108 H72"/><path d="M60 50 V92 M60 108 V160"/>
+    </g>
+    <circle cx="150" cy="50" r="3.5" fill="var(--ink)"/><circle cx="178" cy="50" r="3.5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+    <text x="16" y="105" font-size="16">V<tspan font-size="12" dy="4">g</tspan></text>
+    <text x="104" y="30" font-size="15">R<tspan font-size="11" dy="4">g</tspan></text>
+    <text x="150" y="24" font-size="13" fill="var(--muted)" style="fill:var(--muted)">t = 0</text>
+    <text x="335" y="105" font-size="17" text-anchor="middle">Z<tspan font-size="12" dy="4">0</tspan></text>
+    <text x="548" y="103" font-size="15">R<tspan font-size="11" dy="4">L</tspan></text>
+    <path d="M196 196 H474" stroke="var(--muted)" stroke-width="1.5" fill="none"/>
+    <path d="M196 196 l8 -5 v10 z M474 196 l-8 -5 v10 z" fill="var(--muted)"/>
+    <text x="335" y="190" font-size="14" text-anchor="middle" style="fill:var(--muted)">length l</text>
+    <text x="190" y="84" font-size="12" style="fill:var(--muted)">z = 0</text>
+    <text x="480" y="84" font-size="12" text-anchor="end" style="fill:var(--muted)">z = l</text>
+  </svg>
+  <p>This is the only circuit you'll see for transients. A DC source with a resistor, a switch that closes at \(t=0\), a line, and a resistor load.</p>
+  <p>The one number you need first is how long a trip down the line takes. Call it \(T\):</p>
+  <div class="eq">\[T=\frac{l}{u_p}\qquad u_p=\frac{1}{\sqrt{LC}}=\frac{c}{\sqrt{\epsilon_r}}\]</div>
+  <p>\(T\) is one way. A round trip is \(2T\). Every bounce diagram is measured in steps of \(T\).</p>
+  <details class="check"><summary>A 3 m line has \(u_p = 2\times10^8\) m/s. What is \(T\)?</summary><div><p>\(T = 3 / (2\times10^8) = 15\) ns. A round trip is 30 ns.</p></div></details>
+</section>
+
+<!-- 2 -->
+<section class="ch" id="ch2" data-name="First wave" hidden>
+  <div class="kicker">2 of 10</div>
+  <h2>The first wave</h2>
+  <div class="idea"><b>The idea</b><p>Right after the switch closes, the wave hasn't reached the load yet, so the source can't see \(R_L\). All it sees is the line, which acts like a resistor of size \(Z_0\).</p></div>
+  <svg class="fig" viewBox="0 0 600 150" role="img" aria-label="At t equals 0 plus, the line is replaced by a resistor Z0, forming a voltage divider with Rg">
+    <g fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round">
+      <path d="M180 30 V120 H360 V100 l-10 -6 l20 -12 l-20 -12 l20 -12 l-10 -6 V30 H300"/>
+      <path d="M180 30 H202 l6 -10 l12 20 l12 -20 l12 20 l12 -20 l6 10 H300"/>
+      <path d="M160 68 H200 M168 84 H192"/><path d="M180 30 V68 M180 84 V120"/>
+    </g>
+    <text x="130" y="82" font-size="16">V<tspan font-size="12" dy="4">g</tspan></text>
+    <text x="224" y="58" font-size="15">R<tspan font-size="11" dy="4">g</tspan></text>
+    <text x="378" y="81" font-size="16" style="fill:var(--fwd)">Z<tspan font-size="12" dy="4">0</tspan></text>
+    <text x="420" y="66" font-size="13" style="fill:var(--muted)">the line, for now</text>
+    <text x="420" y="84" font-size="13" style="fill:var(--muted)">(load not seen yet)</text>
+  </svg>
+  <p>So it's a plain voltage divider between \(R_g\) and \(Z_0\). That gives the first wave sent down the line:</p>
+  <div class="eq">\[V_1^+=V_g\,\frac{Z_0}{R_g+Z_0}\qquad I_1^+=\frac{V_1^+}{Z_0}=\frac{V_g}{R_g+Z_0}\]</div>
+  <p>This matches the board from your transients notes. Memorize the divider picture, not the formula, and you can rebuild it on the spot.</p>
+  <details class="check"><summary>\(V_g = 12\) V, \(R_g = 100\ \Omega\), \(Z_0 = 50\ \Omega\). What is \(V_1^+\)?</summary><div><p>\(12 \times 50/150 = 4\) V. Hold onto this circuit. We'll use it for the next few pieces.</p></div></details>
+</section>
+
+<!-- 3 -->
+<section class="ch" id="ch3" data-name="The two Γs" hidden>
+  <div class="kicker">3 of 10</div>
+  <h2>Every bounce multiplies by Γ</h2>
+  <div class="idea"><b>The idea</b><p>When a wave hits an end, part of it bounces back. \(\Gamma\) is that fraction. The line has two ends, so there are two \(\Gamma\)s.</p></div>
+  <div class="eq">\[\GL=\frac{R_L-Z_0}{R_L+Z_0}\qquad \Gg=\frac{R_g-Z_0}{R_g+Z_0}\]</div>
+  <p>Same formula both times. Just swap which resistor you're looking at.</p>
+  <p>Then the waves come out like a chain. Each new wave is the one before it, times the \(\Gamma\) of the end it just hit:</p>
+  <div class="chain">
+    <span class="f">\(V_1^+\)</span><em>hits load, ×\(\GL\)</em>
+    <span class="b">\(V_1^-=\GL V_1^+\)</span><em>hits source, ×\(\Gg\)</em>
+    <span class="f">\(V_2^+=\Gg\GL V_1^+\)</span><em>hits load, ×\(\GL\)</em>
+    <span class="b">\(V_2^-=\Gg\GL^2 V_1^+\)</span><em>…</em>
+  </div>
+  <p class="muted" style="color:var(--muted)">Orange waves travel toward the load. Blue waves travel back toward the source. Same colors in the lab later.</p>
+  <details class="check"><summary>Same circuit, with \(R_L = 200\ \Omega\). Find both \(\Gamma\)s, then the first four wave amplitudes.</summary><div>
+    <p>\(\GL = 150/250 = 0.6\). \(\Gg = 50/150 = 1/3\).</p>
+    <p>Waves: 4 V, then \(4 \times 0.6 = 2.4\) V, then \(2.4 \times \tfrac13 = 0.8\) V, then \(0.8 \times 0.6 = 0.48\) V.</p>
+  </div></details>
+</section>
+
+<!-- 4 -->
+<section class="ch" id="ch4" data-name="Draw it" hidden>
+  <div class="kicker">4 of 10</div>
+  <h2>Draw the zigzag</h2>
+  <div class="idea"><b>The idea</b><p>A bounce diagram is just a picture of that chain. Position goes across, time goes down, and the wave draws one zigzag.</p></div>
+  <h3>On the exam, by hand</h3>
+  <ol class="steps">
+    <li>Draw \(z\) across the top, from 0 (source) to \(l\) (load). Draw time going down, marked \(T, 2T, 3T, \dots\)</li>
+    <li>Write \(\Gg\) above the left edge and \(\GL\) above the right edge.</li>
+    <li>With your ruler, zigzag from the top-left corner: down-right to \((l, T)\), down-left to \((0, 2T)\), and so on.</li>
+    <li>Write each segment's amplitude next to it, using the chain from the last piece.</li>
+  </ol>
+  <p>That's the whole diagram. Below is the same thing, live. It's loaded with our circuit. Move the resistors and watch the labels change.</p>
+  <div class="slot" data-preset="p2"></div>
+  <details class="check"><summary>Set \(R_L\) to 50 Ω (same as \(Z_0\)). What happens to the zigzag, and why?</summary><div><p>\(\GL = 0\), so nothing bounces off the load. The first wave reaches the load at \(T\) and that's the end. Every later label is 0.</p></div></details>
+</section>
+
+<!-- 5 -->
+<section class="ch" id="ch5" data-name="Read it" hidden>
+  <div class="kicker">5 of 10</div>
+  <h2>Reading a voltage off the diagram</h2>
+  <div class="idea"><b>The idea</b><p>The voltage at a spot, at a moment, is the sum of every wave that has already passed that spot.</p></div>
+  <p>To get it: find your position \(z\) on the top. Drop straight down to your time \(t\). Add up every zigzag segment you crossed on the way.</p>
+  <p>The exam asks this three ways. Pick one and press Next to step through it, or Play to watch it all.</p>
+  <p class="muted" style="color:var(--muted)">Each zigzag segment is labeled with its wave number and height, like "2: 2.4 V" for wave 2.</p>
+  <div id="walk">
+    <div class="w-tabs" role="tablist" aria-label="Question type">
+      <button class="chip" type="button" data-m="A" aria-pressed="true">V at one spot, one time</button>
+      <button class="chip" type="button" data-m="B" aria-pressed="false">V vs. time at one spot</button>
+      <button class="chip" type="button" data-m="C" aria-pressed="false">V vs. position at one time</button>
+    </div>
+    <div class="w-cap" aria-live="polite"><span class="w-n" id="wN"></span><p id="wCap"></p></div>
+    <canvas id="wD" aria-label="Bounce diagram walkthrough"></canvas>
+    <div class="w-total" id="wTot"></div>
+    <figure class="w-plot" id="wPlotFig"><canvas id="wP"></canvas><figcaption id="wPcap"></figcaption></figure>
+    <div class="w-ctl">
+      <button class="btn" type="button" id="wBack">Back</button>
+      <button class="btn" type="button" id="wPlay">Play</button>
+      <button class="btn primary" type="button" id="wNext">Next</button>
+    </div>
+  </div>
+  <details><summary>The three methods as text, for your cheat sheet</summary><div>
+    <div class="tbl"><table>
+      <tr><th>They ask</th><th>You do</th></tr>
+      <tr><td>V at one spot, one time</td><td>Drop down from \(z\) to \(t\). Add every segment you crossed.</td></tr>
+      <tr><td>Plot V vs. time at one spot</td><td>Walk down from \(z\). Each crossing adds a step at that time. Flat in between.</td></tr>
+      <tr><td>Plot V vs. position at one time</td><td>Go across at \(t\). Find the newest wave's front. Drop down on each side of it and add.</td></tr>
+    </table></div>
+  </div></details>
+  <p>Want to try your own spot and time? The lab is below. Set your own time and spot with its sliders.</p>
+  <div class="slot" data-preset="p2read"></div>
+  <details class="check"><summary>Same circuit. What is the voltage at the load at \(t = 1.5T\)? At \(t = 3.5T\)?</summary><div>
+    <p>At the load, segments arrive in pairs: 1 and 2 both touch \(z=l\) at \(T\). So at \(1.5T\): \(4 + 2.4 = 6.4\) V.</p>
+    <p>Segments 3 and 4 touch at \(3T\). So at \(3.5T\): \(6.4 + 0.8 + 0.48 = 7.68\) V.</p>
+  </div></details>
+</section>
+
+<!-- 6 -->
+<section class="ch" id="ch6" data-name="Steady state" hidden>
+  <div class="kicker">6 of 10</div>
+  <h2>Where it ends up</h2>
+  <div class="idea"><b>The idea</b><p>Once the bouncing dies out, nothing is changing anymore. A line where nothing changes is just two wires. So the whole thing becomes a plain voltage divider.</p></div>
+  <p>This is the "it would just turn into a voltage divider ??????" from your notes. Here's why it's true. A line is made of little inductors and capacitors. At DC, an inductor has \(v = L\,di/dt = 0\), so it's a wire. A capacitor has \(i = C\,dv/dt = 0\), so it's open. What's left is \(R_g\) and \(R_L\) in series:</p>
+  <div class="eq">\[V_\infty=V_g\,\frac{R_L}{R_g+R_L}\qquad I_\infty=\frac{V_g}{R_g+R_L}\]</div>
+  <p>Your board derivation got the same answer the long way, summing every bounce as a geometric series:</p>
+  <div class="eq">\[V_\infty=V_1^+\,\frac{1+\GL}{1-\GL\Gg}\ \ \longrightarrow\ \ V_g\,\frac{R_L}{R_g+R_L}\]</div>
+  <div class="warn"><b>Use it as a check</b><p>Always compute \(V_\infty\) the easy way first. Your bounce sums should be heading toward it. If they aren't, you have a sign wrong somewhere.</p></div>
+  <details class="check"><summary>Our circuit: 12 V, \(R_g = 100\), \(R_L = 200\). What is \(V_\infty\)? Do the load values from the last piece head toward it?</summary><div><p>\(12 \times 200/300 = 8\) V. Load went 6.4, then 7.68, closing in on 8. Good.</p></div></details>
+</section>
+
+<!-- 7 -->
+<section class="ch" id="ch7" data-name="Current" hidden>
+  <div class="kicker">7 of 10</div>
+  <h2>Current bounces too</h2>
+  <div class="idea"><b>The idea</b><p>Current works the same way with one twist: flip the sign of every \(\Gamma\).</p></div>
+  <p>Why: a wave going backward pushes current the other way, so \(I^- = -V^-/Z_0\). That minus sign shows up at every bounce.</p>
+  <div class="chain">
+    <span class="f">\(I_1^+=V_1^+/Z_0\)</span><em>×\((-\GL)\)</em>
+    <span class="b">\(-\GL I_1^+\)</span><em>×\((-\Gg)\)</em>
+    <span class="f">\(+\Gg\GL I_1^+\)</span><em>…</em>
+  </div>
+  <p>That's why your notes have \(I = \frac{V_1^+}{Z_0}(1-\GL+\GL\Gg)\) where the voltage had all plus signs. Steady state is \(I_\infty = V_g/(R_g+R_L)\).</p>
+  <div class="warn"><b>Common trap</b><p>Don't take the total voltage and divide by \(Z_0\). That only works when there's a single forward wave. Draw a separate current diagram with the flipped \(\Gamma\)s.</p></div>
+  <div class="slot" data-preset="p2current"></div>
+  <details class="check"><summary>Our circuit. What is the current at the source (\(z=0\)) at \(t = 2.5T\)?</summary><div>
+    <p>\(I_1^+ = 4/50 = 80\) mA. Next: \(-0.6 \times 80 = -48\) mA. Next: \(-\tfrac13 \times -48 = +16\) mA.</p>
+    <p>At the source, segment 1 starts at 0, and segments 2 and 3 both touch it at \(2T\). So \(80 - 48 + 16 = 48\) mA. Steady state is \(12/300 = 40\) mA, and the next bounce brings it down toward that.</p>
+  </div></details>
+</section>
+
+<!-- 8 -->
+<section class="ch" id="ch8" data-name="Special ends" hidden>
+  <div class="kicker">8 of 10</div>
+  <h2>Four special ends to know cold</h2>
+  <div class="idea"><b>The idea</b><p>Shorts, opens, and matched ends make Γ equal to −1, +1, or 0. Know these four and you can sanity check almost any answer.</p></div>
+  <div class="tbl"><table>
+    <tr><th>End</th><th>Γ</th><th>What you see</th></tr>
+    <tr><td>Matched load, \(R_L = Z_0\)</td><td>\(\GL = 0\)</td><td>Load absorbs everything. Done after \(T\).</td></tr>
+    <tr><td>Short, \(R_L = 0\)</td><td>\(\GL = -1\)</td><td>Load voltage is always 0. Current at the load doubles on arrival.</td></tr>
+    <tr><td>Open, \(R_L = \infty\)</td><td>\(\GL = +1\)</td><td>Load voltage doubles on arrival. Current there is always 0.</td></tr>
+    <tr><td>Matched source, \(R_g = Z_0\)</td><td>\(\Gg = 0\)</td><td>Returning wave is absorbed. Done after \(2T\).</td></tr>
+  </table></div>
+  <p>Try each one with the buttons in the lab.</p>
+  <div class="slot" data-preset="keep"></div>
+  <details class="check"><summary>Open load and matched source. What is the load voltage after \(T\), and does it match steady state?</summary><div><p>\(V_1^+ = V_g/2\) (since \(R_g = Z_0\)). At the open end it doubles: \(V_g\). Steady state for an open load is also \(V_g\) (no current, no drop across \(R_g\)). It matches, and with \(\Gg = 0\) nothing else ever arrives.</p></div></details>
+</section>
+
+<!-- 9 -->
+<section class="ch" id="ch9" data-name="Pulses" hidden>
+  <div class="kicker">9 of 10</div>
+  <h2>When the source is a pulse</h2>
+  <div class="idea"><b>The idea</b><p>A pulse bounces exactly like a step. The only difference: a pulse is there while it's passing, then the voltage drops back to 0.</p></div>
+  <p>HW 2.83 uses this. Everything you built so far still works: same \(V_1^+\), same \(\Gamma\)s, same chain of heights, same zigzag. Each segment just carries a short blip instead of a step that stays forever.</p>
+  <p>The one change is how you read it:</p>
+  <div class="tbl"><table>
+    <tr><th>Step</th><th>Pulse</th></tr>
+    <tr><td>Add up every wave that has <b>ever</b> passed your spot.</td><td>Add up only the waves passing your spot <b>right now</b>.</td></tr>
+    <tr><td>Settles at \(V_g R_L/(R_g+R_L)\).</td><td>Settles at 0.</td></tr>
+  </table></div>
+  <p>Each blip lasts as long as the pulse, \(\tau\). On the line it takes up a stretch of length \(u_p\,\tau\). At an end, the incoming blip and the reflected blip are there at the same moment, so you add those two.</p>
+  <p>The lab has a Pulse button. It uses a pulse \(0.2T\) long, the same ratio as 2.83.</p>
+  <div class="slot" data-preset="p2pulse"></div>
+  <details class="check"><summary>Our circuit, but the source sends a pulse \(0.2T\) long. What's the voltage at \(z = l/2\) at \(t = 1.6T\)?</summary><div><p>Wave 2 reaches the middle at \(1.5T\) and is there until \(1.7T\). Wave 1 passed long ago and is gone. So just 2.4 V. With a step it would have been 6.4 V.</p></div></details>
+</section>
+
+<!-- 10 -->
+<section class="ch" id="ch10" data-name="Practice" hidden>
+  <div class="kicker">10 of 10</div>
+  <h2>Practice, cold</h2>
+  <div class="idea"><b>The rule</b><p>Paper first, answer second. If you open an answer before trying, the problem doesn't count. Redo it tomorrow.</p></div>
+  <p>These are your three HW4 transients problems. The professor said exam problems look like the homework with different numbers, so these are the ones to own.</p>
+  <div class="card recipe">
+    <h3>The recipe</h3>
+    <ol class="steps" style="margin-top:6px">
+      <li>\(T = l/u_p\)</li>
+      <li>\(V_1^+ = V_g\,Z_0/(R_g+Z_0)\)</li>
+      <li>\(\GL\) and \(\Gg\)</li>
+      <li>Zigzag. Label each segment: ×\(\GL\) at the right, ×\(\Gg\) at the left. For current, use \(-\Gamma\).</li>
+      <li>Step: add everything that has passed your spot, and check against \(V_g R_L/(R_g+R_L)\). Pulse: add only what's passing now.</li>
+    </ol>
+  </div>
+
+  <div class="card prob">
+    <h3>UR8 2.75 · Step</h3>
+    <div class="given">l = 1 m, Z0 = 50 Ω, up = 2c/3, Vg = 60 V (step at t = 0), Rg = 100 Ω, RL = 25 Ω</div>
+    <ol type="a"><li>Draw the voltage bounce diagram.</li><li>Use it to plot \(V(t)\) at the midpoint from 0 to 25 ns.</li></ol>
+    <details><summary>Answer</summary><div>
+      <p>\(u_p = 2\times10^8\) m/s, so \(T = 5\) ns. \(V_1^+ = 60 \times 50/150 = 20\) V. \(\Gg = 50/150 = 1/3\). \(\GL = -25/75 = -1/3\).</p>
+      <p>Waves: 20, −6.67, −2.22, 0.74, 0.25 V.</p>
+      <p>Midpoint, steps at 2.5, 7.5, 12.5, 17.5, 22.5 ns: 0 V, then 20 V, then 13.33 V, then 11.11 V, then 11.85 V, then 12.10 V.</p>
+      <p>Check: \(60 \times 25/125 = 12\) V. It's settling toward 12. Good.</p>
+    </div></details>
+  </div>
+
+  <div class="card prob">
+    <h3>UR8 2.78 · Backwards, shorted line</h3>
+    <div class="given">Shorted line, Z0 = 50 Ω, εr = 4. At the sending end, V(0,t) reads 12 V until 7 µs, then 3 V until 14 µs, then 0.75 V.</div>
+    <p style="margin:0">Find \(V_g\), \(R_g\), and the line length.</p>
+    <details><summary>Answer</summary><div>
+      <p>Before anything comes back, the sending end just sees \(V_1^+\). So \(V_1^+ = 12\) V.</p>
+      <p>Shorted load: \(\GL = -1\). At \(2T\) the reflection gets back and a new wave leaves: \(V = 12(1 - 1 - \Gg) = -12\Gg = 3\), so \(\Gg = -1/4\).</p>
+      <p>\(R_g = Z_0\frac{1+\Gg}{1-\Gg} = 50 \times \frac{0.75}{1.25} = 30\ \Omega\). Then \(12 = V_g \times 50/80\), so \(V_g = 19.2\) V.</p>
+      <p>The first change is one round trip: \(2T = 7\ \mu\)s, so \(T = 3.5\ \mu\)s. \(u_p = c/\sqrt{4} = 1.5\times10^8\) m/s, so \(l = 525\) m.</p>
+      <p>Check the next step: \(3 - 3 + 0.75 = 0.75\) V. Matches the plot.</p>
+    </div></details>
+  </div>
+
+  <div class="card prob">
+    <h3>UR8 2.83 · Pulse</h3>
+    <div class="given">5 V pulse, 1 ns long, starts at t = 0. Rg = 10 Ω, Z0 = 50 Ω, RL = 100 Ω, l = 1 m, up = 2×10⁸ m/s</div>
+    <ol type="a"><li>Voltage along the line at \(t = 6\) ns</li><li>Voltage along the line at \(t = 12\) ns</li><li>Voltage vs. time at the sending end</li><li>Voltage vs. time at the midpoint</li></ol>
+    <details><summary>Answer</summary><div>
+      <p>\(T = 5\) ns. \(V_1^+ = 5 \times 50/60 = 4.17\) V. \(\GL = 1/3\), \(\Gg = -2/3\). Blips: 4.17, 1.39, −0.93, −0.31, 0.21 V. Each blip is 1 ns long, which is 0.2 m of line.</p>
+      <p>(a) At 6 ns, blip 1 has fully reflected. Blip 2 (1.39 V) left the load at 5 ns, so it sits from 0.8 m to 1 m. Zero everywhere else.</p>
+      <p>(b) At 12 ns, blip 3 (−0.93 V) left the source at 10 ns, so it sits from 0.2 m to 0.4 m. Zero everywhere else.</p>
+      <p>(c) Sending end: 4.17 V for 0 to 1 ns. Then 10 to 11 ns: blip 2 arriving plus blip 3 leaving, \(1.39 - 0.93 = 0.46\) V. Then 20 to 21 ns: \(-0.31 + 0.21 = -0.10\) V. Zero in between.</p>
+      <p>(d) Midpoint: 4.17 V at 2.5 to 3.5 ns, 1.39 V at 7.5 to 8.5 ns, −0.93 V at 12.5 to 13.5 ns, −0.31 V at 17.5 to 18.5 ns, 0.21 V at 22.5 to 23.5 ns.</p>
+    </div></details>
+  </div>
+  <p>Got one wrong? Find which part broke, then redo it on paper.</p>
+</section>
+
+<div class="navrow"><button class="btn" id="prev" type="button">Back</button><button class="btn primary" id="next" type="button">Next</button></div>
+
+<!-- shared lab, moved into whichever chapter has a slot -->
+<div id="labHome" hidden>
+<div id="lab" aria-label="Bounce diagram lab">
+  <div class="lab-top" id="presets">
+    <button class="chip" type="button" data-p="p2">Our circuit</button>
+    <button class="chip" type="button" data-p="mload">Matched load</button>
+    <button class="chip" type="button" data-p="msrc">Matched source</button>
+    <button class="chip" type="button" data-p="short">Short load</button>
+    <button class="chip" type="button" data-p="open">Open load</button>
+    <button class="chip" type="button" data-p="hw275">HW 2.75</button>
+    <button class="chip" type="button" data-p="hw278">HW 2.78</button>
+    <button class="chip" type="button" data-p="hw283">HW 2.83</button>
+  </div>
+  <div class="lab-top" role="group" aria-label="Quantity">
+    <button class="chip" type="button" id="mV" aria-pressed="true">Voltage</button>
+    <button class="chip" type="button" id="mI" aria-pressed="false">Current</button>
+    <span style="width:10px"></span>
+    <button class="chip" type="button" id="wS" aria-pressed="true">Step</button>
+    <button class="chip" type="button" id="wP" aria-pressed="false">Pulse</button>
+  </div>
+  <div class="ctrls">
+    <label class="ctrl">Vg <output id="oVg"></output><input id="sVg" type="range" min="1" max="60" step="0.1"></label>
+    <label class="ctrl">Rg <output id="oRg"></output><input id="sRg" type="range" min="0" max="300" step="5"></label>
+    <label class="ctrl">Z0 <output id="oZ0"></output><input id="sZ0" type="range" min="25" max="150" step="5"></label>
+    <label class="ctrl">RL <output id="oRL"></output><input id="sRL" type="range" min="0" max="505" step="5"></label>
+  </div>
+  <canvas id="cvB" aria-label="Bounce diagram: position across, time down"></canvas>
+  <div class="legend"><span><i style="background:var(--fwd)"></i>toward load</span><span><i style="background:var(--bwd)"></i>toward source</span><span><i style="background:var(--accent)"></i>your time t</span><span><i style="background:var(--px)"></i>your spot z</span></div>
+  <div class="ctrls">
+    <label class="ctrl tcut">Time t <output id="ot"></output><input id="st" type="range" min="0" max="6" step="0.05"></label>
+    <label class="ctrl zcut">Spot z <output id="oz"></output><input id="sz" type="range" min="0" max="1" step="0.05"></label>
+  </div>
+  <div class="readout" id="read"></div>
+  <div class="plots">
+    <figure><canvas id="cvT"></canvas><figcaption id="capT">Value at your spot z, over time</figcaption></figure>
+    <figure><canvas id="cvZ"></canvas><figcaption id="capZ">Value along the line at your time t</figcaption></figure>
+  </div>
+</div>
+</div>
+
+</div></main>
+<footer><div class="wrap">Built from your Sept 28 notes, transients notes, and HW4. Numbers in the checks and practice were verified by computer.</div></footer>
+
+<script>
+(function(){
+  /* ---------- pager ---------- */
+  const chs=[...document.querySelectorAll('section.ch')];
+  const pager=document.getElementById('pager');
+  let cur=0; const seen=new Set();
+  chs.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+' · '+c.dataset.name;b.addEventListener('click',()=>go(i,true));pager.appendChild(b);});
+  const btns=[...pager.children];
+  const prev=document.getElementById('prev'), next=document.getElementById('next');
+  prev.addEventListener('click',()=>go(cur-1,true));
+  next.addEventListener('click',()=>go(cur+1,true));
+  function go(i,scroll){
+    i=Math.max(0,Math.min(chs.length-1,i)); cur=i; seen.add(i);
+    chs.forEach((c,k)=>c.hidden=k!==i);
+    btns.forEach((b,k)=>{b.setAttribute('aria-current',k===i?'true':'false');b.classList.toggle('done',seen.has(k)&&k!==i);});
+    btns[i].scrollIntoView({block:'nearest',inline:'center'});
+    document.getElementById('prog').style.width=((i+1)/chs.length*100)+'%';
+    prev.disabled=i===0; next.disabled=i===chs.length-1;
+    next.textContent=i===chs.length-1?'Done':'Next';
+    const slot=chs[i].querySelector('.slot');
+    if(slot){ slot.appendChild(lab); if(slot.dataset.preset!=='keep') preset(slot.dataset.preset); requestAnimationFrame(drawAll); }
+    if(location.hash!=='#ch'+(i+1)){ try{history.replaceState(null,'','#ch'+(i+1));}catch(e){} }
+    if(scroll) window.scrollTo({top:document.querySelector('main').offsetTop-60,behavior:'smooth'});
+  }
+
+  /* ---------- lab model ---------- */
+  const lab=document.getElementById('lab');
+  const S={Vg:12,Rg:100,Z0:50,RL:200,mode:'V',wave:'step',u:0.5,t:2.75};
+  const PW=0.2;
+  const $=id=>document.getElementById(id);
+  const sl={Vg:$('sVg'),Rg:$('sRg'),Z0:$('sZ0'),RL:$('sRL'),t:$('st'),u:$('sz')};
+  const OPEN=505;
+  const gam=(R,Z)=>R===Infinity?1:(R+Z===0?0:(R-Z)/(R+Z));
+  function model(){
+    const RL=S.RL>=OPEN?Infinity:S.RL;
+    const GL=gam(RL,S.Z0), Gg=gam(S.Rg,S.Z0);
+    const V1=S.Vg*S.Z0/(S.Rg+S.Z0);
+    const amps=[]; let a=S.mode==='V'?V1:V1/S.Z0;
+    for(let n=1;n<=80;n++){amps.push(a); const g=(n%2)?GL:Gg; a*= S.mode==='V'?g:-g;}
+    let ss;
+    if(S.wave==='pulse') ss=0;
+    else if(RL===Infinity) ss=S.mode==='V'?S.Vg:0;
+    else if(S.Rg+RL===0) ss=NaN;
+    else ss=S.mode==='V'?S.Vg*RL/(S.Rg+RL):S.Vg/(S.Rg+RL);
+    return {GL,Gg,V1,amps,ss,RL};
+  }
+  const arr=(n,u)=>(n-1)+((n%2)?u:1-u);
+  function val(m,u,t){let s=0;for(let n=1;n<=m.amps.length;n++){const a=arr(n,u);if(a<=t+1e-9&&(S.wave==='step'||t<a+PW-1e-9))s+=m.amps[n-1];else if(n-1>t)break;}return s;}
+  const unit=()=>S.mode==='V'?'V':'mA';
+  const sc=x=>S.mode==='V'?x:x*1000;
+  function fmt(x){ if(!isFinite(x))return '—'; const v=Math.abs(x)<1e-9?0:x; return (+v.toPrecision(3)).toString(); }
+  function fmtT(t){ return (+t.toFixed(2))+'T'; }
+
+  function preset(p){
+    const P={p2:{Vg:12,Rg:100,Z0:50,RL:200,mode:'V',wave:'step',u:0.5,t:2.75},
+      p2pulse:{Vg:12,Rg:100,Z0:50,RL:200,mode:'V',wave:'pulse',u:0.5,t:1.6},
+      hw275:{Vg:60,Rg:100,Z0:50,RL:25,mode:'V',wave:'step',u:0.5,t:5},
+      hw278:{Vg:19.2,Rg:30,Z0:50,RL:0,mode:'V',wave:'step',u:0,t:2.5},
+      hw283:{Vg:5,Rg:10,Z0:50,RL:100,mode:'V',wave:'pulse',u:0,t:1.2},
+      p2read:{Vg:12,Rg:100,Z0:50,RL:200,mode:'V',wave:'step',u:0.5,t:2.75},
+      p2current:{Vg:12,Rg:100,Z0:50,RL:200,mode:'I',wave:'step',u:0,t:2.5},
+      mload:{Vg:12,Rg:100,Z0:50,RL:50},msrc:{Vg:10,Rg:50,Z0:50,RL:150},
+      short:{Vg:9,Rg:25,Z0:75,RL:0},open:{Vg:8,Rg:150,Z0:50,RL:OPEN}}[p];
+    if(!P)return; Object.assign(S,P); sync();
+  }
+  function sync(){
+    for(const k in sl) sl[k].value=S[k];
+    $('mV').setAttribute('aria-pressed',S.mode==='V'); $('mI').setAttribute('aria-pressed',S.mode==='I');
+    $('wS').setAttribute('aria-pressed',S.wave==='step'); $('wP').setAttribute('aria-pressed',S.wave==='pulse');
+    drawAll();
+  }
+  for(const k in sl) sl[k].addEventListener('input',()=>{S[k]=+sl[k].value;drawAll();});
+  $('mV').addEventListener('click',()=>{S.mode='V';sync();});
+  $('mI').addEventListener('click',()=>{S.mode='I';sync();});
+  $('wS').addEventListener('click',()=>{S.wave='step';sync();});
+  $('wP').addEventListener('click',()=>{S.wave='pulse';sync();});
+  document.querySelectorAll('#presets .chip').forEach(b=>b.addEventListener('click',()=>preset(b.dataset.p)));
+
+  /* ---------- drawing ---------- */
+  function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+  function setup(cv){
+    const r=window.devicePixelRatio||1, w=cv.clientWidth, h=cv.clientHeight;
+    if(!w)return null;
+    cv.width=Math.round(w*r); cv.height=Math.round(h*r);
+    const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h);
+    return {c,w,h};
+  }
+  const TMAX=6;
+  function drawAll(){
+    if(!lab.isConnected||!lab.offsetParent)return;
+    const m=model();
+    $('oVg').textContent=(+S.Vg.toFixed(1))+' V'; $('oRg').textContent=S.Rg+' Ω'; $('oZ0').textContent=S.Z0+' Ω';
+    $('oRL').textContent=S.RL>=OPEN?'open':S.RL+' Ω';
+    $('ot').textContent=fmtT(S.t); $('oz').textContent=S.u===0?'0 (source)':S.u===1?'l (load)':(+S.u.toFixed(2))+' l';
+    const here=val(m,S.u,S.t);
+    const first=S.mode==='V'?'V₁⁺ = '+fmt(m.V1)+' V':'I₁⁺ = '+fmt(m.V1/S.Z0*1000)+' mA';
+    $('read').innerHTML=
+      '<div>'+first+'</div><div>Γ_L = '+(m.RL===Infinity?'1':fmt(m.GL))+'</div><div>Γ_g = '+fmt(m.Gg)+'</div>'+
+      '<div class="big">'+(S.mode==='V'?'V':'I')+'(z, t) = '+fmt(sc(here))+' '+unit()+'</div>'+
+      '<div>steady state = '+fmt(sc(m.ss))+' '+unit()+'</div>';
+    $('capT').textContent=(S.mode==='V'?'Voltage':'Current')+' at your spot z, over time';
+    $('capZ').textContent=(S.mode==='V'?'Voltage':'Current')+' along the line at t = '+fmtT(S.t);
+    drawBounce(m);
+    // shared y range
+    let lo=0,hi=0;
+    for(let i=0;i<=20;i++)for(let j=0;j<=240;j++){const v=sc(val(m,i/20,j/240*TMAX));lo=Math.min(lo,v);hi=Math.max(hi,v);}
+    if(isFinite(m.ss)){lo=Math.min(lo,sc(m.ss));hi=Math.max(hi,sc(m.ss));}
+    if(hi-lo<1e-9){hi=lo+1;}
+    const pad=(hi-lo)*0.12; lo-=pad; hi+=pad;
+    drawPlot($('cvT'),0,TMAX,lo,hi,x=>sc(val(m,S.u,x)),S.t,'t',col('--px'),m.ss);
+    drawPlot($('cvZ'),0,1,lo,hi,x=>sc(val(m,x,S.t)),S.u,'z',col('--accent'),m.ss);
+  }
+  function drawBounce(m){
+    const g=setup($('cvB')); if(!g)return; const {c,w,h}=g;
+    const L=46,R=w-46,T=34,B=h-14;
+    const X=u=>L+u*(R-L), Y=t=>T+t/TMAX*(B-T);
+    const ink=col('--ink'),mut=col('--muted'),rule=col('--rule'),card=col('--card');
+    c.font='12px '+col('--f-body');
+    // frame + time ticks
+    c.strokeStyle=rule;c.lineWidth=1;
+    for(let k=0;k<=TMAX;k++){c.beginPath();c.moveTo(L,Y(k));c.lineTo(R,Y(k));c.stroke();}
+    c.strokeStyle=ink;c.lineWidth=2;c.beginPath();c.moveTo(L,T-6);c.lineTo(L,B);c.moveTo(R,T-6);c.lineTo(R,B);c.stroke();
+    c.fillStyle=mut;c.textAlign='right';c.textBaseline='middle';
+    for(let k=0;k<=TMAX;k++)c.fillText(k===0?'0':(k===1?'T':k+'T'),L-8,Y(k));
+    c.textBaseline='alphabetic';c.textAlign='left';c.fillStyle=ink;c.font='600 12px '+col('--f-body');
+    c.fillText('Γg = '+fmt(m.Gg),L-40<0?2:L-40,16); c.textAlign='right';
+    c.fillText('ΓL = '+(m.RL===Infinity?'1':fmt(m.GL)),Math.min(w-2,R+40),16);
+    c.font='11px '+col('--f-body');c.fillStyle=mut;c.textAlign='left';c.fillText('z = 0',L+4,T-6);c.textAlign='right';c.fillText('z = l',R-4,T-6);
+    // cuts
+    c.setLineDash([5,4]);c.lineWidth=1.5;
+    c.strokeStyle=col('--accent');c.beginPath();c.moveTo(L,Y(S.t));c.lineTo(R,Y(S.t));c.stroke();
+    c.strokeStyle=col('--px');c.beginPath();c.moveTo(X(S.u),T);c.lineTo(X(S.u),B);c.stroke();
+    c.setLineDash([]);
+    // segments
+    const fw=col('--fwd'),bw=col('--bwd');
+    for(let n=1;n<=TMAX;n++){
+      const u0=(n%2)?0:1,u1=(n%2)?1:0;
+      c.strokeStyle=(n%2)?fw:bw;c.lineWidth=2.5;
+      c.beginPath();c.moveTo(X(u0),Y(n-1));c.lineTo(X(u1),Y(n));c.stroke();
+      if(S.wave==='pulse'){c.globalAlpha=.18;c.fillStyle=(n%2)?fw:bw;c.beginPath();c.moveTo(X(u0),Y(n-1));c.lineTo(X(u1),Y(n));c.lineTo(X(u1),Y(n+PW));c.lineTo(X(u0),Y(n-1+PW));c.closePath();c.fill();c.globalAlpha=1;}
+      // label
+      const a=sc(m.amps[n-1]); const txt=fmt(a)+' '+unit();
+      const mx=(X(u0)+X(u1))/2, my=(Y(n-1)+Y(n))/2;
+      c.font='600 12px '+col('--f-mono');
+      const tw=c.measureText(txt).width+10; const lx=mx+((n%2)?10:-10)-((n%2)?0:tw), ly=my-9;
+      c.fillStyle=card;c.globalAlpha=.92;c.fillRect(lx,ly,tw,18);c.globalAlpha=1;
+      c.fillStyle=(n%2)?fw:bw;c.textAlign='left';c.textBaseline='middle';c.fillText(txt,lx+5,ly+9.5);c.textBaseline='alphabetic';
+    }
+    // dot
+    c.fillStyle=ink;c.beginPath();c.arc(X(S.u),Y(S.t),5,0,Math.PI*2);c.fill();
+    c.strokeStyle=card;c.lineWidth=2;c.stroke();
+  }
+  function drawPlot(cv,x0,x1,lo,hi,f,mark,axis,mcol,ss){
+    const g=setup(cv); if(!g)return; const {c,w,h}=g;
+    const L=40,R=w-10,T=12,B=h-24;
+    const X=x=>L+(x-x0)/(x1-x0)*(R-L), Y=v=>B-(v-lo)/(hi-lo)*(B-T);
+    const ink=col('--ink'),mut=col('--muted'),rule=col('--rule');
+    c.font='11px '+col('--f-body');c.fillStyle=mut;
+    // zero line and axes
+    c.strokeStyle=rule;c.lineWidth=1;c.beginPath();c.moveTo(L,Y(0));c.lineTo(R,Y(0));c.stroke();
+    c.textAlign='center';
+    if(axis==='t'){for(let k=0;k<=TMAX;k++){const x=X(k);c.beginPath();c.moveTo(x,B);c.lineTo(x,B+4);c.stroke();c.fillText(k===0?'0':(k===1?'T':k+'T'),x,h-8);}}
+    else{c.fillText('0',X(0),h-8);c.fillText('l/2',X(.5),h-8);c.fillText('l',X(1),h-8);}
+    c.textAlign='right';c.textBaseline='middle';
+    [lo+(hi-lo)*0.1,0,hi-(hi-lo)*0.1].forEach(v=>c.fillText(fmt(v),L-5,Y(v)));c.textBaseline='alphabetic';
+    // steady
+    if(isFinite(ss)){c.setLineDash([3,4]);c.strokeStyle=mut;c.beginPath();c.moveTo(L,Y(sc(ss)));c.lineTo(R,Y(sc(ss)));c.stroke();c.setLineDash([]);}
+    // marker
+    c.strokeStyle=mcol;c.lineWidth=1.5;c.setLineDash([4,3]);c.beginPath();c.moveTo(X(mark),T);c.lineTo(X(mark),B);c.stroke();c.setLineDash([]);
+    // curve
+    c.strokeStyle=ink;c.lineWidth=2;c.beginPath();
+    const N=Math.max(200,Math.round(R-L)*2);
+    for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N;const y=Y(f(x));i?c.lineTo(X(x),y):c.moveTo(X(x),y);}
+    c.stroke();
+  }
+  if(window.ResizeObserver) new ResizeObserver(()=>drawAll()).observe(lab);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',drawAll);
+  new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+  /* ---------- start ---------- */
+  sync();
+  function fromHash(){const m=/^#ch(\d+)$/.exec(location.hash);go(m?(+m[1]-1):0,false);}
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
+
+<script>
+(function(){
+  const box=document.getElementById('walk'); if(!box)return;
+  const AM=[4,2.4,0.8,0.48,0.16,0.096], TM=6;
+  const arr=(n,u)=>(n-1)+((n%2)?u:1-u);
+  const val=(u,t)=>{let s=0;for(let n=1;n<=AM.length;n++)if(arr(n,u)<=t+1e-9)s+=AM[n-1];return s;};
+  const fm=v=>(+v.toFixed(2)).toString();
+  const M={
+    A:{q:'V at z = l/2, t = 2.75T',steps:[
+      {cap:'Our circuit: 12 V, Rg = 100 Ω, Z0 = 50 Ω, RL = 200 Ω. Question: what is V at the middle of the line, z = l/2, at t = 2.75T?'},
+      {z:.5,cap:'Find your spot, z = l/2, on the top. Draw a line straight down. The hollow circles are every place a wave crosses your spot.'},
+      {z:.5,t:2.75,m:0,cap:'Find your time, 2.75T, on the side. Draw a line across. You only count crossings above this line.'},
+      {z:.5,t:2.75,m:.5,cap:'Walk down from the top. First crossing: wave 1 at 0.5T. Add 4 V.'},
+      {z:.5,t:2.75,m:1.5,cap:'Next crossing: wave 2 at 1.5T. Add 2.4 V. Running total 6.4 V.'},
+      {z:.5,t:2.75,m:2.5,cap:'Next: wave 3 at 2.5T. Add 0.8 V. Running total 7.2 V.'},
+      {z:.5,t:2.75,m:2.75,done:true,cap:'You hit your time line. Wave 4 crosses at 3.5T, below the line, so it hasn\'t arrived yet. Answer: V = 7.2 V.'}
+    ]},
+    B:{q:'V vs. time at z = l/2',steps:[
+      {cap:'Same circuit. Question: plot V over time at the middle of the line, z = l/2.'},
+      {z:.5,m:0,cap:'Draw the line down from z = l/2. Mark every crossing: 0.5T, 1.5T, 2.5T, and so on. Those are the only moments anything changes.'},
+      {z:.5,m:.5,cap:'Before 0.5T nothing has reached the middle, so V = 0. At 0.5T wave 1 passes: jump up 4 V.'},
+      {z:.5,m:1.5,cap:'Flat until the next crossing. At 1.5T wave 2 passes: jump up 2.4 V, to 6.4 V.'},
+      {z:.5,m:2.5,cap:'Flat again. At 2.5T: +0.8 V, to 7.2 V.'},
+      {z:.5,m:3.5,cap:'At 3.5T: +0.48 V, to 7.68 V.'},
+      {z:.5,m:4.5,cap:'At 4.5T: +0.16 V, to 7.84 V.'},
+      {z:.5,m:6,ss:true,cap:'It keeps creeping toward 8 V, the steady state from piece 6. Your plot is a staircase: a jump at each crossing, flat in between.'}
+    ]},
+    C:{q:'V along the line at t = 1.5T',steps:[
+      {cap:'Same circuit. Question: plot V along the whole line, from source to load, at t = 1.5T.'},
+      {t:1.5,cap:'Find 1.5T on the side. Draw a line straight across.'},
+      {t:1.5,front:true,cap:'Find where your line hits the newest wave. That\'s wave 2, at z = l/2. This is the front edge, and it\'s moving left toward the source.'},
+      {t:1.5,front:true,sw:.5,cap:'Left of the front: drop down from any spot and you cross only wave 1. So V = 4 V from 0 to l/2.'},
+      {t:1.5,front:true,sw:1,cap:'Right of the front: dropping down crosses waves 1 and 2. So V = 4 + 2.4 = 6.4 V from l/2 to l.'},
+      {t:1.5,front:true,sw:1,done:true,cap:'Two flat levels with a jump at the front: 4 V on the left, 6.4 V on the right, and the jump is moving left. Same picture as your notes at 3T/2.'},
+      {t:1.95,t0:1.05,run:true,front:true,sw:1,cap:'Now let time run from T to 2T. The jump slides left with the wave. Watch the purple dot at l/2: it reads 4 V until the front reaches it at exactly 1.5T, then 6.4 V. Press Back, then Next, to watch again.'}
+    ]}
+  };
+  let mode='A', step=0, cur={m:0,sw:0,t:0}, anim=null, playing=null;
+  const $=id=>document.getElementById(id);
+  const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setStep(i,animate){
+    const S=M[mode].steps; step=Math.max(0,Math.min(S.length-1,i));
+    const tg=S[step], to={m:tg.m??0, sw:tg.sw??0, t:tg.t??0};
+    $('wN').textContent=M[mode].q+' · step '+(step+1)+' of '+S.length;
+    $('wCap').textContent=tg.cap;
+    $('wBack').disabled=step===0; $('wNext').disabled=step===S.length-1;
+    if(anim)cancelAnimationFrame(anim);
+    if(!animate||reduce){cur=to;render();return;}
+    const from={...cur}; if(tg.t0!=null)from.t=tg.t0; if(tg.run){from.sw=to.sw;from.m=to.m;} const t0=performance.now(), dur=tg.run?4500:Math.max(500,Math.min(1400,700*Math.max(Math.abs(to.m-from.m),Math.abs(to.sw-from.sw)*2,Math.abs(to.t-from.t)/2)));
+    const tick=now=>{let p=Math.min(1,(now-t0)/dur);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      const q=tg.run?(now-t0)/dur:p;cur={m:from.m+(to.m-from.m)*p,sw:from.sw+(to.sw-from.sw)*p,t:from.t+(to.t-from.t)*Math.min(1,q)};render();if(p<1)anim=requestAnimationFrame(tick);else anim=null;};
+    anim=requestAnimationFrame(tick);
+  }
+  function setMode(m){mode=m;stop();box.querySelectorAll('.w-tabs .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));cur={m:0,sw:0,t:0};setStep(0,false);}
+  function stop(){if(playing){clearInterval(playing);playing=null;}$('wPlay').textContent='Play';}
+  box.querySelectorAll('.w-tabs .chip').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+  $('wNext').addEventListener('click',()=>{stop();setStep(step+1,true);});
+  $('wBack').addEventListener('click',()=>{stop();setStep(step-1,false);});
+  $('wPlay').addEventListener('click',()=>{
+    if(playing){stop();return;}
+    const S=M[mode].steps; if(step===S.length-1){cur={m:0,sw:0,t:0};setStep(0,false);}
+    $('wPlay').textContent='Pause';
+    playing=setInterval(()=>{if(step>=M[mode].steps.length-1){stop();return;}setStep(step+1,true);},2600);
+  });
+
+  function setup(cv){const r=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return null;cv.width=Math.round(w*r);cv.height=Math.round(h*r);const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);return{c,w,h};}
+
+  function render(){
+    if(!box.offsetParent)return;
+    const tg=M[mode].steps[step];
+    drawDiagram(tg);
+    // total / plot
+    const tot=$('wTot'), fig=$('wPlotFig');
+    if(mode==='A'){
+      fig.hidden=true;
+      if(tg.m!=null&&step>=3){const parts=[];for(let n=1;n<=AM.length;n++)if(arr(n,.5)<=cur.m+1e-9)parts.push(fm(AM[n-1]));
+        tot.textContent='V = '+parts.join(' + ')+' = '+fm(val(.5,cur.m))+' V';}
+      else tot.textContent='';
+    }else{
+      fig.hidden=false;
+      if(mode==='B'){tot.textContent=step>=2?'V at z = l/2 so far: '+fm(val(.5,cur.m))+' V':'';$('wPcap').textContent='V at z = l/2, over time';}
+      else{$('wPcap').textContent='V along the line at t = '+fm(cur.t)+'T';tot.textContent=tg.run?('t = '+fm(cur.t)+'T · at l/2: '+fm(val(.5,cur.t))+' V'+(cur.t<1.5?' (wave 2 hasn\'t reached it yet)':' (wave 2 has passed it)')):'';}
+      drawPlot(tg);
+    }
+  }
+
+  function drawDiagram(tg){
+    const g=setup($('wD'));if(!g)return;const{c,w,h}=g;
+    const L=48,R=w-30,T=34,B=h-12, X=u=>L+u*(R-L), Y=t=>T+t/TM*(B-T);
+    const ink=col('--ink'),mut=col('--muted'),rule=col('--rule'),card=col('--card'),fw=col('--fwd'),bw=col('--bwd'),ac=col('--accent'),px=col('--px');
+    const body=col('--f-body'),mono=col('--f-mono');
+    c.strokeStyle=rule;c.lineWidth=1;for(let k=0;k<=TM;k++){c.beginPath();c.moveTo(L,Y(k));c.lineTo(R,Y(k));c.stroke();}
+    c.strokeStyle=ink;c.lineWidth=2;c.beginPath();c.moveTo(L,T-4);c.lineTo(L,B);c.moveTo(R,T-4);c.lineTo(R,B);c.stroke();
+    c.fillStyle=mut;c.font='12px '+body;c.textAlign='right';c.textBaseline='middle';
+    for(let k=0;k<=TM;k++)c.fillText(k===0?'0':(k===1?'T':k+'T'),L-8,Y(k));
+    c.textAlign='center';c.textBaseline='alphabetic';c.font='11px '+body;
+    c.fillText('z = 0',X(0),T-10);c.fillText('l/2',X(.5),T-10);c.fillText('z = l',X(1),T-10);
+    c.beginPath();c.moveTo(X(.5),T-6);c.lineTo(X(.5),T);c.stroke();
+    // segments
+    const crossedSet=new Set();
+    if(tg.z!=null&&tg.m!=null){for(let n=1;n<=TM;n++)if(arr(n,tg.z)<=cur.m+1e-9)crossedSet.add(n);}
+    if(tg.sw&&cur.sw>0){const u=Math.min(cur.sw,1)-1e-6;for(let n=1;n<=TM;n++)if(arr(n,u)<=cur.t+1e-9)crossedSet.add(n);}
+    for(let n=1;n<=TM;n++){
+      const u0=(n%2)?0:1,u1=(n%2)?1:0,cl=(n%2)?fw:bw,hot=crossedSet.has(n);
+      c.strokeStyle=cl;c.lineWidth=hot?4.5:2;c.globalAlpha=(crossedSet.size&&!hot)?.45:1;
+      c.beginPath();c.moveTo(X(u0),Y(n-1));c.lineTo(X(u1),Y(n));c.stroke();c.globalAlpha=1;
+      const txt=n+': '+fm(AM[n-1])+' V';c.font='600 11.5px '+mono;
+      const tw=c.measureText(txt).width+8, mx=X(u0)+(X(u1)-X(u0))*0.13, my=Y(n-1)+(Y(n)-Y(n-1))*0.13;
+      const lx=(n%2)?mx+6:mx-6-tw;
+      c.fillStyle=card;c.globalAlpha=.9;c.fillRect(lx,my-9,tw,18);c.globalAlpha=1;
+      c.fillStyle=cl;c.textAlign='left';c.textBaseline='middle';c.fillText(txt,lx+4,my+.5);c.textBaseline='alphabetic';
+    }
+    // time line
+    if(tg.t!=null){c.strokeStyle=ac;c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(L,Y(cur.t));c.lineTo(R,Y(cur.t));c.stroke();c.setLineDash([]);
+      c.fillStyle=ac;c.font='600 12px '+body;c.textAlign='right';c.textBaseline='bottom';c.fillText('t = '+fm(cur.t)+'T',R-2,Y(cur.t)-3);c.textBaseline='alphabetic';}
+    // spot line
+    if(tg.z!=null){c.strokeStyle=px;c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(X(tg.z),T);c.lineTo(X(tg.z),B);c.stroke();c.setLineDash([]);
+      if(tg.m!=null){c.lineWidth=3.5;c.beginPath();c.moveTo(X(tg.z),T);c.lineTo(X(tg.z),Y(cur.m));c.stroke();}
+      // crossing rings
+      for(let n=1;n<=TM;n++){const ta=arr(n,tg.z);if(ta>TM)continue;const got=tg.m!=null&&ta<=cur.m+1e-9;const cl=(n%2)?fw:bw;
+        c.beginPath();c.arc(X(tg.z),Y(ta),6,0,Math.PI*2);if(got){c.fillStyle=cl;c.fill();c.strokeStyle=card;c.lineWidth=2;c.stroke();
+          c.font='700 12.5px '+mono;c.fillStyle=cl;c.textAlign='left';c.textBaseline='middle';const lbl='+'+fm(AM[n-1]);
+          const lw=c.measureText(lbl).width+8;c.fillStyle=card;c.fillRect(X(tg.z)+10,Y(ta)-9,lw,18);c.fillStyle=cl;c.fillText(lbl,X(tg.z)+14,Y(ta)+.5);c.textBaseline='alphabetic';}
+        else{c.fillStyle=card;c.fill();c.strokeStyle=cl;c.lineWidth=2;c.stroke();}}
+      if(tg.m!=null&&step>=2){c.fillStyle=ink;c.beginPath();c.arc(X(tg.z),Y(cur.m),4.5,0,Math.PI*2);c.fill();}
+    }
+    // front + sweep (mode C)
+    if(tg.run){c.fillStyle=px;c.beginPath();c.arc(X(.5),Y(cur.t),6,0,Math.PI*2);c.fill();c.strokeStyle=card;c.lineWidth=2;c.stroke();}
+    if(tg.front){const n=Math.floor(cur.t)+1,fr=cur.t-Math.floor(cur.t),u=(n%2)?fr:1-fr;const cl=(n%2)?fw:bw;
+      c.strokeStyle=ink;c.lineWidth=2.5;c.fillStyle=card;c.beginPath();c.arc(X(u),Y(cur.t),8,0,Math.PI*2);c.fill();c.stroke();
+      c.fillStyle=cl;c.font='600 12px '+body;c.textAlign='center';c.textBaseline='top';c.fillText('front of wave '+n+(n%2?' →':' ←'),X(u),Y(cur.t)+11);c.textBaseline='alphabetic';}
+    if(tg.run){c.strokeStyle=px;c.lineWidth=2;c.setLineDash([3,3]);c.beginPath();c.moveTo(X(.5),T);c.lineTo(X(.5),B);c.stroke();c.setLineDash([]);}
+    if(tg.sw&&cur.sw>0&&!tg.run){const u=Math.min(cur.sw,1);
+      c.globalAlpha=.10;c.fillStyle=px;c.fillRect(X(0),T,X(u)-X(0),Y(cur.t)-T);c.globalAlpha=1;
+      const ud=Math.max(0.005,Math.min(u,0.995));
+      c.strokeStyle=px;c.lineWidth=3;c.beginPath();c.moveTo(X(ud),T);c.lineTo(X(ud),Y(cur.t));c.stroke();
+      for(let n=1;n<=TM;n++){const ta=arr(n,ud);if(ta<=cur.t+1e-9){const cl=(n%2)?fw:bw;c.fillStyle=cl;c.beginPath();c.arc(X(ud),Y(ta),5,0,Math.PI*2);c.fill();}}
+    }
+  }
+
+  function drawPlot(tg){
+    const g=setup($('wP'));if(!g)return;const{c,w,h}=g;
+    const L=44,R=w-14,T=14,B=h-26,lo=0,hi=9;
+    const ink=col('--ink'),mut=col('--muted'),rule=col('--rule'),ac=col('--accent'),px=col('--px'),body=col('--f-body');
+    const yv=v=>B-(v-lo)/(hi-lo)*(B-T);
+    c.font='11px '+body;c.fillStyle=mut;c.strokeStyle=rule;c.lineWidth=1;
+    [0,2,4,6,8].forEach(v=>{c.beginPath();c.moveTo(L,yv(v));c.lineTo(R,yv(v));c.stroke();c.textAlign='right';c.textBaseline='middle';c.fillText(v+' V',L-6,yv(v));});
+    c.textAlign='center';c.textBaseline='alphabetic';
+    if(mode==='B'){
+      const xv=t=>L+t/TM*(R-L);
+      for(let k=0;k<=TM;k++)c.fillText(k===0?'0':(k===1?'T':k+'T'),xv(k),h-8);
+      if(tg.ss){c.setLineDash([4,4]);c.strokeStyle=mut;c.beginPath();c.moveTo(L,yv(8));c.lineTo(R,yv(8));c.stroke();c.setLineDash([]);c.fillStyle=mut;c.textAlign='right';c.fillText('steady state 8 V',R,yv(8)-5);}
+      if(tg.m!=null&&step>=1){c.strokeStyle=px;c.lineWidth=1;c.setLineDash([2,4]);
+        for(let n=1;n<=TM;n++){const ta=arr(n,.5);if(ta<=TM){c.beginPath();c.moveTo(xv(ta),T);c.lineTo(xv(ta),B);c.stroke();}}c.setLineDash([]);}
+      if(step>=2){c.strokeStyle=ink;c.lineWidth=2.5;c.beginPath();const N=400;
+        for(let i=0;i<=N;i++){const t=cur.m*i/N;const p=[xv(t),yv(val(.5,t))];i?c.lineTo(...p):c.moveTo(...p);}c.stroke();
+        c.fillStyle=ink;c.beginPath();c.arc(xv(cur.m),yv(val(.5,cur.m)),4,0,Math.PI*2);c.fill();}
+    }else{
+      const xv=u=>L+u*(R-L);
+      c.fillText('0',xv(0),h-8);c.fillText('l/2',xv(.5),h-8);c.fillText('l',xv(1),h-8);
+      const fu=(Math.floor(cur.t)%2)?1-(cur.t-Math.floor(cur.t)):(cur.t-Math.floor(cur.t));
+      if(tg.front){c.strokeStyle=ac;c.setLineDash([2,4]);c.beginPath();c.moveTo(xv(fu),T);c.lineTo(xv(fu),B);c.stroke();c.setLineDash([]);}
+      if(cur.sw>0){c.strokeStyle=ink;c.lineWidth=2.5;c.beginPath();const N=400,U=Math.min(cur.sw,1);
+        for(let i=0;i<=N;i++){const u=Math.min(U*i/N,0.999999);const p=[xv(u),yv(val(u,cur.t))];i?c.lineTo(...p):c.moveTo(...p);}c.stroke();
+        c.font='600 12px '+body;c.fillStyle=ink;c.textAlign='center';
+        if(U>=fu/2)c.fillText('4 V',xv(fu/2),yv(4)-6);if(U>=(fu+1)/2)c.fillText('6.4 V',xv((fu+1)/2),yv(6.4)-6);}
+      if(tg.run){const v=val(.5,cur.t);c.fillStyle=px;c.beginPath();c.arc(xv(.5),yv(v),6,0,Math.PI*2);c.fill();c.font='600 12px '+body;c.textAlign='left';c.fillText('l/2: '+fm(v)+' V',xv(.5)+10,yv(v)+18);}
+      if(tg.done&&!tg.run){const x=xv(.5),y=yv(5.2);c.strokeStyle=ac;c.lineWidth=2;c.beginPath();c.moveTo(x+26,y);c.lineTo(x-14,y);c.stroke();
+        c.fillStyle=ac;c.beginPath();c.moveTo(x-20,y);c.lineTo(x-11,y-5);c.lineTo(x-11,y+5);c.closePath();c.fill();
+        c.font='600 11.5px '+body;c.textAlign='left';c.fillText('jump moves left',x+30,y+4);}
+    }
+  }
+  if(window.ResizeObserver)new ResizeObserver(()=>render()).observe(box);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',render);
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  setMode('A');
+})();
+</script>
+
+</body></html>

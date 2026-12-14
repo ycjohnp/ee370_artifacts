@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Phasors from Scratch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script src="../../assets/lesson.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Wed Aug 26 notes</div>
+  <h1>Phasors from Scratch</h1>
+  <p class="lede">A circuits review that the whole course leans on. First a series RC circuit written the hard way, with an integral in it. Then the trick that removes the calculus: treat every sinusoid as the shadow of a spinning arrow, keep only the arrow, and solve with algebra.</p>
+  <p class="lede links">Before this: <a href="../vector-analysis/">Vectors, Dot, Cross, Del</a> (the other opening review) · After this: <a href="../impedance-resonance/">Impedance, Then Resonance</a> (Aug 28, the same method for R, L and C in one loop)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>Write every sinusoid as v(t) = Re[Ṽ e<sup>jωt</sup>], and each derivative in a circuit becomes a multiplication by jω, so a differential equation turns into one line of complex algebra.</p></div>
+  <p>Your four pages do one idea three times. Page 1 sets up a series RC circuit and builds the phasor along the way. Page 2 solves it. Page 3 and the top of page 4 repeat the job for a series RL circuit, and the rest of page 4, under the RL answer, is a parallel LC circuit marked DO AT HOME.</p>
+  <div class="callout"><span class="label">Where this lesson comes from</span>
+    <ul>
+      <li><b>Your notes only.</b> Everything here is built from your four handwritten pages. Where I add a step, a definition or a number, I say so.</li>
+      <li><b>The homework.</b> The starred circuit on page 4 has no values, no question and no solution in your notes. Chapter 5 sets it up and solves it with numbers I chose.</li>
+      <li><b>Notation.</b> Your pages write the time function as \(V_s(t)\). Here time functions are lower case, \(v_s(t)\), and phasors wear a tilde, \(\tilde V_s\), as in Ulaby. Same quantities.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>One loop, one current<br><span class="t">Your page 1 circuit rebuilt in six steps, with the real waveforms beside it</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>From a sine to a frozen arrow<br><span class="t">Watch an arrow spin, cast a cosine shadow, then stop</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Calculus becomes turning<br><span class="t">d/dt as a quarter turn and a stretch by ω, with a speed slider</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Solving the RC current<br><span class="t">Page 2 step by step, then a lab: sweep the frequency</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>RL, then the homework<br><span class="t">The inductor version, and the parallel LC solved with a slider</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Wrap up<br><span class="t">Two missing reasons in your notes and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="RC loop" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>One loop, one current</h2>
+  <div class="idea"><span class="label">The idea</span><p>In a series loop one current i(t) flows through every part, so KVL can be written with i(t) as the only unknown. For an RC loop that equation has an integral in it.</p></div>
+  <div class="walk" id="w-rc" data-label="The series RC circuit from page 1 on the left, and on the right the loop current, the resistor voltage and the capacitor voltage plotted against time"></div>
+  <p>That is the top of your page 1: the circuit and the red element laws under it, added one at a time. The waveforms beside the circuit are the true steady state for the case ωRC = 1, which chapter 4 solves. For now, watch only how each voltage lines up with the current.</p>
+  <h3>Why not just solve it directly?</h3>
+  <p>You can. Differentiate once and the loop equation becomes \(R\,\dfrac{di}{dt} + \dfrac{i}{C} = \dfrac{dv_s}{dt}\). Guess \(i = A\cos\omega t + B\sin\omega t\), substitute, and match the cosine and sine terms. It works, but it is a page of trigonometry for one small circuit, and every extra part makes it longer. Phasors do the same job in a few lines. (This comparison is mine, not from your notes.)</p>
+  <div class="callout"><span class="label">One thing page 1 leaves out</span><p>\(v_C = \frac{1}{C}\int i\,dt\) is missing a constant: the capacitor voltage at the moment you start. That constant feeds a transient that dies away in a few time constants \(RC\). Phasor analysis is about the steady state after that, so it always drops the constant. Your notes do the same without saying so.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Phasor" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>From a sine to a frozen arrow</h2>
+  <div class="idea"><span class="label">The idea</span><p>A cosine is the shadow of an arrow spinning in the complex plane. Write the source that way, split off the spinning factor e<sup>jωt</sup>, and what is left is a fixed arrow: the phasor.</p></div>
+  <div class="walk" id="w-euler" data-label="A sine and a cosine compared, then an arrow on the complex plane that spins, casts a shadow on the real axis that traces the source voltage against time, and finally stops at t equals zero as the phasor">
+    <div class="ctrls">
+      <label class="ctrl"><span>Source phase φ<sub>0</sub></span> <output id="eu-p-o"></output><input type="range" id="eu-p" min="-180" max="180" step="1" value="30"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="eu-try"><span class="lbl">Try:</span>
+    <button class="btn small" data-preset="zero">φ<sub>0</sub> = 0: phasor points down</button>
+    <button class="btn small" data-preset="ninety">φ<sub>0</sub> = 90°: the sine is a cosine</button>
+    <button class="btn small" data-preset="mine">φ<sub>0</sub> = 30°</button>
+  </div>
+  <p>That is the middle and lower half of your page 1: the red "need cosine", the blue Euler lines, the green brace marked θ and the bracket marked PHASOR. Move φ<sub>0</sub> and steps 1, 3, 4 and 5 follow.</p>
+  <h3>The split, as you bracketed it</h3>
+  <svg class="diagram" viewBox="0 0 360 150" role="img" aria-label="The source written as the real part of V zero e to the j phi zero minus pi over two, times e to the j omega t. A bracket under the first factor is labelled phasor, V tilde s. A bracket under e to the j omega t is labelled not in the phasor, only the spinning.">
+    <text x="58" y="52" class="tl" font-size="19">Re[</text>
+    <text x="133" y="52" class="tl te" font-size="19" text-anchor="middle">V₀ e<tspan dy="-9" font-size="12.5">j(φ₀ − π/2)</tspan></text>
+    <text x="185" y="52" class="tl" font-size="19" text-anchor="middle">·</text>
+    <text x="208" y="52" class="tl" font-size="19" text-anchor="middle">e<tspan dy="-9" font-size="12.5">jωt</tspan></text>
+    <text x="232" y="52" class="tl" font-size="19">]</text>
+    <path class="wire" d="M88 66 V74 H178 V66"/>
+    <path class="wire" d="M133 74 V92"/>
+    <text x="133" y="110" class="tl ta" text-anchor="middle">PHASOR → Ṽₛ</text>
+    <text x="133" y="128" class="sl" text-anchor="middle">size and starting angle</text>
+    <path class="axis" d="M194 66 V74 H224 V66"/>
+    <path class="axis" d="M209 74 V82 H262 V92"/>
+    <text x="262" y="110" class="sb" text-anchor="middle">not in phasor</text>
+    <text x="262" y="128" class="sl" text-anchor="middle">only the spinning</text>
+  </svg>
+  <p>That is the bracket in the lower half of your page 1, just above the \(\tilde V_s\) line. The phasor keeps two numbers, the size \(V_0\) and the starting angle \(\phi_0 - \pi/2\). It has no \(\omega\) and no \(t\) in it: every voltage and current in the circuit spins at the same \(\omega\), so that factor carries no information about any one of them. Currents get the same treatment, \(i(t) = \text{Re}[\tilde I e^{j\omega t}]\), as your page 1 writes next.</p>
+  <p>Example (mine): \(v_s(t) = 10\sin(1000t + 30°)\ \text{V}\). Subtract 90° to make it a cosine, \(10\cos(1000t - 60°)\), so \(\tilde V_s = 10\,e^{-j60°} = 5 - j8.66\ \text{V}\). That is the arrow in step 5 with φ<sub>0</sub> = 30°.</p>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Time function</th><th>Phasor</th></tr></thead>
+    <tbody>
+      <tr><td>\(V_0\cos(\omega t + \phi)\)</td><td>\(V_0\,e^{j\phi}\)</td></tr>
+      <tr><td>\(V_0\sin(\omega t + \phi)\)</td><td>\(V_0\,e^{j(\phi - \pi/2)} = -jV_0\,e^{j\phi}\)</td></tr>
+      <tr><td>\(-V_0\cos(\omega t + \phi)\)</td><td>\(V_0\,e^{j(\phi \pm \pi)}\)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="jω" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Calculus becomes turning</h2>
+  <div class="idea"><span class="label">The idea</span><p>Differentiating a spinning arrow turns it 90° forward and stretches it by ω, so d/dt becomes multiplication by jω. Integrating turns it 90° back and shrinks it by ω: division by jω.</p></div>
+  <div class="walk" id="w-jw" data-label="The current phasor spinning on the complex plane with its derivative turned ninety degrees ahead and its integral turned ninety degrees behind, and their real parts traced against time">
+    <div class="ctrls">
+      <label class="ctrl"><span>Angular frequency ω</span> <output id="jw-w-o"></output><input type="range" id="jw-w" min="0.5" max="2" step="0.05" value="1.5"></label>
+    </div>
+  </div>
+  <p>Your page 3 lists these two rules in its top right corner, but page 1 already uses the second one, in the capacitor term of the phasor KVL. The slider sets how fast everything spins, slowed to one turn every \(2\pi/\omega\) seconds (about 4 s at the default) so you can watch.</p>
+  <div class="pair">
+    <div class="card"><b>Time domain</b><p>Page 1's KVL with both element laws put in:</p><div class="eq">\[v_s = R\,i + \frac{1}{C}\int i\,dt\]</div></div>
+    <div class="card"><b>Phasor domain</b><p>Page 2, top line:</p><div class="eq">\[\tilde V_s = \left(R + \frac{1}{j\omega C}\right)\tilde I\]</div></div>
+  </div>
+  <p class="muted" style="font-size:14.5px">A number to hold on to (mine): at ω = 1000 rad/s a 1 µF capacitor gives \(\frac{1}{j\omega C} = \frac{1}{j(1000)(10^{-6})} = -j1000\ \Omega\). It behaves like a 1 kΩ "resistor" that also turns the voltage 90° behind the current.</p>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Solve RC" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Solving the RC current</h2>
+  <div class="idea"><span class="label">The idea</span><p>Divide the source phasor by R + 1/jωC, write the answer as a size and an angle, then multiply by e<sup>jωt</sup> and take the real part. The current leads the source by 90° − φ<sub>1</sub>, where φ<sub>1</sub> = arctan(ωRC).</p></div>
+  <div class="walk" id="w-solve" data-label="The complex-plane pictures behind each line of page 2: the triangle for one plus j omega R C, the source phasor being turned to give the current phasor, and the source and current against time"></div>
+  <p>That is all of your page 2, the blue page. Your notes stay symbolic; the numbers are mine: \(R = 1\ \text{k}\Omega\), \(C = 1\ \mu\text{F}\), \(\omega = 1000\ \text{rad/s}\), \(V_0 = 10\ \text{V}\) and \(\phi_0 = 0\), so \(\omega RC = 1\).</p>
+  <h3>Sweep the frequency</h3>
+  <div class="lab" id="rclab">
+    <div class="lab-head"><span class="kicker">Lab · the RC loop at any frequency</span><span class="muted" style="font-size:13px">C = 1 µF, v<sub>s</sub> = 10 sin(ωt) V</span></div>
+    <div class="btnrow">
+      <button class="btn small" data-preset="ex">ωRC = 1 (the example)</button>
+      <button class="btn small" data-preset="low">Low frequency</button>
+      <button class="btn small" data-preset="high">High frequency</button>
+    </div>
+    <canvas id="rc-cv" role="img" aria-label="The RC circuit, a plot of current size against frequency, and the phasor diagram where the resistor and capacitor voltages meet at a right angle on a semicircle whose diameter is the source phasor"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Frequency ω</span> <output id="rc-w-o"></output><input type="range" id="rc-w" min="1" max="5" step="0.01" value="3"></label>
+      <label class="ctrl"><span>Resistance R</span> <output id="rc-r-o"></output><input type="range" id="rc-r" min="2" max="4" step="0.01" value="3"></label>
+    </div>
+    <div class="readout">
+      <div><b class="f">ωRC</b><span id="rc-x"></span></div>
+      <div><b class="f">φ₁ = arctan(ωRC)</b><span id="rc-p1"></span></div>
+      <div><b>Current size</b><span id="rc-i"></span></div>
+      <div><b>Current leads source by</b><span id="rc-lead"></span></div>
+    </div>
+    <p class="say" id="rc-say"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">The semicircle is my addition. \(\tilde V_R\) points along \(\tilde I\) and \(\tilde V_C\) is \(\tilde I\) turned back 90°, so the two always meet at a right angle. A right angle drawn on a fixed diameter always lands on a semicircle, so the corner rides around it as the frequency changes.</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="RL, LC" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>RL, then the homework</h2>
+  <div class="idea"><span class="label">The idea</span><p>An inductor turns things the other way: d/dt becomes jω, and the current lags the source by φ<sub>1</sub> = arctan(ωL/R). In the parallel LC homework the two branch currents point in opposite directions, so they can cancel.</p></div>
+  <div class="walk" id="w-rl" data-label="The series RL circuit from page 3 with its impedance triangle, the current phasor lagging the source phasor, and the waveforms against time"></div>
+  <p>Pages 3 and 4. The source is the same as on page 1, \(v_s = V_0\sin(\omega t + \phi_0)\), so the phasor is the same, \(\tilde V_s = V_0e^{j(\phi_0 - \pi/2)}\). Page 3 uses it without writing it again.</p>
+  <div class="pair">
+    <div class="card"><b>Capacitor in the loop</b><p>The current <em>leads</em> the source, by 90° − arctan(ωRC). Low ω: almost no current.</p></div>
+    <div class="card"><b>Inductor in the loop</b><p>The current <em>lags</em> the source, by arctan(ωL/R). Low ω: the most current, V<sub>0</sub>/R.</p></div>
+  </div>
+  <h3>The DO AT HOME problem</h3>
+  <p>Page 4, under the RL answer, starred: a source with an inductor and a capacitor in parallel. No values and no question are written, so I take the one your arrows suggest: find the current in each branch and the source current. This solution is mine. Check it against yours.</p>
+  <div class="walk" id="w-lc" data-label="The parallel LC circuit from page 4, the voltage phasor with the inductor and capacitor current phasors pointing in opposite directions, and the three currents against time">
+    <div class="ctrls">
+      <label class="ctrl"><span>Frequency ω</span> <output id="lc-w-o"></output><input type="range" id="lc-w" min="2.5" max="4.5" step="0.01" value="3"></label>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>v(t) = Re[Ṽ e<sup>jωt</sup>]. V<sub>0</sub> cos(ωt + φ) ↔ V<sub>0</sub>e<sup>jφ</sup>, and V<sub>0</sub> sin(ωt + φ) ↔ V<sub>0</sub>e<sup>j(φ − π/2)</sup>. d/dt → jω, ∫dt → 1/jω. Series RC: Ĩ = Ṽ<sub>s</sub>/(R + 1/jωC), current leads. Series RL: Ĩ = Ṽ<sub>s</sub>/(R + jωL), current lags.</p></div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Time domain</th><th>Phasor domain</th></tr></thead>
+    <tbody>
+      <tr><td>\(v_R = R\,i\)</td><td>\(\tilde V_R = R\,\tilde I\)</td></tr>
+      <tr><td>\(v_L = L\,\dfrac{di}{dt}\)</td><td>\(\tilde V_L = j\omega L\,\tilde I\)</td></tr>
+      <tr><td>\(i = C\,\dfrac{dv_C}{dt}\) or \(v_C = \dfrac{1}{C}\displaystyle\int i\,dt\)</td><td>\(\tilde V_C = \dfrac{\tilde I}{j\omega C}\)</td></tr>
+      <tr><td>\(i(t) = \text{Re}[\tilde I e^{j\omega t}]\)</td><td>\(\tilde I = |\tilde I|\,e^{j\angle\tilde I}\)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Two things to add to your notes</h3>
+  <div class="callout bad"><span class="label">Not slips, missing reasons</span>
+    <ul>
+      <li><b>Page 1, last line.</b> Your notes go from \(\text{Re}\big[\big((R + \tfrac{1}{j\omega C})\tilde I - \tilde V_s\big)e^{j\omega t}\big] = 0\) straight to \(\tilde V_s = (R + \tfrac{1}{j\omega C})\tilde I\) at the top of page 2. Add three words: <b>for all t</b>. A single instant is not enough, because any arrow has zero shadow when it points straight up. Only an arrow of zero length has zero shadow at every instant (chapter 3, step 5).</li>
+      <li><b>Page 1, the highlighted v<sub>C</sub> line.</b> \(v_C = \frac1C\int i\,dt\) has no constant. That is fine in steady state (chapter 1 explains why), but write "steady state" next to it. Everything else on your four pages checks out, including both final currents.</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>What is the phasor of \(v(t) = 5\sin(\omega t + 30°)\ \text{V}\), in polar and in rectangular form?</summary><p>Make it a cosine first: \(5\cos(\omega t + 30° - 90°)\) \(= 5\cos(\omega t - 60°)\). So \(\tilde V = 5\,e^{-j60°}\) \(= 5\cos 60° - j5\sin 60°\) \(= 2.5 - j4.33\ \text{V}\). Forgetting the 90° would give \(5\,e^{j30°}\), an arrow a quarter turn off.</p></details>
+  <details class="q"><summary>A current \(i(t) = 2\cos(500t)\ \text{A}\) flows through a 0.1 H inductor. Use the phasor rule to find \(v_L(t)\). Does it lead or lag the current?</summary><p>\(\tilde V_L = j\omega L\,\tilde I\) \(= j(500)(0.1)(2)\) \(= j100\ \text{V}\) \(= 100\,e^{j90°}\ \text{V}\), so \(v_L(t) = 100\cos(500t + 90°)\) \(= -100\sin(500t)\ \text{V}\). Check by hand: \(L\,di/dt = 0.1\times(-1000\sin 500t)\), the same. It leads the current by 90°, a quarter turn forward.</p></details>
+  <details class="q"><summary>In the series RC loop, what happens to the current as ω → 0, and why does the circuit behave that way?</summary><p>\(|\tilde I| = \dfrac{V_0\,\omega C}{\sqrt{1 + \omega^2R^2C^2}}\) \(\approx V_0\,\omega C \to 0\), and \(\phi_1 \to 0\), so the small current leads the source by almost 90°. A slowly changing voltage barely needs any charge to move, so the capacitor acts like a break in the wire. Press "Low frequency" in the chapter 4 lab to see it.</p></details>
+  <details class="q"><summary>Same RC loop as chapter 4 (1 kΩ, 1 µF, 10 V), but at ω = 2000 rad/s. What are \(|\tilde I|\) and the lead over the source?</summary><p>\(\omega RC = 2\), so \(\phi_1 = \arctan 2 = 63.4°\) and \(|\tilde I| = \dfrac{10\times2000\times10^{-6}}{\sqrt{1 + 4}}\) \(= \dfrac{0.02}{2.236}\) \(= 8.94\ \text{mA}\). The current leads by \(90° - 63.4° = 26.6°\). Higher frequency: more current, closer to in step with the source. Set ω to 2.00×10³ in the lab to check.</p></details>
+
+  <h3>Next</h3>
+  <p>Your Aug 28 notes run the same method on R, L and C together in one series loop, name each part's contribution its impedance, and find the frequency where the inductor and the capacitor cancel. That is <a href="../impedance-resonance/">Impedance, Then Resonance</a>. Later, the <a href="../midterm-1-review/">Midterm 1 Review</a> leans on the same sine-to-cosine step when it writes line voltages as phasors.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Aug 26 handwritten notes.</div></footer>
+
+<script>
+(function(){
+const r = String.raw;
+const D = Lesson.draw;
+const {txt, line, dashed, arrow, dot, ring, path, phasor, angleArc, cplane, curve, labeler, dim, brace, vec, plotFrame,
+       resistor, inductor, capacitor, source, wire, node, terminal, fmt, clamp, RAD} = D;
+const PI = Math.PI;
+
+/* ---------- shared: the series RC schematic (page 1), used in chapters 1 and 4 ---------- */
+function drawRC(ctx, C, L, x0, y0, x1, y1, o) {
+  o = o || {};
+  const hh = Math.min(y1 - y0, o.maxH || 240), yc = (y0 + y1) / 2;
+  y0 = yc - hh / 2; y1 = yc + hh / 2;
+  const xL = x0 + 44, xR = x1 - 34, yT = y0 + 34, yB = y1 - 8, ym = (yT + yB) / 2;
+  const xa = xL + (xR - xL) * 0.36, xb = xL + (xR - xL) * 0.76, xt = xL + (xR - xL) * 0.17;
+  const vc = o.volts ? C.e : C.ink;
+  if (o.hiR) path(ctx, [[xa - 6, yT - 16], [xb + 6, yT - 16], [xb + 6, yT + 30], [xa - 6, yT + 30]], null, 0, {close: true, fill: C.accent, alpha: 0.16});
+  if (o.hiC) path(ctx, [[xR - 40, ym - 30], [xR + 40, ym - 30], [xR + 40, ym + 30], [xR - 40, ym + 30]], null, 0, {close: true, fill: C.accent, alpha: 0.16});
+  wire(ctx, [[xL, yT], [xa, yT]]); wire(ctx, [[xb, yT], [xR, yT]]); wire(ctx, [[xR, yB], [xL, yB]]);
+  if (o.part !== 'L') { terminal(ctx, xt, yT); terminal(ctx, (xL + xR) / 2, yB); }
+  const bs = source(ctx, xL, yB, xL, yT, {kind: o.srcKind || 'ac', label: o.vsLabel || 'v_s(t)', labelCol: vc});
+  if (bs) L.reserve(bs.x, bs.y, bs.w, bs.h);
+  const br = resistor(ctx, xa, yT, xb, yT, {label: o.rLabel || 'R'});
+  if (br) L.reserve(br.x, br.y, br.w, br.h);
+  const bc = o.part === 'L' ? inductor(ctx, xR, yT, xR, yB, {label: o.cLabel || 'L', side: 1}) : capacitor(ctx, xR, yT, xR, yB, {label: o.cLabel || 'C', side: 1});
+  if (bc) L.reserve(bc.x, bc.y, bc.w, bc.h);
+  txt(ctx, '+', xL + 12, ym - 24, vc, 'center', 13, 700);
+  /* + v_R − under the resistor, + v_C − left of the capacitor */
+  if (!o.noVR) {
+    txt(ctx, '+', xa + 2, yT + 18, vc, 'center', 13, 700);
+    txt(ctx, '−', xb - 2, yT + 18, vc, 'center', 13, 700);
+    const b1 = txt(ctx, 'v_R', (xa + xb) / 2, yT + 19, vc, 'center', 13, 700); L.reserve(xa - 6, b1.y, xb - xa + 12, b1.h);
+  }
+  txt(ctx, '+', xR - 16, ym - 18, vc, 'center', 13, 700);
+  txt(ctx, '−', xR - 16, ym + 18, vc, 'center', 13, 700);
+  const b2 = txt(ctx, o.part === 'L' ? 'v_L' : 'v_C', xR - 24, ym, vc, 'right', 13, 700); L.reserve(b2.x, ym - 28, xR - b2.x, 56);
+  if (o.charges) {
+    [-7, 7].forEach(dx => { txt(ctx, '+', xR + dx, ym - 12, C.e, 'center', 11, 700, {halo: false}); txt(ctx, '−', xR + dx, ym + 13, C.h, 'center', 11, 700, {halo: false}); });
+  }
+  /* the i(t) arrow drawn outside the left wire: up, then right (clockwise) */
+  const ix = xL - 14, iy = yT - 14;
+  path(ctx, [[ix, yT + 26], [ix, iy], [xL + 6, iy]], C.h, 2.2);
+  arrow(ctx, xL + 4, iy, xL + 30, iy, C.h, 2.2, 8);
+  L.txt(ctx, o.iLabel || 'i(t)', xL + 34, iy, C.h, 'left', 13, 700);
+  return {xL, xR, yT, yB, ym, xa, xb};
+}
+
+/* ---------- Chapter 1: the RC loop in the time domain ---------- */
+const S2 = Math.SQRT1_2;
+/* exact steady state for v_s = sin(ωt), ωRC = 1, R = 1 (chapter 4 solves it) */
+const rcW = {
+  vs: th => Math.sin(th),
+  i:  th => S2 * Math.cos(th - PI / 4),
+  vR: th => S2 * Math.cos(th - PI / 4),
+  vC: th => S2 * Math.sin(th - PI / 4)
+};
+Lesson.walk('w-rc', {
+  animate: false,
+  ratio: w => w < 520 ? 1.3 : 0.56,
+  minH: 260, maxH: 470,
+  steps: [
+    {title: 'The circuit on your page 1', html: r`<p>A source \(v_s(t)\) drives a resistor \(R\) and a capacitor \(C\) in series. Your arrow \(i(t)\) leaves the source's + terminal and runs clockwise around the loop. The + marks say \(v_R\) is positive on the source side of \(R\), and \(v_C\) is positive at the top plate.</p><p>There is only one loop, so there is only one current. Beside the circuit is that current (blue) against time. Everything else will be written in terms of it.</p>`},
+    {title: 'KVL around the loop', html: r`<p>Walk once around the loop. The source's rise equals the two drops:</p><div class="eq">\[v_s(t) = v_R(t) + v_C(t)\]</div><p>Your red arrows under this line point both voltages at \(f(i(t))\): each one is fixed by the current. The next three steps find those two functions. The dashed green curve is the source, a sine.</p>`},
+    {title: 'The resistor: in step with the current', html: r`<div class="eq">\[v_R(t) = R\,i(t)\]</div><p>Ohm's law, at every instant. In the plot \(v_R\) (orange) and \(i\) (blue) cross zero together and peak together. They are drawn on different scales, since one is in volts and the other in amps. Only the timing matters here.</p>`},
+    {title: 'The capacitor: charge on the plates', html: r`<p>Current is charge arriving per second, \(i = dQ/dt\). The charge on the plates is \(Q = Cv_C\). Put one into the other, the line you highlighted:</p><div class="eq">\[i(t) = C\,\frac{dv_C}{dt}\]</div><p>So the current is biggest where \(v_C\) is steepest, and zero where \(v_C\) peaks. The green dots mark those moments.</p>`},
+    {title: 'Integrate to get the capacitor voltage', html: r`<p>Divide by \(C\) and integrate both sides, as your curved arrow marked "integrate" says:</p><div class="eq">\[v_C(t) = \frac{1}{C}\int i(t)\,dt\]</div><p>The shaded area under the current piles up into \(v_C\). While \(i\) is positive (shaded green) \(v_C\) climbs. When \(i\) turns negative (shaded red) it falls. So \(v_C\) lags the current by a quarter period.</p>`},
+    {title: 'The whole loop in one equation', html: r`<p>Put both laws into KVL:</p><div class="eq">\[v_s(t) = R\,i(t) + \frac{1}{C}\int i(t)\,dt\]</div><p>One unknown, \(i(t)\), but it appears once plain and once inside an integral. In the plot \(v_R\) (solid orange) and \(v_C\) (dashed orange) add, instant by instant, to the source sine (green). Finding \(i(t)\) from this equation is what the rest of the lesson does.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const cap = ['series RC: one loop, one current', 'KVL: v_s = v_R + v_C', 'resistor: v_R = R i', 'capacitor: i = C dv_C/dt', 'v_C = (1/C) ∫ i dt', 'v_s = R i + (1/C) ∫ i dt'][step];
+    L.txt(ctx, cap, w / 2, 13, step === 5 ? C.accent : C.ink, 'center', 13.5, 700);
+    const sb = narrow ? [6, 30, w - 6, 220] : [6, 40, w * 0.43, h - 30];
+    drawRC(ctx, C, L, sb[0], sb[1], sb[2], sb[3], {volts: step >= 1, hiR: step === 2, hiC: step === 3 || step === 4, charges: step === 3});
+
+    /* waveforms */
+    const box = narrow ? {x: 30, y: 262, w: w - 52, h: h - 300} : {x: w * 0.5, y: 44, w: w * 0.5 - 30, h: h - 82};
+    const P = plotFrame(ctx, box, {xmin: 0, xmax: 720, ymin: -1.15, ymax: 1.15, xticks: [0, 180, 360, 540, 720], xfmt: v => v + '°', yticks: [], xlabel: 'ωt'});
+    L.reserve(box.x + box.w - 30, P.Y(0) + 4, 40, 18);
+    L.reserve(box.x - 4, box.y + box.h + 6, box.w + 10, 16);
+    const kI = 1.25;                                   /* current drawn on its own scale */
+    const X = th => P.X(th), Yv = v => P.Y(v);
+    const th = x => (x - box.x) / box.w * 720 * RAD;
+    const xe = X(700);                                 /* stop short of the 'ωt' axis label */
+    const iCurve = (lw) => curve(ctx, x => Yv(kI * rcW.i(th(x))), box.x, xe, C.h, lw || 2.4);
+    if (step === 4) {
+      /* shaded area under i: positive green, negative red */
+      for (let k = 0; k < 2; k++) {
+        const segs = [[0, 135, C.accent], [135, 315, C.bad], [315, 360, C.accent]];
+        segs.forEach(([a, b, col]) => {
+          const bb = Math.min(b, 700 - 360 * k);      /* stop where the curves stop */
+          const pts = [[X(a + 360 * k), Yv(0)]];
+          for (let d = a; d <= bb; d += 3) pts.push([X(d + 360 * k), Yv(kI * rcW.i(d * RAD))]);
+          pts.push([X(bb + 360 * k), Yv(kI * rcW.i(bb * RAD))]);
+          pts.push([X(bb + 360 * k), Yv(0)]);
+          path(ctx, pts, null, 0, {close: true, fill: col, alpha: 0.18});
+        });
+      }
+    }
+    if (step <= 4) iCurve(step === 0 ? 2.8 : 2.2);
+    /* one style per quantity: v_s green (dashed in step 2), v_R solid orange, v_C dashed orange */
+    if (step === 1) curve(ctx, x => Yv(rcW.vs(th(x))), box.x, xe, C.accent, 2.2, {dashed: [6, 4]});
+    if (step === 2 || step === 5) curve(ctx, x => Yv(rcW.vR(th(x))), box.x, xe, C.e, step === 5 ? 1.8 : 2.6);
+    if (step >= 3) curve(ctx, x => Yv(rcW.vC(th(x))), box.x, xe, C.e, step === 5 ? 1.8 : 2.6, {dashed: [6, 4]});
+    if (step === 5) curve(ctx, x => Yv(rcW.vs(th(x))), box.x, xe, C.accent, 3);
+    if (step === 3) {
+      [135, 495].forEach(d => { dot(ctx, X(d), Yv(rcW.vC(d * RAD)), C.accent, 5); dot(ctx, X(d), Yv(0), C.accent, 5); });
+      [135, 495].forEach(d => dashed(ctx, X(d), Yv(rcW.vC(d * RAD)), X(d), Yv(0), C.accent, 1.2));
+    }
+    /* curve labels */
+    const lab = (s, d, v, col, dy) => L.txt(ctx, s, X(d), Yv(v) + dy, col, 'center', 12.5, 700);
+    if (step <= 4) lab('i', 45, kI * S2, C.h, -13);
+    if (step === 1) lab('v_s', 450, 1, C.accent, -13);
+    if (step === 2) lab('v_R', 405, S2, C.e, -13);
+    if (step >= 3 && step <= 4) lab('v_C', 495, S2, C.e, -13);
+    /* step 3 and 4 notes sit in the empty bands above and below the curves (|i| and |v_C| stay under 0.9 there) */
+    if (step === 3) L.txt(ctx, 'v_C peaks, i = 0', X(135) - 4, Yv(S2) - 14, C.accent, 'left', 11.5, 600);
+    if (step === 4) { L.txt(ctx, 'i > 0: v_C rises', X(8), Yv(-1.0), C.accent, 'left', 11.5, 600); L.txt(ctx, 'i < 0: v_C falls', X(262), Yv(1.0), C.bad, 'center', 11.5, 600); }
+    if (step === 5) {
+      /* a small key in the empty band above 200°–330°, where every curve is low */
+      const kx = X(205), ky = Yv(0.98);
+      line(ctx, kx, ky, kx + 18, ky, C.e, 1.8); L.txt(ctx, 'v_R', kx + 23, ky, C.e, 'left', 12.5, 700);
+      dashed(ctx, kx, ky + 21, kx + 18, ky + 21, C.e, 1.8, [6, 4]); L.txt(ctx, 'v_C', kx + 23, ky + 21, C.e, 'left', 12.5, 700);
+      lab('v_R + v_C = v_s', 450, 1, C.accent, -13);
+    }
+  }
+});
+
+/* ---------- Chapter 2: sine -> cosine -> Euler -> spinning arrow -> phasor ---------- */
+const EU_T = 6;                                   /* seconds per turn on screen */
+const degS = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v)) + '°';
+const wrapDeg = a => { a = ((a + 180) % 360 + 360) % 360 - 180; return a === -180 ? 180 : a; };
+Lesson.walk('w-euler', {
+  ratio: w => w < 520 ? 1.12 : 0.5,
+  minH: 270, maxH: 400,
+  freezeT: 1.6,
+  sliders: {p0: {id: 'eu-p', fmt: v => degS(v)}},
+  steps: [
+    {title: 'Your source is a sine', html: r`<p>Phasors are built on cosines, which is why your page 1 says "need cosine" over the sin. A sine is a cosine that peaks a quarter period later. In the plot the orange sine reaches its top 90° after the dashed cosine:</p><div class="eq">\[\sin x = \cos\!\left(x - \frac{\pi}{2}\right)\]</div><p>So \(v_s = V_0\sin(\omega t + \phi_0)\) \(= V_0\cos(\omega t + \phi_0 - \pi/2)\).</p>`},
+    {title: "Euler's formula", html: r`<div class="eq">\[e^{j\theta} = \cos\theta + j\sin\theta\]</div><p>\(e^{j\theta}\) is an arrow of length 1 at angle \(\theta\). Its horizontal part is \(\cos\theta\) and its vertical part is \(\sin\theta\), the two blue lines on your page 1. So \(\cos\theta = \text{Re}[e^{j\theta}]\): the real part is the arrow's shadow on the horizontal axis, the thick orange piece. Here \(\theta = 50°\), a fixed angle: the \(\phi_0\) slider does nothing in this step.</p>`},
+    {title: 'Let the angle grow', html: r`<p>Your green brace names the whole cosine argument \(\theta = \omega t + \phi_0 - \pi/2\). It grows steadily with time, so the arrow \(V_0e^{j\theta}\) spins counter-clockwise, once every period \(T = 2\pi/\omega\).</p><p>At \(t = 0\) it starts at angle \(\phi_0 - \pi/2\), the tick on the circle. Move \(\phi_0\) and the start moves with it.</p>`},
+    {title: 'The shadow is the source', html: r`<div class="eq">\[v_s(t) = \text{Re}\!\left[V_0\,e^{\,j(\omega t + \phi_0 - \pi/2)}\right]\]</div><p>Take the real part at each instant and plot it against time. It traces \(V_0\cos(\omega t + \phi_0 - \pi/2)\), which is exactly your sine source. The thick orange shadow on the Re axis and the orange bar at "now" are the same number, both marked v<sub>s</sub>(now).</p>`},
+    {title: 'Split off the spin, freeze the arrow', html: r`<div class="eq">\[v_s(t) = \text{Re}\!\left[V_0e^{\,j(\phi_0 - \pi/2)}\,e^{j\omega t}\right]\]\[= \text{Re}\!\left[\tilde V_s\,e^{j\omega t}\right]\]</div><p>Since \(e^{a+b} = e^ae^b\), the exponential splits. The first factor is a fixed arrow, the phasor \(\tilde V_s = V_0e^{j(\phi_0 - \pi/2)}\). The second, \(e^{j\omega t}\), is only the spinning, the part your notes mark "not in phasor". Stop at \(t = 0\) and the arrow left is \(\tilde V_s\) (green).</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, v, narrow} = env;
+    const L = labeler(env);
+    const p0 = v.p0 * RAD, om = 2 * PI / EU_T;
+    const t = step === 4 ? 0 : env.t;
+    const cap = ['sine = cosine delayed by 90°', 'e^{jθ} = cos θ + j sin θ', 'θ = ωt + φ₀ − π/2 grows: it spins', 'its shadow traces v_s(t)', 'frozen at t = 0: Ṽ_s = V₀e^{j(φ₀ − π/2)}'][step];
+    L.txt(ctx, cap, w / 2, 13, step === 4 ? C.accent : C.ink, 'center', 13.5, 700);
+
+    if (step === 0) {
+      const box = narrow ? {x: 26, y: 50, w: w - 48, h: h - 90} : {x: 40, y: 48, w: w - 80, h: h - 86};
+      const P = plotFrame(ctx, box, {xmin: 0, xmax: 720, ymin: -1.2, ymax: 1.45, xticks: narrow ? [0, 360, 720] : [0, 180, 360, 540, 720], xfmt: v => v + '°', yticks: [], xlabel: 'ωt'});
+      L.reserve(box.x + box.w - 30, P.Y(0) + 4, 40, 18);
+      const th = x => (x - box.x) / box.w * 720 * RAD;
+      curve(ctx, x => P.Y(Math.cos(th(x) + p0)), box.x, box.x + box.w, C.muted, 2, {dashed: [6, 4]});
+      curve(ctx, x => P.Y(Math.sin(th(x) + p0)), box.x, box.x + box.w, C.e, 2.8);
+      const tc = ((-v.p0) % 360 + 360) % 360, ts = tc + 90;
+      dashed(ctx, P.X(tc), P.Y(1), P.X(tc), P.Y(1.22), C.muted, 1.2);
+      dashed(ctx, P.X(ts), P.Y(1), P.X(ts), P.Y(1.22), C.muted, 1.2);
+      dim(ctx, P.X(tc), P.Y(1.22), P.X(ts), P.Y(1.22), null, {col: C.ink});
+      /* legend, top right (the 90° mark never reaches past 450°) */
+      const lx = box.x + box.w - (narrow ? 112 : 150), ly = box.y + 2;
+      /* '90°' above the bracket, or left of it when that would run into the legend */
+      if ((P.X(tc) + P.X(ts)) / 2 + 18 < lx - 4) L.txt(ctx, '90°', (P.X(tc) + P.X(ts)) / 2, P.Y(1.22) - 11, C.ink, 'center', 12.5, 700);
+      else L.txt(ctx, '90°', P.X(tc) - 6, P.Y(1.22), C.ink, 'right', 12.5, 700);
+      dot(ctx, P.X(tc), P.Y(1), C.muted, 4); dot(ctx, P.X(ts), P.Y(1), C.e, 4.5);
+      line(ctx, lx, ly, lx + 22, ly, C.e, 2.8);
+      txt(ctx, 'sin(ωt + φ₀)', lx + 28, ly, C.e, 'left', 12, 700);
+      dashed(ctx, lx, ly + 18, lx + 22, ly + 18, C.muted, 2, [6, 4]);
+      txt(ctx, 'cos(ωt + φ₀)', lx + 28, ly + 18, C.muted, 'left', 12, 600);
+      return;
+    }
+
+    let R, cx, cy, px0, px1, py;
+    if (narrow) { R = Math.min(w * 0.27, h * 0.17); cx = w / 2; cy = 40 + R + 16; py = h - R - 30; px0 = 32; px1 = w - 14; }
+    else { R = Math.min(w * 0.15, h * 0.32); cx = w * 0.2; cy = h * 0.55; py = cy; px0 = w * 0.43; px1 = w - 22; }
+    cplane(ctx, cx, cy, R, {});
+    L.reserve(cx + R - 10, cy + 5, 26, 16); L.reserve(cx + 2, cy - R - 26, 22, 16);
+
+    if (step === 1) {
+      const a = 50 * RAD, tx = cx + R * Math.cos(a), ty = cy - R * Math.sin(a);
+      dashed(ctx, tx, ty, tx, cy, C.muted, 1.4);
+      line(ctx, cx, cy, tx, cy, C.e, 5);
+      phasor(ctx, cx, cy, R, a, C.ink, null, {lw: 3});
+      angleArc(ctx, cx, cy, R * 0.32, 0, a, C.ink, 'θ');
+      L.reserve(cx + R * 0.2, cy - R * 0.5, 22, 22);
+      L.txt(ctx, 'e^{jθ}', tx + 10, ty - 10, C.ink, 'left', 14, 700);
+      L.txt(ctx, 'cos θ', (cx + tx) / 2, cy + 16, C.e, 'center', 12.5, 700);
+      L.txt(ctx, 'j sin θ', tx + 8, (ty + cy) / 2, C.muted, 'left', 12.5, 700);
+      const ex = narrow ? w / 2 : (px0 + px1) / 2, ey = narrow ? py - 10 : cy - 20;
+      L.txt(ctx, 'e^{jθ} = cos(θ) + j sin(θ)', ex, ey, C.h, 'center', 15, 700);
+      L.txt(ctx, 'cos(θ) = Re[e^{jθ}]', ex, ey + 30, C.h, 'center', 15, 700);
+      L.txt(ctx, 'the blue lines on your page 1', ex, ey + 58, C.muted, 'center', 12, 500);
+      return;
+    }
+
+    const ang = om * t + p0 - PI / 2;
+    const tx = cx + R * Math.cos(ang), ty = cy - R * Math.sin(ang);
+    /* path of the tip and the t = 0 tick */
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * PI); ctx.stroke(); ctx.restore();
+    const a0 = p0 - PI / 2;
+    line(ctx, cx + (R - 6) * Math.cos(a0), cy - (R - 6) * Math.sin(a0), cx + (R + 6) * Math.cos(a0), cy - (R + 6) * Math.sin(a0), C.ink, 2.4);
+    if (step <= 3) L.txt(ctx, 't = 0', cx + (R + 18) * Math.cos(a0), cy - (R + 18) * Math.sin(a0), C.muted, 'center', 11.5, 600);
+    if (step === 3) {
+      dashed(ctx, tx, ty, tx, cy, C.muted, 1.2);
+      line(ctx, cx, cy, tx, cy, C.e, 5);
+      dot(ctx, tx, cy, C.e, 4);
+    }
+    const col = step === 4 ? C.accent : C.e;
+    phasor(ctx, cx, cy, R, ang, col, null, {lw: 3.2});
+    const ux = Math.cos(ang), uy = -Math.sin(ang);
+    const al = ux > 0.3 ? 'left' : ux < -0.3 ? 'right' : 'center';
+    if (step === 4) {
+      const aw = wrapDeg(v.p0 - 90);
+      if (Math.abs(aw) > 4) angleArc(ctx, cx, cy, R * 0.3, 0, aw * RAD, C.ink, null);
+      const m = aw * RAD / 2, lr = R * 0.3 + 12;
+      L.txt(ctx, 'Ṽ_s', tx + ux * 16, ty + uy * 16, C.accent, al, 15, 700);
+      for (let k = 0.3; k <= 1.001; k += 0.1) L.reserve(cx + ux * R * k - 6, cy + uy * R * k - 6, 12, 12);   /* keep the angle note off Ṽ_s and its arrowhead */
+      L.txt(ctx, 'φ₀ − 90° = ' + degS(aw), cx + lr * Math.cos(m) + 4, cy - lr * Math.sin(m) + (aw < 0 ? 8 : -8), C.ink, 'left', 12, 700);
+      /* a small curved arrow on the dashed circle: e^{jωt} would spin it */
+      const rr = R + 9, b0 = 115 * RAD, b1 = 155 * RAD;
+      ctx.save(); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(cx, cy, rr, -b0, -b1, true); ctx.stroke(); ctx.restore();
+      arrow(ctx, cx + rr * Math.cos(b1 - 0.15), cy - rr * Math.sin(b1 - 0.15), cx + rr * Math.cos(b1), cy - rr * Math.sin(b1), C.muted, 1.6, 8);
+      L.txt(ctx, 'e^{jωt} spins it', cx - 8, cy - R - 26, C.muted, 'right', 11.5, 600);   /* clear of the Im axis and its label */
+    } else {
+      const am = ((ang % (2 * PI)) + 2 * PI) % (2 * PI);
+      angleArc(ctx, cx, cy, R * 0.28, 0, am, C.muted, null);
+      L.txt(ctx, 'V₀e^{jθ}', tx + ux * 14, ty + uy * 14, C.e, al, 13, 700);
+    }
+    if (step === 3) {
+      /* keep the note off the Im axis, the angle arc and the spinning arrow while it turns */
+      const ra = R * 0.28 + 3;
+      L.reserve(cx - 4, cy - R, 8, 2 * R); L.reserve(cx - ra, cy - ra, 2 * ra, 2 * ra);
+      for (let k = 0.3; k <= 1.001; k += 0.1) L.reserve(cx + ux * R * k - 5, cy + uy * R * k - 5, 10, 10);
+      L.txt(ctx, 'Re = v_s(now)', (cx + tx) / 2, cy + (Math.sin(ang) > 0 ? 16 : -16), C.e, 'center', 11.5, 700);
+    }
+
+    if (step === 2) {
+      const ex = narrow ? w / 2 : (px0 + px1) / 2, ey = narrow ? py - 6 : cy - 10;
+      L.txt(ctx, 'θ = ωt + φ₀ − π/2', ex, ey, C.accent, 'center', 15, 700);
+      L.txt(ctx, 'the green brace on your page 1', ex, ey + 26, C.muted, 'center', 12, 500);
+      L.txt(ctx, 'one turn every T = 2π/ω', ex, ey + 48, C.muted, 'center', 12, 500);
+    }
+    /* time trace */
+    if (step >= 3) {
+      const span = 1.5 * EU_T, nowX = px1 - 34;
+      D.axis(ctx, px0, py, px1 + 6, py, 'time', {});
+      D.axis(ctx, px0, py + R + 4, px0, py - R - 10, null, {});
+      L.reserve(px1 - 30, py + 6, 36, 16);
+      L.txt(ctx, 'v_s(t)', px0 + 8, py - R - 6, C.e, 'left', 12, 700);
+      ctx.save(); ctx.beginPath(); ctx.rect(px0 + 1, py - R - 4, nowX - px0, 2 * R + 8); ctx.clip();
+      curve(ctx, x => py - R * Math.cos(om * (t - (nowX - x) / (nowX - px0) * span) + p0 - PI / 2), px0, nowX, C.e, 2.6);
+      ctx.restore();
+      const vy = py - R * Math.cos(ang);
+      line(ctx, nowX, py, nowX, vy, C.e, 5);
+      dot(ctx, nowX, vy, C.ink, 5);
+      L.txt(ctx, step === 4 ? 't = 0' : 'now', nowX + 8, vy, C.ink, 'left', 12, 600);
+      if (step === 3) L.txt(ctx, 'v_s(now)', nowX + 8, (py + vy) / 2 + (vy < py ? 8 : -8), C.e, 'left', 11.5, 700);
+    }
+  }
+});
+Lesson.presets('#eu-try', {zero: {'eu-p': 0}, ninety: {'eu-p': 90}, mine: {'eu-p': 30}});
+
+/* ---------- Chapter 3: d/dt -> jω, integral -> 1/jω ---------- */
+Lesson.walk('w-jw', {
+  ratio: w => w < 520 ? 1.66 : 0.5,
+  minH: 270, maxH: 600,
+  freezeT: 0.5,
+  sliders: {om: {id: 'jw-w', fmt: v => v.toFixed(2) + ' rad/s'}},
+  steps: [
+    {title: 'The current as a spinning arrow', html: r`<div class="eq">\[i(t) = \text{Re}\!\left[\tilde I\,e^{j\omega t}\right]\]</div><p>Same picture as chapter 2, now for the current. The blue arrow is \(\tilde I e^{j\omega t}\), here with \(|\tilde I| = 1\ \text{A}\). It spins at \(\omega\), and its shadow traced against time is \(i(t)\), the blue wave. Change \(\omega\) and the spin speeds up or slows down.</p>`},
+    {title: 'Differentiate: a quarter turn forward', html: r`<div class="eq">\[\frac{d}{dt}\left(\tilde I e^{j\omega t}\right) = j\omega\,\tilde I e^{j\omega t}\]</div><p>The chain rule brings down \(j\omega\). Multiplying by \(j = e^{j\pi/2}\) turns the arrow 90° counter-clockwise, and multiplying by \(\omega\) stretches it. In time, \(di/dt\) (orange) peaks a quarter period before \(i\). Slide \(\omega\) up: a faster wave changes faster, so the orange arrow grows. Since \(d/dt\) is real and linear, it can move inside \(\text{Re}[\ ]\).</p>`},
+    {title: 'Integrate: a quarter turn back', html: r`<div class="eq">\[\int \tilde I e^{j\omega t}\,dt = \frac{1}{j\omega}\,\tilde I e^{j\omega t}\]</div><p>Now \(1/j = -j\) turns the arrow 90° clockwise and \(1/\omega\) shrinks it. In time, \(\int i\,dt\) (green) peaks a quarter period after \(i\). This is the steady-state antiderivative, with no constant, which matches the callout in chapter 1. Slide \(\omega\) down and the green arrow grows.</p>`},
+    {title: "Page 1's KVL, now as arrows", html: r`<div class="eq">\[\text{Re}\!\left[\tilde V_s e^{j\omega t}\right] = R\,\text{Re}\!\left[\tilde I e^{j\omega t}\right]\;+\]\[\frac{1}{C}\,\text{Re}\!\left[\tilde I\,\frac{1}{j\omega}\,e^{j\omega t}\right]\]</div><p>This is your page 1 line. The resistor term is the current arrow times \(R\) (orange, along \(\tilde I\)). The capacitor term is the current arrow turned back 90° and divided by \(\omega C\) (orange, at a right angle). Head to tail they add to the source arrow (green), and all of it spins together. Sizes here: \(R = 1\ \Omega\) and \(C = 1\ \text{F}\), so the two pieces match at \(\omega = 1\).</p>`},
+    {title: 'Why the Re can be dropped', html: r`<div class="eq">\[\text{Re}\!\left[\Big(\big(R + \tfrac{1}{j\omega C}\big)\tilde I - \tilde V_s\Big)e^{j\omega t}\right] = 0\]</div><p>Your last line on page 1 collects everything on one side, and it has to hold for all \(t\). Call the big bracket \(X\). An arrow \(X\) spinning at \(\omega\) has zero shadow only twice per turn (the curve labelled Re[X e<sup>jωt</sup>]). The shadow stays at zero for <b>all</b> \(t\) only if \(X\) has no length. So \(X = 0\), which is the top line of page 2: \(\tilde V_s = (R + \frac{1}{j\omega C})\tilde I\).</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, v, narrow, t} = env;
+    const L = labeler(env);
+    const om = v.om, ang = om * t + 25 * RAD;
+    const cap = ['i(t) = Re[Ĩ e^{jωt}]', 'd/dt: turn +90°, stretch by ω', '∫dt: turn −90°, shrink by ω', 'R Ĩ + Ĩ/(jωC) = Ṽ_s, all spinning', 'Re[X e^{jωt}] = 0 for all t only if X = 0'][step];
+    L.txt(ctx, cap, w / 2, 13, step === 4 ? C.accent : C.ink, 'center', 13.5, 700);
+    let R, cx, cy, px0, px1, py;
+    if (narrow) { R = Math.min(w * 0.34, (h - 100) / 4); cx = w / 2; cy = 34 + R + 18; py = cy + R + 2.2 * R * 0.46 + 20; px0 = 30; px1 = w - 14; }   /* waves sit fully below the circle */
+    else { R = Math.min(w * 0.16, h * 0.34); cx = w * 0.21; cy = h * 0.55; py = cy; px0 = w * 0.45; px1 = w - 22; }
+    cplane(ctx, cx, cy, R, {circle: step !== 3});
+    L.reserve(cx + R - 10, cy + 5, 26, 16); L.reserve(cx + 2, cy - R - 26, 22, 16);
+    L.reserve(cx - R - 16, cy - 2, 2 * R + 16, 4); L.reserve(cx - 2, cy - R - 8, 4, 2 * R + 16);   /* keep tip labels off the Re and Im axis lines */
+    const u = R / 2.1;
+    const P = (len, a) => [cx + len * Math.cos(a), cy - len * Math.sin(a)];
+    const lab = (s, len, a, col, size) => {
+      const [x, y] = P(len + 15, a), c = Math.cos(a);
+      L.txt(ctx, s, x, y, col, c > 0.35 ? 'left' : c < -0.35 ? 'right' : 'center', size || 13, 700);
+    };
+    const traces = [];
+    if (step <= 2) {
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = C.rule; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, u, 0, 2 * PI); ctx.stroke(); ctx.restore();
+      if (step >= 1) {
+        angleArc(ctx, cx, cy, u * 0.42, ang, ang + PI / 2, C.e, null);
+        phasor(ctx, cx, cy, om * u, ang + PI / 2, C.e, null, {lw: 3});
+        lab('jωĨ', om * u, ang + PI / 2, C.e);
+        traces.push({f: ph => om * Math.cos(ph + PI / 2), col: C.e, s: 'di/dt'});
+      }
+      if (step >= 2) {
+        angleArc(ctx, cx, cy, u * 0.34, ang - PI / 2, ang, C.accent, null);
+        phasor(ctx, cx, cy, u / om, ang - PI / 2, C.accent, null, {lw: 3});
+        lab('Ĩ/(jω)', u / om, ang - PI / 2, C.accent);
+        traces.push({f: ph => Math.cos(ph - PI / 2) / om, col: C.accent, s: '∫ i dt'});
+      }
+      phasor(ctx, cx, cy, u, ang, C.h, null, {lw: 3.2});
+      lab('Ĩ', u, ang, C.h, 14);
+      traces.unshift({f: ph => Math.cos(ph), col: C.h, s: 'i', lw: 2.8});
+    } else if (step === 3) {
+      const sI = 0.32 * R, vr = Math.min(0.7 * R, 0.95 * R / Math.hypot(1, 1 / om)), vc = vr / om;
+      const tip = P(vr, ang), q = [tip[0] + vc * Math.cos(ang - PI / 2), tip[1] - vc * Math.sin(ang - PI / 2)];
+      arrow(ctx, cx, cy, tip[0], tip[1], C.e, 3, 9);
+      arrow(ctx, tip[0], tip[1], q[0], q[1], C.e, 3, 9);
+      arrow(ctx, cx, cy, q[0], q[1], C.accent, 3.6, 11);
+      /* the current at its own scale, drawn beside R Ĩ */
+      const nx = -Math.sin(ang) * 9, ny = -Math.cos(ang) * 9;
+      arrow(ctx, cx + nx, cy + ny, cx + nx + sI * Math.cos(ang), cy + ny - sI * Math.sin(ang), C.h, 2.2, 8);
+      L.txt(ctx, 'Ĩ', cx + nx * 2.3 + sI * 0.55 * Math.cos(ang), cy + ny * 2.3 - sI * 0.55 * Math.sin(ang), C.h, 'center', 13, 700);
+      const mR = P(vr * 0.55, ang);
+      L.txt(ctx, 'RĨ', mR[0] - nx * 1.9, mR[1] - ny * 1.9, C.e, 'center', 13, 700);
+      L.txt(ctx, 'Ĩ/(jωC)', (tip[0] + q[0]) / 2 + Math.cos(ang) * 16, (tip[1] + q[1]) / 2 - Math.sin(ang) * 16, C.e, Math.cos(ang) > 0 ? 'left' : 'right', 12.5, 700);
+      L.txt(ctx, 'Ṽ_s', q[0] + (q[0] - cx) * 0.12, q[1] + (q[1] - cy) * 0.12 + 4, C.accent, 'center', 14, 700);
+      const vs = Math.hypot(1, 1 / om), va = Math.atan2(-1 / om, 1);
+      traces.push({f: ph => Math.cos(ph), col: C.h, s: 'i', lw: 2.2, k: 0.62});
+      traces.push({f: ph => vs * Math.cos(ph + va), col: C.accent, s: 'v_s', lw: 2.8});
+    } else {
+      const xl = 0.8 * u, tip = P(xl, ang);
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = C.rule; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, xl, 0, 2 * PI); ctx.stroke(); ctx.restore();
+      dashed(ctx, tip[0], tip[1], tip[0], cy, C.muted, 1.2);
+      line(ctx, cx, cy, tip[0], cy, C.ink, 5);
+      phasor(ctx, cx, cy, xl, ang, C.ink, null, {lw: 3});
+      lab('X ≠ 0', xl, ang, C.ink);
+      dot(ctx, cx, cy, C.accent, 5.5);
+      L.txt(ctx, 'X = 0: no shadow, ever', cx - 10, cy + R * 0.55, C.accent, 'right', 12, 700);
+      traces.push({f: ph => 0.8 * Math.cos(ph), col: C.ink, s: 'Re[X e^{jωt}]', lw: 2.4});
+      traces.push({f: ph => 0, col: C.accent, s: '', lw: 3});
+    }
+    /* time traces: last 1.5 turns, plotted against phase so the shapes stay put */
+    const amp = narrow ? R * 0.46 : R * 0.48, nowX = px1 - 30;
+    D.axis(ctx, px0, py, px1 + 6, py, 'time', {});
+    D.axis(ctx, px0, py + 2.1 * amp, px0, py - 2.15 * amp - 8, null, {});
+    L.reserve(px1 - 30, py + 6, 36, 16);
+    const X2 = x => ang - (nowX - x) / (nowX - px0) * 3 * PI;
+    const tags = [];
+    traces.forEach(tr => {
+      const k = tr.k || 1;
+      curve(ctx, x => py - amp * k * tr.f(X2(x)), px0, nowX, tr.col, tr.lw || 2.2);
+      const vy = py - amp * k * tr.f(ang);
+      dot(ctx, nowX, vy, tr.col, 4);
+      if (tr.s) tags.push({s: tr.s, y: vy, col: tr.col});
+    });
+    /* trace labels at "now", spread apart vertically so close values never stack on each other */
+    tags.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < tags.length; i++) if (tags[i].y - tags[i - 1].y < 19) tags[i].y = tags[i - 1].y + 19;
+    tags.forEach(g => L.txt(ctx, g.s, nowX + 8, g.y, g.col, 'left', 12, 700));
+    L.txt(ctx, 'now', nowX, py + 2.1 * amp + 4, C.muted, 'center', 11, 600);
+    line(ctx, nowX, py - 2.1 * amp, nowX, py + 2.1 * amp - 6, C.rule, 1);
+  }
+});
+
+/* ---------- shared: waveforms against ωt (degrees) ---------- */
+function waves(ctx, L, box, o) {
+  const P = plotFrame(ctx, box, {xmin: 0, xmax: o.deg || 540, ymin: -1.25, ymax: o.ymax || 1.45, xticks: o.xticks || [0, 180, 360, 540], xfmt: v => v + '°', yticks: [], xlabel: 'ωt'});
+  L.reserve(box.x + box.w - 30, P.Y(0) + 4, 40, 18);
+  L.reserve(box.x - 6, box.y + box.h + 6, box.w + 12, 16);
+  const th = x => (x - box.x) / box.w * (o.deg || 540) * RAD;
+  o.curves.forEach(c => {
+    curve(ctx, x => P.Y(c.f(th(x))), box.x, o.xend ? P.X(o.xend) : box.x + box.w, c.col, c.lw || 2.4, {dashed: c.dashed});   /* xend: stop short of the 'ωt' label */
+    if (c.label) L.txt(ctx, c.label, P.X(c.at), P.Y(c.f(c.at * RAD)) + (c.dy == null ? -14 : c.dy), c.col, 'center', 12.5, 700);
+  });
+  return P;
+}
+/* a dimension marking how far one peak is ahead of another, in degrees of ωt */
+function leadMark(ctx, L, P, d1, d2, yv, label, col) {
+  dashed(ctx, P.X(d1), P.Y(yv), P.X(d1), P.Y(yv) - 20, C_().muted, 1.1);
+  dashed(ctx, P.X(d2), P.Y(yv), P.X(d2), P.Y(yv) - 20, C_().muted, 1.1);
+  dim(ctx, P.X(d1), P.Y(yv) - 20, P.X(d2), P.Y(yv) - 20, null, {col: col});
+  L.txt(ctx, label, (P.X(d1) + P.X(d2)) / 2, P.Y(yv) - 33, col, 'center', 12, 700);
+}
+function C_() { return Lesson.C; }
+
+/* ---------- Chapter 4: page 2, solving the RC loop ---------- */
+Lesson.walk('w-solve', {
+  animate: false,
+  ratio: w => w < 520 ? 1.32 : 0.56,
+  minH: 280, maxH: 470,
+  steps: [
+    {title: 'Isolate Ĩ, then clear the fraction', html: r`<div class="eq">\[\tilde I = \frac{\tilde V_s}{R + \frac{1}{j\omega C}}\]\[= \frac{j\omega C}{1 + j\omega RC}\,V_0\,e^{j(\phi_0 - \pi/2)}\]</div><p>Multiply top and bottom by \(j\omega C\). The orange triangle is the loop's total \(R + \frac{1}{j\omega C} = 1000 - j1000\ \Omega\). The green one is the new denominator \(1 + j\omega RC\): real part 1, imaginary part \(\omega RC\). That is a pure number, since ohms times farads is seconds and \(\omega\) is per second. Here it is 1.</p>`},
+    {title: 'Write each piece as a size and an angle', html: r`<div class="eq">\[j = e^{j\pi/2},\qquad \phi_1 = \arctan(\omega RC)\]\[1 + j\omega RC = \sqrt{1 + \omega^2R^2C^2}\;e^{j\phi_1}\]</div><p>The triangle gives the denominator's length by Pythagoras and its angle by the arctangent, which your page 2 writes as "arctg". The \(j\) on top is just a 90° turn (the small circle). With \(\omega RC = 1\): length \(\sqrt2 = 1.41\) and \(\phi_1 = 45°\).</p>`},
+    {title: 'Divide: sizes divide, angles subtract', html: r`<div class="eq">\[\tilde I = \frac{\omega C V_0\,e^{j(\phi_0 - \phi_1)}}{\sqrt{1 + \omega^2R^2C^2}}\]</div><p>The \(j\)'s +90° cancels the source's −90°, and the denominator takes away \(\phi_1\). In the picture: start from \(\tilde V_s\) (green, pointing down because \(\phi_0 = 0\)), turn 90° forward to \(j\tilde V_s\) (dashed), then 45° back. The current (blue) ends at \(\phi_0 - \phi_1 = -45°\).</p>`},
+    {title: 'Back to the time domain', html: r`<div class="eq">\[i(t) = \text{Re}\!\left[\tilde I e^{j\omega t}\right]\]\[= \frac{V_0\,\omega C}{\sqrt{1 + \omega^2R^2C^2}}\;\times\]\[\cos(\omega t + \phi_0 - \phi_1)\]</div><p>Multiply by \(e^{j\omega t}\) and keep the real part: the last line of page 2. Compare with the source, \(V_0\cos(\omega t + \phi_0 - \pi/2)\). The current's angle is bigger by \(\pi/2 - \phi_1\), so the current <b>leads</b> the source: its peaks come first. That is the mark of a capacitor.</p>`},
+    {title: 'Put in the numbers, then check', html: r`<p>\(|\tilde I| = \dfrac{(10)(1000)(10^{-6})}{\sqrt2}\) \(= 7.07\ \text{mA}\) and \(\phi_1 = 45°\):</p><div class="eq">\[i(t) = 7.07\cos(1000t - 45°)\ \text{mA}\]</div><p>The source is \(10\cos(1000t - 90°)\ \text{V}\), so the current leads by 45°. Units: volts times (1/s)(F) is V/Ω, amps. Limits: as \(\omega \to 0\) the current goes to 0 (a capacitor blocks DC). As \(\omega \to \infty\) it goes to \(V_0/R = 10\ \text{mA}\) in step with the source, since the capacitor acts like a wire.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const cap = ['Ĩ = jωC Ṽ_s / (1 + jωRC)', '1 + jωRC = √2 e^{j45°}', 'Ĩ = 7.07 mA at −45°', 'i(t) leads v_s(t)', 'i(t) = 7.07 cos(1000t − 45°) mA'][step];
+    L.txt(ctx, cap, w / 2, 13, step === 4 ? C.accent : C.ink, 'center', 13.5, 700);
+    const A = narrow ? {x: 0, y: 44, w: w, h: h * 0.45} : {x: 0, y: 30, w: w * 0.46, h: h - 40};
+    const B = narrow ? {x: 0, y: 30 + h * 0.47, w: w, h: h * 0.53 - 34} : {x: w * 0.5, y: 30, w: w * 0.5, h: h - 40};
+
+    if (step <= 1) {
+      /* left: 1 + jωRC triangle */
+      const s = Math.min(A.w * 0.5, A.h * 0.62), ox = A.x + A.w / 2 - s / 2, oy = A.y + A.h * 0.5 + s / 2;
+      arrow(ctx, ox, oy, ox + s, oy, C.ink, 2.6, 9);
+      arrow(ctx, ox + s, oy, ox + s, oy - s, C.ink, 2.6, 9);
+      arrow(ctx, ox, oy, ox + s, oy - s, C.accent, 3.4, 11);
+      L.txt(ctx, '1', ox + s / 2, oy + 15, C.ink, 'center', 13, 700);
+      L.txt(ctx, 'jωRC = j1', ox + s + 10, oy - s / 2, C.ink, 'left', 13, 700);
+      L.txt(ctx, '1 + jωRC', ox + s / 2 - 12, oy - s / 2 - 12, C.accent, 'right', 13, 700);
+      if (step === 1) {
+        angleArc(ctx, ox, oy, s * 0.3, 0, PI / 4, C.ink, 'φ₁ = 45°', {labelR: s * 0.3 + 30, size: 12.5});
+        L.txt(ctx, '√2 = 1.41', ox + s / 2 - 22, oy - s / 2 + 8, C.accent, 'right', 12.5, 600);
+      }
+      if (step === 0) {
+        /* right: the loop impedance R + 1/jωC */
+        const z = Math.min(B.w * 0.42, B.h * 0.55), zx = B.x + B.w / 2 - z / 2, zy = B.y + B.h * 0.28;
+        arrow(ctx, zx, zy, zx + z, zy, C.ink, 2.6, 9);
+        arrow(ctx, zx + z, zy, zx + z, zy + z, C.ink, 2.6, 9);
+        arrow(ctx, zx, zy, zx + z, zy + z, C.e, 3.2, 10);
+        L.txt(ctx, 'R = 1000 Ω', zx + z / 2, zy - 13, C.ink, 'center', 12.5, 700);
+        L.txt(ctx, '1/jωC = −j1000 Ω', zx + z + 8, zy + z / 2, C.ink, 'left', 12.5, 700);
+        L.txt(ctx, 'R + 1/jωC', zx + z / 2 - 10, zy + z / 2 + 12, C.e, 'right', 12.5, 700);
+        if (narrow) { arrow(ctx, w / 2, B.y - 2, w / 2, A.y + A.h - 30, C.muted, 1.8, 8); L.txt(ctx, 'multiply by jωC', w / 2 + 10, B.y - 16, C.muted, 'left', 12, 600); }
+        else { const ay = A.y + A.h * 0.5; arrow(ctx, B.x + 10, ay + 40, A.x + A.w - 6, ay + 40, C.muted, 1.8, 8); L.txt(ctx, 'multiply by jωC', (A.x + A.w + B.x) / 2 + 2, ay + 56, C.muted, 'center', 12, 600); }
+      } else {
+        const cr = Math.min(B.w * 0.22, B.h * 0.28), ccx = B.x + B.w / 2, ccy = B.y + B.h * 0.46;
+        cplane(ctx, ccx, ccy, cr, {});
+        L.reserve(ccx + cr - 10, ccy + 5, 26, 16); L.reserve(ccx + 2, ccy - cr - 26, 22, 16);
+        phasor(ctx, ccx, ccy, cr, PI / 2, C.ink, null, {lw: 3});
+        angleArc(ctx, ccx, ccy, cr * 0.35, 0, PI / 2, C.muted, '90°', {labelR: cr * 0.35 + 14, size: 12});
+        L.txt(ctx, 'j = e^{jπ/2}: a quarter turn', ccx, ccy + cr + 22, C.ink, 'center', 12.5, 700);
+      }
+      return;
+    }
+    /* left: phasors (V scale 10 V ↔ 10 mA) */
+    const R = Math.min(A.w * 0.36, A.h * 0.4), cx = A.x + A.w * (narrow ? 0.4 : 0.36), cy = A.y + A.h * 0.42;
+    cplane(ctx, cx, cy, R, {});
+    L.reserve(cx + R - 10, cy + 5, 26, 16); L.reserve(cx + 2, cy - R - 26, 22, 16);
+    phasor(ctx, cx, cy, R, -PI / 2, C.accent, null, {lw: 3.2});
+    L.txt(ctx, step === 4 ? 'Ṽ_s = 10 V ∠−90°' : 'Ṽ_s', cx + 8, cy + R + 14, C.accent, 'left', 13, 700);
+    const li = R * 0.707;
+    if (step === 2) {
+      /* jṼ_s: the source turned a quarter turn forward, drawn just above the Re axis */
+      dashed(ctx, cx, cy - 5, cx + R - 8, cy - 5, C.ink, 2.2, [6, 4]);
+      arrow(ctx, cx + R - 12, cy - 5, cx + R, cy - 5, C.ink, 2.2, 10);
+      L.txt(ctx, 'jṼ_s', cx + R - 6, cy - 22, C.ink, 'center', 13, 700);
+      angleArc(ctx, cx, cy, R * 0.32, -PI / 2, 0, C.muted, null);
+      /* the label sits where the quarter-turn arc starts, on Ṽ_s, clear of Ĩ (which runs along −45°) */
+      L.txt(ctx, '×j: +90°', cx - 8, cy + R * 0.32 + 2, C.muted, 'right', 12, 700);
+      angleArc(ctx, cx, cy, R * 0.75, -PI / 4, 0, C.ink, null);
+      L.txt(ctx, '−φ₁', cx + R * 0.8, cy + R * 0.42, C.ink, 'left', 12.5, 700);
+    } else {
+      angleArc(ctx, cx, cy, R * 0.3, -PI / 2, -PI / 4, C.accent, null);
+      L.txt(ctx, 'Ĩ leads Ṽ_s by 45°', cx - 10, cy + R * 0.5, C.accent, 'right', 12, 700);
+    }
+    phasor(ctx, cx, cy, li, -PI / 4, C.h, null, {lw: 3.2});
+    L.txt(ctx, step === 4 ? 'Ĩ = 7.07 mA ∠−45°' : 'Ĩ', cx + (li + 12) * 0.707, cy + (li + 12) * 0.707 + 6, C.h, 'left', 13, 700);
+    if (step === 2) {
+      const tx = B.x + (narrow ? 16 : 10), ty = B.y + B.h * 0.3;
+      L.txt(ctx, 'size: ωC V₀ / √(1 + ω²R²C²)', tx, ty, C.ink, 'left', 13, 700);
+      L.txt(ctx, '= (10⁻³)(10) / 1.41 = 7.07 mA', tx + 12, ty + 24, C.h, 'left', 13, 700);
+      L.txt(ctx, 'angle: φ₀ − 90° + 90° − φ₁', tx, ty + 60, C.ink, 'left', 13, 700);
+      L.txt(ctx, '= 0 − 45° = −45°', tx + 12, ty + 84, C.h, 'left', 13, 700);
+      return;
+    }
+    const box = {x: B.x + 30, y: B.y + 30, w: B.w - 62, h: B.h - 60};
+    const P = waves(ctx, L, box, {xend: 490, curves: [
+      {f: th => Math.sin(th), col: C.accent, lw: 2.6},
+      {f: th => S2 * Math.cos(th - PI / 4), col: C.h, lw: 2.6}
+    ]});
+    /* curve names in clear space: v_s above its first peak, i in the empty band under the first humps (both curves stay above −0.2 there) */
+    L.txt(ctx, step === 4 ? 'v_s: 10 V' : 'v_s', P.X(90), P.Y(1) - 14, C.accent, 'center', 12.5, 700);
+    L.txt(ctx, step === 4 ? 'i: 7.07 mA' : 'i', P.X(step === 4 ? 8 : 60), P.Y(-0.85), C.h, step === 4 ? 'left' : 'center', 12.5, 700);
+    leadMark(ctx, L, P, 405, 450, 1, '45°', C.accent);
+    dot(ctx, P.X(405), P.Y(S2), C.h, 4); dot(ctx, P.X(450), P.Y(1), C.accent, 4);
+  }
+});
+
+/* ---------- Chapter 4 lab: the RC loop at any frequency ---------- */
+const RC_C = 1e-6, RC_V = 10;
+const rcState = v => {
+  const om = Math.pow(10, v.w), R = Math.pow(10, v.r), x = om * R * RC_C;
+  const p1 = Math.atan(x), I = RC_V * om * RC_C / Math.sqrt(1 + x * x);
+  return {om, R, x, p1, I, Imax: RC_V / R};
+};
+const fmtSci = v => {
+  const e = Math.floor(Math.log10(v) + 1e-9), m = v / Math.pow(10, e);
+  const sup = String(e).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+  return m.toFixed(2) + '×10' + sup;
+};
+const fmtR = R => R >= 1000 ? fmt(R / 1000) + ' kΩ' : fmt(R) + ' Ω';
+const fmtI = I => I >= 1e-3 ? fmt(I * 1000) + ' mA' : fmt(I * 1e6) + ' µA';
+Lesson.fig('rc-cv', {
+  animate: false,
+  ratio: w => w < 520 ? 2.1 : 0.6,
+  minH: 300, maxH: 820,
+  sliders: {w: {id: 'rc-w', fmt: v => fmtSci(Math.pow(10, v)) + ' rad/s'}, r: {id: 'rc-r', fmt: v => fmtR(Math.pow(10, v))}},
+  onInput(v) {
+    const s = rcState(v);
+    Lesson.out('rc-x', fmt(s.x));
+    Lesson.out('rc-p1', fmt(s.p1 / RAD, 1) + '°');
+    Lesson.out('rc-i', fmtI(s.I));
+    Lesson.out('rc-lead', fmt(90 - s.p1 / RAD, 1) + '°');
+    let say;
+    if (s.x < 0.1) say = 'Low frequency: the capacitor barely lets charge move, so the current is tiny and almost a full 90° ahead of the source. Nearly all of the source voltage sits across C (the long orange side).';
+    else if (s.x > 10) say = 'High frequency: the capacitor acts almost like a wire. The current approaches V₀/R and falls nearly in step with the source; nearly all the voltage sits across R.';
+    else if (Math.abs(s.x - 1) < 0.03) say = 'ωRC = 1: the resistor and capacitor take equal voltages, φ₁ = 45°, and the current is 1/√2 of its maximum. This is the chapter 4 example when R = 1 kΩ and ω = 1000 rad/s.';
+    else say = 'In between: as ω rises, the corner slides around the semicircle from the top, where Ṽs starts (all the voltage across C), down to the bottom, where it ends (all the voltage across R).';
+    Lesson.out('rc-say', say);
+  },
+  draw(ctx, env) {
+    const {w, h, C, v, narrow} = env;
+    const L = labeler(env);
+    const s = rcState(v);
+    const sch = narrow ? [4, 6, w - 30, 196] : [4, 6, w * 0.42, h * 0.5];
+    drawRC(ctx, C, L, sch[0], sch[1], sch[2], sch[3], {volts: true, maxH: 180, rLabel: 'R = ' + fmtR(s.R), cLabel: '1 µF', vsLabel: 'v_s'});
+    /* |I| against ω (log axis) */
+    const pb = narrow ? {x: 46, y: 236, w: w - 74, h: h * 0.22} : {x: 50, y: h * 0.58, w: w * 0.42 - 66, h: h * 0.3};
+    const P = plotFrame(ctx, pb, {xmin: 1, xmax: 5, ymin: 0, ymax: 1.15 * s.Imax * 1000, xticks: [1, 2, 3, 4, 5], xfmt: k => '10^' + k, yticks: [0, s.Imax * 1000], yfmt: y => y === 0 ? '0' : fmt(y), xlabel: '', ylabel: ''});
+    L.reserve(pb.x - 4, pb.y + pb.h + 4, pb.w + 8, 18);
+    L.txt(ctx, '|Ĩ| in mA', pb.x + 6, pb.y - 8, C.h, 'left', 12, 700);
+    L.txt(ctx, 'ω (rad/s)', pb.x + pb.w, pb.y + pb.h + 30, C.muted, 'right', 11.5, 600);
+    curve(ctx, x => { const lw = 1 + (x - pb.x) / pb.w * 4, om = Math.pow(10, lw), xx = om * s.R * RC_C; return P.Y(RC_V * om * RC_C / Math.sqrt(1 + xx * xx) * 1000); }, pb.x, pb.x + pb.w, C.h, 2.4);
+    dashed(ctx, pb.x, P.Y(s.Imax * 1000), pb.x + pb.w, P.Y(s.Imax * 1000), C.muted, 1);
+    L.txt(ctx, 'V₀/R', pb.x + 8, P.Y(s.Imax * 1000) - 10, C.muted, 'left', 11, 600);
+    dot(ctx, P.X(v.w), P.Y(s.I * 1000), C.ink, 5);
+    /* phasor diagram: Ṽs (down), V_R along Ĩ, V_C at a right angle, on a semicircle */
+    const oy = narrow ? 236 + h * 0.22 + 88 : h * 0.13;          /* narrow: clear of the plot's 'ω (rad/s)' title */
+    const Dp = narrow ? Math.min(w * 0.6, h - oy - 46) : Math.min(h * 0.74, w * 0.36);
+    const ox = narrow ? w * 0.32 : w * 0.62;
+    /* light Re/Im axes through the origin, so "down" and the angles have a reference */
+    D.axis(ctx, ox - Math.min(44, Dp * 0.25), oy, ox + Dp * 0.62, oy, 'Re', {});
+    D.axis(ctx, ox, oy + Dp + 6, ox, oy - Math.min(30, oy - 8), 'Im', {});
+    L.reserve(ox + Dp * 0.62 - 10, oy + 5, 26, 16); L.reserve(ox + 2, oy - 40, 22, 16);
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(ox, oy + Dp / 2, Dp / 2, -PI / 2, PI / 2); ctx.stroke(); ctx.restore();
+    const sp = Math.sin(s.p1), cp = Math.cos(s.p1);
+    const Px = ox + Dp * sp * cp, Py = oy + Dp * sp * sp;
+    arrow(ctx, ox, oy, ox, oy + Dp, C.accent, 3.4, 11);
+    if (sp > 0.03) arrow(ctx, ox, oy, Px, Py, C.e, 3, 9);
+    if (cp > 0.03) arrow(ctx, Px, Py, ox, oy + Dp, C.e, 3, 9);
+    /* Ĩ times R drawn beside Ṽ_R */
+    const nx = sp * 9, ny = -cp * 9;
+    if (sp > 0.03) arrow(ctx, ox + nx, oy + ny, Px + nx, Py + ny, C.h, 2, 8);
+    L.txt(ctx, 'Ṽ_s', ox - 10, oy + Dp * (sp > 0.7 ? 0.82 : 0.5), C.accent, 'right', 14, 700);
+    const showArc = s.p1 * 2 > 4 * RAD && sp > 0.15, arcR = Math.min(30, Dp * 0.18);
+    if (showArc) L.reserve(ox, oy, arcR + 2, arcR + 2);             /* keep Ṽ_R off the small 'lead' arc */
+    if (sp > 0.9) { const bR = txt(ctx, 'Ṽ_R', Math.max(ox, Px) + 30, oy + Dp * 0.3, C.e, 'left', 13, 700); L.reserve(bR.x, bR.y, bR.w, bR.h); }   /* nearly along Ṽ_s: move to the right */
+    else if (sp > 0.2) L.txt(ctx, 'Ṽ_R', (ox + Px) / 2 - 12 * sp, (oy + Py) / 2 + 12 * cp, C.e, 'center', 13, 700);
+    if (cp > 0.2) L.txt(ctx, 'Ṽ_C', (Px + ox) / 2 + 14, (Py + oy + Dp) / 2 + 4, C.e, 'left', 13, 700);
+    L.reserve(ox - 44, oy - 5, Dp * 0.62 + 44, 10);                 /* keep RĨ off the Re axis line */
+    if (sp > 0.2) L.txt(ctx, 'RĨ', (ox + Px) / 2 + nx * 2.4, (oy + Py) / 2 + ny * 2.4, C.h, 'center', 12.5, 700);
+    if (showArc) {
+      ctx.save(); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(ox, oy, arcR, PI / 2 - (PI / 2 - s.p1), PI / 2, false); ctx.stroke(); ctx.restore();
+    }
+    L.txt(ctx, 'Ĩ leads Ṽ_s by ' + fmt(90 - s.p1 / RAD, 1) + '°', ox, oy + Dp + 28, C.ink, 'center', 12.5, 700);
+    dot(ctx, ox, oy, C.ink, 3);
+  }
+});
+Lesson.presets('#rclab', {ex: {'rc-w': 3, 'rc-r': 3}, low: {'rc-w': 1.5, 'rc-r': 3}, high: {'rc-w': 4.5, 'rc-r': 3}});
+
+/* ---------- Chapter 5a: the series RL loop (pages 3-4) ---------- */
+Lesson.walk('w-rl', {
+  animate: false,
+  ratio: w => w < 520 ? 1.3 : 0.56,
+  minH: 280, maxH: 470,
+  steps: [
+    {title: 'The circuit and the two rules', html: r`<p>Your page 3 circuit: the source, a resistor (labelled "P" in your sketch; it is \(R\) in every equation) and an inductor with + at its top. KVL is \(v_s = v_R + v_L\). Your source is a plain circle, drawn that way here. I added the current arrow (clockwise, as on page 1), the source's + and the \(v_L\) label with its − mark.</p><p>In the corner you wrote the two rules from chapter 3, drawn beside the circuit: \(\frac{d}{dt} \to j\omega\) and \(\int \to \frac{1}{j\omega}\).</p>`},
+    {title: 'Each law into phasors', html: r`<p>\(v_R = R\,i\) becomes \(\tilde V_R = R\tilde I\). \(v_L = L\,\frac{di}{dt}\) becomes \(\tilde V_L = j\omega L\,\tilde I\). Add them:</p><div class="eq">\[\tilde V_s = R\tilde I + j\omega L\tilde I = (R + j\omega L)\,\tilde I\]</div><p>The triangle is \(R + j\omega L\) for my numbers \(R = 100\ \Omega\), \(L = 0.1\ \text{H}\), \(\omega = 1000\ \text{rad/s}\): it points up, where the capacitor's pointed down.</p>`},
+    {title: 'Divide', html: r`<div class="eq">\[\tilde I = \frac{V_0e^{j(\phi_0 - \pi/2)}}{\sqrt{R^2 + \omega^2L^2}\;e^{j\phi_1}}\]\[= \frac{V_0\,e^{j(\phi_0 - \phi_1 - \pi/2)}}{\sqrt{R^2 + \omega^2L^2}}\]\[\phi_1 = \arctan\frac{\omega L}{R}\]</div><p>No \(j\) on top this time, so nothing cancels the source's −90°. The current ends up \(\phi_1\) further round, clockwise: it lags.</p>`},
+    {title: 'Back to the time domain', html: r`<div class="eq">\[i(t) = \frac{V_0}{\sqrt{R^2 + \omega^2L^2}}\;\times\]\[\cos\!\left(\omega t + \phi_0 - \phi_1 - \frac{\pi}{2}\right)\]</div><p>Page 3 stops at "\(\text{Re}[\ \ldots\ e^{j\omega t}]\)" and the top of page 4 finishes it. The same thing reads \(\frac{V_0}{\sqrt{R^2 + \omega^2L^2}}\sin(\omega t + \phi_0 - \phi_1)\): the source's sine, shrunk, and delayed by \(\phi_1\). The blue peaks come after the green ones.</p>`},
+    {title: 'Numbers and limits', html: r`<p>\(\omega L = 100\ \Omega\), so \(\sqrt{100^2 + 100^2} = 141\ \Omega\), \(\phi_1 = 45°\) and \(|\tilde I| = 10/141 = 70.7\ \text{mA}\) (with \(V_0 = 10\ \text{V}\), \(\phi_0 = 0\)):</p><div class="eq">\[i(t) = 70.7\cos(1000t - 135°)\ \text{mA}\]\[= 70.7\sin(1000t - 45°)\ \text{mA}\]</div><p>Check: \(\tilde V_R\) and \(\tilde V_L\) are 7.07 V each, at a right angle, adding to the 10 V source. As \(\omega \to 0\), \(i \to V_0/R = 100\ \text{mA}\) in step (an inductor is a wire at DC). As \(\omega \to \infty\), \(i \to 0\), lagging by 90°.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const cap = ['series RL: v_s = v_R + v_L', 'Ṽ_s = (R + jωL) Ĩ', 'Ĩ lags Ṽ_s by φ₁', 'i(t) lags v_s(t) by φ₁', 'i(t) = 70.7 cos(1000t − 135°) mA'][step];
+    L.txt(ctx, cap, w / 2, 13, step === 4 ? C.accent : C.ink, 'center', 13.5, 700);
+    const sb = narrow ? [6, 28, w - 6, 214] : [6, 34, w * 0.42, h - 10];
+    drawRC(ctx, C, L, sb[0], sb[1], sb[2], sb[3], {volts: true, part: 'L', maxH: 230, srcKind: 'plain', noVR: true});
+    const B = narrow ? {x: 0, y: 236, w: w, h: h - 240} : {x: w * 0.47, y: 30, w: w * 0.53, h: h - 36};
+    if (step === 0) {
+      const cx = B.x + B.w * 0.3, cy = B.y + B.h * 0.5, u = Math.min(B.h * 0.3, B.w * 0.22);
+      phasor(ctx, cx, cy, u, 0, C.h, null, {lw: 3});
+      phasor(ctx, cx, cy, u * 1.4, PI / 2, C.e, null, {lw: 3});
+      angleArc(ctx, cx, cy, u * 0.4, 0, PI / 2, C.ink, null);
+      L.txt(ctx, 'Ĩ', cx + u + 10, cy, C.h, 'left', 14, 700);
+      L.txt(ctx, 'jωĨ', cx + 10, cy - u * 1.4, C.e, 'left', 13, 700);
+      L.txt(ctx, 'd/dt → jω', B.x + B.w * 0.62, cy - 18, C.ink, 'left', 15, 700);
+      L.txt(ctx, '∫ → 1/jω', B.x + B.w * 0.62, cy + 14, C.ink, 'left', 15, 700);
+      L.txt(ctx, 'your page 3, top right', B.x + B.w * 0.62, cy + 42, C.muted, 'left', 11.5, 500);
+      return;
+    }
+    if (step === 1) {
+      const z = Math.min(B.w * 0.45, B.h * 0.55), zx = B.x + B.w / 2 - z / 2, zy = B.y + B.h * 0.5 + z / 2;
+      arrow(ctx, zx, zy, zx + z, zy, C.ink, 2.6, 9);
+      arrow(ctx, zx + z, zy, zx + z, zy - z, C.ink, 2.6, 9);
+      arrow(ctx, zx, zy, zx + z, zy - z, C.e, 3.2, 10);
+      angleArc(ctx, zx, zy, z * 0.3, 0, PI / 4, C.ink, 'φ₁ = 45°', {labelR: z * 0.3 + 30, size: 12.5});
+      L.txt(ctx, 'R = 100 Ω', zx + z / 2, zy + 15, C.ink, 'center', 12.5, 700);
+      L.txt(ctx, 'jωL = j100 Ω', zx + z + 8, zy - z / 2, C.ink, 'left', 12.5, 700);
+      L.txt(ctx, '√(R² + ω²L²) = 141 Ω', zx + z / 2 - 12, zy - z / 2 - 12, C.e, 'right', 12.5, 700);
+      return;
+    }
+    if (step === 2 || step === 4) {
+      const Rr = Math.min(B.h * 0.4, B.w * 0.3), cx = B.x + B.w * 0.55, cy = B.y + B.h * 0.4;
+      cplane(ctx, cx, cy, Rr, {});
+      L.reserve(cx + Rr - 10, cy + 5, 26, 16); L.reserve(cx + 2, cy - Rr - 26, 22, 16);
+      if (step === 4) {
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy + Rr / 2, Rr / 2, PI / 2, 3 * PI / 2); ctx.stroke(); ctx.restore();
+        const Px = cx - Rr * 0.5, Py = cy + Rr * 0.5;
+        arrow(ctx, cx, cy, Px, Py, C.e, 3, 9);
+        arrow(ctx, Px, Py, cx, cy + Rr, C.e, 3, 9);
+        arrow(ctx, cx, cy, cx, cy + Rr, C.accent, 3.4, 11);
+        L.reserve(Px, cy, cx - Px, Rr);
+        L.txt(ctx, 'Ṽ_R = 7.07 V', Px - 14, cy + Rr * 0.2, C.e, 'right', 12.5, 700);
+        L.txt(ctx, 'Ṽ_L = 7.07 V', Px - 14, cy + Rr * 0.8, C.e, 'right', 12.5, 700);
+        L.txt(ctx, 'Ṽ_s = 10 V', cx + 8, cy + Rr * 0.62, C.accent, 'left', 13, 700);
+        L.txt(ctx, 'R Ĩ ⟂ jωL Ĩ', cx + 8, cy - Rr * 0.4, C.muted, 'left', 12, 600);
+        return;
+      }
+      phasor(ctx, cx, cy, Rr, -PI / 2, C.accent, null, {lw: 3.2});
+      phasor(ctx, cx, cy, Rr * 0.707, -3 * PI / 4, C.h, null, {lw: 3.2});
+      angleArc(ctx, cx, cy, Rr * 0.4, -3 * PI / 4, -PI / 2, C.ink, null);
+      L.txt(ctx, 'φ₁ = 45°', cx - 6, cy + Rr * 0.75, C.ink, 'right', 12.5, 700);
+      L.txt(ctx, 'Ṽ_s', cx + 8, cy + Rr + 6, C.accent, 'left', 13, 700);
+      L.txt(ctx, 'Ĩ (lags)', cx - Rr * 0.5 - 8, cy + Rr * 0.5 - 12, C.h, 'right', 13, 700);
+      return;
+    }
+    const box = {x: B.x + 30, y: B.y + 36, w: B.w - 62, h: B.h - 70};
+    const P = waves(ctx, L, box, {xend: 520, curves: [
+      {f: th => Math.sin(th), col: C.accent, lw: 2.6},
+      {f: th => S2 * Math.sin(th - PI / 4), col: C.h, lw: 2.6}
+    ]});
+    /* curve names in clear space: v_s above its first peak, i in the empty band under the first humps (i stays above −0.5 there) */
+    L.txt(ctx, 'v_s', P.X(90), P.Y(1) - 14, C.accent, 'center', 12.5, 700);
+    L.txt(ctx, 'i', P.X(60), P.Y(-0.85), C.h, 'center', 12.5, 700);
+    leadMark(ctx, L, P, 450, 495, 1, 'lags 45°', C.h);
+    dot(ctx, P.X(495), P.Y(S2), C.h, 4); dot(ctx, P.X(450), P.Y(1), C.accent, 4);
+  }
+});
+
+/* ---------- Chapter 5b: the parallel LC homework (page 4) ---------- */
+const LC_L = 0.01, LC_C = 1e-5, LC_V = 10;
+const lcState = v => {
+  const om = Math.pow(10, v.w), IL = LC_V / (om * LC_L), IC = om * LC_C * LC_V;
+  return {om, IL, IC, I: IC - IL};     /* signed sizes along the real axis (φ₀ = 0): Ĩ_C = +IC, Ĩ_L = −IL */
+};
+const fmtA = a => { const m = Math.abs(a); return (a < 0 ? '−' : '') + (m >= 1 ? fmt(m) + ' A' : m >= 1e-3 ? fmt(m * 1000) + ' mA' : '0 A'); };
+function setSlider(id, val) { const el = document.getElementById(id); if (el && Math.abs(+el.value - val) > 1e-9) { el.value = val; el.dispatchEvent(new Event('input', {bubbles: true})); } }
+Lesson.walk('w-lc', {
+  animate: false,
+  ratio: w => w < 520 ? Math.max(2.35, 840 / w) : 0.6,
+  minH: 300, maxH: 940,
+  sliders: {w: {id: 'lc-w', fmt: v => Math.round(Math.pow(10, v)) + ' rad/s'}},
+  onStep(step) { if (step === 4) setSlider('lc-w', 3.5); else if (Math.abs(+document.getElementById('lc-w').value - 3.5) < 1e-9) setSlider('lc-w', 3); },
+  steps: [
+    {title: 'Same voltage across all three', html: r`<p>In parallel, the source, \(L\) and \(C\) sit between the same two nodes, so each one has the full \(\tilde V_s = V_0e^{j(\phi_0 - \pi/2)}\) across it. Your arrows name the currents: \(\tilde I\) from the source into the top node, \(\tilde I_L\) down through \(L\), \(\tilde I_C\) over to \(C\). KCL at the top node:</p><div class="eq">\[\tilde I = \tilde I_L + \tilde I_C\]</div><p>My numbers: \(L = 10\ \text{mH}\), \(C = 10\ \mu\text{F}\), \(V_0 = 10\ \text{V}\), \(\phi_0 = 0\), \(\omega = 1000\ \text{rad/s}\).</p>`},
+    {title: 'The inductor branch', html: r`<div class="eq">\[\tilde I_L = \frac{\tilde V_s}{j\omega L}\]\[i_L(t) = \frac{V_0}{\omega L}\cos(\omega t + \phi_0 - \pi)\]\[= -\frac{V_0}{\omega L}\cos(\omega t + \phi_0)\]</div><p>Dividing by \(j\) turns \(\tilde V_s\) a quarter turn back: \(\tilde I_L\) lags the voltage by 90°. Here \(\omega L = 10\ \Omega\), so \(|\tilde I_L| = 1\ \text{A}\), pointing left.</p>`},
+    {title: 'The capacitor branch', html: r`<div class="eq">\[\tilde I_C = j\omega C\,\tilde V_s\]\[i_C(t) = \omega C V_0\cos(\omega t + \phi_0)\]</div><p>Multiplying by \(j\) turns \(\tilde V_s\) a quarter turn forward: \(\tilde I_C\) leads by 90°, exactly opposite \(\tilde I_L\). Here \(1/\omega C = 100\ \Omega\), so \(|\tilde I_C| = 0.1\ \text{A}\), pointing right.</p>`},
+    {title: 'Add them', html: r`<div class="eq">\[\tilde I = \left(j\omega C + \frac{1}{j\omega L}\right)\tilde V_s\]\[= j\left(\omega C - \frac{1}{\omega L}\right)\tilde V_s\]</div><div class="eq">\[i(t)\]\[= V_0\left(\omega C - \frac{1}{\omega L}\right)\cos(\omega t + \phi_0)\]</div><p>Opposite arrows, so the sum is their difference: \(10(0.01 - 0.1) = -0.9\), and \(i(t) = -0.9\cos(1000t)\ \text{A}\). The minus sign means the inductor wins at this frequency. Seen from the source, the pair acts like one complex "resistance", \(\tilde V_s/\tilde I = \frac{j\omega L}{1 - \omega^2LC} = j11.1\ \Omega\), and \(10/11.1 = 0.9\ \text{A}\) checks. (The next lesson names this ratio the <b>impedance</b>, \(Z\).)</p>`},
+    {title: 'At ω₀ = 1/√(LC) the source sees nothing', html: r`<p>This step moves the slider to \(\omega_0 = 1/\sqrt{LC}\) \(= 1/\sqrt{10^{-7}}\) \(= 3162\ \text{rad/s}\). There \(\omega C = 1/\omega L\), the two branch currents are equal and opposite (0.316 A each), and the source current is zero. The pair has infinite impedance.</p><p>Current still sloshes back and forth between \(L\) and \(C\); it just never leaves the pair. This is parallel resonance. Slide \(\omega\) above \(\omega_0\) and the capacitor wins instead.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, v, narrow} = env;
+    const L = labeler(env);
+    const s = lcState(v);
+    const cap = step === 0 ? 'one voltage, three currents' : 'ω = ' + Math.round(s.om) + ' rad/s' + (step >= 3 ? ':  Ĩ = ' + fmtA(s.I) : '');
+    L.txt(ctx, cap, w / 2, 13, C.ink, 'center', 13.5, 700);
+    /* schematic: page 4 (source in green, as everywhere else on the page; total current in ink) */
+    const S = narrow ? {x: 10, y: 34, w: w - 20, h: 190} : {x: 8, y: 40, w: w * 0.36, h: Math.min(h - 70, 230)};
+    const xS = S.x + 40, xN = S.x + S.w * 0.55, xC = S.x + S.w - 30, yT = S.y + 30, yB = S.y + S.h - 10, ym = (yT + yB) / 2;
+    wire(ctx, [[xS, yT], [xN, yT], [xC, yT]]); wire(ctx, [[xS, yB], [xN, yB], [xC, yB]]);
+    source(ctx, xS, yB, xS, yT, {kind: 'ac', label: 'Ṽ_s', labelCol: C.accent});
+    inductor(ctx, xN, yT, xN, yB, {label: 'L', side: 1});
+    capacitor(ctx, xC, yT, xC, yB, {label: 'C', side: 1});
+    terminal(ctx, xN, yT); terminal(ctx, xN, yB);
+    txt(ctx, '+', xS + 12, ym - 24, C.accent, 'center', 13, 700);
+    L.reserve(xS - 40, ym - 10, 30, 20); L.reserve(xN + 6, ym - 10, 20, 20); L.reserve(xC + 8, ym - 10, 30, 20);
+    arrow(ctx, (xS + xN) / 2 - 16, yT - 12, (xS + xN) / 2 + 12, yT - 12, step >= 3 ? C.ink : C.h, step >= 3 ? 2.8 : 2.2, 8);
+    L.txt(ctx, 'Ĩ', (xS + xN) / 2 - 2, yT - 26, step >= 3 ? C.ink : C.h, 'center', 13, 700);
+    arrow(ctx, xN - 12, yT + 10, xN - 12, yT + 34, C.h, 2.2, 8);
+    L.txt(ctx, 'Ĩ_L', xN - 16, yT + 24, C.h, 'right', 13, 700);
+    arrow(ctx, (xN + xC) / 2 - 12, yT - 12, (xN + xC) / 2 + 12, yT - 12, C.h, 2.2, 8);
+    L.txt(ctx, 'Ĩ_C', (xN + xC) / 2, yT - 26, C.h, 'center', 13, 700);
+    if (!narrow) L.txt(ctx, 'L = 10 mH, C = 10 µF', S.x + S.w / 2 + 10, yB + 26, C.muted, 'center', 11.5, 600);
+
+    /* phasor diagram */
+    const Pn = narrow ? {x: 0, y: 236, w: w, h: 250} : {x: w * 0.37, y: 30, w: w * 0.3, h: h - 40};
+    const pr = Math.min(Pn.w * 0.42, Pn.h * 0.36), cx = Pn.x + Pn.w / 2, cy = narrow ? 252 + pr + 20 : Pn.y + Pn.h * 0.34;
+    cplane(ctx, cx, cy, pr, {circle: false});
+    L.reserve(cx + pr - 10, cy + 5, 26, 16); L.reserve(cx + 2, cy - pr - 26, 22, 16);
+    phasor(ctx, cx, cy, pr * 0.95, -PI / 2, C.accent, null, {lw: 3});
+    L.txt(ctx, 'Ṽ_s', cx + 8, cy + pr * 0.95 + 4, C.accent, 'left', 13, 700);
+    const m = Math.max(s.IL, s.IC), k = pr * 0.92 / m;
+    /* branch currents drawn just above the Re axis (Ĩ_L at −14 px, Ĩ_C at −28 px), the sum just below it;
+       an arrow shorter than 14 px is drawn at 14 px and its label carries the true size */
+    const MINL = 14, lenL = Math.max(s.IL * k, MINL), lenC = Math.max(s.IC * k, MINL);
+    if (step >= 1) {
+      phasor(ctx, cx, cy - 14, lenL, PI, C.h, null, {lw: 3});
+      L.txt(ctx, 'Ĩ_L' + (s.IL * k < MINL ? ' (' + fmtA(s.IL) + ')' : ''), cx - lenL / 2, cy - 30, C.h, 'center', 13, 700, {dirs: [[0, 0], [-1, 0], [0, -1]]});
+    }
+    if (step >= 2) {
+      phasor(ctx, cx, cy - 28, lenC, 0, C.h, null, {lw: 3});
+      L.txt(ctx, 'Ĩ_C' + (s.IC * k < MINL ? ' (' + fmtA(s.IC) + ')' : ''), cx + lenC + 6, cy - 28, C.h, 'left', 13, 700);
+    }
+    if (step >= 3) {
+      const big = Math.abs(s.I) * k > 2;
+      if (big) phasor(ctx, cx, cy + 16, s.I * k, 0, C.ink, null, {lw: 3.6});
+      else dot(ctx, cx, cy + 16, C.ink, 5);
+      L.txt(ctx, big ? 'Ĩ = Ĩ_L + Ĩ_C' : 'Ĩ = 0', cx + (s.I < 0 && big ? -8 : 10), cy + 32, C.ink, s.I < 0 && big ? 'right' : 'left', 12.5, 700);
+    }
+    if (step >= 1) {
+      let y0 = cy + pr * 0.95 + 30; const lx = narrow ? 16 : Pn.x + 4;
+      L.txt(ctx, '|Ĩ_L| = V₀/ωL = ' + fmtA(s.IL), lx, y0, C.h, 'left', 12, 700);
+      if (step >= 2) L.txt(ctx, '|Ĩ_C| = ωCV₀ = ' + fmtA(s.IC), lx, y0 + 20, C.h, 'left', 12, 700);
+    }
+    /* currents against time (φ₀ = 0, so i_C = +IC cos, i_L = −IL cos) */
+    const tY = cy + pr + 86 + 84;                    /* narrow: below the size lines and the key */
+    const T = narrow ? {x: 30, y: tY, w: w - 60, h: Math.max(h - tY - 38, 150)} : {x: w * 0.7 + 8, y: 56, w: w * 0.3 - 40, h: h - 100};
+    const kk = 1 / Math.max(s.IL, s.IC, 1e-9);
+    const curves = [];
+    /* the source voltage stays in every step as a thin dashed reference */
+    curves.push({f: th => Math.sin(th), col: C.accent, lw: step === 0 ? 2.2 : 1.6, dashed: step === 0 ? [6, 4] : [2, 4], key: 'v_s (shape only)'});
+    if (step >= 1) curves.push({f: th => -s.IL * kk * Math.cos(th), col: C.h, lw: 2, dashed: [6, 4], key: 'i_L'});
+    if (step >= 2) curves.push({f: th => s.IC * kk * Math.cos(th), col: C.h, lw: 2, key: 'i_C'});
+    if (step >= 3) curves.push({f: th => s.I * kk * Math.cos(th), col: C.ink, lw: 3, key: 'i'});
+    /* a key under the size lines instead of labels on the crowded curves */
+    {
+      const kx = narrow ? 16 : Pn.x + 4, ky = cy + pr * 0.95 + 30 + 46;
+      curves.forEach((c, i) => {
+        const yy = ky + i * 20;
+        if (c.dashed) dashed(ctx, kx, yy, kx + 24, yy, c.col, c.lw, c.dashed); else line(ctx, kx, yy, kx + 24, yy, c.col, c.lw);
+        L.txt(ctx, c.key, kx + 30, yy, c.col, 'left', 12, 700, {dirs: [[0, 0], [1, 0]]});
+      });
+    }
+    const PW = waves(ctx, L, T, {deg: 540, xticks: narrow ? [0, 180, 360, 540] : [0, 360], ymax: 1.3, xend: 490, curves});
+    if (step === 1) leadMark(ctx, L, PW, 90, 180, 1, 'lags 90°', C.h);
+    if (step === 2) leadMark(ctx, L, PW, 360, 450, 1, 'leads 90°', C.h);
+    if (step === 1 || step === 2) { dot(ctx, PW.X(step === 1 ? 90 : 450), PW.Y(1), C.accent, 4); }
+    if (step === 1) dot(ctx, PW.X(180), PW.Y(s.IL * kk), C.h, 4);
+    if (step === 2) { dashed(ctx, PW.X(360), PW.Y(s.IC * kk), PW.X(360), PW.Y(1), C.muted, 1.1); dot(ctx, PW.X(360), PW.Y(s.IC * kk), C.h, 4); }
+  }
+});
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maxwell to Plane Waves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script src="../../assets/lesson.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · October notes · Plane waves begin</div>
+  <h1>Maxwell to Plane Waves</h1>
+  <p class="lede">Your five pages go from Maxwell's four equations to the simplest wave they allow. First the equations in time and as phasors, with the two kinds of current folded into one complex ε. Then the curl of a curl turns them into a wave equation, and a uniform plane wave solves it, with E and H locked in a fixed ratio called η.</p>
+  <p class="lede links">Before this: <a href="../transients/">Transients: The First Bounces</a> (late September, the last of the transmission-line unit) · After this: <a href="../plane-waves-from-zero/">Plane Waves from Zero</a> (Oct 14, the same five pages again, with a quick check in every chapter)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>With no charges around, Maxwell's two curl equations feed each other and force E to obey a wave equation; its simplest solution is a uniform plane wave, where E along x and H along y travel along z together, with E/H = η = √(μ/ε).</p></div>
+  <p>Your five pages make one argument. Page 1 writes Maxwell's equations twice, in time and as phasors, and lists the units. Page 2 switches the sources off and derives the wave equation. Page 3 splits it into x, y and z parts and defines a uniform plane wave. Pages 4 and 5 solve it and find H and η.</p>
+  <div class="callout"><span class="label">Where this lesson comes from</span>
+    <ul>
+      <li><b>Only your notes.</b> This lesson is built from your five handwritten pages alone. The pages carry no date; <a href="../plane-waves-from-zero/">Plane Waves from Zero</a>, built from the same pages, files them under Oct 14, the first plane-wave lecture, right after the transmission-line unit.</li>
+      <li><b>A companion, not a copy.</b> <a href="../plane-waves-from-zero/">Plane Waves from Zero</a> covers the same pages with quizzes. This lesson follows your pages one at a time and spends its pictures where they go fast: what each equation looks like, the two currents, the loop behind the derivation, your 3-D sketch, and the moving wave.</li>
+      <li><b>Every number is mine.</b> Your pages are symbols only, apart from \(\epsilon_0\), \(\mu_0\) and the gauss. The worked examples are marked as my additions, and so is the transmission-line parallel.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>Four equations, four pictures<br><span class="t">Your page 1: a box, a curling loop, closed lines and a charging capacitor</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Two currents, one complex ε<br><span class="t">Current arrows added head to tail, then a lab from 1 Hz to 100 GHz</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>From four equations to one<br><span class="t">The curl of a curl drawn as a loop, then the same loop on a line</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>What "uniform plane" means<br><span class="t">Your page 3 sketch redrawn, a probe that finds nothing changing, and why E<sub>z</sub> = 0</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>H from E, and η<br><span class="t">A moving 3-D wave with a material slider, and the line-to-wave dictionary</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Wrap up<br><span class="t">Fixes for your notes and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Maxwell" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Four equations, four pictures</h2>
+  <div class="idea"><span class="label">The idea</span><p>Divergence asks how much a field flows out of a tiny box. Curl asks how much it circulates around a tiny loop. Each of Maxwell's equations says one of those things about E or H, and what causes it.</p></div>
+  <div class="walk" id="w-max" data-label="Four small panels: a charge in a box with E flowing out, E curling around a changing magnetic field, H lines closing around a wire, and H circling both a wire and a charging capacitor"></div>
+  <p>This is the left column of your page 1, one line per panel, and then the right column. The full story of divergence and curl, with a flux box and a paddle wheel on eight different fields, is in <a href="../vector-analysis/">Vectors, Dot, Cross, Del</a>.</p>
+  <div class="pair">
+    <div class="card"><b>Time domain (page 1, left)</b><div class="eq">\[\nabla\cdot\mathbf E = \frac{\rho_v}{\epsilon}\]\[\nabla\times\mathbf E = -\mu\frac{\partial\mathbf H}{\partial t}\]\[\nabla\cdot\mathbf H = 0\]\[\nabla\times\mathbf H = \mathbf J + \epsilon\frac{\partial\mathbf E}{\partial t}\]</div></div>
+    <div class="card"><b>Phasor domain (page 1, right)</b><div class="eq">\[\nabla\cdot\Et = \frac{\tilde\rho_v}{\epsilon}\]\[\nabla\times\Et = -j\omega\mu\Ht\]\[\nabla\cdot\Ht = 0\]\[\nabla\times\Ht = \tilde{\mathbf J} + j\omega\epsilon\Et\]</div></div>
+  </div>
+
+  <h3>The units at the bottom of page 1</h3>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Quantity</th><th>Unit</th><th>For scale (mine)</th></tr></thead>
+    <tbody>
+      <tr><td>\(\mathbf E\), electric field</td><td>V/m</td><td>Fair-weather air near the ground: about 100 V/m</td></tr>
+      <tr><td>\(\mathbf H\), magnetic field</td><td>A/m</td><td>1 A in a long wire, 1 m away: \(1/2\pi = 0.16\) A/m</td></tr>
+      <tr><td>\(\mathbf D = \epsilon\mathbf E\)</td><td>C/m²</td><td>Charge per area, like a surface charge</td></tr>
+      <tr><td>\(\mathbf B = \mu\mathbf H\)</td><td>T = Wb/m² = 10⁴ G</td><td>Earth's field is about 50 µT = 0.5 G</td></tr>
+      <tr><td>\(\mathbf J\), current density</td><td>A/m²</td><td>Current per area of cross-section</td></tr>
+      <tr><td>\(\rho_v\), volume charge density</td><td><b>C/m³</b></td><td>Charge per volume (your page has C/m²; see Wrap up)</td></tr>
+      <tr><td>\(\sigma\), conductivity</td><td>S/m</td><td>Copper \(5.8\times10^{7}\), seawater 4, glass about \(10^{-12}\)</td></tr>
+      <tr><td>\(\epsilon = \epsilon_r\epsilon_0\)</td><td>F/m</td><td>\(\epsilon_0 = 8.854\times10^{-12}\) F/m</td></tr>
+      <tr><td>\(\mu = \mu_r\mu_0\)</td><td>H/m</td><td>\(\mu_0 = 4\pi\times10^{-7}\) H/m</td></tr>
+    </tbody>
+  </table></div>
+  <p>Your two constants already hold the two numbers this whole unit runs on (my addition). The speed of light and the impedance of free space:</p>
+  <div class="eq">\[c = \frac{1}{\sqrt{\mu_0\epsilon_0}}\]\[= \frac{1}{\sqrt{(4\pi\times10^{-7})(8.854\times10^{-12})}}\]\[= 3.00\times10^{8}\ \text{m/s}\]\[\eta_0 = \sqrt{\frac{\mu_0}{\epsilon_0}} = 376.7\ \Omega \approx 120\pi\ \Omega\]</div>
+  <p class="muted" style="font-size:14.5px">A units check on Faraday's law, as practice: the left side is (V/m) per metre, V/m², and the right side is T/s. So a tesla is a volt-second per square metre, which is the Wb/m² on your page.</p>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Currents" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Two currents, one complex ε</h2>
+  <div class="idea"><span class="label">The idea</span><p>Inside a material, two currents make H curl: conduction σE, in step with E, and displacement jωεE, a quarter cycle ahead. Pull out jω and both fit inside one complex permittivity, ε<sub>c</sub> = ε − jσ/ω.</p></div>
+  <div class="walk" id="w-cur" data-label="On the left a complex plane with the field arrow, the conduction current along it, the displacement current at right angles and their sum; on the right the complex permittivity drawn as an arrow below the real axis"></div>
+  <p>This is the long line across the middle of your page 1, with the labels "conduction current" and "displacement current" from the right column above it:</p>
+  <div class="eq">\[\nabla\times\Ht = \tilde{\mathbf J} + j\omega\epsilon\Et = (\sigma + j\omega\epsilon)\Et\]\[= j\omega\Big(\epsilon - j\frac{\sigma}{\omega}\Big)\Et = j\omega\epsilon_c\Et\]</div>
+  <p>The payoff comes in chapter 3: with \(\epsilon_c\) in place, a lossy material looks exactly like a lossless one, so the wave equation only has to be derived once.</p>
+
+  <h3>Which current wins?</h3>
+  <p>The ratio \(\sigma/\omega\epsilon\) has ω underneath, so the same material can be a conductor at one frequency and an insulator at another. On a log scale every material is a straight line falling one decade per decade.</p>
+  <div class="lab" id="crlab">
+    <div class="lab-head"><span class="kicker">Lab · conduction over displacement</span><span class="muted" style="font-size:13px">typical values, real samples vary</span></div>
+    <div class="btnrow" id="cr-mats">
+      <button class="btn small" data-mat="sea" aria-pressed="false">Seawater</button>
+      <button class="btn small" data-mat="wet" aria-pressed="true">Wet soil</button>
+      <button class="btn small" data-mat="dry" aria-pressed="false">Dry soil</button>
+      <button class="btn small" data-mat="cu" aria-pressed="false">Copper</button>
+      <button class="btn small" data-mat="glass" aria-pressed="false">Glass</button>
+    </div>
+    <canvas id="cr-cv" role="img" aria-label="Log-log plot of conduction current over displacement current against frequency from 1 hertz to 100 gigahertz for five materials, each a falling straight line, with bands marking good conductors and low-loss dielectrics"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Frequency f</span> <output id="cr-f-o"></output><input type="range" id="cr-f" min="0" max="11" step="0.001" value="7.477"></label>
+    </div>
+    <div class="readout">
+      <div><b class="f">σ / ωε</b><span id="cr-ratio"></span></div>
+      <div><b>Behaves like</b><span id="cr-kind"></span></div>
+      <div><b class="f">ε<sub>c</sub> / ε<sub>0</sub></b><span id="cr-ec"></span></div>
+      <div><b>1/e distance</b><span id="cr-depth"></span></div>
+    </div>
+    <p class="say" id="cr-say"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">The materials, their values (seawater σ = 4 S/m, ε<sub>r</sub> = 81; wet soil 10<sup>−2</sup>, 10; dry soil 10<sup>−4</sup>, 3; copper 5.8×10<sup>7</sup>, 1; glass 10<sup>−12</sup>, 5) and the "1/e" distance are my additions. That distance is \(1/\alpha\), where \(\gamma = \alpha + j\beta = j\omega\sqrt{\mu\epsilon_c}\) from the next chapter, computed exactly. The 100 and 0.01 lines are the usual textbook borders.</p>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Wave eq." hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>From four equations to one</h2>
+  <div class="idea"><span class="label">The idea</span><p>With no charge around, take the curl of Faraday's law and use Ampère's law to replace the curl of H. H drops out, and what is left is a wave equation for E alone, with one constant: γ² = −ω²με<sub>c</sub>.</p></div>
+  <div class="walk" id="w-wave" data-label="E and H drawn as two nodes joined by two arrows, Faraday's law from E to H and Ampère's law from H back to E, with the derivation written underneath, then a transmission-line slice that makes the same loop with voltage and current"></div>
+  <p>This is all of your page 2. The two curl equations are a loop: the curl of E is set by H, and the curl of H is set by E. Going once round the loop is the whole derivation. The same loop on a transmission line gave you \(d^2\tilde V/dz^2 = \gamma^2\tilde V\) in <a href="../characteristic-impedance/">Z0 and the Lossless Line</a>, which is why the answer looks so familiar.</p>
+
+  <h3>Put a number on it</h3>
+  <p>My examples. In air at 1 GHz there is no loss, so</p><div class="eq">\[k = \omega\sqrt{\mu_0\epsilon_0} = \frac{\omega}{c}\]\[= \frac{2\pi\times10^{9}}{3\times10^{8}} = 20.9\ \text{rad/m}\]</div><p>and the phase turns once every \(2\pi/k = 30\ \text{cm}\).</p>
+  <p>In seawater at 1 MHz the loss is huge: \(\sigma/\omega\epsilon = 888\) (check it in the chapter 2 lab). Then \(\gamma = j\omega\sqrt{\mu_0\epsilon_c}\) comes out as</p>
+  <div class="eq">\[\gamma = \alpha + j\beta = 3.97 + j3.98\ \text{m}^{-1}\]</div>
+  <p>so the field shrinks by \(e^{-1}\) every \(1/\alpha = 25\ \text{cm}\). Step 5 of the walkthrough above draws both waves, air and seawater, on the same 60 cm of z. That is why submarines are hard to reach by radio. Lossy waves get their own lecture later; here they only show that γ can have a real part, exactly like a lossy line.</p>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Uniform" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>What "uniform plane" means</h2>
+  <div class="idea"><span class="label">The idea</span><p>A uniform plane wave is the same everywhere across each flat plane perpendicular to its travel. So nothing depends on x or y, the 3-D equation collapses to a 1-D one in z, and neither E nor H can have a part along z.</p></div>
+  <div class="walk" id="w-plane" data-label="Three-dimensional axes with z up, as in your page 3 sketch: a dashed plane parallel to x and y carrying identical E arrows along x, H arrows along y and wavy arrows along z, then a probe, a stack of planes, and a small loop in the plane"></div>
+  <p>This is your page 3 and the top of page 4. The sketch is redrawn the way you drew it, z pointing up, with your colours for E (orange) and H (blue); your green wavy arrows for the travel direction are green here too.</p>
+  <div class="pair">
+    <div class="card"><b>Still free</b><p>\(\tilde E_x(z)\), \(\tilde E_y(z)\), \(\tilde H_x(z)\), \(\tilde H_y(z)\): four functions of z alone, each obeying \(\dfrac{d^2 f}{dz^2} + k^2 f = 0\).</p></div>
+    <div class="card"><b>Forced to zero</b><p>\(\tilde E_z\) and \(\tilde H_z\), by the z parts of Ampère's and Faraday's laws. Both fields lie flat in the plane: a TEM wave.</p></div>
+  </div>
+  <h3>Why a flat, endless plane is a fair model</h3>
+  <p>No real wave is infinite. But far from any source, the round wavefront is so big that a patch of it looks flat (my addition). One kilometre from an antenna, a patch 1 m across bulges out of flat by only \(r^2/2R = 0.5^2/(2\times1000) = 0.125\ \text{mm}\). At 1 GHz, where \(\lambda = 30\ \text{cm}\), that is 0.04 % of a wavelength: as flat as anything you could measure.</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="η" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>H from E, and η</h2>
+  <div class="idea"><span class="label">The idea</span><p>Keep the forward wave, put it into Faraday's law, and H comes out along y, in step with E, and smaller by a fixed factor η = √(μ/ε), about 377 Ω in air. η is to a plane wave what Z<sub>0</sub> is to a line.</p></div>
+  <div class="walk" id="w-eta" data-label="A wave travelling along z drawn in three dimensions: orange E arrows along x, blue H arrows along y, with a probe that reads E, H and their ratio, and a slider for the relative permittivity">
+    <div class="ctrls">
+      <label class="ctrl"><span>Relative permittivity ε<sub>r</sub> (μ<sub>r</sub> = 1, no loss)</span> <output id="et-er-o"></output><input type="range" id="et-er" min="1" max="4" step="0.05" value="1"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="et-try"><span class="lbl">Try:</span>
+    <button class="btn small" data-preset="air">Air, ε<sub>r</sub> = 1</button>
+    <button class="btn small" data-preset="poly">Polyethylene, 2.25</button>
+    <button class="btn small" data-preset="four">ε<sub>r</sub> = 4 (same material as the example below)</button>
+  </div>
+  <p>This is the bottom of your page 4 and all of page 5: the orange circle and loop-arrow that carry \(E_{x0}^+e^{-jkz}\) into the derivative, the curl determinant with \(E_y\) and \(E_z\) crossed out (written out in step 3), and the green box with the answer.</p>
+
+  <h3>The line-to-wave dictionary</h3>
+  <p>The chapter 3 match is exact (mine, not from your notes). For this wave the y part of Faraday's law and the x part of Ampère's law read \(d\tilde E_x/dz = -j\omega\mu\,\tilde H_y\) and \(d\tilde H_y/dz = -(\sigma + j\omega\epsilon)\tilde E_x\): the telegrapher's equations, letter for letter. So everything you learned on the line carries over.</p>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Transmission line</th><th>Plane wave</th></tr></thead>
+    <tbody>
+      <tr><td>Voltage \(\tilde V(z)\), in V</td><td>\(\tilde E_x(z)\), in V/m</td></tr>
+      <tr><td>Current \(\tilde I(z)\), in A</td><td>\(\tilde H_y(z)\), in A/m</td></tr>
+      <tr><td>\(L'\), \(C'\), \(G'\), \(R'\)</td><td>\(\mu\), \(\epsilon\), \(\sigma\), 0</td></tr>
+      <tr><td>\(\gamma = \sqrt{(R' + j\omega L')(G' + j\omega C')}\)</td><td>\(\gamma = \sqrt{j\omega\mu(\sigma + j\omega\epsilon)}\)<br>\(\phantom{\gamma} = j\omega\sqrt{\mu\epsilon_c}\)</td></tr>
+      <tr><td>Lossless: \(\beta = \omega\sqrt{L'C'}\)</td><td>\(k = \omega\sqrt{\mu\epsilon}\)</td></tr>
+      <tr><td>\(Z_0 = \sqrt{L'/C'}\), in Ω</td><td>\(\eta = \sqrt{\mu/\epsilon}\), in Ω</td></tr>
+      <tr><td>\(V_0^+/I_0^+ = Z_0\),<br>\(V_0^-/I_0^- = -Z_0\)</td><td>\(E_{x0}^+/H_{y0}^+ = \eta\),<br>\(E_{x0}^-/H_{y0}^- = -\eta\)</td></tr>
+      <tr><td>\(u_p = 1/\sqrt{L'C'}\)</td><td>\(u_p = 1/\sqrt{\mu\epsilon}\)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="font-size:14.5px">The general form of the lossy row needs \(\epsilon_c\) in η too: \(\eta = \sqrt{j\omega\mu/(\sigma + j\omega\epsilon)}\), a complex number, just like a lossy line's \(Z_0\). Reflections at a boundary between two materials will turn out to use \(\eta_1\) and \(\eta_2\) exactly the way a junction of two lines uses two \(Z_0\)s; see <a href="../plane-waves-5/">Plane Waves, Part Five</a>.</p>
+
+  <h3>Put a number on it</h3>
+  <p>My example: a 100 MHz plane wave in a lossless, non-magnetic material with \(\epsilon_r = 4\), with \(\Et = \xh\,10\,e^{-jkz}\ \text{V/m}\).</p>
+  <div class="eq">\[k = \frac{\omega\sqrt{\epsilon_r}}{c} = \frac{2\pi\times10^{8}\times2}{3\times10^{8}}\]\[= 4.19\ \text{rad/m}\]\[\lambda = \frac{2\pi}{k} = 1.50\ \text{m}\]</div>
+  <div class="eq">\[\eta = \frac{\eta_0}{\sqrt{\epsilon_r}} = \frac{376.7}{2} = 188.4\ \Omega\]\[\Ht = \yh\,\frac{10}{188.4}\,e^{-j4.19z}\]\[= \yh\,0.0531\,e^{-j4.19z}\ \text{A/m}\]</div>
+  <p>In time: \(\mathbf E =\) \(\xh\,10\cos(2\pi\times10^{8}t - 4.19z)\ \text{V/m}\) and \(\mathbf H =\) \(\yh\,0.0531\cos(2\pi\times10^{8}t - 4.19z)\ \text{A/m}\). Checks: the speed is \(\omega/k = 1.5\times10^{8}\ \text{m/s}\), half of c, as \(1/\sqrt{\epsilon_r} = 1/2\) says; and \(\xh\times\yh = \zh\) matches \(e^{-jkz}\), so the wave goes toward +z. Set the slider to 4 to see it: the picture runs at the same 100 MHz, so its readout shows λ = 1.50 m and η = 188.4 Ω, half the 3.00 m and 376.7 Ω of air, and the blue arrows double. Problem 1 in <a href="../plane-waves-from-zero/">Plane Waves from Zero</a> is the same material and the same 10 V/m at 1 GHz: k and λ scale with frequency (41.9 rad/m, 0.15 m), but η and H do not. It rounds \(\eta_0\) to 377 Ω, so it gets 188.5 Ω and 0.053 A/m; same answer to the accuracy that matters.</p>
+  <div class="callout insight"><span class="label">The shortcut to keep</span><p>You don't have to redo the determinant every time. For any plane wave, \(\Ht = \frac{1}{\eta}\,\hat{\mathbf k}\times\Et\), where \(\hat{\mathbf k}\) is the direction it travels. Equivalently: E, H and the travel direction form a right-handed set, like \(\xh, \yh, \zh\). This is my addition; your pages only do the one case.</p></div>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>In phasors: ∇×E = −jωμH and ∇×H = (σ + jωε)E = jωε<sub>c</sub>E, with ε<sub>c</sub> = ε − jσ/ω. No charge: ∇²E − γ²E = 0, γ² = −ω²με<sub>c</sub>. No loss: γ = jk, k = ω√(με). Uniform plane wave along z: E = x̂ E<sub>0</sub>e<sup>−jkz</sup>, H = ŷ (E<sub>0</sub>/η)e<sup>−jkz</sup>, η = √(μ/ε), η<sub>0</sub> ≈ 377 Ω.</p></div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Word</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Displacement current</td><td>\(\partial\mathbf D/\partial t\), or \(j\omega\epsilon\Et\): a changing E acting as a current, with no charge moving</td></tr>
+      <tr><td>Complex permittivity \(\epsilon_c\)</td><td>\(\epsilon - j\sigma/\omega\): both currents in one number; \(\sigma/\omega\epsilon\) says which wins</td></tr>
+      <tr><td>Wavenumber \(k\)</td><td>Phase turned per metre, rad/m; \(\lambda = 2\pi/k\). The plane wave's β</td></tr>
+      <tr><td>Uniform plane wave</td><td>Same size and phase over every plane perpendicular to the travel</td></tr>
+      <tr><td>TEM</td><td>No E or H along the travel direction</td></tr>
+      <tr><td>Intrinsic impedance η</td><td>\(\tilde E_x/\tilde H_y\) for one wave, in Ω. The plane wave's \(Z_0\)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Fixes for your notes</h3>
+  <div class="callout bad"><span class="label">Copying slips</span>
+    <ul>
+      <li><b>Page 1, the units list.</b> \(\rho_v\) is in \(\text{C/m}^3\), not \(\text{C/m}^2\). The v means volume. \(\text{C/m}^2\) is the unit of a surface charge \(\rho_s\), and of D. Gauss's law checks it: \(\nabla\cdot\mathbf E\) is (V/m)/m, and \(\rho_v/\epsilon\) is \((\text{C/m}^3)/(\text{F/m}) = \text{V/m}^2\). With \(\text{C/m}^2\) it would not match.</li>
+      <li><b>Page 1, the label over ε.</b> It says "Permitive of free space" (permittivity). The ε in Ampère's law is the material's, \(\epsilon = \epsilon_r\epsilon_0\). Only \(\epsilon_0\) is the free-space value, and the two are equal only in vacuum (or air, nearly).</li>
+      <li><b>Page 4, the \(\tilde E_y\) equation.</b> It reads \(\partial^2\tilde E_y/\partial z\). It is \(\dfrac{\partial^2\tilde E_y}{\partial z^2} + k^2\tilde E_y = 0\), like the other three lines next to it.</li>
+      <li><b>Page 4, the \(\tilde E_z = 0\) line.</b> The "\(= \hat z =\)" in the middle is a slip. The line means \(\dfrac{\partial\tilde H_y}{\partial x} - \dfrac{\partial\tilde H_x}{\partial y} = j\omega\epsilon\tilde E_z\), with a left side of 0, so \(\tilde E_z = 0\) (in a lossy material the right side is \(j\omega\epsilon_c\tilde E_z\); same conclusion). The matching reason for \(\tilde H_z = 0\) (Faraday's z part) is missing; chapter 4, step 6 has it.</li>
+    </ul>
+  </div>
+  <p class="muted" style="font-size:14.5px">Smaller things, not errors in the physics: on page 3 the z parts are written \(\hat E_z\) where \(\tilde E_z\) is meant, and the red caption says \(\partial/\partial x = \partial/\partial y = 0\) only for \(E_x\), when it holds for every component of E and H. Page 2 also uses \(\nabla\cdot\Et = 0\) to drop \(\nabla(\nabla\cdot\Et)\) without writing it; chapter 3, step 4 fills that in. On page 2 the ε<sub>c</sub> in ∇²E + ω²με<sub>c</sub>E = 0 looks like ε<sub>2</sub>; it is ε<sub>c</sub>, the complex permittivity, not a second material.</p>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>Seawater has σ = 4 S/m and ε<sub>r</sub> = 81. At 1 GHz, which current is bigger, conduction or displacement?</summary><p>\(\dfrac{\sigma}{\omega\epsilon}\) \(= \dfrac{4}{(2\pi\times10^{9})(81\times8.854\times10^{-12})}\) \(= \dfrac{4}{4.51} = 0.89\). Displacement is slightly bigger, but they are nearly equal: at 1 GHz seawater is a quasi-conductor, not the good conductor it is at 1 MHz (ratio 888). Check it in the chapter 2 lab.</p></details>
+  <details class="q"><summary>A 150 MHz wave in a lossless, non-magnetic material is \(\Et = \xh\,6e^{-j2\pi z}\) V/m. Find ε<sub>r</sub>, η and \(\Ht\).</summary><p>In air \(k_0 = \omega/c\) \(= 2\pi\times1.5\times10^{8}/3\times10^{8}\) \(= \pi\ \text{rad/m}\). Here \(k = 2\pi\), so \(\sqrt{\epsilon_r} = k/k_0 = 2\) and \(\epsilon_r = 4\). Then \(\eta = 376.7/2 = 188.4\ \Omega\) and \(\Ht = \yh\,(6/188.4)\,e^{-j2\pi z}\) \(= \yh\,0.0318\,e^{-j2\pi z}\ \text{A/m}\). The wavelength is \(2\pi/k = 1\ \text{m}\), half of the 2 m it would be in air.</p></details>
+  <details class="q"><summary>Why is the H of a backward wave \(-\yh\,(E_0/\eta)e^{+jkz}\), with a minus sign, when the forward one has none?</summary><p>Faraday's law gives \(\tilde H_y = -\frac{1}{j\omega\mu}\,\partial\tilde E_x/\partial z\). For \(e^{+jkz}\) the derivative brings \(+jk\), so \(\tilde H_y = -\frac{k}{\omega\mu}E_0e^{jkz} = -\frac{E_0}{\eta}e^{jkz}\). Physically, E × H must point the way the wave goes; with E still along +x, only H along −y makes \(\xh\times(-\yh) = -\zh\). It is the same minus sign as \(I_0^- = -V_0^-/Z_0\) on a line.</p></details>
+  <details class="q"><summary>In the chapter 5 picture, move ε<sub>r</sub> from 1 to 4 while E stays the same size. What happens to the wavelength and to the blue arrows, and why?</summary><p>The wavelength halves, 3.00 m to 1.50 m at the picture's 100 MHz, because \(k = \omega\sqrt{\mu\epsilon}\) doubles when \(\epsilon\) is four times bigger. The blue arrows double, because \(\eta = 377/\sqrt{\epsilon_r}\) halves to 188.4 Ω and \(H = E/\eta\). A denser material means a slower, shorter wave with relatively more H.</p></details>
+
+  <h3>Next in your notes</h3>
+  <p>First, <a href="../plane-waves-from-zero/">Plane Waves from Zero</a> drills these same five pages with a quick check at the end of each chapter. Then the lectures carry the wave on: the one-line way to get H from E and what polarization means in <a href="../plane-waves-2/">Plane Waves, Part Two</a>, and the wave in a material that eats it (σ ≠ 0) in <a href="../plane-waves-3/">Plane Waves, Part Three</a>. The <a href="../crash-sheet/">Crash Sheet</a> has the whole unit on one page.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your plane-waves intro handwritten notes.</div></footer>
+
+<script>
+(function(){
+const r = String.raw;
+const D = Lesson.draw;
+const {txt, line, dashed, arrow, dot, ring, dotOut, crossIn, path, curve, labeler, dim, vec, axis, plotFrame,
+       inductor, capacitor, resistor, wire, node, fmt, clamp, RAD} = D;
+const TAU = 2 * Math.PI;
+
+/* arc with an arrowhead at a1 (angles in radians, CCW, y up) */
+function arcArrow(ctx, cx, cy, rad, a0, a1, col, lw) {
+  ctx.save(); ctx.setLineDash([]); ctx.strokeStyle = col; ctx.lineWidth = lw || 2.4; ctx.lineCap = 'round';
+  const dir = a1 > a0 ? 1 : -1, back = dir * Math.min(0.35, Math.abs(a1 - a0) * 0.5);
+  ctx.beginPath(); ctx.arc(cx, cy, rad, -a0, -(a1 - back * 0.5), a1 > a0); ctx.stroke(); ctx.restore();
+  const xb = cx + rad * Math.cos(a1 - back), yb = cy - rad * Math.sin(a1 - back);
+  const xe = cx + rad * Math.cos(a1), ye = cy - rad * Math.sin(a1);
+  arrow(ctx, xb, yb, xe, ye, col, lw || 2.4, 9);
+}
+
+/* ---------- Chapter 1: Maxwell's four equations as four pictures ---------- */
+Lesson.walk('w-max', {
+  ratio: w => w < 520 ? 1.18 : 0.56,
+  maxH: 430,
+  freezeT: 3.4,
+  steps: [
+    {title: 'Gauss: E flows out of charge', html: r`<p>Put a tiny box around a point. \(\nabla\cdot\mathbf E\) is how much E flows out through its walls, per unit volume. Gauss's law says that outflow is set by the charge inside:</p><div class="eq">\[\nabla\cdot\mathbf E = \frac{\rho_v}{\epsilon}\]</div><p>In the first panel a positive charge sits in the dashed box and E leaves through every wall. With no charge inside, whatever flows in would have to flow out.</p>`},
+    {title: 'Faraday: a changing B makes E curl', html: r`<p>Now a tiny loop. \(\nabla\times\mathbf E\) is how much E circulates around it, per unit area. Faraday's law says E circulates around a magnetic field that is <b>changing</b>:</p><div class="eq">\[\nabla\times\mathbf E = -\mu\frac{\partial\mathbf H}{\partial t} = -\frac{\partial\mathbf B}{\partial t}\]</div><p>That is the boxed term and its arrow on your page 1, since \(\mathbf B = \mu\mathbf H\). In the panel, B (blue) points out of the page and then into it, swelling and shrinking. E follows the <b>rate of change</b> of B, not B itself: the orange loop is strongest as B passes through zero and reverses each time B reaches a peak. The minus sign is Lenz's law: the circulation opposes the change.</p>`},
+    {title: 'No magnetic charge', html: r`<p>\(\nabla\cdot\mathbf H = 0\): H never flows out of a box. There is no magnetic charge for its lines to start or end on, so every B line, and in one uniform material every H line, closes on itself.</p><p>In the third panel a wire carries current into the page and H circles it. The dashed box catches as many H lines going in as coming out, wherever you put it. (Strictly, the law is \(\nabla\cdot\mathbf B = 0\); in one uniform material \(\mathbf B = \mu\mathbf H\) with constant μ, so \(\nabla\cdot\mathbf H = 0\) too.)</p>`},
+    {title: 'Ampère and Maxwell: two things make H curl', html: r`<p>\(\nabla\times\mathbf H = \mathbf J + \epsilon\,\partial\mathbf E/\partial t\). H circulates around real current \(\mathbf J\), and also around an E field that is changing in time.</p><p>The fourth panel is a capacitor charging. In the wire, charges move (J). In the gap nothing moves, but E is growing, and H circles the gap just as it circles the wire. The second term, \(\epsilon\,\partial\mathbf E/\partial t = \partial\mathbf D/\partial t\), is the <b>displacement current</b>. Its \(\epsilon = \epsilon_r\epsilon_0\) belongs to the material, not to free space.</p>`},
+    {title: 'The same four, as phasors', html: r`<p>Every field in this course swings at one frequency ω, so each is the real part of a phasor times \(e^{j\omega t}\), \(\mathbf E(t) = \mathrm{Re}[\Et e^{j\omega t}]\). Then every \(\partial/\partial t\) becomes a factor \(j\omega\), and the right column of your page 1 follows line by line:</p><div class="eq">\[\nabla\cdot\Et = \frac{\tilde\rho_v}{\epsilon}\]\[\nabla\times\Et = -j\omega\mu\Ht\]\[\nabla\cdot\Ht = 0\]\[\nabla\times\Ht = \tilde{\mathbf J} + j\omega\epsilon\Et\]</div><p>The pictures stay the same; only the captions change. There is no t left anywhere. Why a derivative turns into \(j\omega\) is drawn slowly in <a href="../phasors/">Phasors from Scratch</a>.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t} = env;
+    const L = labeler(env);
+    const gap = 10, pw = (w - gap) / 2, phh = (h - gap) / 2;
+    const fs = narrow ? 11.5 : 12.5;
+    const om = TAU / 4;
+    const titles = ['Gauss', 'Faraday', 'No magnetic charge', 'Ampère–Maxwell'];
+    const capT = ['∇·E = ρ_v / ε', '∇×E = −μ ∂H/∂t', '∇·H = 0', '∇×H = J + ε ∂E/∂t'];
+    const capP = ['∇·E = ρ_v / ε', '∇×E = −jωμH', '∇·H = 0', '∇×H = J + jωεE'];
+    const shown = Math.min(step, 3);
+    for (let i = 0; i < 4; i++) {
+      const bx = (i % 2) * (pw + gap), by = Math.floor(i / 2) * (phh + gap);
+      const active = step === i || step === 4;
+      ctx.save(); ctx.strokeStyle = i > shown ? C.rule : (active ? C.accent : C.rule);
+      ctx.lineWidth = active ? 2 : 1.2; if (i > shown) ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx + 1, by + 1, pw - 2, phh - 2, 10) : ctx.rect(bx + 1, by + 1, pw - 2, phh - 2); ctx.stroke(); ctx.restore();
+      const tOff = step === 4 && i === 3 ? (narrow ? 92 : 108) / 2 + 2 : 0;   /* clear the ∂/∂t → jω badge */
+      L.txt(ctx, (i + 1) + ' · ' + titles[i], bx + 10 + tOff, by + 14, i > shown ? C.muted : C.ink, 'left', fs, 700);
+      if (i > shown) { L.txt(ctx, 'next', bx + pw / 2, by + phh / 2, C.muted, 'center', 12, 500); continue; }
+      const cap = step === 4 ? capP[i] : capT[i];
+      L.txt(ctx, cap, bx + pw / 2, by + phh - 14, step === 4 ? C.accent : C.ink, 'center', narrow ? 12 : 13.5, 700);
+      const cx = bx + pw / 2, cy = by + 26 + (phh - 54) / 2;
+      const R = Math.max(30, Math.min(pw * 0.42, (phh - 56) / 2));
+      if (i === 0) {                                    /* Gauss: charge in a box, E out */
+        const s = R * 0.55;
+        for (let k = 0; k < 8; k++) {
+          const a = k * TAU / 8 + TAU / 16;
+          arrow(ctx, cx + 14 * Math.cos(a), cy - 14 * Math.sin(a), cx + R * 0.98 * Math.cos(a), cy - R * 0.98 * Math.sin(a), C.e, 2, 8);
+        }
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.4; ctx.strokeRect(cx - s, cy - s, 2 * s, 2 * s); ctx.restore();
+        ring(ctx, cx, cy, C.ink, 10, 2); txt(ctx, '+', cx, cy, C.ink, 'center', 14, 700, {halo: false});
+        L.reserve(cx - 12, cy - 12, 24, 24);
+        L.txt(ctx, 'E', cx + R * 0.98 * Math.cos(TAU / 16) + 6, cy - R * 0.98 * Math.sin(TAU / 16) - 4, C.e, 'left', 14, 700);
+        L.txt(ctx, 'ρ_v inside', cx - s - 4, cy + s + 10, C.ink, 'right', 11.5, 600);
+        if (narrow) L.txt(ctx, 'net flow out', bx + pw - 6, by + 14, C.muted, 'right', 11, 500);   /* phones: top right, like panel 2's status, clear of the arrows */
+        else L.txt(ctx, 'net flow out', cx + s + 4, cy + s + 10, C.muted, 'left', 11.5, 500);
+      }
+      if (i === 1) {                                    /* Faraday: B = cos ωt out of page, E circulates */
+        const B = Math.cos(om * t), sE = Math.sin(om * t);   /* curl E = −dB/dt ∝ +sin: CCW when > 0 */
+        const pts = [[0, 0], [-0.32, -0.32], [0.32, -0.32], [-0.32, 0.32], [0.32, 0.32]];
+        pts.forEach(p => {
+          const rr = 3 + 6.5 * Math.abs(B), x = cx + p[0] * R, y = cy + p[1] * R;
+          if (Math.abs(B) < 0.12) dot(ctx, x, y, C.rule, 3);
+          else if (B > 0) dotOut(ctx, x, y, C.h, rr); else crossIn(ctx, x, y, C.h, rr);
+        });
+        const lw = 1 + 2.6 * Math.abs(sE), rr = R * 0.82;
+        if (Math.abs(sE) < 0.1) { ctx.save(); ctx.strokeStyle = C.e; ctx.globalAlpha = 0.35; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, TAU); ctx.stroke(); ctx.restore(); }
+        else for (let k = 0; k < 3; k++) {
+          const a0 = k * TAU / 3 + 0.25, a1 = a0 + TAU / 3 - 0.5;
+          if (sE > 0) arcArrow(ctx, cx, cy, rr, a0, a1, C.e, lw); else arcArrow(ctx, cx, cy, rr, a1, a0, C.e, lw);
+        }
+        L.reserve(cx - R * 0.5, cy - R * 0.5, R, R);
+        L.txt(ctx, 'B', cx + R * 0.52, cy - R * 0.08, C.h, 'left', 14, 700);
+        L.txt(ctx, 'E', cx - rr * 0.72 - 10, cy - rr * 0.72 - 2, C.e, 'right', 14, 700);
+        const grow = B * (-sE) > 0;
+        const st = Math.abs(B) < 0.12 ? 'B passing zero' : 'B ' + (B > 0 ? 'out' : 'in') + ', ' + (grow ? 'growing' : 'shrinking');
+        L.txt(ctx, st, bx + pw - 10, by + 14, C.muted, 'right', narrow ? 10.5 : 11.5, 500);
+      }
+      if (i === 2) {                                    /* closed H loops around a wire */
+        const R3 = narrow ? Math.min(R, (phh - 56) / 2 - 8) : R;
+        crossIn(ctx, cx, cy, C.ink, 8);
+        [0.45, 0.66, 0.86].forEach((f, k) => {
+          for (let q = 0; q < 2; q++) {
+            const a0 = q * Math.PI + 0.3 + k * 0.4, a1 = a0 - Math.PI + 0.45;
+            arcArrow(ctx, cx, cy, R3 * f, a0, a1, C.h, 1.8);
+          }
+        });
+        const s = R3 * 0.24, bxx = cx + R3 * 0.66, byy = cy - R3 * 0.05;
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.4; ctx.strokeRect(bxx - s, byy - s, 2 * s, 2 * s); ctx.restore();
+        L.reserve(cx - 10, cy - 10, 20, 20); L.reserve(bxx - s, byy - s, 2 * s, 2 * s);
+        if (narrow) L.txt(ctx, 'I into page', cx, cy + R3 * 0.86 + 11, C.ink, 'center', 11, 600);
+        else L.txt(ctx, 'I into page', cx - R3 * 0.86 - 8, cy + R3 * 0.55, C.ink, 'right', 11.5, 600);
+        if (narrow) { L.txt(ctx, 'in = out', bx + pw - 6, by + 30, C.ink, 'right', 11, 600); }
+        else L.txt(ctx, 'in = out', bxx + s + 6, byy, C.ink, 'left', 11.5, 600);
+        L.txt(ctx, 'H', cx - R3 * 0.86 * 0.72 - 6, cy - R3 * 0.86 * 0.72, C.h, 'right', 14, 700);
+      }
+      if (i === 3) {                                    /* capacitor charging: J in the wire, growing E in the gap */
+        const g = R * 0.5, pwid = R * 0.62, yTop = cy - g / 2, yBot = cy + g / 2;
+        line(ctx, cx, by + 30, cx, yTop, C.ink, 2.2);
+        line(ctx, cx, yBot, cx, by + phh - 30, C.ink, 2.2);
+        line(ctx, cx - pwid, yTop, cx + pwid, yTop, C.ink, 3.2);
+        line(ctx, cx - pwid, yBot, cx + pwid, yBot, C.ink, 3.2);
+        const seg = by + phh - 32 - yBot;
+        arrow(ctx, cx, by + phh - 32, cx, yBot + seg * 0.35, C.ink, 3, 10);          /* conduction current: ink, not H's blue */
+        const grow = 0.45 + 0.55 * D.loop(t, 3, 0.6);
+        [-0.55, 0, 0.55].forEach(f => arrow(ctx, cx + f * pwid, yBot - 2, cx + f * pwid, yBot - 2 - (g - 6) * grow, C.e, 2, 7));
+        const hx = narrow ? Math.min(pw / 2 - 10, pwid + 14) : Math.min(pw / 2 - 14, pwid + 74);
+        dotOut(ctx, cx - hx, cy, C.h, 7); crossIn(ctx, cx + hx, cy, C.h, 7);
+        const yw = yBot + seg * 0.2;
+        dotOut(ctx, cx - 16, yw, C.h, 6); crossIn(ctx, cx + 16, yw, C.h, 6);
+        L.reserve(cx - pwid - 2, yTop - 3, 2 * pwid + 4, g + 6);
+        L.reserve(cx - hx - 8, cy - 8, 16, 16); L.reserve(cx + hx - 8, cy - 8, 16, 16);
+        L.reserve(cx - 23, yw - 7, 46, 14);
+        L.txt(ctx, 'J', cx - 9, yBot + seg * 0.72, C.ink, 'right', 13, 700);
+        if (narrow) L.txt(ctx, 'ε ∂E/∂t', cx + 7, yTop - 11, C.e, 'left', 11.5, 700);
+        else L.txt(ctx, 'ε ∂E/∂t', cx + pwid + 6, cy, C.e, 'left', 12, 700);
+        L.txt(ctx, 'H', cx - hx - 11, cy, C.h, 'right', 13, 700);
+        L.txt(ctx, 'H', cx + 26, yw, C.h, 'left', 13, 700);
+      }
+    }
+    if (step === 4) {
+      const bw = narrow ? 92 : 108;
+      ctx.save(); ctx.fillStyle = C.card; ctx.strokeStyle = C.accent; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(w / 2 - bw / 2, h / 2 - 10, bw, 20, 7) : ctx.rect(w / 2 - bw / 2, h / 2 - 10, bw, 20); ctx.fill(); ctx.stroke(); ctx.restore();
+      txt(ctx, '∂/∂t → jω', w / 2, h / 2, C.accent, 'center', narrow ? 13 : 14, 700);
+    }
+  }
+});
+
+/* ---------- Chapter 2: conduction and displacement current, complex permittivity ---------- */
+const E0 = 8.854e-12, MU0 = 4e-7 * Math.PI;
+const SOIL = {sig: 0.01, er: 10, f: 3e7};
+SOIL.w = TAU * SOIL.f; SOIL.jd = SOIL.w * SOIL.er * E0; SOIL.ratio = SOIL.sig / SOIL.jd;  /* 0.0167 A/m², 0.599 */
+Lesson.walk('w-cur', {
+  animate: false,
+  ratio: w => w < 520 ? 1.35 : 0.56,
+  maxH: 440,
+  steps: [
+    {title: 'Start from the field', html: r`<p>Take the bottom line of your page 1's right column, \(\nabla\times\Ht = \tilde{\mathbf J} + j\omega\epsilon\Et\), inside a real material. For numbers I use wet soil at 30 MHz: \(\sigma = 0.01\ \text{S/m}\) and \(\epsilon_r = 10\) (my example).</p><p>Say the field at some point is \(\tilde E = 1\ \text{V/m}\) at angle 0. It is the orange reference arrow along the real axis, and on the right the same field against time, \(E(t) = \cos\omega t\ \text{V/m}\). Everything else is measured against it.</p>`},
+    {title: 'Conduction current: Ohm\'s law at a point', html: r`<p>Your page uses \(\tilde{\mathbf J} = \sigma\Et\) without saying so. It is Ohm's law per square metre: the field pushes free charges, and they drift along it.</p><div class="eq">\[\tilde J_c = \sigma\tilde E = 0.01\times1\]\[= 0.010\ \text{A/m}^2\]</div><p>σ is a real number, so the blue arrow lies along E. On the right, its curve peaks exactly when E does: conduction current is in step with the field.</p>`},
+    {title: 'Displacement current: a quarter cycle ahead', html: r`<p>The other term is \(j\omega\epsilon\tilde E\). The \(j\) turns it 90° ahead of E, so it points straight up:</p><div class="eq">\[\tilde J_d = j\omega\epsilon\tilde E\]\[= j(2\pi\times3\times10^{7})\;\times\]\[(10\times8.854\times10^{-12})(1)\]\[= j0.0167\ \text{A/m}^2\]</div><p>No charge moves for this one. It is the field itself changing, and H can't tell the difference. On the right its dashed curve peaks a quarter cycle before E, where E is rising fastest. (Units: \(\omega\epsilon E\) is s⁻¹ · F/m · V/m = C/(s·m²) = A/m².)</p>`},
+    {title: 'Add them head to tail', html: r`<p>Both currents multiply the same \(\tilde E\), so factor it out, as your page does:</p><div class="eq">\[\nabla\times\Ht = (\sigma + j\omega\epsilon)\Et\]\[= 0.010 + j0.0167\ \text{A/m}^2\]</div><p>The green arrow is the total. It sits \(\arctan(0.0167/0.010) = 59°\) ahead of E, and in time the green curve is the two blue curves added point by point. In this soil at this frequency, neither current wins.</p>`},
+    {title: 'Pull out jω', html: r`<p>Now the move on your page 1. Since \(1/j = -j\), the conduction term can be written \(\sigma = j\omega\cdot(-j\sigma/\omega)\). Take \(j\omega\) out of both terms:</p><div class="eq">\[(\sigma + j\omega\epsilon)\Et = j\omega\Big(\epsilon - j\frac{\sigma}{\omega}\Big)\Et\]\[= j\omega\,\epsilon_c\Et\]</div><p>The right panel draws \(\epsilon_c\) on its own, in units of \(\epsilon_0\): \(10 - j6.0\). The loss part points <b>down</b>. Turn this arrow up by 90° (the \(j\)) and stretch it by ω, and you get the green current arrow back.</p>`},
+    {title: 'One ratio decides', html: r`<p>Your page names \(\epsilon_c\) but never defines it. In Ulaby's notation:</p><div class="eq">\[\epsilon_c = \epsilon' - j\epsilon''\]\[\epsilon' = \epsilon,\quad \epsilon'' = \frac{\sigma}{\omega}\]\[\frac{\epsilon''}{\epsilon'} = \frac{\sigma}{\omega\epsilon}\]</div><p>The angle marked in both panels has tangent \(\sigma/\omega\epsilon = 0.60\): conduction current over displacement current. That one number says whether a material acts as a conductor or an insulator. The lab below sweeps it.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const caps = ['the field: Ẽ = 1 V/m, the reference', 'conduction: σẼ, in step with Ẽ', 'displacement: jωεẼ, 90° ahead', 'total: (σ + jωε)Ẽ, 59° ahead of Ẽ', 'pull out jω:  ε_c = ε − jσ/ω', 'σ/ωε = 0.60 = tan of the marked angle'];
+    L.txt(ctx, caps[step], w / 2, 13, step >= 4 ? C.accent : C.ink, 'center', narrow ? 12 : 13, 700);
+    /* left: current densities, A/m² */
+    const pwL = narrow ? w : w * 0.5;
+    const top = 40, botL = narrow ? h * 0.5 : h - 34;
+    const ox = narrow ? 34 : 40, oy = botL;
+    const s = Math.min((pwL - ox - 90) / 0.0105, (oy - top - 10) / 0.0175);
+    const jc = SOIL.sig * s, jd = SOIL.jd * s;
+    axis(ctx, ox - 14, oy, ox + Math.max(jc, 0.55 * (pwL - ox)) + 40, oy, 'Re', {});
+    axis(ctx, ox, oy + 14, ox, top - 4, 'Im  (A/m²)', {});
+    L.reserve(ox + 6, top - 12, 70, 16);
+    const eLen = jc * 0.55;
+    arrow(ctx, ox, oy + 9, ox + eLen, oy + 9, C.e, 2.6, 9);
+    L.reserve(ox, oy + 2, eLen, 14);
+    L.txt(ctx, 'Ẽ = 1 V/m', ox + eLen + 6, oy + 11, C.e, 'left', 12.5, 700);
+    if (step >= 1) {
+      arrow(ctx, ox, oy - 1, ox + jc, oy - 1, C.h, 3.4, 10);
+      if (narrow) L.txt(ctx, 'σẼ = 0.010', ox + jc + 8, oy + 11, C.h, 'left', 12, 700);
+      else L.txt(ctx, 'σẼ = 0.010', ox + jc / 2, oy - 14, C.h, 'center', 12.5, 700);
+    }
+    if (step === 2) {
+      arrow(ctx, ox, oy, ox, oy - jd, C.h, 3.4, 10);
+      L.txt(ctx, 'jωεẼ = j0.0167', ox + 8, oy - jd + 4, C.h, 'left', 12.5, 700);
+      D.angleArc(ctx, ox, oy, 22, 0, Math.PI / 2, C.muted, '90°', {labelR: 34, size: 11.5});
+    }
+    if (step >= 3) {
+      dashed(ctx, ox, oy, ox, oy - jd, C.h, 1.4);
+      arrow(ctx, ox + jc, oy, ox + jc, oy - jd, C.h, 3.4, 10);
+      L.reserve(ox + jc - 4, oy - jd, 8, jd);
+      L.txt(ctx, 'jωεẼ = j0.0167', ox + jc + 8, oy - jd / 2, C.h, 'left', 12.5, 700);
+      arrow(ctx, ox, oy, ox + jc, oy - jd, C.accent, 3.8, 11);
+      const ang = Math.atan2(jd, jc);
+      if (step < 5) D.angleArc(ctx, ox, oy, 30, 0, ang, C.ink, '59°', {labelR: narrow ? 50 : 44, size: 12});
+      else D.angleArc(ctx, ox, oy, 40, ang, Math.PI / 2, C.ink, 'δ', {labelR: 52, size: 13});
+      L.reserve(ox + 20, oy - 60, 40, 40);
+      if (narrow) L.txt(ctx, '(σ + jωε)Ẽ', ox + jc - 14, oy - jd + 8, C.accent, 'right', 12.5, 700);   /* phones: under the tip, clear of the dashed Im line */
+      else L.txt(ctx, '(σ + jωε)Ẽ', ox + jc * 0.72 - 10, oy - jd * 0.72 - 6, C.accent, 'right', 12.5, 700);
+    }
+    /* right (steps 1-4): the same quantities against time, over two cycles */
+    if (step <= 3) {
+      const tx0 = narrow ? 30 : w * 0.58, tx1 = w - 18;
+      const tyc = narrow ? h * 0.75 : h * 0.48, A = narrow ? h * 0.12 : h * 0.28;
+      const tot = Math.hypot(SOIL.sig, SOIL.jd);
+      const ph = x => (x - tx0) / (tx1 - tx0) * 2 * TAU;           /* ωt across two cycles */
+      axis(ctx, tx0, tyc, tx1 + 6, tyc, 'ωt', {});
+      axis(ctx, tx0, tyc + A + 10, tx0, tyc - A - 14, null, {});
+      L.reserve(tx1 - 24, tyc + 4, 30, 18);
+      L.reserve(tx0 - 4, tyc - A - 4, tx1 - tx0 + 8, 2 * A + 8);          /* keep labels off the curves */
+      curve(ctx, x => tyc - 0.9 * A * Math.cos(ph(x)), tx0, tx1, C.e, 2);
+      if (step >= 1) curve(ctx, x => tyc - A * SOIL.sig / tot * Math.cos(ph(x)), tx0, tx1, C.h, 2.6);
+      if (step >= 2) {
+        curve(ctx, x => tyc - A * SOIL.jd / tot * Math.cos(ph(x) + Math.PI / 2), tx0, tx1, C.h, 2, {dashed: [6, 4]});
+        const xp = tx0 + (tx1 - tx0) * 0.375;                            /* ωt = 3π/2: displacement peak, a quarter cycle before E's */
+        dashed(ctx, xp, tyc, xp, tyc - A - 8, C.h, 1);
+        L.txt(ctx, '¼ cycle before E', xp, tyc - A - 16, C.h, 'center', 11.5, 700);
+      }
+      /* legend under the plot: currents in A/m², E on its own scale */
+      const legend = [[['E (V/m, own scale)', C.e, null, 2]], []];
+      if (step >= 1) legend[0].push(['σE: peaks with E', C.h, null, 2.6]);
+      if (step >= 2) legend[1].push(['jωεE', C.h, [6, 4], 2]);
+      if (step >= 3) legend[1].push(['sum', C.accent, null, 3]);
+      if (step >= 1) legend[1].push(['currents in A/m²', C.muted, 'none', 0]);
+      legend.forEach((row, r) => {
+        let lx = tx0, ly = tyc + A + 16 + r * 17;
+        row.forEach(it => {
+          if (it[2] !== 'none') { line(ctx, lx, ly, lx + 18, ly, it[1], it[3], it[2] || null); lx += 23; }
+          const b = txt(ctx, it[0], lx, ly, it[1], 'left', 11.5, 700); lx += b.w + 12;
+        });
+      });
+      if (step >= 3) {
+        curve(ctx, x => tyc - A * Math.cos(ph(x) + Math.atan2(SOIL.jd, SOIL.sig)), tx0, tx1, C.accent, 3);
+        L.txt(ctx, 'sum', tx0 + (tx1 - tx0) * 0.84, tyc - A - 16, C.accent, 'center', 12.5, 700);
+      }
+    }
+    /* right: the complex permittivity, in units of ε0 */
+    if (step >= 4) {
+      const er = SOIL.er, ei = SOIL.sig / (SOIL.w * E0);          /* 10, 5.99 */
+      const rx = narrow ? 34 : w * 0.58, ry = narrow ? h * 0.66 : h * 0.3;
+      if (narrow) line(ctx, 10, h * 0.565, w - 10, h * 0.565, C.rule, 1);
+      const q = narrow ? Math.min((w - rx - 88) / er, (h - ry - 22) / ei) : Math.min((w - rx - 92) / er, (h - ry - 26) / ei);   /* room for the two-line label right of the blue arrow */
+      axis(ctx, rx - 12, ry, rx + er * q + 34, ry, 'Re', {});
+      axis(ctx, rx, ry + ei * q + 12, rx, ry - 34, 'Im', {});
+      L.reserve(rx + er * q + 4, ry + 2, 26, 18); L.reserve(rx + 4, ry - 44, 22, 16);
+      arrow(ctx, rx, ry, rx + er * q, ry, C.ink, 2.6, 9);
+      L.txt(ctx, 'ε = 10ε_0', rx + er * q * 0.5, ry - 12, C.ink, 'center', 12.5, 700);
+      arrow(ctx, rx + er * q, ry, rx + er * q, ry + ei * q, C.h, 2.6, 9);
+      L.txt(ctx, '−jσ/ω', rx + er * q + 8, ry + ei * q * 0.6 - 9, C.h, 'left', 12.5, 700);
+      L.txt(ctx, '= −j6.0ε_0', rx + er * q + 8, ry + ei * q * 0.6 + 9, C.h, 'left', 12.5, 700);
+      arrow(ctx, rx, ry, rx + er * q, ry + ei * q, C.accent, 3.6, 11);
+      L.reserve(rx + er * q * 0.3, ry + 4, er * q * 0.4, ei * q * 0.3);
+      L.txt(ctx, 'ε_c', rx + er * q * 0.42, ry + ei * q * 0.42 + 14, C.accent, 'right', 14, 700);
+      const a = Math.atan2(ei, er);
+      D.angleArc(ctx, rx, ry, 34, 0, -a, C.ink, step >= 5 ? 'δ' : null, {labelR: 46, size: 13});
+      const note = step >= 5 ? 'tan δ = σ/ωε = 6.0 / 10 = 0.60' : 'turn up 90° and × ω: the green current';
+      L.txt(ctx, note, narrow ? w / 2 : rx + er * q * 0.5, narrow ? h - 10 : ry + ei * q + 26, step >= 5 ? C.accent : C.muted, 'center', 12.5, 700);
+    }
+  }
+});
+
+/* lab: ratio σ/ωε against frequency for five materials */
+const MATS = {
+  sea:   {name: 'seawater', sig: 4, er: 81},
+  wet:   {name: 'wet soil', sig: 1e-2, er: 10},
+  dry:   {name: 'dry soil', sig: 1e-4, er: 3},
+  cu:    {name: 'copper', sig: 5.8e7, er: 1},
+  glass: {name: 'glass', sig: 1e-12, er: 5}
+};
+const crState = {mat: 'wet'};
+/* m × 10ⁿ with Unicode superscripts for very large or small numbers, fmt() otherwise */
+const SUP = {'-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹'};
+function sci(x) {
+  const a = Math.abs(x);
+  if (a === 0 || (a >= 1e-3 && a < 1e4)) return fmt(x);
+  let n = Math.floor(Math.log10(a)), m = x / Math.pow(10, n);
+  if (Math.abs(m) >= 9.95) { m /= 10; n += 1; }
+  return m.toFixed(1) + ' × 10' + String(n).split('').map(c => SUP[c]).join('');
+}
+/* the same for canvas labels, using the engine's ^{…} superscripts */
+function sciC(x) {
+  const a = Math.abs(x);
+  if (a === 0 || (a >= 1e-3 && a < 1e4)) return fmt(x);
+  let n = Math.floor(Math.log10(a)), m = x / Math.pow(10, n);
+  if (Math.abs(m) >= 9.95) { m /= 10; n += 1; }
+  return m.toFixed(1) + ' × 10^{' + (n < 0 ? '−' + (-n) : n) + '}';
+}
+const fName = f => f >= 1e9 ? fmt(f / 1e9) + ' GHz' : f >= 1e6 ? fmt(f / 1e6) + ' MHz' : f >= 1e3 ? fmt(f / 1e3) + ' kHz' : fmt(f) + ' Hz';
+const lenName = d => !isFinite(d) || d > 1e6 ? 'over 1000 km' : d >= 1000 ? fmt(d / 1000) + ' km' : d >= 1 ? fmt(d) + ' m' : d >= 0.01 ? fmt(d * 100) + ' cm' : d >= 1e-3 ? fmt(d * 1000) + ' mm' : fmt(d * 1e6) + ' µm';
+/* γ = jω√(μ0 ε0 (εr − jx)), x = σ/(ωε0); returns {a, b} */
+function gammaOf(m, f) {
+  const om = TAU * f, x = m.sig / (om * E0);
+  const mod = Math.hypot(m.er, x), ph = -Math.atan2(x, m.er);           /* εr − jx in polar */
+  const sm = Math.sqrt(mod), sp = ph / 2;                                 /* principal root */
+  const k0 = om / 2.99792458e8;
+  return {a: -k0 * sm * Math.sin(sp), b: k0 * sm * Math.cos(sp), x};
+}
+Lesson.fig('cr-cv', {
+  animate: false,
+  ratio: w => w < 520 ? 1.0 : 0.56,
+  minH: 280, maxH: 420,
+  state: crState,
+  sliders: {lf: {id: 'cr-f', fmt: v => fName(Math.pow(10, v))}},
+  onInput(v, st) {
+    const m = MATS[st.mat], f = Math.pow(10, v.lf), g = gammaOf(m, f), ratio = g.x / m.er;
+    Lesson.out('cr-ratio', sci(ratio));
+    Lesson.out('cr-kind', ratio > 100 ? 'good conductor' : ratio < 0.01 ? 'dielectric' : 'quasi-conductor');
+    Lesson.out('cr-ec', fmt(m.er) + ' − j' + sci(g.x));
+    Lesson.out('cr-depth', lenName(1 / g.a));
+    const fc = m.sig / (TAU * E0 * m.er);
+    let say;
+    if (ratio > 100) say = 'Conduction wins by a factor of ' + sci(ratio) + '. The displacement term hardly matters, and the field dies out within ' + lenName(1 / g.a) + '.';
+    else if (ratio < 0.01) say = 'Displacement wins: conduction is only ' + sci(ratio) + ' of it. The material barely absorbs, so a wave goes ' + lenName(1 / g.a) + ' before dropping to 1/e.';
+    else say = 'Both currents matter here. The two are equal at f = ' + fName(fc) + ' for ' + m.name + '.';
+    Lesson.out('cr-say', say);
+  },
+  draw(ctx, env) {
+    const {w, h, C, v, narrow, state} = env;
+    const L = labeler(env);
+    const box = {x: narrow ? 48 : 64, y: 14, w: w - (narrow ? 62 : 84), h: h - 50};
+    const pf = plotFrame(ctx, box, {xmin: 0, xmax: 11, ymin: -14, ymax: 19,
+      xticks: narrow ? [0, 3, 6, 9] : [0, 2, 4, 6, 8, 10], yticks: [-12, -8, -4, 0, 4, 8, 12, 16],
+      xfmt: x => fName(Math.pow(10, x)), yfmt: y => y === 0 ? '1' : '10^{' + (y < 0 ? '−' + (-y) : y) + '}', zero: false});
+    const {X, Y} = pf;
+    ctx.save(); ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip();
+    ctx.globalAlpha = 0.08; ctx.fillStyle = C.h; ctx.fillRect(box.x, box.y, box.w, Y(2) - box.y);
+    ctx.fillStyle = C.e; ctx.fillRect(box.x, Y(-2), box.w, box.y + box.h - Y(-2)); ctx.restore();
+    dashed(ctx, box.x, Y(2), box.x + box.w, Y(2), C.h, 1.2);
+    dashed(ctx, box.x, Y(-2), box.x + box.w, Y(-2), C.e, 1.2);
+    line(ctx, box.x, Y(0), box.x + box.w, Y(0), C.muted, 1);
+    L.txt(ctx, 'good conductor: above 100', X(5.6), Y(17.2), C.h, 'center', 11.5, 700);
+    L.txt(ctx, 'low-loss dielectric: below 0.01', box.x + 8, Y(-12.8), C.e, 'left', 11.5, 700);
+    L.txt(ctx, 'σ/ωε', box.x + 14, box.y + 8, C.muted, 'left', 11.5, 600);
+    const keys = Object.keys(MATS);
+    const lab = {sea: 9.4, wet: 4.6, dry: 2.2, cu: 9.4, glass: 1.8};
+    keys.forEach(k => {
+      const m = MATS[k], b = Math.log10(m.sig / (TAU * E0 * m.er)), sel = k === state.mat;
+      ctx.save(); ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip();
+      line(ctx, X(0), Y(b), X(11), Y(b - 11), sel ? C.accent : C.muted, sel ? 3 : 1.3);
+      ctx.restore();
+      const lx = lab[k], ly = b - lx;
+      L.txt(ctx, m.name, X(lx), Y(ly), sel ? C.accent : C.muted, 'center', narrow ? 11 : 12, sel ? 700 : 600);
+    });
+    const m = MATS[state.mat], b = Math.log10(m.sig / (TAU * E0 * m.er)), yv = b - v.lf;
+    dashed(ctx, X(v.lf), box.y, X(v.lf), box.y + box.h, C.ink, 1.1);
+    if (yv > -14 && yv < 19) {
+      dot(ctx, X(v.lf), Y(yv), C.ink, 5.5);
+      const nearR = X(v.lf) > box.x + box.w - 90, nearB = Y(yv) > box.y + box.h - 34;
+      L.txt(ctx, sciC(Math.pow(10, yv)), X(v.lf) + (nearR ? -9 : 9), Y(yv) + (nearB ? -14 : 12), C.ink, nearR ? 'right' : 'left', 12.5, 700);
+    }
+  }
+});
+document.querySelectorAll('#cr-mats [data-mat]').forEach(b => b.addEventListener('click', () => {
+  crState.mat = b.dataset.mat;
+  document.querySelectorAll('#cr-mats [data-mat]').forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+  const sl = document.getElementById('cr-f'); sl.dispatchEvent(new Event('input', {bubbles: true}));
+  Lesson.redraw();
+}));
+
+/* ---------- Chapter 3: the curl-curl loop, and the same loop on a line ---------- */
+function bez(ctx, x0, y0, cx, cy, x1, y1, col, lw) {
+  ctx.save(); ctx.setLineDash([]); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke(); ctx.restore();
+  const u = 0.93, bx = (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * cx + u * u * x1, by = (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * cy + u * u * y1;
+  arrow(ctx, bx, by, x1, y1, col, lw, 11);
+}
+Lesson.walk('w-wave', {
+  ratio: w => w < 520 ? 1.85 : 0.52,
+  maxH: 640,
+  freezeT: 0.3,
+  steps: [
+    {title: 'Switch the sources off', html: r`<p>Your page 2 starts with \(\rho_v = 0\): a region with no free charge. Any conduction current is already folded into \(\epsilon_c\). What is left is your boxed set:</p><div class="eq">\[\nabla\cdot\Et = 0,\qquad \nabla\times\Et = -j\omega\mu\Ht\]\[\nabla\cdot\Ht = 0,\qquad \nabla\times\Ht = j\omega\epsilon_c\Et\]</div><p>The picture keeps the two curl equations as arrows. The top one goes from E to H (Faraday), the bottom one from H back to E (Ampère).</p>`},
+    {title: 'Take the curl of Faraday\'s law', html: r`<div class="eq">\[\nabla\times\nabla\times\Et = \nabla\times(-j\omega\mu\Ht)\]\[= -j\omega\mu\,\nabla\times\Ht\]</div><p>\(j\), ω and μ are constants (one material everywhere), so they slide out of the curl. In the picture we have walked along the top arrow and landed on \(\nabla\times\Ht\).</p>`},
+    {title: 'Go round the loop', html: r`<p>Ampère's law says what \(\nabla\times\Ht\) is. Put it in:</p><div class="eq">\[\nabla\times\nabla\times\Et = -j\omega\mu\cdot j\omega\epsilon_c\Et\]\[= \omega^2\mu\epsilon_c\,\Et\]</div><p>because \(-j\cdot j = -j^2 = 1\). We are back at E and H has gone. Both arrows are green now: one full turn of the loop.</p>`},
+    {title: 'The identity, and the term your page skips', html: r`<div class="eq">\[\nabla\times\nabla\times\Et = \nabla(\nabla\cdot\Et) - \nabla^2\Et\]</div><p>This holds for any vector field (it is in <a href="../vector-analysis/">Vectors, Dot, Cross, Del</a>). Your page goes straight past the first term. It vanishes because \(\nabla\cdot\Et = 0\), the first line of the box: with no charge, E flows into any small box exactly as much as it flows out. That is the small picture on the right.</p>`},
+    {title: 'The wave equation', html: r`<p>Set the two forms equal: \(-\nabla^2\Et = \omega^2\mu\epsilon_c\Et\). Move everything to one side and give the constant a name:</p><div class="eq">\[\nabla^2\Et - \gamma^2\Et = 0\]\[\gamma^2 = -\omega^2\mu\epsilon_c\]</div><p>That is the boxed "wave equation" on your page 2, with the underbrace naming \(-\gamma^2\). Going round the loop the other way, starting from Ampère, gives the same equation for \(\Ht\), your next line.</p><p>Under the box are two solutions of it drawn along z, \(\mathrm{Re}\{e^{-\gamma z}e^{j\omega t}\} = e^{-\alpha z}\cos(\omega t - \beta z)\), with my numbers from "Put a number on it" below. In air, γ is purely imaginary and the wave keeps its size. In seawater at 1 MHz γ has a real part α, and the wave dies inside the dashed envelope \(e^{-\alpha z}\), exactly like a voltage on a lossy line.</p>`},
+    {title: 'You have seen this loop before', html: r`<p>On a transmission line, the two telegrapher's equations make the same loop with \(\tilde V\) and \(\tilde I\):</p><div class="eq">\[\frac{d\tilde V}{dz} = -(R' + j\omega L')\tilde I\]\[\frac{d\tilde I}{dz} = -(G' + j\omega C')\tilde V\]</div><p>Going round gives \(d^2\tilde V/dz^2 = \gamma^2\tilde V\) with \(\gamma^2 = (R' + j\omega L')(G' + j\omega C')\). Put \(R' = 0\), \(L' \to \mu\), \(G' \to \sigma\), \(C' \to \epsilon\): you get \(j\omega\mu(\sigma + j\omega\epsilon) = -\omega^2\mu\epsilon_c\), the same γ². (This match is mine; chapter 5 shows it is exact.) The strip under the line is the lossy case, seawater at 1 MHz: just as a voltage dies along a lossy line, the field dies inside the envelope \(e^{-\alpha z}\).</p>`},
+    {title: 'No loss: γ = jk', html: r`<p>If \(\sigma = 0\), then \(\epsilon_c = \epsilon\) and \(\gamma^2 = -\omega^2\mu\epsilon\) is negative, so γ is purely imaginary. Your page writes \(\gamma^2 = -\omega^2\mu\epsilon\) and names the <b>wavenumber</b> \(k = \omega\sqrt{\mu\epsilon}\). Taking the root, \(\gamma = jk\) (my step; your page goes straight to the next line):</p><div class="eq">\[\gamma = jk,\quad k = \omega\sqrt{\mu\epsilon}\]\[\nabla^2\Et + k^2\Et = 0\]</div><p>since \(-\gamma^2 = -(jk)^2 = +k^2\), with k in rad/m (the unit is my addition too). This is the Helmholtz equation, the last line of page 2. On the lossless line it was \(\gamma = j\beta\) with \(\beta = \omega\sqrt{L'C'}\): \(k\) is the plane wave's β. The strip under the line is that lossless solution, \(\cos(\omega t - kz)\) in air at 1 GHz: the crests move toward +z, the size never changes, and the pattern repeats every \(2\pi/k = 30\ \text{cm}\).</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t} = env;
+    const L = labeler(env);
+    const caps = ['no charge: two curl equations, one loop', 'curl of Faraday: along the top arrow', 'Ampère closes the loop: H drops out', 'identity: ∇(∇·E) = 0 here', 'the wave equation', 'a line makes the same loop', 'lossless: γ = jk'];
+    L.txt(ctx, caps[step], w / 2, 13, step === 4 || step === 6 ? C.accent : C.ink, 'center', narrow ? 12.5 : 13.5, 700);
+    const fs = narrow ? 11.5 : 12.5;
+    /* the loop */
+    const ex = narrow ? w * 0.16 : w * 0.1, hx = narrow ? w * 0.84 : w * 0.47, cyc = narrow ? 118 : h * 0.34, rN = 21;
+    const bulge = narrow ? 62 : h * 0.17;
+    const topCol = step >= 1 ? C.accent : C.ink, botCol = step >= 2 ? C.accent : C.ink;
+    bez(ctx, ex + rN * 0.8, cyc - rN * 0.6, (ex + hx) / 2, cyc - 2 * bulge, hx - rN * 0.8, cyc - rN * 0.6, topCol, step >= 1 ? 3.2 : 2);
+    bez(ctx, hx - rN * 0.8, cyc + rN * 0.6, (ex + hx) / 2, cyc + 2 * bulge, ex + rN * 0.8, cyc + rN * 0.6, botCol, step >= 2 ? 3.2 : 2);
+    ring(ctx, ex, cyc, C.e, rN, 2.6); txt(ctx, 'E', ex, cyc, C.e, 'center', 18, 700, {halo: false});
+    ring(ctx, hx, cyc, C.h, rN, 2.6); txt(ctx, 'H', hx, cyc, C.h, 'center', 18, 700, {halo: false});
+    L.reserve(ex - rN, cyc - rN, 2 * rN, 2 * rN); L.reserve(hx - rN, cyc - rN, 2 * rN, 2 * rN);
+    L.txt(ctx, 'Faraday:  ∇×E = −jωμH', (ex + hx) / 2, cyc - bulge - 14, topCol, 'center', fs, 700);
+    L.txt(ctx, 'Ampère:  ∇×H = jωε_c E', (ex + hx) / 2, cyc + bulge + 14, botCol, 'center', fs, 700);
+    if (step === 0) L.txt(ctx, 'and ∇·E = 0, ∇·H = 0', (ex + hx) / 2, cyc, C.muted, 'center', fs, 500);
+    if (step === 1) L.txt(ctx, 'start here', ex, cyc + rN + 14, C.accent, 'center', 11.5, 700);
+    if (step >= 2) L.txt(ctx, '−j · j = +1', (ex + hx) / 2, cyc, C.accent, 'center', fs, 700);
+    /* the running derivation (drawn last, but its height sets the free region above it) */
+    const chain = narrow ? [
+      ['∇·E = 0 and ∇·H = 0  (ρ_v = 0)'],
+      ['∇×∇×E = ∇×(−jωμH)', '= −jωμ ∇×H'],
+      ['∇×∇×E = −jωμ ∇×H', '= −jωμ · jωε_c E = ω²με_c E'],
+      ['∇×∇×E = ω²με_c E', '∇×∇×E = ∇(∇·E) − ∇²E = −∇²E'],
+      ['−∇²E = ω²με_c E', '∇²E − γ²E = 0,  γ² = −ω²με_c'],
+      ['d²V/dz² = γ²V', 'γ² = (R′ + jωL′)(G′ + jωC′)', '= −ω²με_c  with L′→μ, C′→ε, G′→σ'],
+      ['σ = 0:  γ² = −ω²με,  γ = jk', '∇²E + k²E = 0,  k = ω√(με)']
+    ] : [
+      ['no charge:  ∇·E = 0,  ∇·H = 0'],
+      ['∇×∇×E = ∇×(−jωμH) = −jωμ ∇×H'],
+      ['∇×∇×E = −jωμ ∇×H', '         = −jωμ · jωε_c E = ω²με_c E'],
+      ['∇×∇×E = ω²με_c E', '∇×∇×E = ∇(∇·E) − ∇²E = −∇²E      since ∇·E = 0'],
+      ['−∇²E = ω²με_c E', '∇²E − γ²E = 0,    γ² = −ω²με_c'],
+      ['line:  d²V/dz² = γ²V,   γ² = (R′ + jωL′)(G′ + jωC′)', 'R′ = 0, L′ → μ, G′ → σ, C′ → ε:   γ² = −ω²με_c'],
+      ['σ = 0:   γ² = −ω²με,   γ = jk', '∇²E + k²E = 0,    k = ω√(με)  rad/m']
+    ];
+    const lines = chain[step], y0 = h - 14 - 22 * (lines.length - 1);
+    /* right / middle region */
+    const rx0 = narrow ? 18 : w * 0.6, rx1 = w - 16, ry0 = narrow ? cyc + 2 * bulge * 0.62 + 30 : 40, ry1 = narrow ? h - 96 : h - 104;
+    const zBot = y0 - 34;                                   /* lowest y the right-hand pictures may use */
+    const rcx = (rx0 + rx1) / 2, rcy = (ry0 + ry1) / 2;
+    /* a solution along z: Re{e^{−γz} e^{jωt}} = e^{−αz} cos(ωt − βz), z from 0 to 60 cm (my numbers) */
+    const zstrip = (kind, xa, xb, yt, yb) => {
+      const sea = kind === 'sea', al = sea ? 3.97 : 0, be = sea ? 3.98 : 20.94, zmax = 0.6;
+      const a = Math.max(12, (yb - yt - 36) / 2), yc = yt + 16 + a, xe = xb - 16;
+      const Xz = z => xa + (xe - xa) * z / zmax, om = TAU / 2.5;
+      L.txt(ctx, sea ? 'seawater, 1 MHz:  γ = 3.97 + j3.98 /m' : 'air, 1 GHz:  γ = j20.9 /m, no loss', xa, yt + 6, sea ? C.h : C.e, 'left', narrow ? 11 : 11.5, 700);
+      axis(ctx, xa, yc, xb, yc, null, {}); L.txt(ctx, 'z', xb - 2, yc + 11, C.muted, 'right', 11.5, 600);
+      line(ctx, xa, yc - a - 3, xa, yc + a + 3, C.muted, 1);
+      curve(ctx, x => yc - a * Math.exp(-al * (x - xa) / (xe - xa) * zmax), xa, xe, C.muted, 1.1, {dashed: [4, 4]});
+      curve(ctx, x => yc + a * Math.exp(-al * (x - xa) / (xe - xa) * zmax), xa, xe, C.muted, 1.1, {dashed: [4, 4]});
+      curve(ctx, x => { const z = (x - xa) / (xe - xa) * zmax; return yc - a * Math.exp(-al * z) * Math.cos(om * t - be * z); }, xa, xe, sea ? C.h : C.e, 2.4);
+      const ym = yc + a + 11;
+      if (sea) {
+        const xd = Xz(0.25), yd = yc - a / Math.E;
+        dashed(ctx, xd, yd, xd, ym, C.muted, 1); dot(ctx, xd, yd, C.h, 3.5);
+        dim(ctx, xa, ym, xd, ym, null, {col: C.muted, ext: 3});
+        L.txt(ctx, '1/α = 25 cm: down to 1/e', xd + 6, ym, C.ink, 'left', 11, 700);
+      } else {
+        const xd = Xz(0.3);
+        dim(ctx, xa, ym, xd, ym, null, {col: C.muted, ext: 3});
+        L.txt(ctx, 'λ = 2π/k = 30 cm', xd + 6, ym, C.ink, 'left', 11, 700);          /* short enough to sit right of the dimension line at every width */
+      }
+    };
+    if (step === 3) {
+      const s = Math.min(46, (ry1 - ry0) * 0.3);
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.strokeRect(rcx - s, rcy - s, 2 * s, 2 * s); ctx.restore();
+      [-0.6, 0, 0.6].forEach(f => arrow(ctx, rcx - s - 46, rcy + f * s, rcx + s + 46, rcy + f * s, C.e, 2.2, 9));
+      L.reserve(rcx - s - 46, rcy - s, 2 * s + 92, 2 * s);
+      L.txt(ctx, 'no charge inside', rcx, rcy - s - 14, C.ink, 'center', fs, 600);
+      L.txt(ctx, 'E in = E out,  so ∇·E = 0', rcx, rcy + s + 16, C.accent, 'center', fs, 700);
+    }
+    if (step === 4) {
+      const bw = Math.min(rx1 - rx0, 250), bh = 54, by0 = ry0 + (narrow ? 0 : 4);
+      ctx.save(); ctx.strokeStyle = C.accent; ctx.lineWidth = 2.4; ctx.strokeRect(rcx - bw / 2, by0, bw, bh); ctx.restore();
+      L.reserve(rcx - bw / 2, by0, bw, bh);
+      txt(ctx, '∇²E − γ²E = 0', rcx, by0 + 19, C.accent, 'center', narrow ? 16 : 18, 700);
+      txt(ctx, 'γ² = −ω²με_c', rcx, by0 + 41, C.accent, 'center', 13, 700);
+      L.txt(ctx, 'wave equation  (your box, page 2)', rcx, by0 + bh + 12, C.muted, 'center', 11.5, 500);
+      const st = by0 + bh + 26, half = (zBot - st) / 2;
+      zstrip('air', rx0, rx1, st, st + half - 4);
+      zstrip('sea', rx0, rx1, st + half + 4, zBot);
+    }
+    if (step >= 5) {
+      const yT = ry0 + 16, yB = narrow ? yT + 70 : Math.min(ry1 - 40, yT + 90);
+      const W = rx1 - rx0, a = rx0 + 10, b = rx0 + W * 0.3, c = rx0 + W * 0.56, xs1 = rx0 + W * 0.7, xs2 = rx0 + W * 0.9;
+      const lossless = step === 6;
+      const lossCol = lossless ? C.rule : C.ink;
+      wire(ctx, [[a, yT], [a + 6, yT]]);
+      resistor(ctx, a + 6, yT, b, yT, {label: 'R′', col: lossCol, labelCol: lossless ? C.muted : C.ink});
+      inductor(ctx, b, yT, c, yT, {label: 'L′'});
+      wire(ctx, [[c, yT], [rx1, yT]]);
+      wire(ctx, [[a, yB], [rx1, yB]]);
+      capacitor(ctx, xs1, yT, xs1, yB, {label: 'C′', side: -1});
+      resistor(ctx, xs2, yT, xs2, yB, {label: 'G′', col: lossCol, labelCol: lossless ? C.muted : C.ink, side: -1});
+      node(ctx, xs1, yT); node(ctx, xs1, yB); node(ctx, xs2, yT); node(ctx, xs2, yB);
+      D.terminal(ctx, a, yT); D.terminal(ctx, a, yB);
+      arrow(ctx, a - 2, yB - 6, a - 2, yT + 8, C.e, 2.4, 8);
+      L.txt(ctx, 'Ṽ', a - 8, (yT + yB) / 2, C.e, 'right', 14, 700);
+      arrow(ctx, c + 6, yT - 1, c + 30, yT - 1, C.h, 3, 9);
+      L.txt(ctx, 'Ĩ', c + 18, yT - 14, C.h, 'center', 14, 700);
+      if (lossless) { L.txt(ctx, 'R′ = G′ = 0', (a + c) / 2, yB + 16, C.muted, 'center', 11.5, 600); }
+      const map = lossless ? 'β = ω√(L′C′)   ↔   k = ω√(με)' : 'L′ ↔ μ    C′ ↔ ε    G′ ↔ σ    R′ ↔ 0';
+      const ymap = yB + (lossless ? 36 : 22);
+      L.txt(ctx, map, (rx0 + rx1) / 2, ymap, C.accent, 'center', fs, 700);
+      zstrip(lossless ? 'air' : 'sea', rx0, rx1, ymap + 18, Math.max(ymap + 18 + 70, zBot));
+    }
+    line(ctx, 12, y0 - 20, w - 12, y0 - 20, C.rule, 1);
+    lines.forEach((s, i) => {
+      const last = i === lines.length - 1, fin = last && (step === 4 || step === 6);
+      txt(ctx, s, narrow ? 14 : 24, y0 + 22 * i, fin ? C.accent : last ? C.ink : C.muted, 'left', narrow ? 12 : 14.5, last ? 700 : 500);
+    });
+  }
+});
+
+/* ---------- Chapter 4: the uniform plane wave, after the page 3 sketch (z up) ---------- */
+function wavy(ctx, x0, y0, x1, y1, col, lw) {
+  const Ls = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / Ls, uy = (y1 - y0) / Ls, n = 40, pts = [];
+  for (let i = 0; i <= n; i++) { const s = i / n * (Ls - 8), a = 2.6 * Math.sin(s / Ls * 3 * TAU) * (1 - i / n * 0.6); pts.push([x0 + ux * s - uy * a, y0 + uy * s + ux * a]); }
+  path(ctx, pts, col, lw || 1.8);
+  arrow(ctx, x1 - ux * 9, y1 - uy * 9, x1, y1, col, lw || 1.8, 8);
+}
+Lesson.walk('w-plane', {
+  ratio: w => w < 520 ? 1.2 : 0.62,
+  maxH: 440,
+  freezeT: 0.22,
+  steps: [
+    {title: 'One vector equation, three scalar ones', html: r`<p>Top of your page 3. In Cartesian coordinates the unit vectors \(\xh, \yh, \zh\) point the same way everywhere, so \(\nabla^2\) goes straight through them and works on each component separately:</p><div class="eq">\[\nabla^2\tilde E_x + k^2\tilde E_x = 0\]\[\nabla^2\tilde E_y + k^2\tilde E_y = 0\]\[\nabla^2\tilde E_z + k^2\tilde E_z = 0\]</div><p>The picture shows one E arrow and its three parts along the axes; each part obeys its own copy. (Your page writes the z parts with a hat, \(\hat E_z\). They are the same phasor, \(\tilde E_z\).)</p>`},
+    {title: 'Your sketch', html: r`<p>"A uniform plane wave has E and H that are uniform on an infinite plane." Here is your drawing: z up, a dashed plane parallel to x–y, and at every point of it the same three arrows. E along x, H along y, and the green wavy arrow along z, the way the wave travels.</p><p>The arrows at the edges are from your sketch too: the plane doesn't stop. It runs on forever in x and in y.</p>`},
+    {title: 'The same value all over the plane', html: r`<p>Now the fields swing in time, and a probe wanders across the plane. Whatever the instant, the probe reads exactly what the fixed corner marker reads. So stepping in x or in y changes nothing:</p><div class="eq">\[\frac{\partial}{\partial x} = 0,\qquad \frac{\partial}{\partial y} = 0\]</div><p>Your red caption says this for \(E_x\). It holds for <b>every</b> component of E and of H: "uniform" means the same size and the same phase everywhere on the plane.</p>`},
+    {title: 'Different from plane to plane', html: r`<p>Along z it is another story. Here are eight planes stacked up the z axis, spread over one wavelength. Each one is uniform, but they don't match each other, and the arrow tips trace a cosine in z (the faint dashed curve) that climbs as time runs. With x and y gone, each component obeys an ordinary equation in z (the top of your page 4):</p><div class="eq">\[\frac{d^2\tilde E_x}{dz^2} + k^2\tilde E_x = 0\]\[\frac{d^2\tilde H_y}{dz^2} + k^2\tilde H_y = 0\]</div><p>The same holds for \(\tilde E_y\) and \(\tilde H_x\). (On your page the \(\tilde E_y\) line has \(\partial z\) underneath; it is \(\partial z^2\).)</p>`},
+    {title: 'Why E has no z part', html: r`<p>Lay a small loop flat in one plane and walk round it. H is the same at every point, so what you gain along one side you lose along the opposite side: the circulation of H is zero. That is the z part of Ampère's law, the red line on your page 4:</p><div class="eq">\[\underbrace{\frac{\partial\tilde H_y}{\partial x}}_{0} - \underbrace{\frac{\partial\tilde H_x}{\partial y}}_{0} = j\omega\epsilon\,\tilde E_z\]\[\Rightarrow\quad \tilde E_z = 0\]</div><p>(In a lossy material it is \(j\omega\epsilon_c\tilde E_z\); the conclusion \(\tilde E_z = 0\) is the same.) Your line has a stray "\(= \hat z =\)" in the middle. This is what it means: the bracket is zero, so \(\tilde E_z\) must be.</p>`},
+    {title: 'Nor does H: a TEM wave', html: r`<p>Same loop, now with E. The two sides along x cancel, so the circulation of E is zero, and the z part of Faraday's law gives</p><div class="eq">\[\frac{\partial\tilde E_y}{\partial x} - \frac{\partial\tilde E_x}{\partial y} = -j\omega\mu\,\tilde H_z = 0\]\[\Rightarrow\quad\tilde H_z = 0\]</div><p>Your page writes \(\tilde H_z = 0\) without this reason. Both fields lie flat in the plane, at right angles to the travel. That is a <b>TEM</b> (transverse electromagnetic) wave, the same kind a coax carries.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t} = env;
+    const L = labeler(env);
+    const om = TAU / 3, kz = TAU / 1.8;
+    const caps = ['∇²Ẽ + k²Ẽ = 0, one component at a time', 'uniform plane wave (your page 3)', 'same reading anywhere on the plane', 'only z matters: 1-D equations', 'z part of Ampère: E_z = 0', 'z part of Faraday: H_z = 0, TEM'];
+    L.txt(ctx, caps[step], w / 2, 13, step >= 4 ? C.accent : C.ink, 'center', narrow ? 12.5 : 13.5, 700);
+    const S = step === 3 ? Math.min(narrow ? w * 0.3 : w * 0.2, (h - 70) / 2.55) : Math.min(narrow ? w * (step <= 2 ? 0.3 : 0.24) : w * 0.19, (h - 70) / 2.6);
+    const ox = narrow ? w * 0.47 : w * 0.38, oy = step === 3 ? h - (narrow ? 80 : 95) : (step === 0 ? h * (narrow ? 0.5 : 0.72) : h * (narrow ? 0.56 : 0.6));
+    const ex = [-0.6 * S, 0.42 * S], ey = [0.95 * S, 0.2 * S], ezv = [0, -S];
+    const P = (x, y, z) => [ox + x * ex[0] + y * ey[0] + z * ezv[0], oy + x * ex[1] + y * ey[1] + z * ezv[1]];
+    const seg = (a, b, col, lw, d) => line(ctx, a[0], a[1], b[0], b[1], col, lw, d);
+    const arr = (a, b, col, lw, hd) => arrow(ctx, a[0], a[1], b[0], b[1], col, lw, hd);
+    const planeQuad = (z, s) => [P(-s, -s, z), P(s, -s, z), P(s, s, z), P(-s, s, z)];
+    const drawPlane = (z, s, alpha, col) => {
+      const q = planeQuad(z, s);
+      path(ctx, q, null, 0, {close: true, fill: C.rule, alpha: alpha == null ? 0.35 : alpha});
+      path(ctx, q, col || C.ink, col ? 1.8 : 1.3, {close: true, dashed: [6, 5]});
+    };
+    /* axes */
+    const zTop = step === 3 ? 2.0 : 1.75;
+    const axes = () => {
+      const o = P(0, 0, 0), X = step === 3 ? P(1.0, 0, 0) : P(1.55, 0, 0), Y = step === 3 ? P(0, 1.2, 0) : P(0, 1.85, 0), Z = P(0, 0, zTop);
+      axis(ctx, o[0], o[1], X[0], X[1], null, {}); axis(ctx, o[0], o[1], Y[0], Y[1], null, {}); axis(ctx, o[0], o[1], Z[0], Z[1], null, {});
+      L.txt(ctx, 'x', X[0] - 8, X[1] + 6, C.ink, 'right', 13, 700); L.txt(ctx, 'y', Y[0] + 8, Y[1], C.ink, 'left', 13, 700); L.txt(ctx, 'z', Z[0] + 9, Z[1] + 2, C.ink, 'left', 13, 700);
+    };
+    if (step === 0) {
+      axes();
+      const T = [0.9, 1.1, 1.15], o = P(0, 0, 0);
+      const Px = P(T[0], 0, 0), Py = P(0, T[1], 0), Pz = P(0, 0, T[2]), Pxy = P(T[0], T[1], 0), Pt = P(T[0], T[1], T[2]);
+      seg(Px, Pxy, C.muted, 1, [4, 4]); seg(Py, Pxy, C.muted, 1, [4, 4]); seg(Pxy, Pt, C.muted, 1, [4, 4]);
+      seg(Pz, P(0, T[1], T[2]), C.muted, 1, [4, 4]); seg(P(0, T[1], T[2]), Pt, C.muted, 1, [4, 4]); seg(Py, P(0, T[1], T[2]), C.muted, 1, [4, 4]);
+      arr(o, Px, C.e, 3, 10); arr(o, Py, C.e, 3, 10); arr(o, Pz, C.e, 3, 10);
+      arr(o, Pt, C.e, 3.6, 12);
+      L.txt(ctx, 'Ẽ', Pt[0] + 10, Pt[1] - 6, C.e, 'left', 16, 700);
+      L.txt(ctx, 'Ẽ_x', (o[0] + Px[0]) / 2 - 8, (o[1] + Px[1]) / 2 + 4, C.e, 'right', 13, 700);
+      L.txt(ctx, 'Ẽ_y', (o[0] + Py[0]) / 2, (o[1] + Py[1]) / 2 + 14, C.e, 'center', 13, 700);
+      L.txt(ctx, 'Ẽ_z', Pz[0] - 8, Pz[1] + 8, C.e, 'right', 13, 700);
+      const tx = narrow ? w / 2 : w * 0.78, ty = narrow ? h * 0.78 : h * 0.4, al = 'center';
+      ['∇²Ẽ_x + k²Ẽ_x = 0', '∇²Ẽ_y + k²Ẽ_y = 0', '∇²Ẽ_z + k²Ẽ_z = 0'].forEach((s, i) => L.txt(ctx, s, tx, ty + i * 20, C.ink, al, narrow ? 12 : 13, 600));
+      return;
+    }
+    const amp = step <= 1 ? 1 : Math.cos(om * t);
+    const fieldArrows = (x, y, z, a, showE, showH, showK) => {
+      const b = P(x, y, z);
+      if (showK) { const kt = P(x, y, z + 0.55); wavy(ctx, b[0], b[1], kt[0], kt[1], C.accent, 1.7); }
+      if (showH && Math.abs(a) > 0.04) arr(b, P(x, y + 0.36 * a, z), C.h, 2.3, 8);
+      if (showE && Math.abs(a) > 0.04) arr(b, P(x + 0.44 * a, y, z), C.e, 2.3, 8);
+    };
+    if (step === 3) {
+      axes();
+      const zs = [0, 1, 2, 3, 4, 5, 6, 7].map(i => i * 1.8 / 8);          /* eight planes over one wavelength (λ = 1.8 units) */
+      zs.forEach((z, i) => {
+        const a = Math.cos(om * t - kz * z);
+        drawPlane(z, 0.3, 0.16);
+        const b = P(0, 0, z);
+        if (Math.abs(a) > 0.04) { arr(b, P(0, 0.5 * a, z), C.h, 2.2, 8); arr(b, P(0.7 * a, 0, z), C.e, 2.4, 8); }
+        if (i % 2 === 0) { const lp = P(-0.3, 0.3, z);                 /* right-hand corner of the plane, clear of the arrows */
+          L.txt(ctx, 'E_x = ' + (a >= 0 ? '+' : '−') + Math.abs(a).toFixed(2) + ' E_0', lp[0] + 10, lp[1] - 2, C.e, 'left', narrow ? 11 : 12, 700); }
+      });
+      /* faint cosine through the E arrow tips: the z pattern */
+      const tips = []; for (let j = 0; j <= 60; j++) { const z = j / 60 * 1.6; tips.push(P(0.7 * Math.cos(om * t - kz * z), 0, z)); }
+      ctx.save(); ctx.globalAlpha = 0.5; path(ctx, tips, C.e, 1.4, {dashed: [4, 3]}); ctx.restore();
+      const k0 = P(-0.9, 1.1, 0.15), k1 = P(-0.9, 1.1, 2.0);
+      wavy(ctx, k0[0], k0[1], k1[0], k1[1], C.accent, 2.2);
+      L.txt(ctx, 'travel', k1[0] - 6, k1[1] + 6, C.accent, 'right', 12, 700);
+      return;
+    }
+    drawPlane(0, 1.05, null, step <= 2 ? C.bad : null);        /* red dashed, as on your page 3 */
+    axes();
+    const pts = [-0.62, 0, 0.62];
+    const showGrid = step <= 2;
+    if (showGrid) pts.forEach(x => pts.forEach(y => fieldArrows(x, y, 0, amp, true, true, true)));
+    /* outward arrows: the plane goes on forever */
+    if (step <= 2) {
+      [[1.12, 0, 1.5, 0], [-1.12, 0, -1.5, 0], [0, 1.12, 0, 1.5], [0, -1.12, 0, -1.5]].forEach(q => {
+        const a = P(q[0], q[1], 0), b = P(q[2], q[3], 0); arrow(ctx, a[0], a[1], b[0], b[1], C.e, 1.8, 8);
+      });
+      const fe = P(1.5, 0, 0);
+      if (narrow) { const fl = P(0, -1.5, 0); L.txt(ctx, 'goes on forever', 4, fl[1] - 22, C.muted, 'left', 11, 600); }   /* phones: above the left-hand arrow, leaving the bottom for the probe readout */
+      else L.txt(ctx, 'goes on forever', fe[0] - 8, fe[1] + 4, C.muted, 'right', 11.5, 600);
+      const lE = P(0.62 + 0.44 * amp, 0.62, 0), lH = P(-0.62, -0.62 + 0.36 * amp, 0), lK = P(0.62, -0.62, 0.55);
+      L.txt(ctx, 'E', lE[0] - 4, lE[1] + 10, C.e, 'right', 14, 700);
+      L.txt(ctx, 'H', lH[0] + 4, lH[1] - 10, C.h, 'left', 14, 700);
+      L.txt(ctx, 'travel', lK[0] + 8, lK[1], C.accent, 'left', 12, 700);
+    }
+    const tx = narrow ? w / 2 : w * 0.8, ty = narrow ? h - 52 : h * 0.3, al = narrow ? 'center' : 'center';
+    if (step === 2) {
+      const pr = [0.78 * Math.cos(0.9 * t), 0.78 * Math.sin(1.3 * t + 0.6)], pp = P(pr[0], pr[1], 0), cn = P(0.9, -0.9, 0);
+      ring(ctx, pp[0], pp[1], C.ink, 7, 2.4); dot(ctx, pp[0], pp[1], C.ink, 2.5);
+      ctx.save(); ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.strokeRect(cn[0] - 6, cn[1] - 6, 12, 12); ctx.restore();
+      L.reserve(pp[0] - 9, pp[1] - 9, 18, 18);
+      const val = (amp >= 0 ? '+' : '−') + Math.abs(amp).toFixed(2) + ' E_0';
+      const y0p = narrow ? h - 50 : ty, gp = narrow ? 18 : 20;   /* phones: three lines anchored to the bottom edge so the last one is not pushed onto the one above */
+      L.txt(ctx, 'probe (circle):  E_x = ' + val, tx, y0p, C.ink, al, narrow ? 12 : 13, 700);
+      L.txt(ctx, 'corner (square):  E_x = ' + val, tx, y0p + gp, C.ink, al, narrow ? 12 : 13, 700);
+      L.txt(ctx, '∂/∂x = ∂/∂y = 0', tx, y0p + 2 * gp + 4, C.accent, al, narrow ? 12.5 : 14, 700);
+    }
+    if (step >= 4) {
+      const a = 0.55, q = [P(-a, -a, 0), P(a, -a, 0), P(a, a, 0), P(-a, a, 0)];
+      const useH = step === 4;
+      /* uniform field arrows on the plane */
+      [-0.8, -0.27, 0.27, 0.8].forEach(x => [-0.8, -0.27, 0.27, 0.8].forEach(y => {
+        const b = P(x, y, 0);
+        if (useH) arr(b, P(x, y + 0.3, 0), C.h, 1.8, 7); else arr(b, P(x + 0.34, y, 0), C.e, 1.8, 7);
+      }));
+      path(ctx, q, C.accent, 2.6, {close: true});
+      for (let i = 0; i < 4; i++) {                          /* traversal arrows, counter-clockwise seen from +z */
+        const A = q[i], B = q[(i + 1) % 4], m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+        arrow(ctx, m[0] - (B[0] - A[0]) * 0.08, m[1] - (B[1] - A[1]) * 0.08, m[0] + (B[0] - A[0]) * 0.08, m[1] + (B[1] - A[1]) * 0.08, C.accent, 2.6, 11);
+      }
+      /* side labels sit outside the plane, joined to their side by a dashed leader */
+      const side = (A, B, s, col, at, scr) => { const m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], p = scr || P(at[0], at[1], 0);
+        dashed(ctx, m[0], m[1], p[0], p[1], col, 1.1, [3, 3]); dot(ctx, m[0], m[1], col, 3);
+        L.txt(ctx, s, p[0], p[1] + (p[1] > m[1] ? 9 : -9), col, 'center', 12.5, 700); };
+      const far = narrow ? 1.3 : 1.45;
+      const up = [ox + (useH ? 0.9 : -0.9) * S, oy - 0.66 * S - 6], dn = [ox + (useH ? -0.9 : 0.9) * S, oy + 0.66 * S + 22];   /* phones: above and below the plane, off its arrows */
+      if (useH) { side(q[1], q[2], 'along H: +H·ℓ', C.h, [far, -0.5], narrow && dn); side(q[3], q[0], 'against H: −H·ℓ', C.h, [-far, 0], narrow && up); }
+      else { side(q[0], q[1], 'along E: +E·ℓ', C.e, [0, -far], narrow && up); side(q[2], q[3], 'against E: −E·ℓ', C.e, [-0.5, far], narrow && dn); }
+      const lines = useH ? ['circulation of H = 0', '→  jωε Ẽ_z = 0', '→  Ẽ_z = 0'] : ['circulation of E = 0', '→  −jωμ H_z = 0', '→  H_z = 0:  TEM'];
+      lines.forEach((s, i) => L.txt(ctx, s, tx, ty + i * 21, i === 2 ? C.accent : C.ink, al, narrow ? 12.5 : 14, 700));
+    }
+  }
+});
+
+/* ---------- Chapter 5: the travelling plane wave, H from E, η ---------- */
+const ETA0 = 376.73;
+Lesson.walk('w-eta', {
+  ratio: w => w < 520 ? 1.05 : 0.56,
+  maxH: 430,
+  freezeT: 0.4,
+  sliders: {er: {id: 'et-er', fmt: v => v.toFixed(2)}},
+  steps: [
+    {title: 'Two waves allowed', html: r`<p>The 1-D equation \(d^2\tilde E_x/dz^2 + k^2\tilde E_x = 0\) has two solutions, and your page 4 adds them:</p><div class="eq">\[\tilde E_x(z) = E_{x0}^+e^{-jkz} + E_{x0}^-e^{jkz}\]</div><p>Back in time, \(e^{-jkz}\) becomes \(\cos(\omega t - kz)\): a crest sits where \(z = \omega t/k\), which moves toward +z (solid). The other term moves toward −z (dashed). It is the same pair as \(V_0^+e^{-j\beta z} + V_0^-e^{j\beta z}\) on a line.</p>`},
+    {title: 'Keep the forward wave', html: r`<p>Your page now assumes \(\tilde E_y = 0\) and no backward wave:</p><div class="eq">\[\Et(z) = \xh\,E_{x0}^+e^{-jkz}\]</div><p>The picture turns your page 3 sketch on its side: z runs to the right, x points up, y comes toward you. Each orange arrow is E at one z, at this instant, all along x. The whole pattern slides toward +z. The dimension line is one wavelength, \(\lambda = 2\pi/k\).</p>`},
+    {title: 'Faraday hands you H', html: r`<p>Put it into \(\nabla\times\Et = -j\omega\mu\Ht\). Your page writes the curl as a determinant and crosses out \(\tilde E_y\) and \(\tilde E_z\) in orange, because both are zero:</p><div class="eq">\[\nabla\times\Et=\begin{vmatrix}\xh&\yh&\zh\\ \partial_x&\partial_y&\partial_z\\ \tilde E_x&\cancel{\tilde E_y}&\cancel{\tilde E_z}\end{vmatrix}\]\[= \xh(0)-\yh\Big(0-\frac{\partial\tilde E_x}{\partial z}\Big)\]\[+\zh\Big(0-\frac{\partial\tilde E_x}{\partial y}\Big)\]</div><p>\(\partial/\partial y = 0\) kills the \(\zh\) term, leaving \(\yh\,\partial\tilde E_x/\partial z\). Your orange dashed circle marks the \(E_{x0}^+e^{-jkz}\) that goes into that \(\partial/\partial z\), and the orange loop-arrow carries it down:</p><div class="eq">\[\nabla\times\Et = \yh\,\frac{\partial\tilde E_x}{\partial z}\]\[= \yh\,(-jk)E_{x0}^+e^{-jkz}\]\[= -j\omega\mu\,\yh\,\tilde H_y\]</div><p>So \(\tilde H_y = \dfrac{-jk}{-j\omega\mu}E_{x0}^+e^{-jkz} = \dfrac{k}{\omega\mu}E_{x0}^+e^{-jkz}\), your \(\frac{jk}{j\omega\mu}\). The x part of the curl is zero, so \(\tilde H_x = 0\). The blue arrows appear along y, peaking exactly where E peaks: follow the thick pair of arrows that start from the same point on the z axis.</p>`},
+    {title: 'Name the ratio: η', html: r`<div class="eq">\[\frac{\tilde E_x}{\tilde H_y} = \frac{\omega\mu}{k} = \frac{\omega\mu}{\omega\sqrt{\mu\epsilon}} = \sqrt{\frac{\mu}{\epsilon}} \equiv \eta\]</div><p>Your green note asks "what are these symbols". η (eta) is the <b>intrinsic impedance</b> of the material, and Ω (ohms) is its unit: (V/m)/(A/m) = V/A = Ω. In air, \(\eta_0 = \sqrt{\mu_0/\epsilon_0} = 376.7 \approx 120\pi\ \Omega\).</p><p>The probe reads E and H at one point (with \(E_{x0}^+ = 1\ \text{V/m}\)). Both swing, but their ratio never moves. Slide \(\epsilon_r\): η drops as \(377/\sqrt{\epsilon_r}\), λ shrinks, and H grows.</p>`},
+    {title: 'E × H points along the travel', html: r`<p>Your green box is the answer:</p><div class="eq">\[\Et(z) = \xh\,E_{x0}^+e^{-jkz}\]\[\Ht(z) = \yh\,\frac{E_{x0}^+}{\eta}\,e^{-jkz}\]</div><p>\(\xh\times\yh = \zh\): E cross H points the way the wave goes, shown by the three arrows at the top. Like \(Z_0\), η is not a resistor and burns nothing. It is the ratio the material forces between E and H, just as \(Z_0\) is the ratio a line forces between V and I.</p>`},
+    {title: 'The backward wave flips H', html: r`<p>Your notes stop at the forward wave. For \(\Et = \xh E_{x0}^-e^{jkz}\) the derivative brings \(+jk\) instead of \(-jk\), so (my addition)</p><div class="eq">\[\Ht = -\yh\,\frac{E_{x0}^-}{\eta}\,e^{jkz}\]</div><p>In the picture the wave now runs toward −z and the blue arrows point the other way, so E × H points along −z. It is the line's \(I_0^- = -V_0^-/Z_0\), with the same minus sign for the same reason.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t, v} = env;
+    const L = labeler(env);
+    const er = v.er, sq = Math.sqrt(er), eta = ETA0 / sq;
+    const om = TAU / 2.5;
+    const x0 = narrow ? 88 : 112, x1 = w - (narrow ? 22 : 34);
+    const yc = narrow ? h * 0.52 : h * 0.54, A = narrow ? Math.min(h * 0.15, 56) : h * 0.18;
+    const lam0 = (x1 - x0) / 2.2, lam = lam0 / sq, k = TAU / lam;
+    const back = step === 5;
+    const E = z => Math.cos(om * t + (back ? 1 : -1) * k * z);
+    const Hf = z => (back ? -1 : 1) * E(z);              /* H in units of E/η, drawn × η0 */
+    const hv = [-0.12 * A * sq, 0.62 * A * sq];              /* screen vector for H = +1 (y comes toward you, steep so H stays over its own z) */
+    const caps = ['two solutions: forward and backward', 'forward only: Ẽ = x̂ E_0 e^{−jkz}', 'Faraday gives H along y, in step with E', 'E / H = η at every point and instant', 'E × H points along +z, the travel', 'backward wave: H flips, E × H along −z'];
+    L.txt(ctx, caps[step], w / 2, 13, step >= 3 ? C.accent : C.ink, 'center', narrow ? 12 : 13.5, 700);
+    if (step === 0) {
+      axis(ctx, x0 - 40, yc, x1 + 14, yc, 'z', {});
+      L.reserve(x1 - 6, yc + 4, 24, 18);
+      curve(ctx, x => yc - A * Math.cos(om * t - k * (x - x0)), x0 - 40, x1, C.e, 2.8);
+      curve(ctx, x => yc - 0.6 * A * Math.cos(om * t + k * (x - x0)), x0 - 40, x1, C.e, 2, {dashed: [7, 5]});
+      const zc = ((om * t / k) % lam + lam) % lam, zb = (((-om * t) / k) % lam + lam) % lam;
+      for (let z = zc; z < x1 - x0; z += lam) dot(ctx, x0 + z, yc - A, C.e, 4.5);
+      for (let z = zb; z < x1 - x0; z += lam) ring(ctx, x0 + z, yc - 0.6 * A, C.e, 4.5, 2);
+      const fa = narrow ? w * 0.22 : w * 0.55, ba = narrow ? w * 0.38 : w * 0.45;   /* phones: labels fit beside their arrows */
+      arrow(ctx, fa, yc - A - 26, fa + 46, yc - A - 26, C.e, 2.4, 9);
+      L.txt(ctx, 'E⁺e^{−jkz}: toward +z', fa + 54, yc - A - 26, C.e, 'left', 12.5, 700);
+      arrow(ctx, ba, yc + A + 26, ba - 46, yc + A + 26, C.e, 2.4, 9);
+      L.txt(ctx, 'E⁻e^{+jkz}: toward −z  (dashed)', ba + 8, yc + A + 26, C.e, 'left', 12.5, 700);
+      return;
+    }
+    /* axes */
+    const top = Math.max(A, hv[1]);                         /* highest reach of E or H above the axis */
+    const yl = Math.max(1.9, sq * 1.15), yAx = [x0 + hv[0] / sq * yl, yc + hv[1] / sq * yl];
+    axis(ctx, x0 - 6, yc, x1 + 18, yc, null, {}); L.txt(ctx, 'z', x1 + 14, yc + 14, C.ink, 'center', 13, 700);
+    axis(ctx, x0, yc + 4, x0, yc - top - 26, null, {}); L.txt(ctx, 'x', x0 - 10, yc - top - 22, C.ink, 'right', 13, 700);
+    axis(ctx, x0, yc, yAx[0], yAx[1], null, {}); L.txt(ctx, 'y', yAx[0] - 8, yAx[1] + 2, C.ink, 'right', 13, 700);
+    const n = Math.max(24, Math.round((x1 - x0) / Math.max(6, lam / 16)));
+    const zs = []; for (let i = 0; i <= n; i++) zs.push(i / n * (x1 - x0));
+    const nf = Math.round((x1 - x0) / 2), zf = []; for (let i = 0; i <= nf; i++) zf.push(i / nf * (x1 - x0));
+    if (step >= 2) {
+      zs.forEach(z => { const a = Hf(z); line(ctx, x0 + z, yc, x0 + z + hv[0] * a, yc + hv[1] * a, C.h, 1.2); });
+      path(ctx, zf.map(z => [x0 + z + hv[0] * Hf(z), yc + hv[1] * Hf(z)]), C.h, 2.4);
+    }
+    zs.forEach(z => { const a = E(z); line(ctx, x0 + z, yc, x0 + z, yc - A * a, C.e, 1.2); });
+    path(ctx, zf.map(z => [x0 + z, yc - A * E(z)]), C.e, 2.6);
+    line(ctx, x0 - 6, yc, x1 + 6, yc, C.ink, 1.6);
+    const tx = x0 + (x1 - x0) * (narrow && !back ? 0.42 : 0.62), td = back ? -1 : 1;   /* phones: room for the label right of the arrow */
+    const ty = yc - (step >= 2 ? top : A) - 20;
+    /* labels on the curves, at a crest */
+    const zc = back ? (((-om * t) / k) % lam + lam) % lam : ((om * t / k) % lam + lam) % lam;
+    let zl = zc; while (zl < lam * 0.6) zl += lam; if (x0 + zl > x1 - 30) zl -= lam;
+    if (back && step >= 2) L.txt(ctx, 'E', x0 + zl - 8, yc - top - 6, C.e, 'right', 15, 700);   /* backward: H's crest leans right of E's, so label E on the left */
+    else L.txt(ctx, 'E', x0 + zl + 8, yc - top - 6, C.e, 'left', 15, 700);
+    if (step >= 2) {
+      let zh = back ? zl + lam / 2 : zl; if (x0 + zh > x1 - 20) zh -= lam;          /* where H is at its + peak (below the axis) */
+      L.txt(ctx, 'H', x0 + zh + hv[0] - 8, yc + hv[1] + 8, C.h, 'right', 15, 700);
+      /* the pair at one z: both arrows start from the same point of the axis */
+      const ze = zl, ae = E(ze), ah = Hf(ze);
+      arrow(ctx, x0 + ze, yc, x0 + ze, yc - A * ae, C.e, 3.2, 10);
+      const hs = back ? 7 : 0;                              /* backward: H leans the same way as E, so start it a hair to the right to keep both visible */
+      arrow(ctx, x0 + ze + hs, yc, x0 + ze + hs + hv[0] * ah + hs, yc + hv[1] * ah, C.h, 3.2, 10);
+      dot(ctx, x0 + ze, yc, C.ink, 3.5);
+      /* one row above the travel arrow: clear of both curves, the probe line and the travel label wherever the crest is */
+      if (!narrow) L.txt(ctx, back ? 'same z: H flipped' : 'same z: both peak', x0 + ze - 10, yc - top - 40, C.ink, 'right', 11.5, 700);
+    }
+    /* travel arrow */
+    if (step >= 1) { arrow(ctx, tx, ty, tx + td * 50, ty, C.accent, 3, 10);
+      L.txt(ctx, back ? 'travel: −z' : 'travel: +z', tx + td * 56, ty, C.accent, back ? 'right' : 'left', 12.5, 700); }
+    /* one wavelength */
+    let zd = zc; if (x0 + zd + lam > x1) zd -= lam; if (zd < 0) zd += lam;
+    if (x0 + zd + lam <= x1 + 1) {
+      const yd = narrow ? h - 50 : h - 46;
+      dashed(ctx, x0 + zd, yc - A, x0 + zd, yd + 6, C.muted, 1); dashed(ctx, x0 + zd + lam, yc - A, x0 + zd + lam, yd + 6, C.muted, 1);
+      dim(ctx, x0 + zd, yd, x0 + zd + lam, yd, 'λ', {col: C.muted, size: 13});
+    }
+    const fs = narrow ? 11.5 : 12.5;
+    const lamm = 3 / sq;                                   /* at 100 MHz, the worked example's frequency */
+    L.txt(ctx, 'ε_r = ' + er.toFixed(2) + ':   λ = ' + lamm.toFixed(2) + ' m at 100 MHz' + (step >= 2 ? ',   η = ' + eta.toFixed(1) + ' Ω' : ''), w / 2, h - 14, C.ink, 'center', fs, 600);
+    if (step >= 2) L.txt(ctx, 'H drawn × 377 Ω, shortened by the slant of y', narrow ? w / 2 : 12, narrow ? h - 32 : 38, C.muted, narrow ? 'center' : 'left', 11, 500);
+    /* probe */
+    if (step >= 3) {
+      const zp = (x1 - x0) * (narrow ? 0.5 : 0.34), e = E(zp), hh = e / eta * (back ? -1 : 1);
+      dashed(ctx, x0 + zp, yc - top - 4, x0 + zp, yc + hv[1] + 6, C.ink, 1.1);
+      ring(ctx, x0 + zp, yc, C.ink, 6, 2.4);
+      const rx = w - 12, ry = narrow ? 34 : 40, sg = q => (q >= 0 ? '+' : '−') + Math.abs(q).toFixed(2);
+      L.txt(ctx, 'probe:  E_x = ' + sg(e) + ' V/m', rx, ry, C.e, 'right', fs, 700);
+      L.txt(ctx, 'H_y = ' + sg(hh * 1000) + ' mA/m', rx, ry + 19, C.h, 'right', fs, 700);
+      L.txt(ctx, 'E_x / H_y = ' + (back ? '−' : '') + eta.toFixed(1) + ' Ω', rx, ry + 38, C.accent, 'right', fs, 700);
+    }
+    /* right-hand triad */
+    if (step >= 4) {
+      const cx = narrow ? 40 : w * 0.42, cy = narrow ? 64 : 62, s = narrow ? 24 : 28;
+      arrow(ctx, cx, cy, cx, cy - s, C.e, 2.6, 8); L.txt(ctx, 'E', cx + 6, cy - s, C.e, 'left', 12.5, 700);
+      const hs = back ? -1 : 1;
+      arrow(ctx, cx, cy, cx - 0.4 * s * hs, cy + 0.8 * s * hs, C.h, 2.6, 8); L.txt(ctx, 'H', cx - 0.4 * s * hs + (hs > 0 ? -6 : 6), cy + 0.8 * s * hs + 4, C.h, hs > 0 ? 'right' : 'left', 12.5, 700);
+      arrow(ctx, cx, cy, cx + td * s * 1.3, cy, C.accent, 3, 9); L.txt(ctx, 'E × H', cx + td * (s * 1.3 + 6), cy, C.accent, back ? 'right' : 'left', 12.5, 700);
+    }
+  }
+});
+Lesson.presets('#et-try', {air: {'et-er': 1}, poly: {'et-er': 2.25}, four: {'et-er': 4}});
+
+})();
+</script>
+</body>
+</html>

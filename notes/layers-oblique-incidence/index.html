@@ -1,0 +1,724 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Layers and Oblique Incidence</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: graph-paper lesson column; each chapter is one idea card plus a Next/Back/Play walkthrough with its figure on top. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+header.top .wrap{padding-block:28px 16px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 6px;max-width:58ch}
+a{color:var(--accent)}
+nav.chapters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.chapters .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.chapters .wrap::-webkit-scrollbar{display:none}
+.prog{height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip .n{font-family:var(--f-mono);margin-right:5px;opacity:.75}
+.chip.done{color:var(--ink)}
+.chip[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .wrap{padding-block:24px 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(27px,6vw,35px);line-height:1.12;margin:4px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:65ch}
+.muted{color:var(--muted)}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 16px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.35em 0 !important}
+.idea{background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:4px 0 20px}
+.idea .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.idea p{margin:0;font-size:18px;line-height:1.45;font-weight:500}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ch.enter{animation:fadeUp .4s ease-out both}
+.callout{border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout.bad{background:var(--bad-soft)}
+.callout.bad .label{color:var(--bad)}
+.callout ul{margin:0;padding-left:20px}
+.callout li{margin-bottom:5px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:20px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctrl input[type=number]{grid-column:1/-1;width:100%;font:500 16px/1.2 var(--f-mono);padding:7px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.btnrow .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* walkthrough */
+.walk{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;margin:18px 0}
+.walk .wstep{min-height:120px}
+.walk .wnum{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.walk .wtitle{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0 0 8px;line-height:1.25}
+.walk .wbody p{font-size:16px;margin-bottom:10px}
+.walk .wbody p:last-child{margin-bottom:0}
+.wnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.wnav .cnt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule);display:block}
+.dots i.on{background:var(--accent)}
+.dots i.cur{background:var(--ink)}
+.road{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.road button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;font:400 15.5px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.road .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:20px}
+.road .t{color:var(--muted);font-size:14px}
+.checks{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:15px}
+.checks input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin-top:3px}
+.checks li.on{opacity:.55;text-decoration:line-through}
+.tblwrap{overflow-x:auto;margin:12px 0 18px}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.pager .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:22px 44px;border-top:1px solid var(--rule)}
+.pager .btn{max-width:48%}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+.diagram{display:block;width:100%;max-width:520px;margin:12px auto}
+.diagram text{font-family:var(--f-body)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<style>
+/* Part Six additions: walkthrough figures, problem tabs, reveal answers */
+.walk canvas.wfig{display:block;width:100%;border-radius:8px;margin:0 0 12px}
+.walk .ctrls{margin:0 0 12px}
+.walk .wbody .eq{margin:4px 0 10px}
+.walk .wstep{min-height:150px}
+.given{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin:0 0 4px;max-width:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .btn{flex:none;white-space:nowrap}
+details.q{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:8px 0}
+details.q summary{cursor:pointer;font-weight:500}
+details.q p{margin:10px 0 0}
+details.q .eq{margin:10px 0 0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.pair .card b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:4px}
+.pair .card p{margin:0;font-size:15px}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Mon Nov 9 lecture</div>
+  <h1>Three Layers, Then Oblique</h1>
+  <p class="lede">Today had three parts: the midterm 2 solutions, a wave hitting a slab sandwiched between two materials, and the first look at waves arriving at an angle. Each chapter is one small idea you step through with the picture next to it.</p>
+  <p class="lede" style="font-size:14px">Earlier lessons: <a href="../smith-chart-basics/">Smith Chart Basics</a> · <a href="../bounce-diagrams/">Bounce Diagrams</a> · <a href="../plane-waves-step-by-step/">Plane Waves, Step by Step</a></p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>A slab between two materials behaves exactly like a transmission line with a load on the end, so everything you already know from the Smith chart unit carries over to waves.</p></div>
+  <p>That is the big idea of the day. The second half of class set up the next topic, oblique incidence, which only got as far as the vocabulary and one pair of field expressions.</p>
+  <div class="callout insight"><span class="label">What he said is on the final</span>
+    <ul>
+      <li><b>Smith chart.</b> He said it will follow you "until the final exam," and that there is only a handful of question types.</li>
+      <li><b>Bounce diagrams.</b> Voltage and current, as a function of time and as a function of position. Same handful.</li>
+      <li><b>Plane waves.</b></li>
+      <li><b>Oblique incidence.</b> The topic that started today.</li>
+      <li><b>Antennas.</b> He called these "prominent." Not covered yet.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>Midterm 2 solutions<br><span class="t">His answers to all four problems, so you can compare with yours</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Three layers<br><span class="t">A wave hits a slab. How to set it up without chasing bounces</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>It's a transmission line<br><span class="t">The slab formula is one you already have, plus a lab to play with</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Oblique incidence: the picture<br><span class="t">Plane of incidence, three angles, two polarizations</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>The perpendicular fields<br><span class="t">Where the two expressions at the bottom of your page 5 come from</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Wrap up<br><span class="t">Three fixes for your notes, four quick questions, what's next</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Midterm" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Midterm 2 solutions</h2>
+  <div class="idea"><span class="label">The idea</span><p>He said each part was "literally one line" once the setup was right, and that some people made their lives harder than needed. Here is the lean version of each problem.</p></div>
+  <p class="muted" style="font-size:14.5px">These come from what he said out loud while going over the exam. I don't have the exam sheet, so check the given numbers against your copy. Chart readings are his; a calculator value is in parentheses where it differs.</p>
+
+  <div class="tabs" id="mt-tabs" role="tablist">
+    <button class="btn small" data-p="p1" aria-pressed="true">1 · Bounce</button>
+    <button class="btn small" data-p="p2" aria-pressed="false">2 · Smith</button>
+    <button class="btn small" data-p="p3" aria-pressed="false">3 · Matching</button>
+    <button class="btn small" data-p="p4" aria-pressed="false">4 · Plane wave</button>
+  </div>
+
+  <div class="mt-panel" data-p="p1">
+    <p class="given">R_g = 5 Ω · V_g = 50 V · Z_0 = 50 Ω · R_L = 200 Ω · u_p = 10⁸ m/s · T = 4 µs</p>
+    <div class="walk" id="w-p1" data-fig="p1" data-ratio="0.66" data-label="Bounce diagram and the voltage and current graphs for problem 1"></div>
+  </div>
+  <div class="mt-panel" data-p="p2" hidden>
+    <p class="given">Z_L = 150 − j25 Ω · Z_0 = 75 Ω · f = 1 GHz · u_p = 2×10⁸ m/s · line length 5 cm</p>
+    <div class="walk" id="w-p2" data-fig="p2" data-ratio="0.8" data-label="Simplified Smith chart for problem 2"></div>
+  </div>
+  <div class="mt-panel" data-p="p3" hidden>
+    <p class="given">Same load and line as problem 2. Match it with a shunt short-circuited stub. Bonus: quarter-wave transformer.</p>
+    <div class="walk" id="w-p3" data-fig="p3" data-ratio="0.8" data-label="Simplified Smith chart for problem 3"></div>
+  </div>
+  <div class="mt-panel" data-p="p4" hidden>
+    <p class="given">Given |H| and the medium. E makes a 60° angle with the x axis, in the x-z plane.</p>
+    <div class="walk" id="w-p4" data-fig="p4" data-ratio="0.7" data-label="The electric field at 60 degrees from the x axis, split into x and z pieces"></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="3 layers" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Three layers</h2>
+  <div class="idea"><span class="label">The idea</span><p>Don't follow the wave bounce by bounce. Write one right-going wave and one left-going wave in each material, then let the boundary conditions sort out the sizes.</p></div>
+  <div class="walk" id="w-layers" data-fig="layers" data-ratio="0.62" data-label="Three materials side by side with boundaries at z equals minus d and z equals zero"></div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="It's a line" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>It's a transmission line</h2>
+  <div class="idea"><span class="label">The idea</span><p>The slab formula is the input impedance formula from the transmission line unit with new letters. So you can solve wave problems with line tools, Smith chart included.</p></div>
+  <p>Put the two side by side:</p>
+  <div class="eq">\[\text{slab:}\quad Z_{in} = \eta_2\,\frac{\eta_3 + j\eta_2\tan\beta_2 d}{\eta_2 + j\eta_3\tan\beta_2 d}\]
+  \[\text{line:}\quad Z_{in} = Z_0\,\frac{Z_L + jZ_0\tan\beta l}{Z_0 + jZ_L\tan\beta l}\]</div>
+  <div class="tblwrap"><table class="sum">
+    <tr><th>Wave problem</th><th>Line problem</th></tr>
+    <tr><td>Material 3, with \(\eta_3\), going on forever</td><td>The load \(Z_L\)</td></tr>
+    <tr><td>The slab: \(\eta_2\), thickness \(d\)</td><td>A line with \(Z_0 = \eta_2\), length \(d\)</td></tr>
+    <tr><td>Material 1, with \(\eta_1\)</td><td>The feed line the wave arrives on</td></tr>
+    <tr><td>E field, H field</td><td>Voltage, current</td></tr>
+    <tr><td>\(\Gamma = \dfrac{Z_{in} - \eta_1}{Z_{in} + \eta_1}\)</td><td>\(\Gamma = \dfrac{Z_{in} - Z_0}{Z_{in} + Z_0}\)</td></tr>
+  </table></div>
+  <svg class="diagram" viewBox="0 0 360 132" role="img" aria-label="Equivalent circuit: a feed line with impedance eta 1, then a line section with impedance eta 2 and length d, ending in a load eta 3">
+    <style>.dl{fill:var(--muted);font-size:12.5px}.db{fill:var(--ink);font-size:15px;font-weight:600}</style>
+    <line x1="8" y1="46" x2="120" y2="46" stroke="var(--ink)" stroke-width="2.5"/><line x1="8" y1="86" x2="120" y2="86" stroke="var(--ink)" stroke-width="2.5"/>
+    <line x1="120" y1="46" x2="270" y2="46" stroke="var(--h)" stroke-width="5"/><line x1="120" y1="86" x2="270" y2="86" stroke="var(--h)" stroke-width="5"/>
+    <line x1="270" y1="46" x2="310" y2="46" stroke="var(--ink)" stroke-width="2.5"/><line x1="270" y1="86" x2="310" y2="86" stroke="var(--ink)" stroke-width="2.5"/>
+    <line x1="310" y1="46" x2="310" y2="52" stroke="var(--ink)" stroke-width="2.5"/><line x1="310" y1="80" x2="310" y2="86" stroke="var(--ink)" stroke-width="2.5"/>
+    <rect x="299" y="52" width="22" height="28" fill="var(--card)" stroke="var(--e)" stroke-width="2.5"/>
+    <text x="64" y="71" text-anchor="middle" class="db">η₁</text><text x="195" y="71" text-anchor="middle" class="db">η₂</text><text x="341" y="71" text-anchor="middle" class="db">η₃</text>
+    <text x="64" y="28" text-anchor="middle" class="dl">material 1</text><text x="195" y="28" text-anchor="middle" class="dl">slab, length d</text><text x="318" y="28" text-anchor="middle" class="dl">material 3</text>
+    <line x1="120" y1="96" x2="120" y2="122" stroke="var(--accent)" stroke-width="2"/><path d="M120 112 H150" stroke="var(--accent)" stroke-width="2"/><path d="M152 112 l-8 -5 v10 z" fill="var(--accent)"/>
+    <text x="160" y="117" class="db" style="fill:var(--accent)">Z<tspan dy="4" font-size="11">in</tspan><tspan dy="-4">, looking right</tspan></text>
+  </svg>
+  <p>He said this is what people do in practice: once you see the analogy, "you never try to go back to the wave problem."</p>
+
+  <h3>His example: a cover that reflects nothing</h3>
+  <p>Picture a big antenna under a protective cover (a radome) that keeps snow off it. The cover is the slab. You want none of the signal bouncing back off the cover toward the antenna. In line language, that is a matching problem, and you already know a fix: the <b>quarter-wave transformer</b>.</p>
+  <div class="eq">\[d = \frac{\lambda_2}{4} \qquad\text{and}\qquad \eta_2 = \sqrt{\eta_1\,\eta_3}\]</div>
+  <p>Here \(\lambda_2\) is the wavelength <i>inside the slab</i>, which is shorter than in air: \(\lambda_2 = \lambda_0/\sqrt{\epsilon_{r2}}\). For ordinary non-magnetic materials \(\eta = 377/\sqrt{\epsilon_r}\) Ω, so the second condition is the same as \(\epsilon_{r2} = \sqrt{\epsilon_{r1}\,\epsilon_{r3}}\).</p>
+
+  <div class="lab" id="slab">
+    <div class="lab-head"><span class="kicker">Lab · tune the slab</span><span class="muted" style="font-size:13px">material 1 is air</span></div>
+    <div class="btnrow">
+      <button class="btn small" data-pre="match">Perfect quarter-wave</button>
+      <button class="btn small" data-pre="none">No slab (d = 0)</button>
+      <button class="btn small" data-pre="half">Half-wave</button>
+      <button class="btn small" data-pre="wrong">Right d, wrong material</button>
+    </div>
+    <canvas id="slab-cv" role="img" aria-label="Reflected power in percent versus slab thickness in wavelengths"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Slab thickness d / λ₂</span> <output id="sl-d-o"></output><input type="range" id="sl-d" min="0" max="1" step="0.005" value="0.1"></label>
+      <label class="ctrl"><span>Slab ε<sub>r2</sub></span> <output id="sl-e2-o"></output><input type="range" id="sl-e2" min="1" max="10" step="0.05" value="2"></label>
+      <label class="ctrl"><span>Material 3 ε<sub>r3</sub></span> <output id="sl-e3-o"></output><input type="range" id="sl-e3" min="1" max="10" step="0.1" value="4"></label>
+    </div>
+    <div class="readout">
+      <div><b style="text-transform:none">η₁ · η₂ · η₃</b><span id="sl-eta"></span></div>
+      <div><b>Input impedance</b><span id="sl-zin"></span></div>
+      <div><b style="text-transform:none">|Γ|</b><span id="sl-g"></span></div>
+      <div><b>Power reflected</b><span id="sl-r"></span></div>
+    </div>
+    <p class="muted" id="sl-say" style="font-size:14.5px;margin:12px 0 0"></p>
+  </div>
+  <p>Drag the thickness to 0.25 and watch the reflection drop to zero. Then nudge it either way.</p>
+  <div class="callout"><span class="label">The catch he pointed out</span><p>A quarter-wave slab is a quarter wave at <b>one frequency</b>. A real antenna sends a band of frequencies, and for the ones a little above or below, the slab is not exactly \(\lambda_2/4\), so a little reflects. The range where it is still good enough is the bandwidth. Moving the thickness slider away from 0.25 is the same thing as changing the frequency.</p></div>
+  <p class="muted" style="font-size:14.5px">One thing the lab shows that he didn't mention: at a half wavelength the slab has no effect at all, because the tangent is zero and \(Z_{in} = \eta_3\). Same as a half-wave line repeating its load.</p>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Oblique" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Oblique incidence: the picture</h2>
+  <div class="idea"><span class="label">The idea</span><p>When the wave arrives tilted, there are two different ways E can point, and each one reflects differently. Today was only about naming them.</p></div>
+  <div class="walk" id="w-ob" data-fig="ob" data-ratio="0.92" data-label="A ray hitting a boundary at an angle, with reflected and transmitted rays">
+    <div class="ctrls"><label class="ctrl"><span>Angle of incidence θ<sub>i</sub></span> <output id="ob-th-o"></output><input type="range" id="ob-th" min="10" max="70" step="1" value="40"></label></div>
+  </div>
+  <div class="pair">
+    <div class="card"><b>Perpendicular (⊥)</b><p>E sticks out of the page, along ŷ. H lies in the page.</p></div>
+    <div class="card"><b>Parallel (∥)</b><p>E lies in the page. H sticks out of the page, along ŷ.</p></div>
+  </div>
+  <p class="muted" style="font-size:14.5px">The name always describes <b>E</b> relative to the plane of incidence. The circle with a dot in your notes means "pointing out of the page at you."</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="⊥ fields" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>The perpendicular fields</h2>
+  <div class="idea"><span class="label">The idea</span><p>It is the same plane wave recipe as before. The only new thing is that "distance traveled" is no longer just z, because the wave is moving diagonally.</p></div>
+  <p>These are the two lines at the bottom of your page 5:</p>
+  <div class="eq">\[\Et^{\,i}_{\perp} = \yh\,E^{i}_{\perp 0}\,e^{-jk_1(x\sin\theta_i + z\cos\theta_i)}\]
+  \[\Ht^{\,i}_{\perp} = \left(-\xh\cos\theta_i + \zh\sin\theta_i\right)\frac{E^{i}_{\perp 0}}{\eta_1}\,e^{-jk_1(\cdots)}\]</div>
+  <p class="muted" style="font-size:14.5px">The \((\cdots)\) in the second line is the same exponent as the first. Five steps get you both.</p>
+  <div class="walk" id="w-pp" data-fig="pp" data-ratio="0.86" data-label="The travel direction split into x and z pieces, and the H field split the same way">
+    <div class="ctrls"><label class="ctrl"><span>Angle of incidence θ<sub>i</sub></span> <output id="pp-th-o"></output><input type="range" id="pp-th" min="0" max="75" step="1" value="35"></label></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these three</span><p>Slab = line of length d with Z₀ = η₂ and load η₃. Quarter-wave slab with η₂ = √(η₁η₃) reflects nothing. Perpendicular means E out of the page.</p></div>
+
+  <h3>Three fixes for today's notes</h3>
+  <div class="callout bad"><span class="label">Copying slips</span>
+    <ul>
+      <li><b>Page 2, the H₂ line.</b> There is a comma where a minus sign belongs. It should read: <div class="eq">\[H_2 = \frac{1}{\eta_2}\left(E_2^{+}e^{-j\beta_2 z} - E_2^{-}e^{j\beta_2 z}\right)\]</div></li>
+      <li><b>Page 3.</b> "z = −p" should be \(z = -d\), the left face of the slab.</li>
+      <li><b>Page 5, the H line.</b> The exponent says "2cosθ<sub>i</sub>". It is \(z\cos\theta_i\), the same exponent as the E line above it.</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>Why does material 3 only have one wave in it?</summary><p>Nothing out there reflects anything back. Material 3 goes on forever, so the only wave in it is the one moving away from the slab, \(E_3^{+}\). That is also why there are four unknowns and not five.</p></details>
+  <details class="q"><summary>Air on the left, a material with ε<sub>r</sub> = 9 on the right. What slab kills the reflection?</summary><p>\(\epsilon_{r2} = \sqrt{1\times 9} = 3\), and thickness \(d = \lambda_2/4\) where \(\lambda_2 = \lambda_0/\sqrt{3}\). You can check it in the chapter 3 lab: set ε<sub>r3</sub> to 9 and press "Perfect quarter-wave."</p></details>
+  <details class="q"><summary>In perpendicular polarization, which field is out of the page?</summary><p>E. The name describes E relative to the plane of incidence (the page). H is then in the page.</p></details>
+  <details class="q"><summary>θ<sub>i</sub> = 30°. What is the unit vector along the direction of travel?</summary><div class="eq">\[\hat{k}^i = \xh\sin 30° + \zh\cos 30° = 0.5\,\xh + 0.87\,\zh\]</div><p>Sine goes with x because the angle is measured from the z axis.</p></details>
+
+  <h3>Next class</h3>
+  <p>He said he would write the reflected and transmitted fields the same way, get the angles from Snell's law, and find the reflection coefficients. There will be two of them, \(\Gamma_\perp\) and \(\Gamma_\parallel\), and they are not equal. Send me the notes after and I'll build on this one.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Nov 9 notes and the lecture recording.</div></footer>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=String.raw;
+const RAD=Math.PI/180;
+
+const C={};
+function readColors(){const cs=getComputedStyle(document.documentElement);['ink','muted','rule','e','h','accent','card','paper'].forEach(k=>C[k]=cs.getPropertyValue('--'+k).trim());kick();}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);}catch(e){}
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- drawing helpers ---------- */
+const FONT='"Spline Sans", system-ui, sans-serif';
+function runs(s){const out=[];let i=0,buf='';while(i<s.length){const c=s[i];if((c==='_'||c==='^')&&i+1<s.length){if(buf){out.push([buf,0]);buf='';}if(s[i+1]==='{'){const e=s.indexOf('}',i);out.push([s.slice(i+2,e),c==='_'?1:2]);i=e+1;}else{out.push([s[i+1],c==='_'?1:2]);i+=2;}}else{buf+=c;i++;}}if(buf)out.push([buf,0]);return out;}
+function txt(ctx,s,x,y,col,align,size,weight){align=align||'left';size=size||13;weight=weight||500;
+  const rs=runs(s);const f=m=>weight+' '+(m?size*0.72:size)+'px '+FONT;
+  let tw=0;rs.forEach(q=>{ctx.font=f(q[1]);q[2]=ctx.measureText(q[0]).width;tw+=q[2];});
+  let cx=align==='center'?x-tw/2:align==='right'?x-tw:x;
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';
+  rs.forEach(q=>{ctx.font=f(q[1]);const yy=y+(q[1]===1?size*0.3:q[1]===2?-size*0.36:0);ctx.strokeStyle=C.card;ctx.lineWidth=4;ctx.strokeText(q[0],cx,yy);ctx.fillStyle=col;ctx.fillText(q[0],cx,yy);cx+=q[2];});}
+function arrow(ctx,x1,y1,x2,y2,col,lw,head){lw=lw||2.5;head=head||9;const a=Math.atan2(y2-y1,x2-x1);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*head*0.7,y2-Math.sin(a)*head*0.7);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-0.42)*head,y2-Math.sin(a-0.42)*head);ctx.lineTo(x2-Math.cos(a+0.42)*head,y2-Math.sin(a+0.42)*head);ctx.closePath();ctx.fill();}
+function line(ctx,x1,y1,x2,y2,col,lw,dashed){ctx.save();if(dashed)ctx.setLineDash([5,4]);ctx.strokeStyle=col;ctx.lineWidth=lw||1.5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();}
+function dot(ctx,x,y,col,rad){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,rad||5,0,Math.PI*2);ctx.fill();}
+function dotOut(ctx,x,y,col){ctx.fillStyle=C.card;ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();ctx.stroke();dot(ctx,x,y,col,3);}
+function crossIn(ctx,x,y,col){ctx.fillStyle=C.card;ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();ctx.stroke();line(ctx,x-5,y-5,x+5,y+5,col,2);line(ctx,x-5,y+5,x+5,y-5,col,2);}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const loop=(t,period,hold)=>clamp((t%period)/(period-(hold||0)),0,1);
+
+/* ---------- figure registry and frame loop ---------- */
+const FIG={};const figs=[];
+function fit(f){const cv=f.cv;const w=cv.clientWidth;if(!w)return null;const h=Math.round(clamp(w*f.ratio,f.minH||230,f.maxH||380));const d=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';}
+  const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);return [w,h,ctx];}
+function drawAll(ts){figs.forEach(f=>{if(f.cv.offsetParent===null)return;const s=fit(f);if(!s)return;const [w,h,ctx]=s;ctx.clearRect(0,0,w,h);ctx.setLineDash([]);ctx.globalAlpha=1;try{FIG[f.name](ctx,w,h,f.step(),reduce?1e6:ts/1000);}catch(e){}});}
+function tick(ts){drawAll(ts);requestAnimationFrame(tick);}
+function kick(){if(reduce)requestAnimationFrame(()=>drawAll(0));}
+window.addEventListener('resize',kick);
+
+/* ---------- chapters ---------- */
+const chapters=$$('.ch'); const chipsEl=$('#chips'); let cur=0; const prog=$('#prog');
+const chips=chapters.map((c,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<span class="n">'+i+'</span>'+c.dataset.short;b.addEventListener('click',()=>go(i));chipsEl.appendChild(b);return b;});
+const prev=$('#prev'), next=$('#next');
+function typeset(el){if(typeof MathJax!=='undefined'&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});}
+function go(i,scroll){
+  if(scroll===undefined)scroll=true;
+  const from=cur;cur=clamp(i,0,chapters.length-1);
+  chapters.forEach((c,k)=>{c.hidden=k!==cur;});
+  if(scroll&&from!==cur){const c=chapters[cur];c.classList.add('enter');c.addEventListener('animationend',()=>c.classList.remove('enter'),{once:true});}
+  chips.forEach((b,k)=>{b.setAttribute('aria-current',k===cur?'step':'false');b.classList.toggle('done',k<cur);});
+  prog.style.width=((cur+1)/chapters.length*100)+'%';
+  prev.disabled=cur===0;next.disabled=cur===chapters.length-1;
+  next.textContent=cur===chapters.length-1?'Done':'Next: '+chapters[cur+1].dataset.short+' →';
+  const ch=chips[cur]; chipsEl.scrollLeft=ch.offsetLeft-chipsEl.clientWidth/2+ch.offsetWidth/2;
+  try{localStorage.setItem('pw6-ch',String(cur));}catch(e){}
+  if(scroll){const navH=$('nav.chapters').offsetHeight;window.scrollTo({top:Math.max(0,$('#main').offsetTop-navH-4),behavior:'auto'});}
+  typeset(chapters[cur]);kick();
+}
+prev.addEventListener('click',()=>go(cur-1)); next.addEventListener('click',()=>go(cur+1));
+$$('#road button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+
+/* ---------- walkthrough text ---------- */
+const WALKS={
+ 'w-p1':[
+  ['Four numbers before anything else',r`<p>\(\Gamma_L = \dfrac{200-50}{200+50} = 0.6\) and \(\Gamma_g = \dfrac{5-50}{5+50} = -0.82\). The first wave is a voltage divider between \(R_g\) and \(Z_0\): \(V_1^{+} = 50\cdot\dfrac{50}{5+50} = 45.45\) V.</p><p>Line length: \(d = u_p T = 10^{8}\times 4\times10^{-6} = 400\) m. He flagged the unit: µs is \(10^{-6}\). The picture is the bounce diagram, with the size of each wave written on it: 45.45 V, then ×0.6 gives +27.27 V, then ×(−0.82) gives −22.31 V.</p>`],
+  ['Stand a quarter of the way down and wait',r`<p>The question asked for the voltage over time at a point one quarter of the way down the line, which is 100 m from the generator. The wave covers 100 m every 1 µs.</p><p>So the first wave passes you at <b>1 µs</b>. It reaches the load at 4 µs, and the reflection needs 3 more to travel 300 m back to you: <b>7 µs</b>. That reflection hits the generator at 8 µs and comes back out, reaching you at <b>9 µs</b>. Those are the three dots on the dashed line.</p>`],
+  ['Stack the waves into a staircase',r`<p>Each time a wave passes, add it to what is already there. Before 1 µs: nothing, 0 V. After 1 µs: 45.45 V. After 7 µs: \(45.45 + 27.27 = 72.73\) V. After 9 µs: \(72.73 - 22.31 = 50.41\) V.</p><p>Written his way: \(V_1^{+}\), then \(V_1^{+}(1+\Gamma_L)\), then \(V_1^{+}(1+\Gamma_L+\Gamma_L\Gamma_g)\). Nothing else arrives before 10 µs, so the graph stays at 50.41 V to the end.</p>`],
+  ['Now freeze the line at 5 µs',r`<p>The second graph was current along the line at one instant, like a photo. Draw a horizontal line across the bounce diagram at 5 µs and see where it cuts the zigzag.</p><p>The first wave reached the load at 4 µs. For the 1 µs since then, the reflection has been heading back, so it has covered 100 m. The front of the reflection is at <b>300 m</b>. Left of that, only the first wave has been through. Right of it, both have.</p>`],
+  ['Current on each side of the front',r`<p>First-wave current: \(I_1^{+} = \dfrac{V_1^{+}}{Z_0} = \dfrac{V_g}{R_g+Z_0} = 0.91\) A. That is the level from 0 to 300 m.</p><p>From 300 to 400 m the reflection has also arrived. For current, a backward wave counts with a <b>minus</b> sign, so the total is \(I_1^{+}(1-\Gamma_L) = 0.91\times0.4 = 0.36\) A. If you wrote \(1+\Gamma_L\) here you used the voltage rule on a current. That sign is the usual place to lose points.</p>`],
+  ['Where it all ends up',r`<p>After a long time the bouncing dies out and the line "disappears": the generator is just connected to the load. So \(V_\infty = V_g\dfrac{R_L}{R_g+R_L} = 50\cdot\dfrac{200}{205} = 48.78\) V and \(I_\infty = \dfrac{V_g}{R_g+R_L} = 0.24\) A.</p><p>You can see the staircase heading there: 45.45, 72.73, 50.41, each step closer to 48.78. If your final value didn't sit between your last two steps, something went wrong earlier.</p>`]
+ ],
+ 'w-p2':[
+  ['Normalize, and get the wavelength',r`<p>\(z_L = \dfrac{150 - j25}{75} = 2 - j0.33\). That is the dot on the chart: on the \(r = 2\) circle, a little below the middle line because the imaginary part is negative.</p><p>You also need \(\lambda = \dfrac{u_p}{f} = \dfrac{2\times10^{8}}{10^{9}} = 0.2\) m, which is 20 cm. Every length in the problem gets divided by this before it goes on the chart.</p>`],
+  ['Draw the SWR circle',r`<p>Compass on the center, pencil on \(z_L\), draw the circle. Where it crosses the middle line on the right side, read the number: about 2. That is the SWR (calculator: 2.07).</p><p>The radius of that circle compared with the radius of the whole chart is \(|\Gamma|\). He read about 0.33 (calculator: 0.35). Chart answers a few percent off are expected and fine.</p>`],
+  ['Admittance is the opposite point',r`<p>Go straight through the center to the other side of the circle. That point is the load admittance: \(y_L \approx 0.5 + j0.08\).</p><p>Notice it flipped to the top half. An impedance with a negative imaginary part has an admittance with a positive one.</p>`],
+  ['Input impedance 5 cm away',r`<p>5 cm out of 20 cm is \(0.25\lambda\). A full trip around the chart is \(0.5\lambda\), so a quarter wavelength is exactly half a turn, clockwise (toward the generator).</p><p>Half a turn from \(z_L\) lands on the same spot you just found for \(y_L\). So \(z_{in} \approx 0.5 + j0.08\), and \(Z_{in} = 75\times z_{in} \approx 37.5 + j6\) Ω (calculator: 36.5 + j6.1). The spot is the same, but you are reading it as an impedance now, so you multiply by \(Z_0\).</p>`],
+  ['Γ at the input',r`<p>On a lossless line \(|\Gamma|\) never changes. He stressed this: whatever magnitude you found at the load is the magnitude everywhere. Only the angle moves.</p><p>The angle at the load was about −12°. Half a turn adds 180°, so at the input \(\Gamma \approx 0.33\angle168°\). Read it where the line from the center through your point hits the outer degree scale.</p>`]
+ ],
+ 'w-p3':[
+  ['Shunt means admittances',r`<p>The stub goes in parallel, and parallel things add as admittances. So the starting point is not \(z_L\) but \(y_L \approx 0.5 + j0.08\), the opposite point from problem 2.</p><p>Draw a line from the center through \(y_L\) out to the "wavelengths toward generator" scale and note the reading: <b>0.018</b>.</p>`],
+  ['Rotate to the circle where the real part is 1',r`<p>Move clockwise along the SWR circle until you hit the dashed circle, where the real part equals 1. You land at \(y = 1 + j0.75\). The outer scale there reads <b>0.154</b>.</p><p>Distance from the load to the stub: \(0.154 - 0.018 = 0.136\lambda\), which is \(0.136\times20 = 2.72\) cm.</p>`],
+  ['What the stub has to add',r`<p>At that spot the real part is already matched. The leftover is \(+j0.75\), so the stub must add \(-j0.75\) to cancel it.</p><p>As a real admittance, multiply by \(Y_0 = 1/75\) S: \(-j0.75/75 = -j0.01\) S. He wanted that number stated.</p>`],
+  ['Length of the short-circuited stub',r`<p>This is a separate small problem. A stub has nothing but a short on the end, so it lives on the outer rim of the chart, not on your SWR circle.</p><p>In admittances a short is \(y = \infty\), the far right point, at 0.25 on the outer scale. Go clockwise along the rim until you reach \(-j0.75\): the scale reads 0.398. Stub length: \(0.398 - 0.25 = 0.148\lambda\), or 2.96 cm.</p>`],
+  ['Bonus: the quarter-wave transformer',r`<p>Back to impedances. Start at \(z_L\) (outer scale 0.268) and go clockwise until you hit the middle line, where the impedance is purely real. That is at 0.5 on the scale, so the distance is \(0.5 - 0.268 = 0.232\lambda\) (point A). There \(Z_{in} \approx 36\) Ω, and the transformer needs \(Z = \sqrt{Z_0 Z_{in}} = \sqrt{75\times36} \approx 52\) Ω.</p><p>A student kept going to the other crossing of the middle line (point B, another quarter turn: \(0.482\lambda\), \(Z_{in}\approx155\) Ω, transformer ≈ 108 Ω). He said that is "completely correct." Both answers got credit.</p>`]
+ ],
+ 'w-p4':[
+  ['The warm-up numbers',r`<p>The first parts asked for phase velocity, wavelength and \(k\). He said these were only "things to calculate" from the formula sheet: \(u_p = \dfrac{1}{\sqrt{\mu\epsilon}}\), \(\lambda = \dfrac{u_p}{f}\), \(k = \dfrac{2\pi}{\lambda}\).</p>`],
+  ['Size of E from the size of H',r`<p>The problem gave the magnitude of the magnetic field and wanted the electric field. In a plane wave the two sizes are always tied together by the intrinsic impedance: \(|E| = \eta\,|H|\).</p><p>That is one multiplication, and it comes first, before you worry about directions.</p>`],
+  ['Split E at 60°',r`<p>E makes a 60° angle with the x axis. The piece along x is the "adjacent" side, so it gets the cosine. The piece along z gets the sine.</p><div class="eq">\[\Et = |E|\left(\xh\cos60° + \zh\sin60°\right)\]\[\phantom{\Et} = |E|\left(0.5\,\xh + 0.87\,\zh\right)\]</div><p>All of that gets multiplied by the usual \(e^{-jk(\ldots)}\) for the direction of travel.</p>`],
+  ['Then H, in time',r`<p>Use the same rule as always: \(\Ht = \dfrac{1}{\eta}\,\hat{k}\times\Et\). Do the cross product one piece at a time, then convert to time by turning the exponential into a cosine.</p><p>E is in the x-z plane, so the wave has to travel along y. I don't know from the recording whether it was +y or −y, so check your sheet. For +y the picture shows the result: \(\hat{y}\times\xh = -\zh\) and \(\hat{y}\times\zh = \xh\), giving \(\Ht = \dfrac{|E|}{\eta}\left(\xh\sin60° - \zh\cos60°\right)\). For −y, flip both signs.</p>`]
+ ],
+ 'w-layers':[
+  ['The setup',r`<p>Last class had two materials and one boundary. Today there are three materials in a row: 1 on the left, 2 in the middle with thickness \(d\), and 3 on the right. The boundaries are at \(z = -d\) and \(z = 0\).</p><p>A wave comes in from the left and hits the slab head-on (normal incidence). Each material has its own \(\epsilon\), so each has its own \(\eta\) (the ratio of E to H in that material) and its own \(\beta\) (how fast the phase turns per meter).</p>`],
+  ['Why it looks scary',r`<p>At the first boundary part of the wave reflects and part gets into the slab. The part inside hits the second boundary: some leaves into material 3, some bounces back. That bounce hits the first boundary from the inside: some escapes back into material 1, some bounces again. It never stops.</p><p>The picture draws each bounce slanted so you can tell them apart. In reality they all travel straight along z, on top of each other.</p>`],
+  ['The trick: stop following bounces',r`<p>Every right-going piece inside one material has the same form, \(e^{-j\beta z}\), with just a different size. Add them all up and you get <b>one</b> right-going wave with one total amplitude. Same for all the left-going pieces.</p><p>So material 1 has two waves, \(E_1^{+}\) and \(E_1^{-}\). Material 2 has two, \(E_2^{+}\) and \(E_2^{-}\). Material 3 has only \(E_3^{+}\), because it goes on forever and nothing out there sends anything back.</p>`],
+  ['Write the fields',r`<p>\(E_1 = E_1^{+}e^{-j\beta_1 z} + E_1^{-}e^{j\beta_1 z}\) and \(H_1 = \dfrac{1}{\eta_1}\left(E_1^{+}e^{-j\beta_1 z} - E_1^{-}e^{j\beta_1 z}\right)\). Material 2 is the same with every 1 changed to 2. Material 3 is \(E_3 = E_3^{+}e^{-j\beta_3 z}\) and \(H_3 = \dfrac{E_3^{+}}{\eta_3}e^{-j\beta_3 z}\).</p><p>E points along \(\xh\) and H along \(\yh\) everywhere; he left the unit vectors off to save writing. The <b>minus</b> in H is the right-hand rule: the backward wave travels the other way, E still points along x, so H has to flip. It is the same minus that backward current gets on a line.</p>`],
+  ['Count what you don\'t know',r`<p>\(E_1^{+}\) is the wave you sent in, so it is given. The other four amplitudes are unknown: \(E_1^{-}\), \(E_2^{+}\), \(E_2^{-}\), \(E_3^{+}\).</p><p>Four unknowns means you need four equations. The \(\eta\)s, \(\beta\)s and \(d\) are all known from the materials.</p>`],
+  ['Two boundaries, two rules each',r`<p>At any boundary the tangential E is the same on both sides, and so is the tangential H. Here both fields lie flat along the boundary, so the whole field is tangential. Two rules at two boundaries gives the four equations.</p><p>At \(z=0\): \(E_2^{+} + E_2^{-} = E_3^{+}\) and \(\dfrac{E_2^{+} - E_2^{-}}{\eta_2} = \dfrac{E_3^{+}}{\eta_3}\).</p><p>At \(z=-d\), plug in \(-d\) so the exponents flip sign:</p><div class="eq">\[E_1^{+}e^{j\beta_1 d} + E_1^{-}e^{-j\beta_1 d} = E_2^{+}e^{j\beta_2 d} + E_2^{-}e^{-j\beta_2 d}\]</div><p>and the same thing with minus signs and \(1/\eta\) for H.</p>`],
+  ['What comes out',r`<p>He skipped the algebra and went to the result. Take the total E over the total H just inside the slab at \(z=-d\). That ratio is an impedance:</p><p>\(Z_{in} = \eta_2\,\dfrac{\eta_3 + j\eta_2\tan\beta_2 d}{\eta_2 + j\eta_3\tan\beta_2 d}\)</p><p>Material 1 can't tell the difference between "a slab and then material 3" and "one material with impedance \(Z_{in}\)." So the reflection back into material 1 is last week's formula with \(Z_{in}\) in place of \(\eta_2\): \(\Gamma = \dfrac{Z_{in}-\eta_1}{Z_{in}+\eta_1}\).</p>`]
+ ],
+ 'w-ob':[
+  ['Same boundary, tilted arrival',r`<p>Two materials again, boundary at \(z = 0\). The difference from last week is that the wave no longer comes in head-on. The moving lines are wavefronts, riding along the ray.</p><p>The dashed line is the <b>normal</b>: the line perpendicular to the boundary, which here is the z axis. The angle of incidence \(\theta_i\) is measured from the normal, not from the surface. Slide it toward small angles and you are back to last week's head-on case.</p>`],
+  ['The plane of incidence',r`<p>The plane of incidence is the flat sheet that contains both the incoming ray and the normal. In every drawing of this topic, that sheet is the page itself: the x-z plane.</p><p>That leaves one direction sticking straight out of the page at you, the y axis. Everything in this topic is described as either "in the page" or "out of the page."</p>`],
+  ['Three rays, three angles',r`<p>Part of the wave bounces off (reflected, angle \(\theta_r\)) and part goes through and bends (transmitted, angle \(\theta_t\)). All three angles are measured from the normal.</p><p>He drew the reflection like a mirror and said that is a good guess for now. The actual rules for \(\theta_r\) and \(\theta_t\) are Snell's law, next class. The transmitted ray here is drawn for a made-up material just to show the bend.</p>`],
+  ['Choice one: perpendicular polarization',r`<p>E always has to be perpendicular to the direction of travel. With the ray lying in the page, there are two independent ways to do that.</p><p>The first: E points straight out of the page, along \(\yh\). It is perpendicular to the plane of incidence, hence the name. H must be perpendicular to both E and the ray, which puts it in the page, at a right angle to the ray. Move the slider and watch H turn with the ray while E stays put.</p>`],
+  ['Choice two: parallel polarization',r`<p>The other way: E lies in the page, at a right angle to the ray. It is parallel to the plane of incidence. Now H is the one pointing out of the page.</p><p>Any incoming wave can be split into a perpendicular part and a parallel part. They are handled separately because the boundary treats them differently: there will be a \(\Gamma_\perp\) and a different \(\Gamma_\parallel\). He only wrote equations for the perpendicular case today.</p>`]
+ ],
+ 'w-pp':[
+  ['Which way is it going?',r`<p>Start with a unit vector along the ray, \(\hat{k}^i\). The angle is measured from the z axis, so the z piece gets the cosine and the x piece gets the sine: \(\hat{k}^i = \xh\sin\theta_i + \zh\cos\theta_i\).</p><p>Check it with the slider at 0°: the sine piece vanishes and you get plain \(\zh\), the head-on wave from before.</p>`],
+  ['The exponent',r`<p>For a wave along z the phase was \(e^{-jkz}\): \(k\) times the distance traveled along the direction of travel. That idea doesn't change. What changes is the distance.</p><p>For a point at \((x, z)\), the distance along the ray is its shadow on the ray (the orange segment): \(x\sin\theta_i + z\cos\theta_i\). So the exponent is \(e^{-jk_1(x\sin\theta_i + z\cos\theta_i)}\), with \(k_1 = \omega\sqrt{\mu_1\epsilon_1}\) for material 1. Every point on one green wavefront has the same shadow, so the same phase.</p>`],
+  ['The E field',r`<p>Perpendicular polarization means E is along \(\yh\), out of the page. Put an amplitude in front and the exponent behind:</p><p>\(\Et^{\,i}_{\perp} = \yh\,E^{i}_{\perp0}\,e^{-jk_1(x\sin\theta_i + z\cos\theta_i)}\). The symbols on the amplitude just label it: \(i\) for incident, \(\perp\) for the polarization, 0 for "the size at the origin."</p>`],
+  ['H from the usual rule',r`<p>\(\Ht = \dfrac{1}{\eta_1}\hat{k}^i\times\Et\), same as every plane wave so far. Cross each piece of \(\hat{k}^i\) with \(\yh\): \(\xh\times\yh = \zh\) and \(\zh\times\yh = -\xh\).</p><div class="eq">\[\left(\xh\sin\theta_i + \zh\cos\theta_i\right)\times\yh = \zh\sin\theta_i - \xh\cos\theta_i\]</div><p>That is the bracket in your notes. The picture shows H split into those two pieces: a part along +z of size \(\sin\theta_i\) and a part along −x of size \(\cos\theta_i\).</p>`],
+  ['Two checks that it is right',r`<p>Set the slider to 0°. Then \(\Ht = -\xh\,\dfrac{E_0}{\eta_1}e^{-jk_1z}\) with E along \(\yh\). Right-hand rule: \(\yh\times(-\xh) = \zh\), the direction of travel. Good.</p><p>At any angle, H must be at a right angle to the ray. Dot product: \((\sin\theta_i)(-\cos\theta_i) + (\cos\theta_i)(\sin\theta_i) = 0\). Next class he repeats this recipe for the reflected and transmitted waves.</p>`]
+ ]
+};
+
+/* ---------- build walkthroughs ---------- */
+$$('.walk').forEach(w=>{
+  const steps=WALKS[w.id];let n=0,timer=null;
+  const kids=[...w.children];
+  let cv=null;
+  if(w.dataset.fig){cv=document.createElement('canvas');cv.className='wfig';cv.setAttribute('role','img');cv.setAttribute('aria-label',w.dataset.label||'');w.insertBefore(cv,w.firstChild);}
+  const st=document.createElement('div');st.className='wstep';st.innerHTML='<div class="wnum"></div><div class="wtitle"></div><div class="wbody"></div>';w.appendChild(st);
+  const nav=document.createElement('div');nav.className='wnav';nav.innerHTML='<button class="btn w-prev">← Back</button><button class="btn primary w-next">Next →</button><button class="btn w-play" aria-pressed="false">▶ Play</button><div class="dots"></div>';w.appendChild(nav);
+  const num=$('.wnum',w),ttl=$('.wtitle',w),body=$('.wbody',w),pv=$('.w-prev',w),nx=$('.w-next',w),pl=$('.w-play',w),dots=$('.dots',w);
+  dots.innerHTML=steps.map(()=>'<i></i>').join('');
+  function stop(){if(timer){clearInterval(timer);timer=null;}pl.setAttribute('aria-pressed','false');pl.textContent='▶ Play';}
+  function render(){num.textContent='Step '+(n+1)+' of '+steps.length;ttl.textContent=steps[n][0];body.innerHTML=steps[n][1];pv.disabled=n===0;nx.disabled=n===steps.length-1;
+    $$('i',dots).forEach((d,i)=>{d.classList.toggle('on',i<n);d.classList.toggle('cur',i===n);});typeset(body);kick();}
+  pv.addEventListener('click',()=>{stop();if(n>0){n--;render();}});
+  nx.addEventListener('click',()=>{stop();if(n<steps.length-1){n++;render();}});
+  pl.addEventListener('click',()=>{if(timer){stop();return;}if(n===steps.length-1){n=0;render();}pl.setAttribute('aria-pressed','true');pl.textContent='❚❚ Pause';
+    timer=setInterval(()=>{if(w.offsetParent===null||n>=steps.length-1){stop();return;}n++;render();if(n===steps.length-1)stop();},7000);});
+  if(cv)figs.push({cv,name:w.dataset.fig,ratio:parseFloat(w.dataset.ratio)||0.66,step:()=>n});
+  render();
+});
+
+/* midterm tabs */
+$$('#mt-tabs button').forEach(b=>b.addEventListener('click',()=>{$$('#mt-tabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$$('.mt-panel').forEach(p=>{p.hidden=p.dataset.p!==b.dataset.p;});kick();}));
+
+/* sliders that feed figures */
+function bindOut(id,fmt){const el=$('#'+id),o=$('#'+id+'-o');const u=()=>{o.textContent=fmt(+el.value);kick();};el.addEventListener('input',u);u();return el;}
+const obTh=bindOut('ob-th',v=>v+'°'), ppTh=bindOut('pp-th',v=>v+'°');
+
+/* ---------- FIG: problem 1 ---------- */
+FIG.p1=(ctx,w,h,step,t)=>{
+  if(step===0||step===1||step===3){
+    const ml=50,mr=18,mt=38,mb=14;const X=z=>ml+(w-ml-mr)*z/400,Y=u=>mt+(h-mt-mb)*u/12;
+    ctx.strokeStyle=C.rule;ctx.lineWidth=1.5;ctx.strokeRect(X(0),Y(0),X(400)-X(0),Y(12)-Y(0));
+    txt(ctx,'generator',X(0),12,C.muted,'left',12);txt(ctx,'load',X(400),12,C.muted,'right',12);
+    [0,100,200,300,400].forEach(z=>txt(ctx,z+(z===400?' m':''),X(z),mt-10,C.muted,z===400?'right':z===0?'left':'center',11));
+    [4,8,12].forEach(u=>txt(ctx,u+' µs',ml-6,Y(u),C.muted,'right',11));
+    const seg=[[0,0,400,4,'45.45 V'],[400,4,0,8,'+27.27 V'],[0,8,400,12,'−22.31 V']];
+    seg.forEach((s,i)=>{arrow(ctx,X(s[0]),Y(s[1]),X(s[2]),Y(s[3]),i===1?C.h:C.e,2.5);txt(ctx,s[4],(X(s[0])+X(s[2]))/2,(Y(s[1])+Y(s[3]))/2+(step===3&&i===1?16:-13),C.ink,'center',12.5,600);});
+    if(step===0){const u=(t*2)%12;const z=u<4?100*u:u<8?400-100*(u-4):100*(u-8);dot(ctx,X(z),Y(u),C.ink,5.5);}
+    if(step===1){line(ctx,X(100),Y(0),X(100),Y(12),C.accent,2,true);[[1,12],[7,-12],[9,12]].forEach(p=>{dot(ctx,X(100),Y(p[0]),C.accent,5.5);txt(ctx,p[0]+' µs',X(100)-8,Y(p[0])+p[1],C.accent,'right',12.5,600);});}
+    if(step===3){line(ctx,X(0),Y(5),X(400),Y(5),C.accent,2,true);dot(ctx,X(300),Y(5),C.accent,5.5);txt(ctx,'t = 5 µs',X(0)+6,Y(5)-11,C.accent,'left',12.5,600);txt(ctx,'300 m',X(352),Y(5)+13,C.accent,'center',12.5,600);}
+    return;
+  }
+  if(step===2||step===5){
+    const ml=44,mr=14,mt=20,mb=34;const X=u=>ml+(w-ml-mr)*u/10,Y=v=>h-mb-(h-mt-mb)*v/85;
+    [0,25,50,75].forEach(v=>{line(ctx,X(0),Y(v),X(10),Y(v),C.rule,1);txt(ctx,v+(v===75?' V':''),ml-6,Y(v),C.muted,'right',11);});
+    [0,1,7,9,10].forEach(u=>txt(ctx,String(u),X(u),h-mb+13,C.muted,'center',11));txt(ctx,'time (µs)',X(4),h-mb+13,C.muted,'center',11);
+    txt(ctx,'voltage 100 m from the generator',X(0)+4,8,C.muted,'left',12);
+    const p=[[0,0],[1,0],[1,45.45],[7,45.45],[7,72.73],[9,72.73],[9,50.41],[10,50.41]];
+    ctx.strokeStyle=C.e;ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(X(q[0]),Y(q[1])):ctx.moveTo(X(q[0]),Y(q[1])));ctx.stroke();
+    txt(ctx,'45.45 V',X(4),Y(45.45)+13,C.ink,'center',12.5,600);txt(ctx,'72.73 V',X(8),Y(72.73)-12,C.ink,'center',12.5,600);txt(ctx,'50.41 V',X(10)-2,Y(50.41)-12,C.ink,'right',12.5,600);
+    if(step===5){line(ctx,X(0),Y(48.78),X(10),Y(48.78),C.accent,2,true);txt(ctx,'ends at 48.78 V',X(1.3),Y(48.78)-12,C.accent,'left',12.5,600);}
+    return;
+  }
+  /* step 4: current snapshot */
+  const ml=44,mr=16,mt=24,mb=34;const X=z=>ml+(w-ml-mr)*z/400,Y=v=>h-mb-(h-mt-mb)*v/1.15;
+  [0,0.5,1].forEach(v=>{line(ctx,X(0),Y(v),X(400),Y(v),C.rule,1);txt(ctx,v+(v===1?' A':''),ml-6,Y(v),C.muted,'right',11);});
+  [0,100,200,300,400].forEach(z=>txt(ctx,z+(z===400?' m':''),X(z),h-mb+13,C.muted,z===400?'right':'center',11));
+  txt(ctx,'current along the line at t = 5 µs',X(0)+4,9,C.muted,'left',12);
+  line(ctx,X(300),Y(0),X(300),Y(1.1),C.accent,1.5,true);
+  ctx.strokeStyle=C.h;ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(X(0),Y(0.909));ctx.lineTo(X(300),Y(0.909));ctx.lineTo(X(300),Y(0.364));ctx.lineTo(X(400),Y(0.364));ctx.stroke();
+  txt(ctx,'0.91 A',X(150),Y(0.909)-12,C.ink,'center',12.5,600);txt(ctx,'0.36 A',X(350),Y(0.364)-12,C.ink,'center',12.5,600);
+  const k=reduce?0:8*Math.sin(t*2.2);arrow(ctx,X(300)-6-k-8,Y(0.62),X(300)-36-k-8,Y(0.62),C.accent,2.5);txt(ctx,'reflection, moving left',X(300)-52,Y(0.62)-14,C.accent,'right',12);
+};
+
+/* ---------- FIG: Smith chart for problems 2 and 3 ---------- */
+const SM={M:0.349,AZ:-12.1,AY:167.9,AA:69.6,AS:-106.3};
+function smithBase(ctx,w,h,dim){const cx=w/2,cy=h/2,R=Math.min(w*0.5-56,h*0.5-28);
+  ctx.strokeStyle=C.rule;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();line(ctx,cx-R,cy,cx+R,cy,C.rule,1.5);
+  const P=(m,deg)=>[cx+m*R*Math.cos(deg*RAD),cy-m*R*Math.sin(deg*RAD)];
+  const arc=(m,a0,a1,col,lw,p,dashed)=>{if(a1>a0)a1-=360;const a=a0-(p===undefined?1:p)*(a0-a1);ctx.save();if(dashed)ctx.setLineDash([5,4]);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,cy,m*R,-a0*RAD,-a*RAD,false);ctx.stroke();ctx.restore();return P(m,a);};
+  dot(ctx,cx,cy,C.muted,3);
+  return {cx,cy,R,P,arc};}
+FIG.p2=(ctx,w,h,step,t)=>{const S=smithBase(ctx,w,h),{cx,cy,R,P,arc}=S,M=SM.M;
+  const z=P(M,SM.AZ),y=P(M,SM.AY);
+  if(step>=1){ctx.strokeStyle=C.ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,M*R,0,Math.PI*2);ctx.stroke();}
+  if(step===1){dot(ctx,cx+M*R,cy,C.accent,5);txt(ctx,'SWR ≈ 2',cx+M*R+8,cy-15,C.accent,'left',13,600);line(ctx,cx,cy,z[0],z[1],C.accent,2);txt(ctx,'radius = |Γ|',cx,cy+M*R+15,C.accent,'center',12.5,600);}
+  if(step===2){line(ctx,z[0],z[1],y[0],y[1],C.muted,1.5,true);}
+  if(step===3){const p=reduce?1:loop(t,4.5,1.5);const q=arc(M,SM.AZ,SM.AY,C.e,4,p);dot(ctx,q[0],q[1],C.e,5);txt(ctx,'0.25λ = half a turn',cx,cy+M*R+16,C.e,'center',12.5,600);}
+  if(step===4){const e=P(1,SM.AY);line(ctx,cx,cy,e[0],e[1],C.accent,2);ctx.save();ctx.strokeStyle=C.accent;ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.beginPath();ctx.arc(cx,cy,0.7*R,-SM.AY*RAD,0,false);ctx.stroke();ctx.restore();txt(ctx,'168°',cx+0.1*R,cy-0.7*R-11,C.accent,'center',12.5,600);txt(ctx,'0°',cx+R+6,cy,C.muted,'left',11.5);}
+  dot(ctx,z[0],z[1],C.ink,5.5);txt(ctx,'z_L = 2 − j0.33',z[0]+6,z[1]+16,C.ink,'left',12.5,600);
+  if(step>=2){dot(ctx,y[0],y[1],C.h,5.5);const lab=step===2?'y_L ≈ 0.5 + j0.08':step===3?'z_{in} ≈ 0.5 + j0.08':'Γ ≈ 0.33 ∠168°';txt(ctx,lab,y[0]-6,y[1]+(step===4?17:-16),C.h,'right',12.5,600);}
+};
+FIG.p3=(ctx,w,h,step,t)=>{const S=smithBase(ctx,w,h),{cx,cy,R,P,arc}=S,M=SM.M;
+  const z=P(M,SM.AZ),y=P(M,SM.AY),A=P(M,SM.AA);
+  const faded=step===3;
+  ctx.strokeStyle=faded?C.rule:C.ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,M*R,0,Math.PI*2);ctx.stroke();
+  if(step>=1&&step<=3){ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle=faded?C.rule:C.accent;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx+R/2,cy,R/2,0,Math.PI*2);ctx.stroke();ctx.restore();if(!faded)txt(ctx,'real part = 1',cx+R*0.5,cy+R*0.5+12,C.accent,'center',12);}
+  if(step<=2){const e=P(1,SM.AY);line(ctx,cx,cy,e[0],e[1],C.muted,1.2,true);txt(ctx,'0.018',e[0]-5,e[1]-2,C.muted,'right',12,600);}
+  if(step===1||step===2){const p=(reduce||step===2)?1:loop(t,4.5,1.5);const q=arc(M,SM.AY,SM.AA,C.e,4,p);if(step===1)dot(ctx,q[0],q[1],C.e,5);
+    const e=P(1,SM.AA);line(ctx,cx,cy,e[0],e[1],C.muted,1.2,true);const el=P(1.13,SM.AA);txt(ctx,'0.154',el[0],el[1],C.muted,'center',12,600);
+    if(step===1)txt(ctx,'d = 0.136λ',cx-R*0.55,cy-R*0.78,C.e,'center',12.5,600);}
+  if(step===0||step===1||step===2){dot(ctx,y[0],y[1],C.h,5.5);if(step===0)txt(ctx,'y_L ≈ 0.5 + j0.08',y[0]-8,y[1]+18,C.h,'right',12.5,600);}
+  if(step===0){dot(ctx,z[0],z[1],C.muted,4);txt(ctx,'z_L',z[0]+8,z[1]+12,C.muted,'left',12);}
+  if(step===2){dot(ctx,A[0],A[1],C.e,6);txt(ctx,'1 + j0.75',A[0]+9,A[1]-4,C.e,'left',12.5,600);txt(ctx,'stub adds −j0.75',cx,cy+R+15,C.ink,'center',12.5,600);}
+  if(step===3){const p=reduce?1:loop(t,4.5,1.5);const q=arc(1,0,SM.AS,C.h,4.5,p);dot(ctx,q[0],q[1],C.h,5);dot(ctx,cx+R,cy,C.ink,5);
+    txt(ctx,'short: y = ∞',cx+R-8,cy-13,C.ink,'right',12.5,600);txt(ctx,'0.25',cx+R+7,cy,C.muted,'left',12,600);
+    const s=P(1,SM.AS);dot(ctx,s[0],s[1],C.h,5);txt(ctx,'−j0.75 at 0.398',s[0],s[1]+15,C.h,'center',12.5,600);txt(ctx,'stub = 0.398 − 0.25 = 0.148λ',cx,cy-R-14,C.h,'center',12.5,600);}
+  if(step===4){const p=reduce?1:loop(t,5,1.5);arc(M,-180,-360,C.h,2.5,1,true);const q=arc(M,SM.AZ,-180,C.e,4,p);dot(ctx,q[0],q[1],C.e,4.5);
+    dot(ctx,z[0],z[1],C.ink,5.5);txt(ctx,'z_L (0.268)',z[0]+7,z[1]+16,C.ink,'left',12.5,600);
+    dot(ctx,cx-M*R,cy,C.e,6);txt(ctx,'A',cx-M*R-9,cy-13,C.e,'right',13.5,700);dot(ctx,cx+M*R,cy,C.h,6);txt(ctx,'B',cx+M*R+9,cy-13,C.h,'left',13.5,700);
+    txt(ctx,'A: 0.232λ, 36 Ω → 52 Ω',cx,cy+R+15,C.e,'center',12,600);txt(ctx,'B: 0.482λ, 155 Ω → 108 Ω',cx,cy-R-14,C.h,'center',12,600);}
+};
+
+/* ---------- FIG: problem 4 ---------- */
+FIG.p4=(ctx,w,h,step)=>{const L=Math.min(w*0.5,h*0.52),ox=w*0.34,oy=h*0.66;
+  arrow(ctx,ox,oy,ox+L+14,oy,C.muted,1.8,8);arrow(ctx,ox,oy,ox,oy-L-14,C.muted,1.8,8);txt(ctx,'x',ox+L+20,oy,C.muted,'left',13);txt(ctx,'z',ox,oy-L-22,C.muted,'center',13);
+  crossIn(ctx,ox-22,oy+22,C.muted);txt(ctx,'y, into the page',8,oy+44,C.muted,'left',11.5);
+  const E=0.9*L,ex=ox+E*Math.cos(60*RAD),ey=oy-E*Math.sin(60*RAD);
+  if(step>=2){line(ctx,ex,ey,ex,oy,C.e,1.5,true);line(ctx,ex,ey,ox,ey,C.e,1.5,true);
+    line(ctx,ox,oy,ex,oy,C.e,4);line(ctx,ox,oy,ox,ey,C.e,4);
+    txt(ctx,'0.5 |E|',ex+7,oy-11,C.e,'left',12.5,600);txt(ctx,'0.87 |E|',ox-8,ey+(oy-ey)*0.45,C.e,'right',12.5,600);}
+  ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ox,oy,26,-60*RAD,0,false);ctx.stroke();txt(ctx,'60°',ox+38,oy-19,C.ink,'left',12);
+  arrow(ctx,ox,oy,ex,ey,C.e,3.2,10);txt(ctx,step>=1?'E, size η|H|':'E',ex+8,ey-6,C.e,'left',13,600);
+  if(step>=3){const H=0.6*L,hx=ox+H*Math.cos(30*RAD),hy=oy+H*Math.sin(30*RAD);arrow(ctx,ox,oy,hx,hy,C.h,3.2,10);txt(ctx,'H (travel along +y)',hx+8,hy+5,C.h,'left',12.5,600);}
+};
+
+/* ---------- FIG: three layers ---------- */
+FIG.layers=(ctx,w,h,step,t)=>{const top=30,bot=h-26,xa=w*0.36,xb=w*0.64,ym=(top+bot)/2;
+  ctx.globalAlpha=0.13;ctx.fillStyle=C.h;ctx.fillRect(xa,top,xb-xa,bot-top);ctx.globalAlpha=0.09;ctx.fillStyle=C.e;ctx.fillRect(xb,top,w-xb,bot-top);ctx.globalAlpha=1;
+  const hot=step===5;
+  line(ctx,xa,top,xa,bot,hot?C.accent:C.ink,hot?4:2);line(ctx,xb,top,xb,bot,hot?C.accent:C.ink,hot?4:2);
+  txt(ctx,'1:  η_1, β_1',xa/2,14,C.muted,'center',12.5);txt(ctx,'2:  η_2, β_2',(xa+xb)/2,14,C.muted,'center',12.5);txt(ctx,'3:  η_3, β_3',(xb+w)/2,14,C.muted,'center',12.5);
+  txt(ctx,'z = −d',xa,h-11,C.muted,'center',12);txt(ctx,'z = 0',xb,h-11,C.muted,'center',12);
+  if(step===0){ctx.strokeStyle=C.e;ctx.lineWidth=2.5;ctx.beginPath();for(let x=6;x<=xa-4;x+=2){const yy=ym+16*Math.sin(x/9-(reduce?0:t*3.2));x===6?ctx.moveTo(x,yy):ctx.lineTo(x,yy);}ctx.stroke();
+    arrow(ctx,xa*0.25,ym-34,xa*0.75,ym-34,C.e,2.2);txt(ctx,'incoming wave',xa/2,ym-48,C.e,'center',12.5,600);txt(ctx,'thickness d',(xa+xb)/2,ym,C.muted,'center',12.5);return;}
+  if(step===1){const y0=top+22,s=(bot-top-62)/6;arrow(ctx,8,y0,xa-2,y0,C.e,3);
+    const pts=[];for(let k=0;k<=6;k++)pts.push([k%2?xb:xa,y0+k*s]);
+    for(let k=0;k<6;k++){ctx.globalAlpha=Math.pow(0.8,k);line(ctx,pts[k][0],pts[k][1],pts[k+1][0],pts[k+1][1],C.ink,Math.max(1.2,3*Math.pow(0.8,k)));}
+    for(let k=0;k<=6;k++){const a=Math.pow(0.78,k);ctx.globalAlpha=Math.max(0.3,a);const len=(xa-16)*Math.max(0.3,a*0.9);
+      if(k%2===1)arrow(ctx,xb+2,pts[k][1],xb+2+len,pts[k][1],C.e,Math.max(1.4,2.6*a),8);
+      else arrow(ctx,xa-2,pts[k][1]+(k===0?9:0),xa-2-len,pts[k][1]+(k===0?9:0),C.h,Math.max(1.4,2.6*a),8);}
+    ctx.globalAlpha=1;
+    if(!reduce){const u=(t*0.9)%6.6;if(u<6){const k=Math.floor(u),f=u-k;dot(ctx,pts[k][0]+(pts[k+1][0]-pts[k][0])*f,pts[k][1]+(pts[k+1][1]-pts[k][1])*f,C.ink,5);}}
+    txt(ctx,'escapes back',xa/2,bot-10,C.h,'center',12,600);txt(ctx,'gets through',(xb+w)/2,bot-10,C.e,'center',12,600);return;}
+  /* steps 2..6: one forward and one backward wave per region */
+  const fw=step===4?C.e:C.ink,bw=C.e,q=step===4?' ?':'';
+  const pair=(x0,x1,n,back)=>{const a=x0+10,b=x1-10;arrow(ctx,a,ym-18,b,ym-18,n===1&&step===4?C.accent:fw,2.6);txt(ctx,'E_'+n+'^+'+(n===1?(step===4?'  known':''):q),(a+b)/2,ym-33,n===1&&step===4?C.accent:fw,'center',13.5,600);
+    if(back){arrow(ctx,b,ym+18,a,ym+18,bw,2.6);txt(ctx,'E_'+n+'^−'+q,(a+b)/2,ym+34,bw,'center',13.5,600);}};
+  pair(0,xa,1,true);
+  if(step===6){ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle=C.accent;ctx.lineWidth=2;ctx.strokeRect(xa+5,top+24,w-xa-11,bot-top-32);ctx.restore();
+    arrow(ctx,xa-34,top+13,xa+14,top+13,C.accent,2.6);txt(ctx,'Z_{in}',xa-38,top+13,C.accent,'right',13.5,700);
+    txt(ctx,'acts like one',(xa+w)/2,ym-9,C.accent,'center',13,600);txt(ctx,'impedance Z_{in}',(xa+w)/2,ym+9,C.accent,'center',13,600);return;}
+  pair(xa,xb,2,true);pair(xb,w,3,false);
+  if(step===2||step===3){txt(ctx,'nothing',(xb+w)/2,ym+22,C.muted,'center',11.5);txt(ctx,'comes back',(xb+w)/2,ym+37,C.muted,'center',11.5);}
+  if(hot){txt(ctx,'2 equations',xa,bot-12,C.accent,'center',12.5,700);txt(ctx,'2 equations',xb,top+14,C.accent,'center',12.5,700);}
+};
+
+/* ---------- FIG: oblique picture ---------- */
+FIG.ob=(ctx,w,h,step,t)=>{const th=+obTh.value*RAD,cx=w*0.5,cy=h*0.52,L=Math.min(w*0.43,h*0.46);
+  ctx.globalAlpha=0.09;ctx.fillStyle=C.h;ctx.fillRect(cx,0,w-cx,h);ctx.globalAlpha=1;
+  if(step===1){ctx.save();ctx.strokeStyle=C.accent;ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.strokeRect(5,5,w-10,h-10);ctx.restore();txt(ctx,'this whole page = the plane of incidence',w/2,h-18,C.accent,'center',12.5,600);
+    dotOut(ctx,cx+22,cy+44,C.accent);txt(ctx,'y, out of the page',cx+37,cy+44,C.accent,'left',12.5,600);}
+  line(ctx,cx,8,cx,h-8,C.ink,2.5);line(ctx,8,cy,w-8,cy,C.muted,1.4,true);
+  txt(ctx,'material 1',10,16,C.muted,'left',12);txt(ctx,'material 2',w-10,16,C.muted,'right',12);txt(ctx,'x',cx+9,16,C.muted,'left',12.5);txt(ctx,'z (the normal)',w-10,cy+14,C.muted,'right',12);
+  const sx=cx-L*Math.cos(th),sy=cy+L*Math.sin(th),dx=Math.cos(th),dy=-Math.sin(th);
+  /* wavefronts */
+  if(step<3){const gap=26,n=Math.floor(L/gap);for(let i=0;i<n;i++){const s=((reduce?0:t*34)+i*gap)%(n*gap);if(s>L-6)continue;const px=sx+dx*s,py=sy+dy*s;ctx.globalAlpha=0.55;line(ctx,px+dy*13,py-dx*13,px-dy*13,py+dx*13,C.accent,2);}ctx.globalAlpha=1;}
+  const fx=sx+dx*L*0.25,fy=sy+dy*L*0.25;
+  line(ctx,sx,sy,cx,cy,C.ink,2.5);arrow(ctx,sx+dx*L*0.46,sy+dy*L*0.46,sx+dx*L*0.62,sy+dy*L*0.62,C.ink,2.5,11);
+  txt(ctx,'k^i',sx+dx*L*0.6-dy*17,sy+dy*L*0.6+dx*17,C.ink,'center',13,600);
+  ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,36,Math.PI-th,Math.PI,false);ctx.stroke();
+  txt(ctx,'θ_i',cx+54*Math.cos(Math.PI-th/2),cy+54*Math.sin(Math.PI-th/2),C.ink,'center',13.5,600);
+  if(step===2){const rx=cx-L*Math.cos(th),ry=cy-L*Math.sin(th);
+    line(ctx,cx,cy,rx,ry,C.e,2);arrow(ctx,cx+(rx-cx)*0.5,cy+(ry-cy)*0.5,cx+(rx-cx)*0.68,cy+(ry-cy)*0.68,C.e,2,10);
+    const tt=Math.asin(Math.sin(th)/1.5),tx=cx+L*Math.cos(tt),ty=cy-L*Math.sin(tt);
+    line(ctx,cx,cy,tx,ty,C.h,2);arrow(ctx,cx+(tx-cx)*0.5,cy+(ty-cy)*0.5,cx+(tx-cx)*0.68,cy+(ty-cy)*0.68,C.h,2,10);
+    ctx.strokeStyle=C.e;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,36,Math.PI,Math.PI+th,false);ctx.stroke();txt(ctx,'θ_r',cx+54*Math.cos(Math.PI+th/2),cy+54*Math.sin(Math.PI+th/2),C.e,'center',13.5,600);
+    ctx.strokeStyle=C.h;ctx.beginPath();ctx.arc(cx,cy,44,-tt,0,false);ctx.stroke();txt(ctx,'θ_t',cx+62*Math.cos(-tt/2),cy+62*Math.sin(-tt/2)-2,C.h,'center',13.5,600);
+    txt(ctx,'reflected',10,38,C.e,'left',12.5,600);txt(ctx,'transmitted',w-10,38,C.h,'right',12.5,600);}
+  if(step===3){const hx=fx+Math.sin(th)*38,hy=fy+Math.cos(th)*38;arrow(ctx,fx,fy,hx,hy,C.h,3,10);txt(ctx,'H',hx+11*Math.sin(th),hy+11*Math.cos(th),C.h,'center',13.5,700);dotOut(ctx,fx,fy,C.e);txt(ctx,'E',fx-15,fy-12,C.e,'right',13.5,700);
+    txt(ctx,'E: out of the page (the dot)',10,38,C.e,'left',12.5,600);txt(ctx,'H: in the page',10,57,C.h,'left',12.5,600);}
+  if(step===4){const ex=fx-Math.sin(th)*38,ey=fy-Math.cos(th)*38;arrow(ctx,fx,fy,ex,ey,C.e,3,10);txt(ctx,'E',ex-11*Math.sin(th),ey-11*Math.cos(th),C.e,'center',13.5,700);dotOut(ctx,fx,fy,C.h);txt(ctx,'H',fx+15,fy+13,C.h,'left',13.5,700);
+    txt(ctx,'E: in the page',10,38,C.e,'left',12.5,600);txt(ctx,'H: out of the page (the dot)',10,57,C.h,'left',12.5,600);}
+};
+
+/* ---------- FIG: perpendicular fields ---------- */
+FIG.pp=(ctx,w,h,step,t)=>{const deg=+ppTh.value,th=deg*RAD,ox=w*0.15,oy=h*0.64,R=Math.min(w*0.5,h*0.52);
+  const c=Math.cos(th),s=Math.sin(th);
+  arrow(ctx,ox,oy,w-22,oy,C.muted,1.8,8);arrow(ctx,ox,oy,ox,14,C.muted,1.8,8);txt(ctx,'z',w-12,oy,C.muted,'center',13);txt(ctx,'x',ox+11,14,C.muted,'left',13);
+  const kx=ox+R*c,ky=oy-R*s;
+  if(step===1){/* wavefronts and the shadow of a point */
+    ctx.save();ctx.beginPath();ctx.rect(ox,14,w-ox-22,oy-14);ctx.clip();const gap=30;for(let i=-2;i<16;i++){const d=((reduce?0:t*26)%gap)+i*gap;const px=ox+c*d,py=oy-s*d;ctx.globalAlpha=0.45;line(ctx,px-s*400,py-c*400,px+s*400,py+c*400,C.accent,1.6);}ctx.restore();ctx.globalAlpha=1;
+    const pz=0.74*R,px_=0.5*R,P=[ox+pz,oy-px_];const d=pz*c+px_*s;const F=[ox+d*c,oy-d*s];
+    line(ctx,ox,oy,ox+1.45*R*c,oy-1.45*R*s,C.ink,1.5);line(ctx,ox,oy,F[0],F[1],C.e,5);line(ctx,P[0],P[1],F[0],F[1],C.ink,1.5,true);
+    dot(ctx,P[0],P[1],C.ink,5.5);txt(ctx,'point (x, z)',P[0]+9,P[1]-4,C.ink,'left',12.5,600);
+    txt(ctx,'shadow = x sin θ_i + z cos θ_i',w/2+ox/2,oy+22,C.e,'center',12.5,600);
+    txt(ctx,'= '+(px_/R).toFixed(2)+'×'+s.toFixed(2)+' + '+(pz/R).toFixed(2)+'×'+c.toFixed(2)+' = '+(d/R).toFixed(2),w/2+ox/2,oy+41,C.muted,'center',12);
+    return;}
+  if(step===0){line(ctx,kx,ky,kx,oy,C.accent,1.5,true);line(ctx,ox,oy,kx,oy,C.h,5);if(s>0.02)line(ctx,kx,oy,kx,ky,C.e,5);
+    txt(ctx,'cos θ_i = '+c.toFixed(2),ox+R*c/2,oy+17,C.h,deg>62?'left':'center',12.5,600);txt(ctx,'along z',ox+R*c/2,oy+34,C.muted,deg>62?'left':'center',11.5);
+    if(s>0.02){txt(ctx,'sin θ_i = '+s.toFixed(2),kx+9,(ky+oy)/2-8,C.e,'left',12.5,600);txt(ctx,'along x',kx+9,(ky+oy)/2+9,C.muted,'left',11.5);}}
+  if(deg>=6){ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ox,oy,30,-th,0,false);ctx.stroke();if(step!==0||deg>14)txt(ctx,'θ_i',ox+46*Math.cos(th/2),oy-46*Math.sin(th/2),C.ink,'center',13,600);}
+  arrow(ctx,ox,oy,kx,ky,C.accent,3.2,11);txt(ctx,'k^i  (length 1)',kx+6*c-8*s+4,ky-6*s-12*c-2,C.accent,deg>55?'left':'center',12.5,600);
+  const mx=ox+0.52*R*c,my=oy-0.52*R*s;
+  if(step>=3){const Hl=0.46*R,hx=mx+Hl*s,hy=my+Hl*c;
+    if(step===3){line(ctx,mx,my,hx,my,C.h,1.5,true);line(ctx,hx,my,hx,hy,C.h,1.5,true);
+      if(s>0.05)txt(ctx,'+z part: sin θ_i = '+s.toFixed(2),Math.max(hx,mx+30)+8,my-11,C.h,'left',12,600);
+      txt(ctx,'−x part: cos θ_i = '+c.toFixed(2),hx+8,(my+hy)/2+6,C.h,'left',12,600);}
+    arrow(ctx,mx,my,hx,hy,C.h,3.2,10);if(step===4)txt(ctx,'H',hx+10,hy+4,C.h,'left',13.5,700);}
+  if(step>=2){dotOut(ctx,mx,my,C.e);txt(ctx,'E',mx-14,my-14,C.e,'right',13.5,700);if(step===2)txt(ctx,'E points along y, out of the page',(ox+w-22)/2,oy+24,C.e,'center',12.5,600);}
+};
+
+/* ---------- slab lab ---------- */
+(function(){const D=$('#sl-d'),E2=$('#sl-e2'),E3=$('#sl-e3');
+  function calc(e2,e3,dl){const n1=377,n2=377/Math.sqrt(e2),n3=377/Math.sqrt(e3);const c=Math.cos(2*Math.PI*dl),s=Math.sin(2*Math.PI*dl);
+    /* Zin = n2 (n3 c + j n2 s)/(n2 c + j n3 s) */
+    const den=n2*n2*c*c+n3*n3*s*s;const zr=n2*(n3*c*n2*c+n2*s*n3*s)/den,zi=n2*(n2*s*n2*c-n3*c*n3*s)/den;
+    const dr=zr+n1,gr=((zr-n1)*dr+zi*zi)/(dr*dr+zi*zi),gi=(zi*dr-(zr-n1)*zi)/(dr*dr+zi*zi);
+    return {n1,n2,n3,zr,zi,g:Math.hypot(gr,gi)};}
+  window.__slab=calc;
+  function upd(){const e2=+E2.value,e3=+E3.value,dl=+D.value,k=calc(e2,e3,dl);
+    $('#sl-d-o').textContent=dl.toFixed(3);$('#sl-e2-o').textContent=e2.toFixed(2);$('#sl-e3-o').textContent=e3.toFixed(1);
+    $('#sl-eta').textContent=k.n1.toFixed(0)+' · '+k.n2.toFixed(0)+' · '+k.n3.toFixed(0)+' Ω';
+    $('#sl-zin').textContent=k.zr.toFixed(0)+(k.zi<-0.5?' − j':' + j')+Math.abs(k.zi).toFixed(0)+' Ω';
+    $('#sl-g').textContent=k.g.toFixed(3);$('#sl-r').textContent=(k.g*k.g*100).toFixed(1)+' %';
+    const pct=k.g*k.g*100,want=Math.sqrt(e3);let say;
+    if(pct<0.05)say='Nothing reflects. Z<sub>in</sub> equals η₁ = 377 Ω, so material 1 sees a perfect match.';
+    else if(Math.abs(dl-0.25)<0.003||Math.abs(dl-0.75)<0.003)say='Thickness is right, but the material is off. For ε<sub>r3</sub> = '+e3.toFixed(1)+' the slab needs ε<sub>r2</sub> = √'+e3.toFixed(1)+' = '+want.toFixed(2)+'.';
+    else if(dl<0.003||Math.abs(dl-0.5)<0.003||dl>0.997)say='The slab is doing nothing here. This is the bare reflection off material 3.';
+    else say='Some power comes back. The green curve shows every thickness at once; the dot is where you are.';
+    $('#sl-say').innerHTML=say;kick();}
+  [D,E2,E3].forEach(i=>i.addEventListener('input',upd));
+  $$('#slab [data-pre]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.pre,e3=+E3.value;
+    if(p==='match'){E2.value=Math.sqrt(e3).toFixed(2);D.value=0.25;}else if(p==='none'){D.value=0;}else if(p==='half'){D.value=0.5;}else{E2.value=Math.min(10,Math.sqrt(e3)*1.6).toFixed(2);D.value=0.25;}upd();}));
+  FIG.slab=(ctx,w,h)=>{const e2=+E2.value,e3=+E3.value,dl=+D.value;const ml=44,mr=14,mt=22,mb=32;
+    const pts=[];let mx=0;for(let i=0;i<=240;i++){const d=i/240,p=Math.pow(calc(e2,e3,d).g,2)*100;pts.push(p);if(p>mx)mx=p;}
+    const top=Math.max(5,Math.ceil(mx*1.15/5)*5);const X=d=>ml+(w-ml-mr)*d,Y=p=>h-mb-(h-mt-mb)*p/top;
+    [0,top/2,top].forEach(v=>{line(ctx,X(0),Y(v),X(1),Y(v),C.rule,1);txt(ctx,(v%1?v.toFixed(1):v)+'%',ml-6,Y(v),C.muted,'right',11);});
+    [0,0.25,0.5,0.75,1].forEach(d=>{line(ctx,X(d),Y(0),X(d),Y(0)+4,C.muted,1);txt(ctx,String(d),X(d),h-mb+14,C.muted,d===1?'right':d===0?'left':'center',11);});
+    txt(ctx,'power reflected vs. thickness d / λ₂',X(0),9,C.muted,'left',11.5);
+    line(ctx,X(0.25),Y(0),X(0.25),Y(top),C.rule,1.2,true);
+    ctx.strokeStyle=C.accent;ctx.lineWidth=2.8;ctx.lineJoin='round';ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(i/240),Y(p)):ctx.moveTo(X(i/240),Y(p)));ctx.stroke();
+    const cur=Math.pow(calc(e2,e3,dl).g,2)*100;line(ctx,X(dl),Y(0),X(dl),Y(cur),C.e,1.5,true);dot(ctx,X(dl),Y(cur),C.e,6.5);
+    txt(ctx,cur.toFixed(1)+'%',X(dl)+(dl>0.8?-10:10),Y(cur)-(cur>top*0.85?-14:12),C.e,dl>0.8?'right':'left',12.5,700);};
+  figs.push({cv:$('#slab-cv'),name:'slab',ratio:0.5,minH:200,maxH:280,step:()=>0});
+  upd();})();
+
+/* ---------- start ---------- */
+readColors();
+let start=0;
+const hm=/^#ch(\d+)$/.exec(location.hash||''); if(hm) start=+hm[1];
+else { try{const s=localStorage.getItem('pw6-ch'); if(s!==null&&+s<chapters.length) start=+s;}catch(e){} }
+go(start,false);
+if(reduce)kick();else requestAnimationFrame(tick);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
+})();
+</script>
+
+</body></html>

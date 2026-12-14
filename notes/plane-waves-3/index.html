@@ -1,0 +1,935 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Plane Waves, Part Three</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same graph-paper lesson column as Parts One and Two; every chapter opens with a one-sentence "the idea" card, then unfolds in short beats. E orange, x piece purple, y piece green, loss in red-brown */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --px:#7a3fc4; --py:#0d7a59; --loss:#9c3d1f;
+  --ok:#0f7d4c; --ok-soft:#e1f3e9; --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --px:#c49bff; --py:#4fd1a2; --loss:#ff9d7a;
+    --ok:#4fd1a2; --ok-soft:#15332b; --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --px:#c49bff; --py:#4fd1a2; --loss:#ff9d7a;
+  --ok:#4fd1a2; --ok-soft:#15332b; --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+header.top .wrap{padding-block:28px 16px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+h1 .e{color:var(--e)} h1 .h{color:var(--h)}
+.lede{color:var(--muted);margin:0 0 14px;max-width:56ch}
+a{color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;background:var(--card);padding:3px;gap:2px}
+.seg button{font:500 13px/1 var(--f-body);padding:7px 12px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+nav.chapters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.chapters .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.chapters .wrap::-webkit-scrollbar{display:none}
+.prog{height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip .n{font-family:var(--f-mono);margin-right:5px;opacity:.75}
+.chip.done{color:var(--ink)}
+.chip[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .wrap{padding-block:24px 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(27px,6vw,35px);line-height:1.12;margin:4px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:65ch}
+.big{font-size:19px;line-height:1.55}
+.muted{color:var(--muted)}
+.ce{color:var(--e);font-weight:600} .cx{color:var(--px);font-weight:600} .cy{color:var(--py);font-weight:600} .cl{color:var(--loss);font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 16px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.35em 0 !important}
+.idea{background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:4px 0 20px}
+.idea .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.idea p{margin:0;font-size:18px;line-height:1.45;font-weight:500}
+.beat{scroll-margin-top:72px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.beat.reveal,.ch.enter{animation:fadeUp .4s ease-out both}
+.cont{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;font:600 15px/1.2 var(--f-body);padding:13px 16px;border-radius:12px;border:1.5px dashed var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer;margin:6px 0 22px}
+.cont:hover{border-style:solid}
+.callout{border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout ul{margin:0;padding-left:20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:20px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.btnrow .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.quiz{border:1.5px dashed var(--rule);border-radius:14px;padding:16px;margin:28px 0 8px}
+.quiz .kicker{color:var(--accent)}
+.quiz .q{font-weight:600;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:400 15px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-size:14.5px;margin:12px 0 0}
+.fb strong{font-weight:600}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;counter-reset:s}
+.step{counter-increment:s;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-width:0}
+.step::before{content:"Step " counter(s);display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step .why{color:var(--muted);font-size:14.5px;margin:0}
+.step.reveal{animation:fadeUp .35s ease-out both}
+.stepper-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.s-count{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.result{border:2px solid var(--ink);border-radius:12px;padding:6px 14px;background:var(--card);margin:18px 0}
+.road{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.road button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;font:400 15.5px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.road .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:20px}
+.road .t{color:var(--muted);font-size:14px}
+details{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:12px 0}
+details summary{cursor:pointer;font-weight:600}
+details summary .kicker{display:block;margin-bottom:2px}
+details[open] summary{margin-bottom:8px}
+details .sol{border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
+.diagram{display:block;width:100%;max-width:520px;margin:14px auto}
+.diagram text{font-family:var(--f-body)}
+.pager .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:22px 44px;border-top:1px solid var(--rule)}
+.pager .btn{max-width:48%}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+.split{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
+.split .card{min-width:0}
+.split h4{margin:0 0 6px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.split .card p{font-size:15.5px;margin:0}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tblwrap{overflow-x:auto;margin:12px 0 18px}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Oct 21 lecture</div>
+  <h1>Plane <span class="e">W</span>a<span class="h">v</span>es, Part Three</h1>
+  <p class="lede">Today's lecture, slowly. Two topics: the math of polarization, and what happens when a wave travels through stuff that eats it. Missed something earlier? <a href="../plane-waves-from-zero/">Part One</a> · <a href="../plane-waves-2/">Part Two</a></p>
+  <div class="seg" role="group" aria-label="Pacing"><button id="pace-on" aria-pressed="true">Step by step</button><button id="pace-off" aria-pressed="false">Show whole chapter</button></div>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Start">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in two sentences</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The whole lecture</span><p>First half: write E as an x piece plus a y piece, and the timing between them decides whether the tip of E draws a line, a circle, or an ellipse. Second half: in a lossy material the wave shrinks as it travels, and we get formulas for how fast.</p></div>
+  <p>That's it. Everything on your five pages is one of those two ideas with math attached. Here's what each looks like:</p>
+  <svg class="diagram" viewBox="0 0 520 200" role="img" aria-label="Left: the tip of E traces a line, a circle, or an ellipse. Right: a wave whose height shrinks as it travels into a lossy material">
+    <style>.ol{fill:var(--muted);font-size:12.5px}.ot{fill:var(--ink);font-size:14px;font-weight:600}</style>
+    <text class="ot" x="120" y="20" text-anchor="middle">1. Polarization</text>
+    <g transform="translate(40,100)"><line x1="-26" y1="26" x2="26" y2="-26" stroke="var(--e)" stroke-width="3" stroke-linecap="round"/><text class="ol" x="0" y="58" text-anchor="middle">line</text></g>
+    <g transform="translate(120,100)"><circle r="30" fill="none" stroke="var(--e)" stroke-width="3"/><text class="ol" x="0" y="58" text-anchor="middle">circle</text></g>
+    <g transform="translate(200,100)"><ellipse rx="18" ry="32" fill="none" stroke="var(--e)" stroke-width="3"/><text class="ol" x="0" y="58" text-anchor="middle">ellipse</text></g>
+    <line x1="262" y1="30" x2="262" y2="180" stroke="var(--rule)" stroke-width="1.5"/>
+    <text class="ot" x="395" y="20" text-anchor="middle">2. Lossy media</text>
+    <path d="M285 100 C 295 40, 305 40, 315 100 S 335 150, 345 100 S 362 66, 372 100 S 388 124, 396 100 S 410 84, 418 100 S 430 110, 436 100 S 446 95, 452 100 S 460 102, 466 100 L 500 100" fill="none" stroke="var(--e)" stroke-width="2.5"/>
+    <path d="M285 45 C 340 70, 420 92, 500 98" fill="none" stroke="var(--loss)" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text class="ol" x="395" y="170" text-anchor="middle">the wave gets eaten as it goes</text>
+  </svg>
+  <div class="callout"><span class="label">About your notes</span><p>Everywhere you wrote Q or q, it's the letter <b>a</b> (as in a<sub>x</sub>, a<sub>y</sub>). This lesson uses a. Also, you're not behind for "just copying." Copying gave you every equation we need. Now we'll find out what they mean.</p></div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>Two pieces with a timing gap<br><span class="t">a<sub>x</sub>, a<sub>y</sub>, and δ</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>How long, which way<br><span class="t">|E| and ψ, the two things to track</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Linear polarization<br><span class="t">δ = 0 or π</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Circular polarization<br><span class="t">δ = ±π/2 and a<sub>x</sub> = a<sub>y</sub>, step by step</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Elliptical, and the sorting game</span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Lossy media: the wave shrinks<br><span class="t">γ = α + jβ, and e<sup>−αz</sup></span></span></button></li>
+    <li><button data-go="7"><span class="n">7</span><span>Finding α and β<br><span class="t">The big formulas and the two shortcuts</span></span></button></li>
+    <li><button data-go="8"><span class="n">8</span><span>H in a lossy medium<br><span class="t">η becomes complex</span></span></button></li>
+    <li><button data-go="9"><span class="n">9</span><span>Skin depth<br><span class="t">How far a wave gets into metal</span></span></button></li>
+    <li><button data-go="10"><span class="n">10</span><span>Practice and cheat sheet</span></button></li>
+  </ol>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Two pieces" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Two pieces with a timing gap</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>E has an x piece and a y piece. Each one wiggles back and forth. The y piece can wiggle a little earlier or later than the x piece. That delay is called δ.</p></div>
+  <p>Your notes start with E having both pieces, in phasor form:</p>
+  <div class="eq">\[\Et = \xh\,E_{x0}\,e^{-jkz} + \yh\,E_{y0}\,e^{-jkz}\]</div>
+  <p>Both amplitudes can be complex numbers. A complex number is just a size and an angle (Part Two, chapter 4). So the professor splits each one up:</p>
+  <div class="eq">\[E_{x0} = a_x \qquad\qquad E_{y0} = a_y\,e^{j\delta}\]</div>
+  <ul class="facts">
+    <li><b class="cx">a<sub>x</sub></b> is how big the x piece is. A plain positive number.</li>
+    <li><b class="cy">a<sub>y</sub></b> is how big the y piece is. Also a plain positive number.</li>
+    <li><b>δ</b> (delta, your notes write δ<sub>y</sub>) is the y piece's head start, as an angle.</li>
+  </ul>
+  <p class="muted">Why does the x piece get no angle? Because only the <i>difference</i> in timing matters. We set the x piece's angle to 0 and measure everything relative to it. Your notes say "(E<sub>x0</sub> phase is 0)" for exactly this reason.</p>
+  </div>
+  <div class="beat">
+  <h3>See the delay</h3>
+  <p>Here are the two pieces at one spot, plotted over time. Drag δ and watch the green y piece slide earlier or later than the purple x piece.</p>
+  <div class="lab" id="tp">
+    <div class="lab-head"><span class="kicker">Try it · slide δ</span><button class="btn small play">Pause</button></div>
+    <canvas id="tp-cv" aria-label="The x piece and the y piece of E plotted over time, with the y piece shifted by delta"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--px)"></i>x piece: a<sub>x</sub> cos(ωt)</span><span><i class="sw" style="background:var(--py)"></i>y piece: a<sub>y</sub> cos(ωt + δ)</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="tp-d">δ</label><output id="tp-do"></output><input type="range" id="tp-d" min="-180" max="180" step="15" value="90"></div>
+      <div class="ctrl"><label for="tp-ay">a<sub>y</sub> (a<sub>x</sub> = 1)</label><output id="tp-ayo"></output><input type="range" id="tp-ay" min="0" max="1" step="0.1" value="1"></div>
+    </div>
+    <p class="fb" id="tp-say" style="margin-bottom:0"></p>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>Back to time</h3>
+  <p>Same recipe as always: multiply by e<sup>jωt</sup> and take the real part. Each e<sup>j(something)</sup> turns into a cos(something):</p>
+  <div class="eq">\[\mathbf{E}(z,t) = \text{Re}\{\Et(z)\,e^{j\omega t}\} = \xh\,a_x\cos(\omega t - kz) + \yh\,a_y\cos(\omega t - kz + \delta)\]</div>
+  <p>Read it out loud: "x piece is a cosine, y piece is a cosine that's δ ahead." That's the only formula the polarization chapters need.</p>
+  <div class="callout insight"><span class="label">Your note: "never a t"</span><p>Right. The phasor Ẽ(z) never has t in it. Only the time version E(z,t) does. If you see t, you're in the time domain. If you see a tilde, you're in phasors.</p></div>
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">If δ = 0, what's true about the two pieces?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">The y piece is a quarter cycle ahead</button>
+      <button class="opt" data-opt="b">They peak at exactly the same moment</button>
+      <button class="opt" data-opt="c">The y piece is zero</button>
+    </div>
+    <p class="fb" data-for="a" hidden>That's δ = 90°. With δ = 0 there's no head start at all. Set δ to 0 above.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> No delay, so they rise and fall together. The professor calls this "in phase."</p>
+    <p class="fb" data-for="c" hidden>δ is about timing, not size. a<sub>y</sub> controls the size.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="|E| and ψ" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>How long, and which way</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>To know what shape the tip draws, track two things over time: how long the E arrow is (|E|), and which way it points (ψ).</p></div>
+  <p>Stand at one spot (say z = 0) with the wave coming straight at you. E is an arrow in the x-y plane. It has an x piece and a y piece, so it's a right triangle:</p>
+  <svg class="diagram" viewBox="0 0 360 200" role="img" aria-label="Right triangle: x piece along the bottom, y piece up the side, E along the hypotenuse, angle psi at the origin">
+    <style>.tl{fill:var(--muted);font-size:13px}.tb{font-size:15px;font-weight:600}</style>
+    <line x1="40" y1="160" x2="330" y2="160" stroke="var(--rule)" stroke-width="1.5"/><line x1="60" y1="185" x2="60" y2="15" stroke="var(--rule)" stroke-width="1.5"/>
+    <text class="tl" x="330" y="178" text-anchor="end">x</text><text class="tl" x="70" y="22">y</text>
+    <line x1="60" y1="160" x2="260" y2="160" stroke="var(--px)" stroke-width="4" stroke-linecap="round"/>
+    <line x1="260" y1="160" x2="260" y2="50" stroke="var(--py)" stroke-width="4" stroke-linecap="round"/>
+    <line x1="60" y1="160" x2="258" y2="52" stroke="var(--e)" stroke-width="4" stroke-linecap="round"/><polygon points="262,50 248,51 254,62" fill="var(--e)"/>
+    <path d="M110 160 A50 50 0 0 0 104 136" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+    <text class="tb" x="118" y="148" style="fill:var(--ink)">ψ</text>
+    <text class="tb" x="160" y="182" text-anchor="middle" style="fill:var(--px)">E<tspan font-size="11" dy="3">x</tspan></text>
+    <text class="tb" x="272" y="110" style="fill:var(--py)">E<tspan font-size="11" dy="3">y</tspan></text>
+    <text class="tb" x="140" y="96" style="fill:var(--e)">|E|</text>
+  </svg>
+  <p>Pythagoras gives the length. Trig gives the angle. These are the two lines at the bottom of page 1:</p>
+  <div class="result"><div class="eq">\[|\mathbf{E}| = \sqrt{E_x^2 + E_y^2} \qquad\qquad \psi = \arctan\!\left(\frac{E_y}{E_x}\right)\]</div></div>
+  <p>Plug in the cosines from chapter 1:</p>
+  <div class="eq">\[|\mathbf{E}| = \sqrt{a_x^2\cos^2(\omega t - kz) + a_y^2\cos^2(\omega t - kz + \delta)} \qquad \psi = \arctan\!\left(\frac{a_y\cos(\omega t - kz + \delta)}{a_x\cos(\omega t - kz)}\right)\]</div>
+  <div class="callout"><span class="label">Small fix for your notes</span><p>On page 1, the |E| line has the second cosine as cos²(ωt <b>+</b> kz + δ). It should be cos²(ωt <b>−</b> kz + δ), and both cosines are squared.</p></div>
+  </div>
+  <div class="beat">
+  <h3>Watch both numbers</h3>
+  <p>This widget is the one you'll use for the next three chapters. Left: the wave coming at you, with the trail the tip leaves. Right: |E| over time. Just play with the sliders for a minute before reading on.</p>
+  <div class="lab pol" data-id="p2" data-ax="1" data-ay="0.6" data-d="45"></div>
+  <p>The whole game in chapters 3 to 5 is: <b>does |E| change? does ψ change?</b></p>
+  <div class="tblwrap"><table class="sum">
+    <tr><th>|E| (length)</th><th>ψ (direction)</th><th>Shape</th></tr>
+    <tr><td>goes up and down</td><td>stays fixed</td><td><b>line</b></td></tr>
+    <tr><td>stays fixed</td><td>turns steadily</td><td><b>circle</b></td></tr>
+    <tr><td>changes</td><td>turns</td><td><b>ellipse</b></td></tr>
+  </table></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Linear" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Linear polarization</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>If the two pieces are perfectly in step (δ = 0) or perfectly opposite (δ = π), the arrow never changes direction. It just grows and shrinks along one line.</p></div>
+  <h3>Case 1: δ = 0, "in phase"</h3>
+  <p>Both pieces have the same cosine. Pull it out front:</p>
+  <div class="eq">\[\mathbf{E}(z,t) = (\xh\,a_x + \yh\,a_y)\cos(\omega t - kz)\]</div>
+  <p>The part in parentheses is a fixed arrow. The cosine just scales it bigger, smaller, and backward. So the direction is fixed:</p>
+  <div class="eq">\[\psi = \arctan\!\left(\frac{a_y\cos(\ldots)}{a_x\cos(\ldots)}\right) = \arctan\!\left(\frac{a_y}{a_x}\right)\quad\leftarrow\text{ no } t \text{ left!}\]</div>
+  <p>The cosines cancel top and bottom. "The time dependency goes away." That's the whole proof that it's linear.</p>
+  </div>
+  <div class="beat">
+  <h3>Case 2: δ = π, "out of phase"</h3>
+  <p>cos(θ + π) = −cos θ. A half-cycle shift is just a minus sign. So the y piece flips:</p>
+  <div class="eq">\[\mathbf{E}(z,t) = (\xh\,a_x - \yh\,a_y)\cos(\omega t - kz) \qquad \psi = \arctan\!\left(-\frac{a_y}{a_x}\right)\]</div>
+  <p>Still a fixed arrow times a cosine, so still a line. It just tilts the other way (down-right instead of up-right). That's the sketch on page 2 of your notes. Length:</p>
+  <div class="eq">\[|\mathbf{E}| = \sqrt{a_x^2 + a_y^2}\;|\cos(\omega t - kz)|\]</div>
+  <p class="muted">The minus sign disappears when you square it. So the length swings between 0 and √(a<sub>x</sub>² + a<sub>y</sub>²).</p>
+  <div class="lab pol" data-id="p3" data-ax="1" data-ay="0.7" data-d="180" data-presets="lin"></div>
+  </div>
+  <div class="beat">
+  <h3>Two special names</h3>
+  <ul class="facts">
+    <li>If a<sub>y</sub> = 0, there's only an x piece. Called <b>x-polarized</b>.</li>
+    <li>If a<sub>x</sub> = 0, there's only a y piece. Called <b>y-polarized</b>.</li>
+  </ul>
+  <p>Every wave in Part One was x-polarized. Polarized sunglasses are a material that only lets one of these through. Sunlight has E pointing every which way; after the lens, only one direction survives.</p>
+  <div class="quiz" data-answer="c">
+    <div class="kicker">Quick check</div>
+    <p class="q">E(z,t) = (x̂ 3 − ŷ 3) cos(ωt − kz). What's ψ?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">45°, and it changes with time</button>
+      <button class="opt" data-opt="b">+45°, fixed</button>
+      <button class="opt" data-opt="c">−45°, fixed</button>
+    </div>
+    <p class="fb" data-for="a" hidden>It's a fixed arrow times one cosine, so ψ can't change with time.</p>
+    <p class="fb" data-for="b" hidden>Watch the minus sign. arctan(−3/3) = arctan(−1) = −45°.</p>
+    <p class="fb" data-for="c" hidden><strong>Right.</strong> Out of phase (δ = π) with equal sizes: a line tilted −45°, pointing down-right.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Circular" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Circular polarization</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>If the two pieces are the same size and a quarter-cycle apart (δ = ±90°), the arrow keeps the same length and spins around at a steady speed. The tip draws a circle.</p></div>
+  <p>The professor's example: δ = π/2 and a<sub>x</sub> = a<sub>y</sub> = a. Let's follow every line of pages 2 and 3.</p>
+  <div class="stepper">
+    <ol class="steps">
+      <li class="step"><div class="eq">\[\Et(z) = \left(a\,\xh + a\,e^{j\pi/2}\,\yh\right)e^{-jkz}\]</div><p class="why">The phasor. Same size a on both. The y piece carries e<sup>jπ/2</sup>, its quarter-cycle head start. (e<sup>jπ/2</sup> = j, so you'll also see this written a(x̂ + jŷ)e<sup>−jkz</sup>.)</p></li>
+      <li class="step"><div class="eq">\[\mathbf{E}(z,t) = \xh\,a\cos(\omega t - kz) + \yh\,a\cos(\omega t - kz + \tfrac{\pi}{2})\]</div><p class="why">To time: times e<sup>jωt</sup>, take the real part. The π/2 goes inside the y cosine.</p></li>
+      <li class="step"><div class="eq">\[= \xh\,a\cos(\omega t - kz) - \yh\,a\sin(\omega t - kz)\]</div><p class="why">Trig fact: cos(θ + π/2) = −sin θ. Shifting a cosine a quarter-cycle ahead turns it into a negative sine.</p></li>
+      <li class="step"><div class="eq">\[|\mathbf{E}| = \sqrt{a^2\cos^2(\ldots) + a^2\sin^2(\ldots)} = \sqrt{a^2\left(\cos^2 + \sin^2\right)} = a\]</div><p class="why">Length. Square both pieces (the minus disappears), pull out a². Then cos² + sin² = 1, always. So |E| = a, <b>no t at all</b>. The length never changes.</p></li>
+      <li class="step"><div class="eq">\[\psi = \arctan\!\left(\frac{-a\sin(\omega t - kz)}{a\cos(\omega t - kz)}\right) = \arctan\big(-\tan(\omega t - kz)\big) = -(\omega t - kz)\]</div><p class="why">Direction. sin/cos = tan. arctan undoes tan and just hands back what was inside, minus sign included.</p></li>
+      <li class="step"><div class="eq">\[\text{At } z = 0:\qquad \psi = -\omega t\]</div><p class="why">Pick one spot. The angle goes down steadily as time goes up. Steady spin, constant length: a circle, turning clockwise (angle decreasing) when you look at the wave coming toward you.</p></li>
+    </ol>
+    <div class="stepper-controls"><button class="btn primary s-next">Show next step</button><button class="btn s-reset">Start over</button><span class="s-count"></span></div>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>See it spin</h3>
+  <div class="lab pol" data-id="p4" data-ax="1" data-ay="1" data-d="90" data-presets="circ"></div>
+  <p>Notice the |E| graph on the right is a flat line. That's the "magnitude is always a" result from step 4.</p>
+  </div>
+  <div class="beat">
+  <h3>Left hand or right hand?</h3>
+  <p>The test, exactly as the professor said it: <b>point your thumb the way the wave travels. Curl your fingers. Which hand's fingers curl the same way E spins?</b></p>
+  <svg class="diagram" viewBox="0 0 520 210" role="img" aria-label="Two views of a wave coming toward you. Left: E spins clockwise, left-hand circular, delta equals plus pi over 2. Right: E spins counterclockwise, right-hand circular, delta equals minus pi over 2">
+    <style>.hl{fill:var(--ink);font-size:15px;font-weight:600}.hs{fill:var(--muted);font-size:12.5px}</style>
+    <g transform="translate(130,100)">
+      <circle r="58" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+      <circle r="9" fill="none" stroke="var(--ink)" stroke-width="1.5"/><circle r="3" fill="var(--ink)"/>
+      <path d="M 0 -58 A 58 58 0 0 1 50 -29" fill="none" stroke="var(--e)" stroke-width="3.5"/><polygon points="56,-22 42,-26 52,-36" fill="var(--e)"/>
+      <path d="M 0 58 A 58 58 0 0 1 -50 29" fill="none" stroke="var(--e)" stroke-width="3.5"/><polygon points="-56,22 -42,26 -52,36" fill="var(--e)"/>
+      <text class="hl" x="0" y="88" text-anchor="middle">Left-hand (LHCP)</text>
+      <text class="hs" x="0" y="106" text-anchor="middle">clockwise · δ = +π/2</text>
+    </g>
+    <g transform="translate(390,100)">
+      <circle r="58" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+      <circle r="9" fill="none" stroke="var(--ink)" stroke-width="1.5"/><circle r="3" fill="var(--ink)"/>
+      <path d="M 0 -58 A 58 58 0 0 0 -50 -29" fill="none" stroke="var(--e)" stroke-width="3.5"/><polygon points="-56,-22 -42,-26 -52,-36" fill="var(--e)"/>
+      <path d="M 0 58 A 58 58 0 0 0 50 29" fill="none" stroke="var(--e)" stroke-width="3.5"/><polygon points="56,22 42,26 52,36" fill="var(--e)"/>
+      <text class="hl" x="0" y="88" text-anchor="middle">Right-hand (RHCP)</text>
+      <text class="hs" x="0" y="106" text-anchor="middle">counterclockwise · δ = −π/2</text>
+    </g>
+    <text class="hs" x="260" y="18" text-anchor="middle">both waves coming toward you (⊙ = z points at you)</text>
+  </svg>
+  <p>Try it with your actual hands. Point your right thumb at your own face. Your fingers curl counterclockwise. That matches the right picture, so counterclockwise (seen from in front) is right-hand. Your left thumb at your face curls clockwise: left-hand.</p>
+  <div class="callout insight"><span class="label">The shortcut for exams</span><p>For a wave going +z: <b>δ = +π/2 is LHCP. δ = −π/2 is RHCP.</b> In phasor form, a(x̂ + jŷ)e<sup>−jkz</sup> is left-hand and a(x̂ − jŷ)e<sup>−jkz</sup> is right-hand. You'll see "LHCP" and "RHCP" printed on real antennas.</p></div>
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">Ẽ = 4(x̂ − jŷ)e<sup>−jkz</sup>. What is it?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">Left-hand circular</button>
+      <button class="opt" data-opt="b">Right-hand circular</button>
+      <button class="opt" data-opt="c">Linear at −45°</button>
+    </div>
+    <p class="fb" data-for="a" hidden>−j = e<sup>−jπ/2</sup>, so δ = −π/2. That's the other hand.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> Equal sizes (4 and 4), δ = −π/2, traveling +z. Right-hand.</p>
+    <p class="fb" data-for="c" hidden>Linear at −45° would be (x̂ − ŷ), a real minus. The j makes it a quarter-cycle shift, not a flip.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Elliptical" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Elliptical, and the sorting game</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>Elliptical is "everything else." The arrow spins but also stretches and shrinks, so the circle gets squashed into an ellipse.</p></div>
+  <p>Two ways to get there:</p>
+  <ul class="facts">
+    <li>δ = ±90° but a<sub>x</sub> ≠ a<sub>y</sub>. The ellipse lines up with the axes.</li>
+    <li>δ is something other than 0, ±90°, or 180°. The ellipse is tilted. The professor called this "probably the most complicated uniform plane wave you can find."</li>
+  </ul>
+  <div class="lab pol" data-id="p5" data-ax="1" data-ay="0.5" data-d="90" data-presets="ell"></div>
+  <p>Elliptical is usually an accident: you tried to build a circular antenna and the two pieces came out slightly different sizes, or slightly off from 90°.</p>
+  </div>
+  <div class="beat">
+  <h3>The whole sorting rule on one card</h3>
+  <div class="card">
+    <p style="margin:0 0 8px"><b>Step 1.</b> Is δ = 0 or π (or is one piece zero)? → <b>Linear.</b> Done.</p>
+    <p style="margin:0 0 8px"><b>Step 2.</b> Is δ = ±π/2 <i>and</i> a<sub>x</sub> = a<sub>y</sub>? → <b>Circular.</b> Then δ = +π/2 is LHCP, δ = −π/2 is RHCP (for +z travel).</p>
+    <p style="margin:0"><b>Step 3.</b> Anything else → <b>Elliptical.</b></p>
+  </div>
+  <h3>Sorting game</h3>
+  <p>All of these travel +z. Read off a<sub>x</sub>, a<sub>y</sub>, δ, then sort. Tap a guess.</p>
+  <div class="lab" id="sg">
+    <div class="lab-head"><span class="kicker">Play · <span id="sg-score">0 / 0</span></span><button class="btn small" id="sg-next">New one</button></div>
+    <p class="big mono" id="sg-q" style="margin:4px 0 12px"></p>
+    <div class="btnrow" id="sg-opts">
+      <button class="btn" data-a="lin">Linear</button>
+      <button class="btn" data-a="lhcp">LHCP</button>
+      <button class="btn" data-a="rhcp">RHCP</button>
+      <button class="btn" data-a="ell">Elliptical</button>
+    </div>
+    <p class="fb" id="sg-fb" style="margin:0"></p>
+  </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Lossy" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Lossy media: the wave shrinks</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>In a material that conducts even a little, the wave loses energy to heat as it travels. So its height shrinks the farther it goes. One new term, e<sup>−αz</sup>, does the shrinking.</p></div>
+  <p>Remember Part One, chapter 4: in a material with conductivity σ, permittivity becomes complex. Today's notes use a new way to write it:</p>
+  <div class="eq">\[\epsilon_c = \epsilon' - j\epsilon'' \qquad\text{where}\qquad \epsilon' = \epsilon \quad\text{and}\quad \epsilon'' = \frac{\sigma}{\omega}\]</div>
+  <p>Same thing as Part One, new names. <b>ε′</b> ("epsilon prime") is the normal permittivity. <b>ε″</b> ("epsilon double prime") is the lossy part.</p>
+  <p>Last time, in a lossless material, the wave equation's constant was γ = jk. Purely imaginary. Now ε<sub>c</sub> is complex, so γ gets a real part too:</p>
+  <div class="result"><div class="eq">\[\gamma = \alpha + j\beta\]</div></div>
+  <div class="split">
+    <div class="card"><h4>α, the attenuation constant</h4><p><b class="cl">How fast the wave shrinks.</b> Units: nepers per meter (Np/m). Zero in a lossless material.</p></div>
+    <div class="card"><h4>β, the phase constant</h4><p><b>How fast the wave wiggles.</b> Units: rad/m. This is just k with a new name. In a lossless material, β = k.</p></div>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>What the wave looks like now</h3>
+  <div class="eq">\[\Et(z) = \xh\,E_{x0}\,\underbrace{e^{-\alpha z}}_{\text{shrinks}}\;\underbrace{e^{-j\beta z}}_{\text{wiggles}}\]</div>
+  <p>Two pieces doing two separate jobs. e<sup>−αz</sup> is a real number that drops toward 0 as z grows. e<sup>−jβz</sup> is the same spinning-arrow wiggle as before, size always 1.</p>
+  <div class="lab" id="lw">
+    <div class="lab-head"><span class="kicker">Try it · turn up the loss</span><button class="btn small play">Pause</button></div>
+    <canvas id="lw-cv" aria-label="A wave traveling to the right, with a dashed envelope showing it shrinking as e to the minus alpha z"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>the wave</span><span><i class="sw" style="background:var(--loss)"></i>e<sup>−αz</sup>, the shrinking envelope</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="lw-a">α (loss)</label><output id="lw-ao"></output><input type="range" id="lw-a" min="0" max="1.5" step="0.05" value="0.4"></div>
+    </div>
+    <div class="readout"><div><b>After 1 wavelength</b><span id="lw-r1"></span></div><div><b>After 3 wavelengths</b><span id="lw-r3"></span></div></div>
+  </div>
+  <div class="callout insight"><span class="label">Exam trick the professor gave</span><p>"Is this wave lossy?" Just look for a <b>real</b> decaying exponential, e<sup>−αz</sup>. If the only exponential is e<sup>−jkz</sup> (with a j), it's lossless. That's the blue "lossless" label you wrote on page 1.</p></div>
+  <div class="quiz" data-answer="a">
+    <div class="kicker">Quick check</div>
+    <p class="q">Which wave is lossy?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">x̂ 5 e<sup>−0.2z</sup> e<sup>−j3z</sup></button>
+      <button class="opt" data-opt="b">x̂ 5 e<sup>−j3z</sup></button>
+      <button class="opt" data-opt="c">(x̂ + jŷ) 5 e<sup>−j3z</sup></button>
+    </div>
+    <p class="fb" data-for="a" hidden><strong>Right.</strong> e<sup>−0.2z</sup> has no j, so it's a real shrink. α = 0.2 Np/m, β = 3 rad/m.</p>
+    <p class="fb" data-for="b" hidden>Only e<sup>−j3z</sup>, which has size 1 everywhere. No shrinking. Lossless.</p>
+    <p class="fb" data-for="c" hidden>The j on ŷ is about polarization (it's circular), not loss. There's no real decaying exponential. Lossless.</p>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>Your question in class</h3>
+  <p>"Is it possible to be lossy in one direction and not the other?" Yes. Those materials are called <b>anisotropic</b> (properties depend on direction). The professor's example: tiny nanowires all lined up inside an insulator, not touching. Current flows easily along the wires (lossy for E pointing that way) but can't jump between them (nearly lossless for E pointing across). Engineered materials like this are called metamaterials. For this class, everything is <b>isotropic</b>: same in every direction.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="ch" data-short="α and β" hidden>
+  <div class="kicker">Chapter 7</div>
+  <h2>Finding α and β</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>There's an exact formula for α and β (it's on your equation sheet, you don't derive it). There are also two shortcuts: one for "barely lossy" and one for "very lossy."</p></div>
+  <h3>Where the formula comes from (just the idea)</h3>
+  <p>Square γ = α + jβ, and set it equal to what the wave equation says γ² must be:</p>
+  <div class="eq">\[(\alpha + j\beta)^2 = (\alpha^2 - \beta^2) + j\,2\alpha\beta \;=\; -\omega^2\mu\epsilon' + j\,\omega^2\mu\epsilon''\]</div>
+  <p>A complex number equals another only if the real parts match <i>and</i> the imaginary parts match. That gives two equations:</p>
+  <div class="eq">\[\alpha^2 - \beta^2 = -\omega^2\mu\epsilon' \qquad\qquad 2\alpha\beta = \omega^2\mu\epsilon''\]</div>
+  <p>Two equations, two unknowns. Solving is messy algebra, which the professor skipped. The answer:</p>
+  <div class="result"><div class="eq">\[\alpha = \omega\left\{\frac{\mu\epsilon'}{2}\left[\sqrt{1 + \left(\frac{\epsilon''}{\epsilon'}\right)^2} - 1\right]\right\}^{1/2} \qquad \beta = \omega\left\{\frac{\mu\epsilon'}{2}\left[\sqrt{1 + \left(\frac{\epsilon''}{\epsilon'}\right)^2} + 1\right]\right\}^{1/2}\]</div></div>
+  <p>They're twins. The only difference is <b>−1 for α, +1 for β</b>. Notice everything depends on one ratio, <b>ε″/ε′</b>. That's the same σ/ωε "which current wins" ratio from Part One.</p>
+  <div class="callout"><span class="label">Small fix for your notes</span><p>On page 4 the β formula has "+ )" with nothing after the plus. It's <b>+ 1</b>.</p></div>
+  </div>
+  <div class="beat">
+  <h3>Shortcut 1: low-loss (ε″/ε′ ≪ 1)</h3>
+  <p>When the ratio is tiny, the square root is almost 1, and an approximation (√(1+x) ≈ 1 + x/2 for small x) cleans it up:</p>
+  <div class="eq">\[\alpha \approx \frac{\sigma}{2}\sqrt{\frac{\mu}{\epsilon}} \qquad\qquad \beta \approx \omega\sqrt{\mu\epsilon}\]</div>
+  <p>β is exactly the lossless k. So: <b>a barely lossy material wiggles like a lossless one, plus a small shrink.</b> Example: glass, dry soil at high frequency.</p>
+  <h3>Shortcut 2: good conductor (ε″/ε′ > 100)</h3>
+  <div class="eq">\[\alpha \approx \beta \approx \sqrt{\pi f \mu \sigma}\]</div>
+  <p>α and β come out equal. Example: copper, seawater at low frequency. Note it uses f, not ω.</p>
+  </div>
+  <div class="beat">
+  <h3>Calculator</h3>
+  <p>Pick a material and frequency. It computes the exact α and β, tells you which shortcut applies, and shows how close the shortcut gets.</p>
+  <div class="lab" id="ab">
+    <div class="lab-head"><span class="kicker">Try it · α and β for real materials</span></div>
+    <div class="btnrow" id="ab-mats">
+      <button class="btn small" data-m="cu" aria-pressed="true">Copper</button>
+      <button class="btn small" data-m="sea" aria-pressed="false">Seawater</button>
+      <button class="btn small" data-m="wet" aria-pressed="false">Wet soil</button>
+      <button class="btn small" data-m="dry" aria-pressed="false">Dry soil</button>
+      <button class="btn small" data-m="glass" aria-pressed="false">Glass</button>
+    </div>
+    <div class="ctrls"><div class="ctrl"><label for="ab-f">Frequency f</label><output id="ab-fo"></output><input type="range" id="ab-f" min="1" max="11" step="0.05" value="6"></div></div>
+    <div class="readout">
+      <div><b>ε″/ε′</b><span id="ab-r"></span></div>
+      <div><b>Category</b><span id="ab-c"></span></div>
+      <div><b>α exact</b><span id="ab-a"></span></div>
+      <div><b>β exact</b><span id="ab-b"></span></div>
+      <div><b>α shortcut</b><span id="ab-a2"></span></div>
+      <div><b>β shortcut</b><span id="ab-b2"></span></div>
+    </div>
+    <p class="fb" id="ab-say" style="margin-bottom:0"></p>
+  </div>
+  <div class="quiz" data-answer="c">
+    <div class="kicker">Quick check</div>
+    <p class="q">For a good conductor, how do α and β compare?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">α is much smaller than β</button>
+      <button class="opt" data-opt="b">α is zero</button>
+      <button class="opt" data-opt="c">They're about equal</button>
+    </div>
+    <p class="fb" data-for="a" hidden>That's the low-loss case. In a good conductor the shrinking is just as strong as the wiggling.</p>
+    <p class="fb" data-for="b" hidden>α = 0 means lossless. A good conductor is the most lossy case.</p>
+    <p class="fb" data-for="c" hidden><strong>Right.</strong> Both ≈ √(πfμσ). Try copper above.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="ch" data-short="H & η꜀" hidden>
+  <div class="kicker">Chapter 8</div>
+  <h2>H in a lossy medium</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>H looks the same as before, just with the shrink term and a complex η. The complex η means H's peaks fall a little behind E's peaks.</p></div>
+  <div class="eq">\[\Ht(z) = \yh\,\frac{E_{x0}}{\eta_c}\,e^{-\alpha z}\,e^{-j\beta z}\]</div>
+  <p>Same direction as before (ŷ, by the right-hand rule from Part Two). Same shrink, same wiggle. The only change: η became η<sub>c</sub>, built from the complex ε<sub>c</sub>:</p>
+  <div class="result"><div class="eq">\[\eta_c = \sqrt{\frac{\mu}{\epsilon_c}} = \sqrt{\frac{\mu}{\epsilon'}}\left(1 - j\frac{\epsilon''}{\epsilon'}\right)^{-1/2}\]</div></div>
+  <div class="callout"><span class="label">Small fix for your notes</span><p>On page 5 the exponent is written <b>+½</b>. It should be <b>−½</b> (the transcript has it right). Easy to see why: ε<sub>c</sub> is in the bottom of the fraction, so it comes out with a negative power.</p></div>
+  </div>
+  <div class="beat">
+  <h3>What a complex η does</h3>
+  <p>A complex number is a size and an angle. Dividing by η<sub>c</sub> shrinks H by |η<sub>c</sub>| <b>and</b> shifts it back by η<sub>c</sub>'s angle. So H's peaks lag behind E's. In a lossless material the angle is 0 and they line up perfectly. In a good conductor the angle hits 45°.</p>
+  <div class="lab" id="ec">
+    <div class="lab-head"><span class="kicker">Try it · drag the loss</span><button class="btn small play">Pause</button></div>
+    <canvas id="ec-cv" aria-label="E and H along z in a lossy medium; H lags E by the angle of the complex intrinsic impedance"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>E</span><span><i class="sw" style="background:var(--h)"></i>H × |η<sub>c</sub>| (scaled to compare)</span></div>
+    <div class="ctrls"><div class="ctrl"><label for="ec-r">ε″/ε′ (how lossy)</label><output id="ec-ro"></output><input type="range" id="ec-r" min="-3" max="3" step="0.05" value="0"></div></div>
+    <div class="readout"><div><b>|η<sub>c</sub>| ÷ √(μ/ε′)</b><span id="ec-m"></span></div><div><b>H lags E by</b><span id="ec-a"></span></div><div><b>Category</b><span id="ec-c"></span></div></div>
+  </div>
+  <p class="muted">You won't need to compute this lag angle by hand much. The point is: lossless means E and H in step, lossy means H falls behind.</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="ch" data-short="Skin depth" hidden>
+  <div class="kicker">Chapter 9</div>
+  <h2>Skin depth</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>Skin depth is how far a wave gets into a material before it's down to about a third of its starting size. Go three skin depths and it's basically gone.</p></div>
+  <div class="result"><div class="eq">\[\delta_s = \frac{1}{\alpha}\quad\text{(meters)}\]</div></div>
+  <p>Why 1/α? At z = δ<sub>s</sub>, the shrink term is e<sup>−α·(1/α)</sup> = e<sup>−1</sup> ≈ 0.37. So "one skin depth in, 37% left."</p>
+  <ul class="facts">
+    <li>1 δ<sub>s</sub>: e<sup>−1</sup> ≈ 37% left</li>
+    <li>2 δ<sub>s</sub>: e<sup>−2</sup> ≈ 14% left</li>
+    <li>3 δ<sub>s</sub>: e<sup>−3</sup> ≈ 5% left. The professor's rule of thumb: "basically zero."</li>
+  </ul>
+  <div class="callout"><span class="label">Same letter, different thing</span><p>δ<sub>s</sub> (skin depth, a distance) has nothing to do with δ (the phase gap in polarization). The subscript s is how you tell them apart.</p></div>
+  </div>
+  <div class="beat">
+  <h3>See it in metal</h3>
+  <p>A wave hits a slab of material from the left. Pick the material and frequency and watch how far in it gets.</p>
+  <div class="lab" id="sd">
+    <div class="lab-head"><span class="kicker">Try it · how deep does it go?</span><button class="btn small play">Pause</button></div>
+    <div class="btnrow" id="sd-mats">
+      <button class="btn small" data-m="cu" aria-pressed="true">Copper</button>
+      <button class="btn small" data-m="al" aria-pressed="false">Aluminum</button>
+      <button class="btn small" data-m="sea" aria-pressed="false">Seawater</button>
+      <button class="btn small" data-m="muscle" aria-pressed="false">Muscle (rough)</button>
+    </div>
+    <canvas id="sd-cv" aria-label="A wave entering a slab and decaying, with markers at one, two and three skin depths"></canvas>
+    <div class="ctrls"><div class="ctrl"><label for="sd-f">Frequency f</label><output id="sd-fo"></output><input type="range" id="sd-f" min="1" max="10" step="0.05" value="1.78"></div></div>
+    <div class="readout"><div><b>Skin depth δ<sub>s</sub></b><span id="sd-d"></span></div><div><b>Basically gone by 3δ<sub>s</sub></b><span id="sd-3"></span></div></div>
+    <p class="fb" id="sd-say" style="margin-bottom:0"></p>
+  </div>
+  <p>The pattern: <b>higher frequency, thinner skin depth.</b> In a good conductor δ<sub>s</sub> = 1/√(πfμσ), so f is under a square root in the bottom.</p>
+  </div>
+  <div class="beat">
+  <h3>Why engineers care</h3>
+  <ul class="facts">
+    <li><b>Shielding.</b> To block a 1 GHz signal with copper, you only need a few micrometers (3δ<sub>s</sub>). Thin foil works.</li>
+    <li><b>The hyperthermia story.</b> To heat a tumor deep in the body, you want low frequency (deep skin depth). But low frequency means a long wavelength, which spreads out and is hard to focus. High frequency focuses well but stays near the surface. That trade-off is why it's hard, and why patients sit in water: the body is mostly water, so the wave passes in without bouncing off.</li>
+    <li><b>Submarines</b> use very low frequencies for exactly this reason: seawater's skin depth is tiny at normal radio frequencies.</li>
+  </ul>
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">α = 200 Np/m. What is the skin depth, and how thick should a shield be?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">200 m; 600 m</button>
+      <button class="opt" data-opt="b">5 mm; about 15 mm</button>
+      <button class="opt" data-opt="c">0.5 mm; about 1.5 mm</button>
+    </div>
+    <p class="fb" data-for="a" hidden>Skin depth is 1/α, not α.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> 1/200 = 0.005 m = 5 mm. Three of those ≈ 15 mm leaves about 5%.</p>
+    <p class="fb" data-for="c" hidden>Check the division: 1/200 = 0.005 m, which is 5 mm.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="ch" data-short="Practice" hidden>
+  <div class="kicker">Chapter 10</div>
+  <h2>Practice and cheat sheet</h2>
+  <div class="beat">
+  <p>Paper first, then open the answer. The widgets in chapters 5, 7, and 9 will also check you.</p>
+  <details><summary><span class="kicker">Problem 1</span>Ẽ = (3x̂ + 3e<sup>jπ/2</sup>ŷ)e<sup>−jkz</sup>. Write E(z,t), find |E|, and name the polarization.</summary>
+    <div class="sol">
+      <div class="eq">\[\mathbf{E}(z,t) = \xh\,3\cos(\omega t - kz) - \yh\,3\sin(\omega t - kz)\]</div>
+      <p>|E| = 3 (cos² + sin² = 1). Equal sizes, δ = +π/2, traveling +z: <b>left-hand circular</b>.</p>
+    </div></details>
+  <details><summary><span class="kicker">Problem 2</span>E(z,t) = x̂ 2cos(ωt − kz) − ŷ 5cos(ωt − kz). What polarization, and what's ψ?</summary>
+    <div class="sol"><p>Same cosine on both, with a minus: δ = π, out of phase. <b>Linear.</b> ψ = arctan(−5/2) ≈ −68°.</p></div></details>
+  <details><summary><span class="kicker">Problem 3</span>Ẽ = 10 x̂ e<sup>−0.5z</sup>e<sup>−j2z</sup>. Is it lossy? Find α, β, the skin depth, and |E| at z = 4 m.</summary>
+    <div class="sol"><p>Lossy (real decaying exponential). α = 0.5 Np/m, β = 2 rad/m. δ<sub>s</sub> = 1/0.5 = 2 m. At z = 4 m: |E| = 10e<sup>−2</sup> ≈ 1.35 V/m.</p></div></details>
+  <details><summary><span class="kicker">Problem 4</span>Copper: σ = 5.8×10⁷ S/m, μ = μ<sub>0</sub>. Find α and δ<sub>s</sub> at 1 MHz.</summary>
+    <div class="sol">
+      <p>Good conductor, so α ≈ √(πfμσ) = √(π × 10⁶ × 4π×10⁻⁷ × 5.8×10⁷) ≈ 1.51×10⁴ Np/m.</p>
+      <p>δ<sub>s</sub> = 1/α ≈ 66 μm. A few tenths of a millimeter of copper blocks it completely.</p>
+    </div></details>
+  <details><summary><span class="kicker">Problem 5</span>A material has ε″/ε′ = 0.001, σ = 10⁻⁴ S/m, ε<sub>r</sub> = 4, μ<sub>r</sub> = 1. Which shortcut applies? Find α.</summary>
+    <div class="sol">
+      <p>0.001 ≪ 1, so <b>low-loss</b>. α ≈ (σ/2)√(μ/ε) = (10⁻⁴/2) × (377/√4) = (5×10⁻⁵)(188.5) ≈ 9.4×10⁻³ Np/m. Skin depth ≈ 106 m: it barely loses anything.</p>
+    </div></details>
+  </div>
+  <div class="beat">
+  <h3>Cheat sheet</h3>
+  <div class="card">
+    <p class="kicker" style="margin:0 0 4px">Polarization</p>
+    <div class="eq">\[\mathbf{E}(z,t) = \xh\,a_x\cos(\omega t - kz) + \yh\,a_y\cos(\omega t - kz + \delta) \qquad |\mathbf{E}| = \sqrt{E_x^2 + E_y^2} \qquad \psi = \arctan(E_y/E_x)\]</div>
+    <div class="eq">\[\delta = 0, \pi:\ \text{linear} \qquad \delta = \pm\tfrac{\pi}{2},\ a_x = a_y:\ \text{circular } \left(+\tfrac{\pi}{2}\text{ LHCP},\ -\tfrac{\pi}{2}\text{ RHCP}\right) \qquad \text{else elliptical}\]</div>
+    <p class="kicker" style="margin:12px 0 4px">Lossy media</p>
+    <div class="eq">\[\epsilon_c = \epsilon' - j\epsilon'',\ \ \epsilon'' = \sigma/\omega \qquad \gamma = \alpha + j\beta \qquad \Et = \xh\,E_{x0}\,e^{-\alpha z}e^{-j\beta z} \qquad \Ht = \yh\,\frac{E_{x0}}{\eta_c}e^{-\alpha z}e^{-j\beta z}\]</div>
+    <div class="eq">\[\text{low loss: } \alpha \approx \frac{\sigma}{2}\sqrt{\frac{\mu}{\epsilon}},\ \beta \approx \omega\sqrt{\mu\epsilon} \qquad \text{good conductor: } \alpha \approx \beta \approx \sqrt{\pi f\mu\sigma} \qquad \delta_s = \frac{1}{\alpha}\]</div>
+  </div>
+  <h3>What's next</h3>
+  <p>Reflection and transmission: what happens when a wave hits the boundary between two materials. η shows up again there as the thing that decides how much bounces back.</p>
+  <p style="margin-top:18px">Done here? <a href="../plane-waves-4/">Part Four</a> picks up with the Oct 26 lecture: power carried by a wave, and what happens at a boundary.</p>
+  <p>Stuck on any chapter? Bring the chapter number back to chat.</p>
+  </div>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Oct 21 EE 370 notes and the lecture recording.</div></footer>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: {
+      Et:'{\\tilde{\\mathbf{E}}}', Ht:'{\\tilde{\\mathbf{H}}}',
+      xh:'{\\hat{\\mathbf{x}}}', yh:'{\\hat{\\mathbf{y}}}', zh:'{\\hat{\\mathbf{z}}}'
+    }
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MONO="'Spline Sans Mono', ui-monospace, Menlo, monospace";
+const BODY="'Spline Sans', system-ui, sans-serif";
+const EPS0=8.854e-12, MU0=4*Math.PI*1e-7;
+
+const colors={};
+function readColors(){const cs=getComputedStyle(document.documentElement);['ink','muted','rule','e','h','accent','card','paper','px','py','loss'].forEach(k=>colors[k]=cs.getPropertyValue('--'+k).trim());}
+readColors();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);}catch(e){}
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function sci(v){const a=Math.abs(v);let e=Math.floor(Math.log10(a));let m=+(v/10**e).toFixed(2);if(Math.abs(m)>=10){m=+(m/10).toFixed(2);e++;}return m+' × 10'+String(e).split('').map(c=>SUP[c]).join('');}
+function fmt(v){if(v===0)return '0';const a=Math.abs(v);if(a>=0.01&&a<1e4)return String(Number(v.toPrecision(3)));return sci(v);}
+const PRE=[['G',1e9],['M',1e6],['k',1e3],['',1],['m',1e-3],['µ',1e-6],['n',1e-9]];
+function si(v,u){for(const [p,s] of PRE){if(Math.abs(v)>=s*0.9995)return Number((v/s).toPrecision(3))+' '+p+u;}return fmt(v)+' '+u;}
+
+/* pacing */
+let paced=true; try{paced=localStorage.getItem('pw3-pace')!=='off';}catch(e){}
+const paceOn=$('#pace-on'),paceOff=$('#pace-off');
+function setPace(v){paced=v;paceOn.setAttribute('aria-pressed',String(v));paceOff.setAttribute('aria-pressed',String(!v));try{localStorage.setItem('pw3-pace',v?'on':'off');}catch(e){}renderBeats(chapters[cur],false);}
+paceOn.addEventListener('click',()=>setPace(true));paceOff.addEventListener('click',()=>setPace(false));
+const shown=new Map();
+function renderBeats(sec,scrollNew){
+  const beats=$$(':scope > .beat',sec);let n=shown.get(sec)||1;if(!paced)n=beats.length;
+  let btn=sec.querySelector(':scope > .cont');
+  beats.forEach((b,i)=>{const was=b.hidden;b.hidden=i>=n;if(was&&!b.hidden&&scrollNew){b.classList.add('reveal');b.addEventListener('animationend',()=>b.classList.remove('reveal'),{once:true});}});
+  if(n<beats.length){if(!btn){btn=document.createElement('button');btn.className='cont';btn.type='button';btn.addEventListener('click',()=>{shown.set(sec,(shown.get(sec)||1)+1);renderBeats(sec,true);});}
+    btn.textContent='Continue ↓';beats[n-1].after(btn);}
+  else if(btn)btn.remove();
+  if(scrollNew&&n>1&&n<=beats.length){beats[n-1].scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});}
+}
+
+/* chapters */
+const chapters=$$('.ch'); const chipsEl=$('#chips'); let cur=0; const prog=$('#prog');
+const chips=chapters.map((c,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<span class="n">'+i+'</span>'+c.dataset.short;b.addEventListener('click',()=>go(i));chipsEl.appendChild(b);return b;});
+const prev=$('#prev'), next=$('#next');
+function go(i,scroll=true){
+  const from=cur;cur=Math.max(0,Math.min(chapters.length-1,i));
+  chapters.forEach((c,k)=>{c.hidden=k!==cur;});
+  if(scroll&&from!==cur){const c=chapters[cur];c.classList.add('enter');c.addEventListener('animationend',()=>c.classList.remove('enter'),{once:true});}
+  renderBeats(chapters[cur],false);
+  chips.forEach((b,k)=>{b.setAttribute('aria-current',k===cur?'step':'false');b.classList.toggle('done',k<cur);});
+  prog.style.width=((cur+1)/chapters.length*100)+'%';
+  prev.disabled=cur===0;next.disabled=cur===chapters.length-1;
+  next.textContent=cur===chapters.length-1?'You made it':'Next: '+chapters[cur+1].dataset.short+' →';
+  const ch=chips[cur]; chipsEl.scrollLeft=ch.offsetLeft-chipsEl.clientWidth/2+ch.offsetWidth/2;
+  try{localStorage.setItem('pw3-ch',String(cur));}catch(e){}
+  if(scroll){const navH=$('nav.chapters').offsetHeight;window.scrollTo({top:Math.max(0,$('#main').offsetTop-navH-4),behavior:'auto'});}
+}
+prev.addEventListener('click',()=>go(cur-1)); next.addEventListener('click',()=>go(cur+1));
+$$('#road button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+let start=0;
+const hm=/^#ch(\d+)$/.exec(location.hash||''); if(hm) start=+hm[1];
+else { try{const s=localStorage.getItem('pw3-ch'); if(s!==null&&+s<chapters.length) start=+s;}catch(e){} }
+paceOn.setAttribute('aria-pressed',String(paced));paceOff.setAttribute('aria-pressed',String(!paced));
+go(start,false);
+
+/* quizzes */
+$$('.quiz').forEach(q=>{const ans=q.dataset.answer;const opts=$$('.opt',q);opts.forEach(b=>b.addEventListener('click',()=>{opts.forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.dataset.opt===ans?'right':'wrong');$$('.fb',q).forEach(f=>f.hidden=f.dataset.for!==b.dataset.opt);}));});
+
+/* steppers */
+$$('.stepper').forEach(s=>{const steps=$$('.step',s);let n=1;const nx=$('.s-next',s),rs=$('.s-reset',s),cnt=$('.s-count',s);
+  function render(anim){steps.forEach((st,i)=>{const was=st.hidden;st.hidden=i>=n;if(anim&&was&&!st.hidden){st.classList.add('reveal');st.addEventListener('animationend',()=>st.classList.remove('reveal'),{once:true});}});
+    cnt.textContent='Step '+n+' of '+steps.length;nx.disabled=n>=steps.length;nx.textContent=n>=steps.length?'All steps shown':'Show next step';}
+  nx.addEventListener('click',()=>{if(n<steps.length){n++;render(true);steps[n-1].scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});}});
+  rs.addEventListener('click',()=>{n=1;render(false);});render(false);});
+
+function group(sel,cb){const btns=$$(sel+' button');btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cb(b);}));}
+
+/* canvas helpers */
+function setupCanvas(cv,hOf){const ctx=cv.getContext('2d');const st={cv,ctx,w:0,h:0};
+  st.size=function(){const w=cv.parentElement.clientWidth;if(!w)return;const h=Math.round(hOf(w));const d=window.devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);st.w=w;st.h=h;};
+  st.size();return st;}
+function arrow(ctx,x1,y1,x2,y2,color,lw,head){lw=lw||2;head=head||8;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw;ctx.lineCap='round';const L=Math.hypot(x2-x1,y2-y1);if(L<1.5)return;const a=Math.atan2(y2-y1,x2-x1);const hh=Math.min(head,L*0.45);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-hh*0.6*Math.cos(a),y2-hh*0.6*Math.sin(a));ctx.stroke();ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-hh*Math.cos(a-0.42),y2-hh*Math.sin(a-0.42));ctx.lineTo(x2-hh*Math.cos(a+0.42),y2-hh*Math.sin(a+0.42));ctx.closePath();ctx.fill();}
+function line(ctx,x1,y1,x2,y2,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function label(ctx,txt,x,y,color,align,size,font){ctx.fillStyle=color;ctx.font=(size||12)+'px '+(font||MONO);ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(txt,x,y);}
+function dot(ctx,x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+
+const widgets=[];
+function addWidget(root,cv,hOf,draw){const w={st:setupCanvas(cv,hOf),t:0,playing:!reduce,draw};
+  const pb=root.querySelector('.play'); if(pb){const sync=()=>pb.textContent=w.playing?'Pause':'Play';sync();pb.addEventListener('click',()=>{w.playing=!w.playing;sync();});}
+  widgets.push(w);return w;}
+
+/* polarization classifier, shared */
+function classify(ax,ay,dDeg){const dd=((dDeg%360)+360)%360;
+  if(ax<0.02||ay<0.02)return {k:'lin',name:'Linear'+(ay<0.02?' (x-polarized)':' (y-polarized)')};
+  if(dd<1||Math.abs(dd-180)<1||dd>359)return {k:'lin',name:'Linear'};
+  if(Math.abs(ax-ay)<0.02&&Math.abs(dd-90)<1)return {k:'lhcp',name:'Circular, left-hand'};
+  if(Math.abs(ax-ay)<0.02&&Math.abs(dd-270)<1)return {k:'rhcp',name:'Circular, right-hand'};
+  return {k:'ell',name:'Elliptical'};}
+
+/* ---- Two pieces over time (ch1) ---- */
+(function(){const root=$('#tp');const D=$('#tp-d'),AY=$('#tp-ay');
+  function txt(){const d=+D.value,ay=+AY.value;$('#tp-do').textContent=d+'°';$('#tp-ayo').textContent=ay.toFixed(1);
+    let s;if(ay===0)s='No y piece at all. Only the x piece is left.';else if(d===0)s='δ = 0: the pieces peak together. "In phase."';else if(Math.abs(d)===180)s='δ = 180°: when one peaks up, the other peaks down. "Out of phase."';else if(d===90)s='δ = +90°: the y piece peaks a quarter cycle before the x piece.';else if(d===-90)s='δ = −90°: the y piece peaks a quarter cycle after the x piece.';else s='δ = '+d+'°: the y piece is '+(d>0?'ahead':'behind')+' by '+Math.abs(d)+'°, which is '+(Math.abs(d)/360).toFixed(2)+' of a cycle.';$('#tp-say').textContent=s;}
+  [D,AY].forEach(i=>i.addEventListener('input',txt));txt();
+  const om=2*Math.PI*0.35;
+  addWidget(root,$('#tp-cv'),w=>Math.max(180,Math.min(220,w*0.42)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const d=+D.value*Math.PI/180,ay=+AY.value;
+    const left=14,right=60,mid=h/2,amp=h*0.36,span=3.2;const X=s=>left+(1-s/span)*(w-left-right);const Y=v=>mid-v*amp;
+    line(ctx,left,mid,w-right,mid,colors.rule,1);line(ctx,w-right,10,w-right,h-10,colors.rule,1,[3,4]);label(ctx,'now',w-right,h-6,colors.muted,'center',11);label(ctx,'← earlier',left,h-6,colors.muted,'left',11);
+    function trace(f,col,lw){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();for(let i=0;i<=200;i++){const s=i/200*span;const v=f(t-s);i?ctx.lineTo(X(s),Y(v)):ctx.moveTo(X(s),Y(v));}ctx.stroke();}
+    trace(s=>Math.cos(om*s),colors.px,2.6);if(ay>0)trace(s=>ay*Math.cos(om*s+d),colors.py,2.6);
+    dot(ctx,w-right,Y(Math.cos(om*t)),5,colors.px);if(ay>0)dot(ctx,w-right,Y(ay*Math.cos(om*t+d)),5,colors.py);
+    label(ctx,'x',w-right+12,Y(Math.cos(om*t)),colors.px,'left',13,BODY);if(ay>0)label(ctx,'y',w-right+12,Y(ay*Math.cos(om*t+d)),colors.py,'left',13,BODY);
+  });})();
+
+/* ---- Polarization explorer (ch2-5), built from data attributes ---- */
+const PRESETS={
+  lin:[['δ = 0, in phase',1,0.7,0],['δ = π, out of phase',1,0.7,180],['x-polarized',1,0,0],['y-polarized',0,1,0]],
+  circ:[['LHCP (δ = +π/2)',1,1,90],['RHCP (δ = −π/2)',1,1,-90]],
+  ell:[['Unequal sizes',1,0.5,90],['Off from 90°',1,1,60],['Tilted ellipse',1,0.7,45],['Back to circle',1,1,90]]
+};
+$$('.lab.pol').forEach(root=>{const id=root.dataset.id;
+  const pre=root.dataset.presets?'<div class="btnrow">'+PRESETS[root.dataset.presets].map((p,i)=>'<button class="btn small" data-i="'+i+'">'+p[0]+'</button>').join('')+'</div>':'';
+  root.innerHTML='<div class="lab-head"><span class="kicker">Try it · watch the tip of E</span><button class="btn small play">Pause</button></div>'+pre+
+   '<canvas aria-label="Left: the E arrow seen with the wave coming toward you, with the path of its tip. Right: the length of E over time."></canvas>'+
+   '<div class="legend"><span><i class="sw" style="background:var(--e)"></i>E and its tip trail</span><span><i class="sw" style="background:var(--px)"></i>x piece</span><span><i class="sw" style="background:var(--py)"></i>y piece</span></div>'+
+   '<div class="ctrls"><div class="ctrl"><label for="'+id+'-ax">a<sub>x</sub></label><output id="'+id+'-axo"></output><input type="range" id="'+id+'-ax" min="0" max="1" step="0.05"></div>'+
+   '<div class="ctrl"><label for="'+id+'-ay">a<sub>y</sub></label><output id="'+id+'-ayo"></output><input type="range" id="'+id+'-ay" min="0" max="1" step="0.05"></div>'+
+   '<div class="ctrl"><label for="'+id+'-d">δ</label><output id="'+id+'-do"></output><input type="range" id="'+id+'-d" min="-180" max="180" step="15"></div></div>'+
+   '<div class="readout"><div><b>|E| right now</b><span class="r-m"></span></div><div><b>ψ right now</b><span class="r-p"></span></div><div><b>Shape</b><span class="r-c"></span></div></div>';
+  const AX=$('#'+id+'-ax'),AY=$('#'+id+'-ay'),D=$('#'+id+'-d');AX.value=root.dataset.ax;AY.value=root.dataset.ay;D.value=root.dataset.d;
+  const rm=$('.r-m',root),rp=$('.r-p',root),rc=$('.r-c',root);let hist=[];
+  function txt(){$('#'+id+'-axo').textContent=(+AX.value).toFixed(2);$('#'+id+'-ayo').textContent=(+AY.value).toFixed(2);$('#'+id+'-do').textContent=D.value+'°';rc.textContent=classify(+AX.value,+AY.value,+D.value).name;hist=[];}
+  [AX,AY,D].forEach(i=>i.addEventListener('input',txt));
+  $$('.btnrow button',root).forEach(b=>b.addEventListener('click',()=>{const p=PRESETS[root.dataset.presets][+b.dataset.i];AX.value=p[1];AY.value=p[2];D.value=p[3];txt();}));
+  txt();
+  const om=1.5;
+  addWidget(root,$('canvas',root),w=>w<520?Math.max(400,w*0.95):Math.max(240,Math.min(280,w*0.48)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const ax=+AX.value,ay=+AY.value,d=+D.value*Math.PI/180;
+    const stacked=w<520;const pw=stacked?w:w*0.5,ph=stacked?h*0.58:h;
+    const cx=pw/2,cy=ph/2,R=Math.min(pw,ph)*0.38;
+    line(ctx,cx-R-16,cy,cx+R+16,cy,colors.rule,1);line(ctx,cx,cy-R-16,cx,cy+R+16,colors.rule,1);
+    label(ctx,'x',cx+R+12,cy-10,colors.muted,'center',13,BODY);label(ctx,'y',cx+10,cy-R-10,colors.muted,'center',13,BODY);
+    ctx.strokeStyle=colors.ink;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(cx,cy,6,0,Math.PI*2);ctx.stroke();dot(ctx,cx,cy,2,colors.ink);
+    label(ctx,'wave coming at you',cx,ph-8,colors.muted,'center',10.5);
+    const Ef=s=>[ax*Math.cos(s),ay*Math.cos(s+d)];
+    ctx.strokeStyle=colors.e;ctx.lineWidth=1.4;ctx.globalAlpha=0.35;ctx.setLineDash([3,4]);ctx.beginPath();for(let i=0;i<=120;i++){const s=i/120*Math.PI*2;const [x,y]=Ef(s);i?ctx.lineTo(cx+x*R,cy-y*R):ctx.moveTo(cx+x*R,cy-y*R);}ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+    const N=40;for(let i=N;i>=1;i--){const [x,y]=Ef(om*(t-i*0.03));ctx.globalAlpha=(1-i/N)*0.8;dot(ctx,cx+x*R,cy-y*R,2.4,colors.e);}ctx.globalAlpha=1;
+    const [ex,ey]=Ef(om*t);
+    line(ctx,cx+ex*R,cy,cx+ex*R,cy-ey*R,colors.py,1,[2,3]);line(ctx,cx,cy-ey*R,cx+ex*R,cy-ey*R,colors.px,1,[2,3]);
+    dot(ctx,cx+ex*R,cy,4,colors.px);dot(ctx,cx,cy-ey*R,4,colors.py);
+    arrow(ctx,cx,cy,cx+ex*R,cy-ey*R,colors.e,3.2,11);
+    const mag=Math.hypot(ex,ey);const psi=Math.atan2(ey,ex);
+    if(mag>0.05){ctx.strokeStyle=colors.ink;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(cx,cy,R*0.22,0,-psi,psi>0);ctx.stroke();}
+    rm.textContent=mag.toFixed(2);rp.textContent=mag<0.03?'(arrow is ~0)':(psi*180/Math.PI).toFixed(0)+'°';
+    /* |E| strip */
+    hist.push(mag);if(hist.length>220)hist.shift();
+    const ox=stacked?16:pw+12,oy=stacked?ph+10:20,sw=stacked?w-32:w-pw-24,sh=stacked?h-ph-34:h-56;
+    const top=1.45;const Y=v=>oy+sh-(v/top)*sh;
+    line(ctx,ox,oy+sh,ox+sw,oy+sh,colors.rule,1);line(ctx,ox,oy,ox,oy+sh,colors.rule,1);
+    label(ctx,'|E| over time',ox+4,oy-8,colors.muted,'left',11);label(ctx,'now →',ox+sw,oy+sh+12,colors.muted,'right',10.5);
+    const mx=Math.hypot(ax,ay);line(ctx,ox,Y(mx),ox+sw,Y(mx),colors.rule,1,[3,4]);
+    ctx.strokeStyle=colors.e;ctx.lineWidth=2.4;ctx.beginPath();hist.forEach((v,i)=>{const x=ox+sw-(hist.length-1-i)/219*sw;i?ctx.lineTo(x,Y(v)):ctx.moveTo(x,Y(v));});ctx.stroke();
+  });
+});
+
+/* ---- Sorting game (ch5) ---- */
+(function(){let q=null,score=0,tries=0,answered=false;
+  const sizes=[1,2,3,4,5];const pick=a=>a[Math.floor(Math.random()*a.length)];
+  function make(){const type=pick(['lin','lin','lhcp','rhcp','ell','ell']);let ax=pick(sizes),ay=ax,d=0;
+    if(type==='lin'){d=pick([0,180]);ay=pick(sizes);}else if(type==='lhcp'){d=90;}else if(type==='rhcp'){d=-90;}else{if(Math.random()<0.5){d=pick([90,-90]);do{ay=pick(sizes);}while(ay===ax);}else{d=pick([45,-45,60,120]);ay=pick(sizes);}}
+    return {ax,ay,d,type};}
+  function ytxt(q){const a=q.ay;if(q.d===0)return '+ '+a+'ŷ';if(q.d===180)return '− '+a+'ŷ';if(q.d===90)return '+ '+a+'jŷ';if(q.d===-90)return '− '+a+'jŷ';return '+ '+a+'e^{j'+q.d+'°}ŷ';}
+  function show(){q=make();answered=false;$('#sg-q').textContent='Ẽ = ('+q.ax+'x̂ '+ytxt(q)+') e^{−jkz}';$('#sg-fb').textContent='';$$('#sg-opts button').forEach(b=>{b.classList.remove('primary');b.removeAttribute('aria-pressed');});}
+  const why={lin:'δ is 0 or π, so both pieces share one cosine. The arrow stays on a line.',lhcp:'Equal sizes and δ = +90° (+j). Left-hand.',rhcp:'Equal sizes and δ = −90° (−j). Right-hand.',ell:'Not 0/π, and not (equal sizes with ±90°). Elliptical.'};
+  $$('#sg-opts button').forEach(b=>b.addEventListener('click',()=>{if(answered)return;answered=true;tries++;const ok=b.dataset.a===q.type;if(ok)score++;
+    b.setAttribute('aria-pressed','true');$('#sg-score').textContent=score+' / '+tries;
+    $('#sg-fb').innerHTML=(ok?'<strong>Right.</strong> ':'<strong>Not quite.</strong> It\u2019s '+({lin:'linear',lhcp:'LHCP',rhcp:'RHCP',ell:'elliptical'})[q.type]+'. ')+why[q.type]+' Press "New one."';}));
+  $('#sg-next').addEventListener('click',show);show();})();
+
+/* ---- Lossy wave (ch6) ---- */
+(function(){const root=$('#lw');const A=$('#lw-a');
+  function txt(){const a=+A.value;$('#lw-ao').textContent=a.toFixed(2)+' per λ';$('#lw-r1').textContent=(100*Math.exp(-a)).toFixed(0)+'% of start';$('#lw-r3').textContent=(100*Math.exp(-3*a)).toFixed(0)+'% of start';}
+  A.addEventListener('input',txt);txt();
+  const om=2*Math.PI*0.35,k=2*Math.PI,zs=3.5;
+  addWidget(root,$('#lw-cv'),w=>Math.max(190,Math.min(240,w*0.46)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const a=+A.value;
+    const left=14,right=14,mid=h*0.5,amp=h*0.38;const X=z=>left+z/zs*(w-left-right),Y=v=>mid-v*amp;
+    line(ctx,left,mid,w-right,mid,colors.rule,1);for(let n=1;n<zs;n++){line(ctx,X(n),mid-4,X(n),mid+4,colors.muted,1);label(ctx,n+'λ',X(n),h-8,colors.muted,'center');}
+    function plot(f,col,lw,dash){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();for(let i=0;i<=300;i++){const z=i/300*zs;i?ctx.lineTo(X(z),Y(f(z))):ctx.moveTo(X(z),Y(f(z)));}ctx.stroke();ctx.setLineDash([]);}
+    plot(z=>Math.exp(-a*z),colors.loss,1.6,[5,4]);plot(z=>-Math.exp(-a*z),colors.loss,1.6,[5,4]);
+    plot(z=>Math.exp(-a*z)*Math.cos(om*t-k*z),colors.e,2.6);
+    label(ctx,'z →',w-right,h-8,colors.muted,'right');
+  });})();
+
+/* ---- α and β calculator (ch7) ---- */
+const MATS={cu:{s:5.8e7,er:1,n:'Copper'},al:{s:3.5e7,er:1,n:'Aluminum'},sea:{s:4,er:81,n:'Seawater'},wet:{s:1e-2,er:10,n:'Wet soil'},dry:{s:1e-4,er:3,n:'Dry soil'},glass:{s:1e-12,er:5,n:'Glass'},muscle:{s:0.8,er:50,n:'Muscle'}};
+function ab(M,f){const w=2*Math.PI*f,ep=M.er*EPS0,epp=M.s/w,mu=MU0;const r=epp/ep;const q=Math.sqrt(1+r*r);
+  return {r,alpha:w*Math.sqrt(mu*ep/2*(r*r/(q+1))),beta:w*Math.sqrt(mu*ep/2*(q+1)),lowA:(M.s/2)*Math.sqrt(mu/ep),lowB:w*Math.sqrt(mu*ep),gc:Math.sqrt(Math.PI*f*mu*M.s)};}
+(function(){let m='cu';const F=$('#ab-f');
+  group('#ab-mats',b=>{m=b.dataset.m;upd();});
+  function upd(){const M=MATS[m],f=10**(+F.value);const R=ab(M,f);$('#ab-fo').textContent=si(f,'Hz');$('#ab-r').textContent=fmt(R.r);
+    let cat,a2,b2,say;
+    if(R.r<0.01){cat='Low-loss';a2=fmt(R.lowA)+' Np/m';b2=fmt(R.lowB)+' rad/m';say='Low-loss shortcut applies. Note β is basically the lossless k, and α is small.';}
+    else if(R.r>100){cat='Good conductor';a2=fmt(R.gc)+' Np/m';b2=fmt(R.gc)+' rad/m';say='Good-conductor shortcut applies. α and β come out (nearly) equal.';}
+    else{cat='In between';a2='no shortcut';b2='no shortcut';say='Neither shortcut is accurate here. Use the full formula.';}
+    $('#ab-c').textContent=cat;$('#ab-a').textContent=fmt(R.alpha)+' Np/m';$('#ab-b').textContent=fmt(R.beta)+' rad/m';$('#ab-a2').textContent=a2;$('#ab-b2').textContent=b2;
+    $('#ab-say').textContent=M.n+' at '+si(f,'Hz')+'. '+say+' Skin depth here: '+si(1/R.alpha,'m')+'.';}
+  F.addEventListener('input',upd);upd();})();
+
+/* ---- complex eta (ch8) ---- */
+(function(){const root=$('#ec');const Rs=$('#ec-r');
+  function vals(){const r=10**(+Rs.value);return {r,mag:Math.pow(1+r*r,-0.25),th:0.5*Math.atan(r)};}
+  function txt(){const v=vals();$('#ec-ro').textContent=fmt(v.r);$('#ec-m').textContent=v.mag.toFixed(3);$('#ec-a').textContent=(v.th*180/Math.PI).toFixed(1)+'°';$('#ec-c').textContent=v.r<0.01?'Low-loss':v.r>100?'Good conductor':'In between';}
+  Rs.addEventListener('input',txt);txt();
+  const om=2*Math.PI*0.3,zs=2.5;
+  addWidget(root,$('#ec-cv'),w=>Math.max(180,Math.min(220,w*0.42)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const v=vals();
+    const q=Math.sqrt(1+v.r*v.r);const aOverB=Math.sqrt((q-1)/(q+1));const k=2*Math.PI,a=aOverB*k*0.25;
+    const left=14,right=14,mid=h*0.5,amp=h*0.38;const X=z=>left+z/zs*(w-left-right),Y=y=>mid-y*amp;
+    line(ctx,left,mid,w-right,mid,colors.rule,1);
+    function plot(f,col,lw){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();for(let i=0;i<=300;i++){const z=i/300*zs;i?ctx.lineTo(X(z),Y(f(z))):ctx.moveTo(X(z),Y(f(z)));}ctx.stroke();}
+    plot(z=>Math.exp(-a*z)*Math.cos(om*t-k*z-v.th),colors.h,2.2);
+    plot(z=>Math.exp(-a*z)*Math.cos(om*t-k*z),colors.e,2.6);
+    label(ctx,'z →',w-right,h-8,colors.muted,'right');
+  });})();
+
+/* ---- skin depth (ch9) ---- */
+(function(){const root=$('#sd');let m='cu';const F=$('#sd-f');
+  group('#sd-mats',b=>{m=b.dataset.m;txt();});
+  function cur(){const f=10**(+F.value);const R=ab(MATS[m],f);return {f,ds:1/R.alpha};}
+  function txt(){const c=cur();$('#sd-fo').textContent=si(c.f,'Hz');$('#sd-d').textContent=si(c.ds,'m');$('#sd-3').textContent=si(3*c.ds,'m');
+    const M=MATS[m];let s='';if(m==='cu'&&Math.abs(c.f-60)<5)s='60 Hz is wall power. Copper\u2019s skin depth is about 8.5 mm, so even at wall power the current crowds toward the outside of a thick wire.';else if(m==='sea')s='Seawater: try 10 kHz vs 1 GHz. This is why submarines use very low frequencies.';else s=M.n+' at '+si(c.f,'Hz')+': 63% of the field is gone by '+si(c.ds,'m')+' in.';$('#sd-say').textContent=s;}
+  F.addEventListener('input',txt);txt();
+  const om=2*Math.PI*0.35;
+  addWidget(root,$('#sd-cv'),w=>Math.max(200,Math.min(240,w*0.46)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;
+    const left=14,right=14,slab=w*0.3,mid=h*0.46,amp=h*0.34;const xs=x=>left+x*(w-left-right);
+    ctx.fillStyle=colors.rule;ctx.globalAlpha=0.55;ctx.fillRect(left+slab,10,w-left-right-slab,h-36);ctx.globalAlpha=1;
+    label(ctx,'air',left+slab/2,h-14,colors.muted,'center',12,BODY);label(ctx,MATS[m].n.toLowerCase(),left+slab+(w-left-right-slab)/2,h-14,colors.muted,'center',12,BODY);
+    const inside=w-left-right-slab;const dPx=inside/4.2;const lamPx=Math.min(dPx*2.4,slab*0.55);const kk=2*Math.PI/lamPx;
+    ctx.strokeStyle=colors.e;ctx.lineWidth=2.4;ctx.beginPath();for(let px=0;px<=w-left-right;px+=1.5){const x=left+px;let env=1,ph;
+      if(px<slab){ph=om*t-kk*(px-slab);}else{const d=(px-slab);env=Math.exp(-d/dPx);ph=om*t-d/dPx;}
+      const y=mid-env*Math.cos(ph)*amp;px?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+    ctx.strokeStyle=colors.loss;ctx.lineWidth=1.4;ctx.setLineDash([5,4]);ctx.beginPath();for(let px=0;px<=inside;px+=2){const y=mid-Math.exp(-px/dPx)*amp;px?ctx.lineTo(left+slab+px,y):ctx.moveTo(left+slab+px,y);}ctx.stroke();ctx.setLineDash([]);
+    [1,2,3].forEach(n=>{const x=left+slab+n*dPx;line(ctx,x,14,x,h-30,colors.muted,1,[2,4]);label(ctx,n+'δₛ',x,22,colors.ink,'center',12);label(ctx,[37,14,5][n-1]+'%',x,mid+amp+10,colors.loss,'center',11);});
+  });})();
+
+/* animation loop */
+let last=performance.now();
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+  for(const w of widgets){const cv=w.st.cv;if(!cv.offsetParent)continue;const pw=cv.parentElement.clientWidth;if(pw&&pw!==w.st.w)w.st.size();if(!w.st.w)continue;if(w.playing)w.t+=dt;w.draw();}
+  requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

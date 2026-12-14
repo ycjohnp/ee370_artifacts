@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-deeplinks="s1 s2 s3 s4 s5 s6 s7 s8 s9">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EE 370 Smith Chart Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+/* page-specific layout for a single-page reference sheet (house tokens only) */
+html{scroll-behavior:smooth}
+nav.chapters a.chip{text-decoration:none;display:inline-block}
+.sheet{display:grid;gap:14px}
+.sheet > section.card{padding:16px 18px 6px;scroll-margin-top:64px;min-width:0}
+.sheet h2{font-size:clamp(24px,5vw,29px);margin:2px 0 10px}
+.sheet h2 .sn{font-family:var(--f-mono);font-size:.62em;font-weight:500;color:var(--accent);vertical-align:.18em;margin-right:2px}
+.sheet p{max-width:none}
+.sheet .rule{font-weight:500;border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+.sheet ul{padding-left:20px;margin:0 0 14px}
+.sheet ul li{margin-bottom:6px}
+.sheet .tblwrap{margin:10px 0 14px}
+.sheet table.sum td{min-width:5.5em}
+.sheet .eq{margin:6px 0 12px}
+.sheet .eq mjx-container[display="true"]{margin:.65em 0 !important}
+.sheet .callout{margin:12px 0 14px}
+ol.steps{list-style:none;counter-reset:st;padding:0;margin:4px 0 14px;display:grid;gap:6px}
+ol.steps li{counter-increment:st;position:relative;padding:8px 10px 8px 40px;background:var(--paper);border-radius:9px}
+ol.steps li::before{content:counter(st);position:absolute;left:10px;top:8px;width:21px;height:21px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 12px/21px var(--f-mono);text-align:center}
+.asof{font-family:var(--f-mono);font-size:12.5px}
+@media (min-width:1100px){
+  .wide .wrap{max-width:1140px}
+  .sheet{display:block;columns:2;column-gap:16px}
+  .sheet > section.card{break-inside:avoid;margin:0 0 16px;display:inline-block;width:100%}
+}
+@media (max-width:420px){
+  .sheet > section.card{padding:14px 13px 4px}
+  ol.steps li{padding-left:36px}
+  ol.steps li::before{left:8px}
+}
+@media print{
+  html{scroll-behavior:auto}
+  body{font-size:9.5pt;line-height:1.4}
+  header.top .wrap{padding-block:0 6px}
+  h1{font-size:22pt;margin:2px 0 4px}
+  .lede.links{display:none}
+  main .wrap{max-width:none;padding:0}
+  .sheet{display:block;columns:2;column-gap:12px}
+  .sheet > section.card{break-inside:avoid;display:inline-block;width:100%;margin:0 0 8px;padding:8px 10px 2px;border-color:#bbb}
+  .sheet h2{font-size:14pt;margin:0 0 4px}
+  .sheet p,.sheet ul,.sheet ol.steps{margin-bottom:6px}
+  .sheet table.sum{font-size:8.5pt}
+  .sheet table.sum th,.sheet table.sum td{padding:3px 5px}
+  .tblwrap{overflow:visible}
+  ol.steps li{padding:3px 6px 3px 28px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  ol.steps li::before{left:5px;top:3px;width:17px;height:17px;line-height:17px;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  footer{display:none}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body class="wide">
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Smith chart · quick reference</div>
+  <h1>EE 370 Smith Chart Cheat Sheet</h1>
+  <p class="lede">Everything for Smith chart problems on one page: normalizing, where things sit on the chart, rotating, adding series and shunt elements, stub matching, check formulas and the common mistakes to avoid.</p>
+  <p class="lede links"><span class="asof">As of Nov 3, 2026</span> · Related: <a href="../final-sheet-layout/">EE 370 Final Sheet Layout</a> · <a href="../final-playbook/">EE 370 Final Playbook</a> · <a href="../midterm-2-playbook/">Midterm 2 Playbook</a> · <a href="../smith-chart-basics/">Smith Chart Basics</a> · <a href="../stub-matching/">Stub Matching</a></p>
+</div></header>
+
+<nav class="chapters" aria-label="Sections"><div class="wrap" id="chips">
+  <a class="chip" href="#s1"><span class="n">1</span>Convert</a>
+  <a class="chip" href="#s2"><span class="n">2</span>Geography</a>
+  <a class="chip" href="#s3"><span class="n">3</span>Move</a>
+  <a class="chip" href="#s4"><span class="n">4</span>Junctions</a>
+  <a class="chip" href="#s5"><span class="n">5</span>Adding</a>
+  <a class="chip" href="#s6"><span class="n">6</span>Stub</a>
+  <a class="chip" href="#s7"><span class="n">7</span>Formulas</a>
+  <a class="chip" href="#s8"><span class="n">8</span>Sanity</a>
+  <a class="chip" href="#s9"><span class="n">9</span>Mistakes</a>
+</div></nav>
+
+<main id="main"><div class="wrap"><div class="sheet">
+
+<!-- 1 -->
+<section class="card" id="s1">
+  <h2><span class="sn">1.</span> Conversions</h2>
+  <p class="rule">The chart only holds normalized values (lowercase \(z\), \(y\)). \(Z_0\) appears only when entering the chart, leaving it, or normalizing a new element.</p>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>You have</th><th>You want</th><th>Do this</th></tr></thead>
+    <tbody>
+      <tr><td>\(Z\) (ohms)</td><td>\(z\)</td><td>divide by \(Z_0\)</td></tr>
+      <tr><td>\(z\)</td><td>\(Z\) (ohms)</td><td>multiply by \(Z_0\)</td></tr>
+      <tr><td>\(z\)</td><td>\(y\)</td><td>flip 180° through center, same SWR circle</td></tr>
+      <tr><td>\(y\)</td><td>\(z\)</td><td>flip 180° through center, same SWR circle</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>After a flip, read the same \(r\) and \(x\) lines and call them \(g\) and \(b\).</li>
+    <li>A value read after a flip is already normalized. Never divide or multiply by \(Z_0\) again.</li>
+    <li>Combined ZY chart: either flip and use one grid, or don't flip and read the admittance grid. Never both (double inversion lands you back on \(z\)).</li>
+    <li>You never need capital \(Y\) (siemens).</li>
+  </ul>
+  <p>Normalizing an element that comes from outside the chart (use the \(Z_0\) of the line at that junction):</p>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Element</th><th>Series: add to z</th><th>Shunt: add to y</th></tr></thead>
+    <tbody>
+      <tr><td>Resistor \(R\)</td><td>\(R / Z_0\)</td><td>\(Z_0 / R\)</td></tr>
+      <tr><td>Inductor \(L\)</td><td>\(+j\omega L / Z_0\)</td><td>\(-j Z_0 / (\omega L)\)</td></tr>
+      <tr><td>Capacitor \(C\)</td><td>\(-j / (\omega C Z_0)\)</td><td>\(+j\omega C Z_0\)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 2 -->
+<section class="card" id="s2">
+  <h2><span class="sn">2.</span> Chart geography</h2>
+  <p class="rule">Clockwise = toward generator. Read the outer WTG ring, never the inner WTL ring.</p>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Spot on chart</th><th>Reading as impedance</th><th>Reading as admittance</th><th>WTG</th></tr></thead>
+    <tbody>
+      <tr><td>Center</td><td>\(z = 1\), matched</td><td>\(y = 1\), matched</td><td>n/a</td></tr>
+      <tr><td>Left edge</td><td>short \((z = 0)\)</td><td>open \((y = 0)\)</td><td>0</td></tr>
+      <tr><td>Right edge</td><td>open \((z = \infty)\)</td><td>short \((y = \infty)\)</td><td>\(0.25\lambda\)</td></tr>
+      <tr><td>Upper half</td><td>\(+jx\), inductive</td><td>\(+jb\), capacitive</td><td></td></tr>
+      <tr><td>Lower half</td><td>\(-jx\), capacitive</td><td>\(-jb\), inductive</td><td></td></tr>
+      <tr><td>Outer rim</td><td>pure reactance, \(|\Gamma| = 1\)</td><td>pure susceptance</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>One full lap = \(0.5\lambda\) = 360°. Half a lap (180°, the flip) = \(0.25\lambda\).</li>
+    <li>Near the left edge, WTG and WTL read close to 0 and 0.5. Reading the wrong ring makes a point look like it's on the other side of the axis.</li>
+    <li>The SWR circle crosses the right real axis at \(r = \text{SWR}\). Voltage max sits there (WTG \(0.25\lambda\)); voltage min sits on the left real axis (WTG 0 or \(0.5\lambda\)).</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="card" id="s3">
+  <h2><span class="sn">3.</span> Moving along a line</h2>
+  <p class="rule">On a lossless line, moving only rotates you around the SWR circle. \(|\Gamma|\) never changes until you add something.</p>
+  <div class="eq">\[\text{WTG}_{\text{new}} = \text{WTG}_{\text{start}} + l\]\[(\text{subtract } 0.5\lambda \text{ if it passes } 0.5\lambda)\]</div>
+  <ul>
+    <li>Always start at the load and work toward the generator. \(Z_{in}\) depends on everything to its right.</li>
+    <li>Drop every \(0.5\lambda\): \(5\lambda/8 = \lambda/2 + \lambda/8\), so only \(\lambda/8\) moves you. \(0.7\lambda\) moves you \(0.2\lambda\).</li>
+    <li>Quarter wave (\(0.25\lambda\)) inverts: \(z_{in} = 1/z_L\). That's why the flip is a 180° jump.</li>
+    <li>Half wave (\(0.5\lambda\)) repeats: \(z_{in} = z_L\).</li>
+    <li>Rotation works the same direction whether you're reading \(z\) or \(y\).</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section class="card" id="s4">
+  <h2><span class="sn">4.</span> Junction rules</h2>
+  <p class="rule">Series: carry impedance across and add. Shunt: flip to admittance, add, flip back.</p>
+  <p>How to tell from the picture: an element sitting in one wire (current must pass through it) is series. An element bridging the top and bottom wires (current has a choice) is shunt. Lines crossing with no dot are not connected.</p>
+  <ol class="steps">
+    <li>Rotate to the junction and read \(z\) there.</li>
+    <li>Series or shunt?</li>
+    <li>Series element: \(z + z_{element}\).</li>
+    <li>Series junction where \(Z_0\) changes (2.50): convert to ohms with the OLD \(Z_0\), renormalize with the NEW \(Z_0\). Ohms are continuous across a junction; normalized values are not.</li>
+    <li>Shunt element (2.63): flip to \(y\), add \(y_{element}\), flip back.</li>
+    <li>Parallel branches (2.72): rotate each branch to the junction separately, flip each to \(y\), add the <span style="white-space:nowrap">\(y\)'s</span>, flip back, then rotate the feed line.</li>
+    <li>After any addition you're on a new SWR circle. Keep rotating on the new one.</li>
+  </ol>
+</section>
+
+<!-- 5 -->
+<section class="card" id="s5">
+  <h2><span class="sn">5.</span> What adding looks like</h2>
+  <p class="rule">Adding to the real part slides you along the curve of constant imaginary part, and vice versa.</p>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Element</th><th>Domain</th><th>Slide along</th><th>Direction</th></tr></thead>
+    <tbody>
+      <tr><td>Series \(R\)</td><td>\(z\)</td><td>constant \(x\) curve</td><td>\(r\) grows, toward open side</td></tr>
+      <tr><td>Series \(L\)</td><td>\(z\)</td><td>constant \(r\) circle</td><td>up \((+jx)\)</td></tr>
+      <tr><td>Series \(C\)</td><td>\(z\)</td><td>constant \(r\) circle</td><td>down \((-jx)\)</td></tr>
+      <tr><td>Shunt \(R\)</td><td>\(y\)</td><td>constant \(b\) curve</td><td>\(g\) grows; \(z'\) ends toward short side</td></tr>
+      <tr><td>Shunt \(C\)</td><td>\(y\)</td><td>constant \(g\) circle</td><td>up \((+jb)\)</td></tr>
+      <tr><td>Shunt \(L\)</td><td>\(y\)</td><td>constant \(g\) circle</td><td>down \((-jb)\)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><span class="label">Trap</span><p>L and C go opposite directions in series vs shunt.</p></div>
+</section>
+
+<!-- 6 -->
+<section class="card" id="s6">
+  <h2><span class="sn">6.</span> Shorted stub matching</h2>
+  <p class="rule">The line length \(d\) puts you on the \(g = 1\) circle; the stub cancels \(b\). Stay in admittance the whole time.</p>
+  <ol class="steps">
+    <li>Normalize \(Z_L\), plot \(z_L\), flip to \(y_L\) at the load. Read the WTG of \(y_L\), not \(z_L\).</li>
+    <li>Rotate \(y_L\) clockwise along its SWR circle to the \(g = 1\) circle (the same printed line as \(r = 1\)). Two crossings = two solutions; the first gives the shorter \(d\).</li>
+    <li>\(d\) = WTG at crossing − WTG of \(y_L\) (add \(0.5\lambda\) if you wrapped).</li>
+    <li>Read \(y_d = 1 + jb_d\). Write down that the stub needs \(y_{stub} = -jb_d\).</li>
+    <li>Start the stub at the SHORT: right edge, WTG \(0.25\lambda\) (\(y = \infty\)). Open stub instead: left edge, WTG 0.</li>
+    <li>Rotate clockwise along the outer rim to \(b = -b_d\). \(l = \text{WTG}_{end} - 0.25\lambda\) (add \(0.5\lambda\) if you wrapped).</li>
+    <li>Check: \(y_d + y_{stub} = 1\). No flip back needed; the answers are \(d\) and \(l\).</li>
+  </ol>
+  <div class="eq">\[y_{\text{stub, short}} = -j\cot\beta l\]\[y_{\text{stub, open}} = +j\tan\beta l\]</div>
+</section>
+
+<!-- 7 -->
+<section class="card" id="s7">
+  <h2><span class="sn">7.</span> Formulas to check chart work</h2>
+  <p class="rule">Use these to verify a chart reading if time allows. \(\beta l = 360^\circ \times (l / \lambda)\).</p>
+  <div class="eq">\[Z_{in} = Z_0\,\frac{Z_L + jZ_0\tan\beta l}{Z_0 + jZ_L\tan\beta l}\]</div>
+  <div class="eq">\[\Gamma = \frac{z - 1}{z + 1}\]\[z = \frac{1 + \Gamma}{1 - \Gamma}\]\[S = \frac{1 + |\Gamma|}{1 - |\Gamma|}\]</div>
+  <div class="eq">\[Z_{in}^{\text{short}} = jZ_0\tan\beta l\]\[Z_{in}^{\text{open}} = -jZ_0\cot\beta l\]</div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>\(l / \lambda\)</th><th>\(\beta l\)</th><th>\(\tan\beta l\)</th></tr></thead>
+    <tbody>
+      <tr><td>0.05</td><td>18°</td><td>0.325</td></tr>
+      <tr><td>0.1</td><td>36°</td><td>0.727</td></tr>
+      <tr><td>0.125</td><td>45°</td><td>1</td></tr>
+      <tr><td>0.15</td><td>54°</td><td>1.376</td></tr>
+      <tr><td>0.2</td><td>72°</td><td>3.078</td></tr>
+      <tr><td>0.25</td><td>90°</td><td>\(\infty\)</td></tr>
+      <tr><td>0.3</td><td>108°</td><td>−3.078</td></tr>
+      <tr><td>0.35</td><td>126°</td><td>−1.376</td></tr>
+      <tr><td>0.375</td><td>135°</td><td>−1</td></tr>
+      <tr><td>0.4</td><td>144°</td><td>−0.727</td></tr>
+      <tr><td>0.45</td><td>162°</td><td>−0.325</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 8 -->
+<section class="card" id="s8">
+  <h2><span class="sn">8.</span> Sanity checks (10 seconds each)</h2>
+  <ul>
+    <li>After a flip: if \(|z| &lt; 1\) then \(|y| &gt; 1\), and the sign of the imaginary part flips. If either fails, you inverted twice or not at all.</li>
+    <li>Series addition moves you toward the open (right) side. Shunt addition moves \(z'\) toward the short (left) side.</li>
+    <li>Your SWR circle crosses the right real axis at \(r = \text{SWR}\).</li>
+    <li>Stub answer: \(y_d + y_{stub} = 1\) exactly.</li>
+    <li>Direction check: if a rotation past \(0.25\lambda\) should land you below the axis and you got \(+jx\), you rotated counterclockwise.</li>
+    <li>Mirror-image loads (like \(50 \pm j50\)) with branch lengths summing to \(0.5\lambda\) give a purely real total at the junction.</li>
+    <li>Final answer has units: you multiplied by \(Z_0\) at the end.</li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section class="card" id="s9">
+  <h2><span class="sn">9.</span> Common mistakes (don't repeat)</h2>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Mistake</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Normalized a shunt resistor as \(R/Z_0\) (30/50)</td><td>Shunt uses \(Z_0/R\) (50/30 = 1.67)</td></tr>
+      <tr><td>Flipped AND read the admittance grid</td><td>Pick one method; on a plain chart, flip and read \(r/x\) as \(g/b\)</td></tr>
+      <tr><td>\(d\) off by ~\(0.08\lambda\) in the stub problem</td><td>\(y_L\) must have the opposite sign of <span style="white-space:nowrap">\(z_L\)'s</span> imaginary part; read the outer WTG ring</td></tr>
+      <tr><td>Flipped before rotating to the resistor</td><td>Rotate to the element first, then flip</td></tr>
+    </tbody>
+  </table></div>
+  <p>Other common point-losers:</p>
+  <ul>
+    <li>Carrying a normalized value across a junction where \(Z_0\) changes instead of going through ohms.</li>
+    <li>Starting a shorted stub at the left edge. In admittance, a short is the right edge.</li>
+    <li>Forgetting to subtract \(0.5\lambda\) when the WTG sum passes \(0.5\lambda\).</li>
+    <li>Forgetting to multiply by \(Z_0\) at the end.</li>
+    <li>Exam partial credit: label every intermediate value (\(z_L\), WTG start, WTG end, \(z\) at each junction) on the page.</li>
+  </ul>
+</section>
+
+</div></div></main>
+
+<footer><div class="wrap">Built from the EE 370 Smith Chart Cheat Sheet (Nov 3, 2026).</div></footer>
+
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('#chips a.chip'));
+  if(!('IntersectionObserver' in window)) return;
+  var vis={};
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){vis[e.target.id]=e.isIntersecting;});
+    var cur=null;
+    chips.forEach(function(c){var id=c.getAttribute('href').slice(1); if(!cur&&vis[id]) cur=c;});
+    if(!cur) return;
+    chips.forEach(function(c){ if(c===cur){c.setAttribute('aria-current','step');} else c.removeAttribute('aria-current'); });
+    if(cur.scrollIntoView&&cur.parentNode.scrollWidth>cur.parentNode.clientWidth){
+      var p=cur.parentNode; p.scrollLeft=cur.offsetLeft-p.clientWidth/2+cur.offsetWidth/2;
+    }
+  },{rootMargin:'-70px 0px -55% 0px'});
+  chips.forEach(function(c){var s=document.getElementById(c.getAttribute('href').slice(1)); if(s) io.observe(s);});
+})();
+</script>
+</body>
+</html>

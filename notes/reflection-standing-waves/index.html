@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reflections, Then Standing Waves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script src="../../assets/lesson.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Wed Sep 9 notes</div>
+  <h1>Reflections, Then Standing Waves</h1>
+  <p class="lede">Put a load at the end of a line and part of the incoming wave comes back. Today: how big that echo is, what the three simplest loads do with it, the pattern of peaks and dips the two waves make together, and the impedance you see looking into the line.</p>
+  <p class="lede links">Before this: <a href="../characteristic-impedance/">Z<sub>0</sub> and the Lossless Line</a> (where Z<sub>0</sub> and the first Γ<sub>L</sub> came from) · After this: <a href="../input-impedance/">Input Impedance and Special Lines</a> (Sep 14, finishes Z<sub>in</sub>)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>A load at z = 0 sends back a copy of the incoming wave scaled by Γ<sub>L</sub> = (Z<sub>L</sub> − Z<sub>0</sub>)/(Z<sub>L</sub> + Z<sub>0</sub>), and the two waves add into a standing pattern whose peaks and dips sit at fixed places along the line.</p></div>
+  <p>Your five pages are one long derivation with three small plots in it. There are no numbers in them, so every number on this page is my own example, picked so the arithmetic comes out clean.</p>
+  <div class="callout"><span class="label">Where this lesson comes from</span>
+    <ul>
+      <li><b>Only your notes.</b> There is no recording of this class, so nothing here is quoted from him. "Your page 3" means the third of the five handwritten pages from Sep 9.</li>
+      <li><b>What you marked.</b> The circled minus sign on page 1, the three red stars around Γ<sub>L</sub> on page 2, and the red "!" on the page 4 photo. Each gets its own step below.</li>
+      <li><b>Colours.</b> Your page 3 plots swap red and green between V and I from one plot to the next. Here incoming waves are orange, returning waves and current are blue, and the result (like the envelope |V|) is green, as on every other page of these notes.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>Two waves meet a load<br><span class="t">Your page 1 sketch, built in six steps, ending at Γ<sub>L</sub></span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Short, open, matched<br><span class="t">Watch each standing wave form, then drop any load on the Γ plane</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>The standing-wave pattern<br><span class="t">An animated wave with sliders for |Γ| and its angle, then the page 4 algebra</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Measure from the load<br><span class="t">Switch to ℓ, build the tan formula for Z<sub>in</sub> with turning arrows, then plot it along the whole line</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Wrap up<br><span class="t">Fixes for your notes and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Setup" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Two waves meet a load</h2>
+  <div class="idea"><span class="label">The idea</span><p>On a terminated line there are always two waves: one heading to the load and one coming back. The load can only fix their ratio, and that ratio is Γ<sub>L</sub>.</p></div>
+  <p>The end of <a href="../characteristic-impedance/">Z<sub>0</sub> and the Lossless Line</a> already reached \(\Gamma_L\) this way, with a 100 Ω load. Your Sep 9 page 1 redoes it, so it is kept here as a short recap with a different load (150 Ω); the new material starts in chapter 2.</p>
+  <div class="walk" id="w-setup" data-label="A lossless line ending in a load at z equals zero, with an incoming wave sliding toward the load and a smaller reflected wave sliding back, and the current arrows of the two waves pointing opposite ways"></div>
+  <h3>Put numbers on it</h3>
+  <p>Two loads on a 50 Ω line (my examples). First, a plain resistor, \(Z_L = 150\ \Omega\):</p>
+  <div class="eq">\[\Gamma_L = \frac{150 - 50}{150 + 50} = \frac{100}{200} = 0.5\]</div>
+  <p>Half the incoming voltage comes back, in step with it. That is the example in the figure. Second, a resistor and an inductor, \(Z_L = 50 + j50\ \Omega\):</p>
+  <div class="eq">\[\Gamma_L = \frac{j50}{100 + j50} = \frac{j50\,(100 - j50)}{100^2 + 50^2}\]\[= \frac{2500 + j5000}{12500} = 0.2 + j0.4\]\[= 0.447\,e^{j63.4°}\]</div>
+  <p>Now Γ<sub>L</sub> is complex. The echo comes back smaller (0.447 of the size) and shifted in phase (by 63.4°). From here on write it as a size and an angle, \(\Gamma_L = |\Gamma_L|e^{j\theta_L}\). Both numbers are pure ratios, with no units.</p>
+  <div class="callout insight"><span class="label">Why page 2 says "make V<sub>0</sub><sup>−</sup> as low as possible"</span><p>The returning wave carries power back toward the source instead of into the load. The best case is \(Z_L = Z_0\): then \(\Gamma_L = 0\) and nothing comes back. Making a load look like \(Z_0\) is called matching, and it gets its own lectures later (<a href="../matching-admittance/">Matching by Hand</a>). The reason about power is mine; the note on your page only says to keep V<sub>0</sub><sup>−</sup> low.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="3 loads" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Short, open, matched</h2>
+  <div class="idea"><span class="label">The idea</span><p>A short sends the wave back upside down (Γ = −1), an open sends it back upright (Γ = +1), and a matched load sends nothing back (Γ = 0). The first two make standing waves whose zeros never move.</p></div>
+  <p>These are the three plots on your page 3, redrawn from the formulas. The black curve is the actual voltage at this instant, moving in time.</p>
+  <div class="walk" id="w-three" data-label="Voltage along the last wavelength and a quarter of a line for a short, an open and a matched load, with the incoming and returning waves, their sum, the voltage envelope in green and the current envelope in blue, and finally the three loads as points on the complex reflection-coefficient plane"></div>
+  <h3>Any load, on one plane</h3>
+  <p>Step 7 put the three special loads on the complex Γ plane. This lab drops any load there. Slide the resistance and the reactance and watch where the point goes.</p>
+  <div class="lab" id="glab">
+    <div class="lab-head"><span class="kicker">Lab · drop a load on the Γ plane</span><span class="muted" style="font-size:13px">Z<sub>0</sub> = 50 Ω; both sliders squash 0 to ∞</span></div>
+    <div class="btnrow">
+      <button class="btn small" data-preset="short">Short</button>
+      <button class="btn small" data-preset="open">Open</button>
+      <button class="btn small" data-preset="match">Matched, 50 Ω</button>
+      <button class="btn small" data-preset="r150">150 Ω</button>
+      <button class="btn small" data-preset="rl">50 + j50 Ω</button>
+      <button class="btn small" data-preset="rc">20 − j40 Ω</button>
+    </div>
+    <canvas id="gl-cv" role="img" aria-label="The complex reflection-coefficient plane with the unit circle, the chosen load's reflection coefficient as a green arrow from the centre, dashed circles of constant resistance and reactance through it, and beside it the voltage envelope that this load makes along the line"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Load resistance R<sub>L</sub></span> <output id="gl-r-o"></output><input type="range" id="gl-r" min="0" max="100" step="0.001" value="75"></label>
+      <label class="ctrl"><span>Load reactance X<sub>L</sub></span> <output id="gl-x-o"></output><input type="range" id="gl-x" min="-100" max="100" step="0.001" value="0"></label>
+    </div>
+    <div class="readout">
+      <div><b class="f">Γ<sub>L</sub></b><span id="gl-g"></span></div>
+      <div><b class="f">|Γ<sub>L</sub>|</b><span id="gl-m"></span></div>
+      <div><b class="f">θ<sub>L</sub></b><span id="gl-a"></span></div>
+    </div>
+    <p class="say" id="gl-say"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">The lab is mine, not from your notes. The dashed circles are a preview: this plane with those circles drawn on it is the Smith chart (<a href="../smith-chart-origins/">Where the Smith Chart Comes From</a>).</p>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="|V(z)|" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>The standing-wave pattern</h2>
+  <div class="idea"><span class="label">The idea</span><p>For any load the two waves add into a wavy envelope |V(z)|. It peaks at |V<sub>0</sub><sup>+</sup>|(1 + |Γ<sub>L</sub>|), dips to |V<sub>0</sub><sup>+</sup>|(1 − |Γ<sub>L</sub>|), and repeats every half wavelength.</p></div>
+  <p>Short and open were the extremes. Here the sliders let Γ<sub>L</sub> be anything inside or on the circle. With \(\Gamma_L = |\Gamma_L|e^{j\theta_L}\) the voltage is \(\tilde V(z) = V_0^+\left(e^{-j\beta z} + |\Gamma_L|e^{j\theta_L}e^{j\beta z}\right)\).</p>
+  <div class="walk" id="w-sw" data-label="The incoming wave, the reflected wave and their sum along a line ending at a load, with the green envelope of the voltage magnitude, a probe with a two-arrow phasor diagram, the peaks and dips marked with their spacing, and the current envelope">
+    <div class="ctrls">
+      <label class="ctrl"><span>Size |Γ<sub>L</sub>|</span> <output id="sw-g-o"></output><input type="range" id="sw-g" min="0" max="1" step="0.001" value="0.5"></label>
+      <label class="ctrl"><span>Angle θ<sub>L</sub></span> <output id="sw-t-o"></output><input type="range" id="sw-t" min="-180" max="180" step="0.1" value="0"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="sw-try"><span class="lbl">Try:</span>
+    <button class="btn small" data-preset="short">Short</button>
+    <button class="btn small" data-preset="open">Open</button>
+    <button class="btn small" data-preset="match">Matched</button>
+    <button class="btn small" data-preset="r150">150 Ω (Γ = 0.5)</button>
+    <button class="btn small" data-preset="rl">50 + j50 Ω</button>
+  </div>
+  <div class="readout">
+    <div><b class="f">|Ṽ|<sub>max</sub> / |V<sub>0</sub><sup>+</sup>|</b><span id="sw-max"></span></div>
+    <div><b class="f">|Ṽ|<sub>min</sub> / |V<sub>0</sub><sup>+</sup>|</b><span id="sw-min"></span></div>
+    <div><b>Max ÷ min</b><span id="sw-s"></span></div>
+    <div><b>First peak from load</b><span id="sw-lmax"></span></div>
+    <div><b>First dip from load</b><span id="sw-lmin"></span></div>
+  </div>
+
+  <h3>The algebra on your page 4</h3>
+  <div class="walk" id="w-mag" data-label="Three steps of algebra from the complex voltage to the formula for its magnitude"></div>
+
+  <h3>Put numbers on it</h3>
+  <p>Take the 50 + j50 Ω load from chapter 1, so \(|\Gamma_L| = 0.447\) and \(\theta_L = 63.4°\):</p>
+  <div class="eq">\[|\tilde V|_{max} = 1.447\,|V_0^+|,\]\[|\tilde V|_{min} = 0.553\,|V_0^+|,\]\[\frac{1.447}{0.553} = 2.62\]</div>
+  <p>The first peak is where \(2\beta z + \theta_L = 0\). With \(\ell = -z\) (the distance back from the load) that is \(2\beta\ell = \theta_L\), so \(\ell_{max} = \dfrac{\theta_L}{2\beta} = \dfrac{63.4°}{720°}\lambda = 0.088\lambda\). The first dip is a quarter wave further, at \(0.338\lambda\). At 1 GHz on an air line (\(\lambda = 30\) cm) the peak is 2.6 cm from the load. Press "50 + j50 Ω" above and read the same numbers off the figure.</p>
+  <div class="callout"><span class="label">Which n? Mind the sign of z</span><p>Your page 4 conditions hold for every integer \(n\), but the line only exists at \(z \le 0\). So keep only the \(n\) that put the point on the line. For \(\theta_L = 0\) the peaks use \(n = 0, -1, -2, \dots\) and the dips \(n = -1, -2, \dots\). The ratio of max to min (2.62 above) gets a name later, the standing-wave ratio. That name is not in today's notes.</p></div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Zᵢₙ" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Measure from the load</h2>
+  <div class="idea"><span class="label">The idea</span><p>Count distance backward from the load, ℓ = −z. Then the impedance you see looking into the line at distance ℓ is Z<sub>in</sub>(ℓ) = Z<sub>0</sub>(Z<sub>L</sub> + jZ<sub>0</sub> tan βℓ)/(Z<sub>0</sub> + jZ<sub>L</sub> tan βℓ).</p></div>
+  <p>This is the bottom of your page 4 and all of page 5, the orange ink. The load throughout is the 150 Ω resistor on a 50 Ω line, so \(\Gamma_L = 0.5.\)</p>
+  <div class="walk" id="w-zin" data-label="A line ending in a 150 ohm load with a distance axis pointing back from the load and a probe at distance l, and below it two phasor diagrams: the numerator and the denominator of the input impedance, each the sum of an arrow turning one way and an arrow turning the other way">
+    <div class="ctrls">
+      <label class="ctrl"><span>Distance from the load ℓ</span> <output id="zi-l-o"></output><input type="range" id="zi-l" min="0" max="0.5" step="0.005" value="0.125"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="zi-try"><span class="lbl">Try:</span>
+    <button class="btn small" data-preset="l0">ℓ = 0</button>
+    <button class="btn small" data-preset="l8">λ/8</button>
+    <button class="btn small" data-preset="l4">λ/4</button>
+    <button class="btn small" data-preset="l38">3λ/8</button>
+    <button class="btn small" data-preset="l2">λ/2</button>
+  </div>
+  <h3>Z<sub>in</sub> along the whole line</h3>
+  <p>The walkthrough shows one ℓ at a time. This plot shows every ℓ at once: the resistance and the reactance you would see at each distance from the load. The dot follows the slider above.</p>
+  <div class="lab" id="zplab">
+    <div class="lab-head"><span class="kicker">Lab · Z<sub>in</sub> against ℓ</span><span class="muted" style="font-size:13px">Z<sub>0</sub> = 50 Ω; ℓ from 0 to λ/2</span></div>
+    <div class="btnrow" id="zp-load">
+      <button class="btn small" data-load="r" aria-pressed="true">150 Ω load</button>
+      <button class="btn small" data-load="s" aria-pressed="false">Shorted load</button>
+    </div>
+    <canvas id="zp-cv" role="img" aria-label="The input resistance and input reactance of the line plotted against the distance from the load, from zero to half a wavelength, with a dot at the distance chosen on the slider; for the shorted load the reactance runs off to plus and minus infinity at a quarter wavelength"></canvas>
+    <div class="readout">
+      <div><b class="f">ℓ</b><span id="zp-l"></span></div>
+      <div><b class="f">R<sub>in</sub></b><span id="zp-r"></span></div>
+      <div><b class="f">X<sub>in</sub></b><span id="zp-x"></span></div>
+    </div>
+    <p class="say" id="zp-say"></p>
+  </div>
+  <div class="callout"><span class="label">The "−∞ to +∞" line on page 5</span><p>Your page 5 ends with "the input impedance of a line can range from −∞ to +∞" (it starts with a quotation mark, so it may be his phrasing). That is true of the <b>reactance</b>, the imaginary part. With a short at the end, \(Z_L = 0\) and the formula gives \(Z_{in} = jZ_0\tan\beta\ell\), which takes every value from \(-j\infty\) to \(+j\infty\) as ℓ grows. At \(\ell = \lambda/8\) on a 50 Ω line that is \(j50\ \Omega\), the same as an inductor. The real part can't go negative: a passive load at the end means \(\text{Re}\{Z_{in}\} \ge 0\). The next lecture works through these special lines (<a href="../input-impedance/">Input Impedance and Special Lines</a>).</p></div>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>Ṽ(z) = V<sub>0</sub><sup>+</sup>e<sup>−jβz</sup> + V<sub>0</sub><sup>−</sup>e<sup>jβz</sup> and Ĩ(z) = (V<sub>0</sub><sup>+</sup>e<sup>−jβz</sup> − V<sub>0</sub><sup>−</sup>e<sup>jβz</sup>)/Z<sub>0</sub>. Γ<sub>L</sub> = (Z<sub>L</sub> − Z<sub>0</sub>)/(Z<sub>L</sub> + Z<sub>0</sub>): short −1, open +1, matched 0, never bigger than 1 in size. |Ṽ|<sub>max</sub> = |V<sub>0</sub><sup>+</sup>|(1 + |Γ<sub>L</sub>|), |Ṽ|<sub>min</sub> = |V<sub>0</sub><sup>+</sup>|(1 − |Γ<sub>L</sub>|), a quarter wave apart. Z<sub>in</sub>(ℓ) = Z<sub>0</sub>(Z<sub>L</sub> + jZ<sub>0</sub> tan βℓ)/(Z<sub>0</sub> + jZ<sub>L</sub> tan βℓ).</p></div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Word</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Reflection coefficient \(\Gamma_L\)</td><td>Returning wave over incoming wave, both measured at the load: \(V_0^-/V_0^+\)</td></tr>
+      <tr><td>Standing wave</td><td>The pattern two opposite-going waves make: peaks and dips at fixed places. With equal waves (\(|\Gamma| = 1\)) the dips are true zeros</td></tr>
+      <tr><td>Envelope \(|\tilde V(z)|\)</td><td>The peak the voltage reaches at each point (an AC voltmeter reads it scaled by \(1/\sqrt2,\) the RMS value)</td></tr>
+      <tr><td>\(\ell\)</td><td>Distance from the load back toward the source, \(\ell = -z\)</td></tr>
+      <tr><td>Input impedance \(Z_{in}(\ell)\)</td><td>\(\tilde V/\tilde I\) at distance ℓ: what the line plus load looks like from there</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Fixes for your notes</h3>
+  <div class="callout bad"><span class="label">Slips and two corrections</span>
+    <ul>
+      <li><b>Page 3, the second case.</b> It reads "If \(Z_L = \infty\) (short circuit)". \(Z_L = \infty\) is an <b>open</b> circuit. The maths under it (\(\Gamma_L = +1\), \(\tilde V = 2V_0^+\cos\beta z\)) is right for the open, so only the label changes. Quick test: a short can't hold voltage, and this plot has its voltage peak at the load. At the bottom of the page, "\(\Gamma_c = 0\)" means \(\Gamma_L = 0\), the matched load \(Z_L = Z_0\).</li>
+      <li><b>Page 4, first two lines.</b> The size needs the conjugate: \(|\tilde V| = \sqrt{\tilde V\,\tilde V^*}\). In the next line the first bracket has \(e^{j\theta_L}\) twice; it appears once: \(\left(e^{-j\beta z} + |\Gamma_L|e^{j\theta_L}e^{j\beta z}\right)\). Your third line is correct, so these are copying slips only.</li>
+      <li><b>Page 5, first line.</b> \(Z_0\) multiplies the whole fraction: \(Z_{in} = Z_0\dfrac{e^{j\beta\ell} + \Gamma e^{-j\beta\ell}}{e^{j\beta\ell} - \Gamma e^{-j\beta\ell}}\). Your second line already has it in the right place.</li>
+      <li><b>Page 1, under the sketch (an idea to restate).</b> "z = 0 when you don't have a backwards travelling wave" doesn't hold as written. \(z = 0\) is simply where we put the load, and that is where the backward wave is born. It is missing only when the load is matched.</li>
+      <li><b>Page 5, last line (an idea to restate).</b> "Can range from −∞ to +∞" is an imprecise statement, and it opens with a quotation mark, so it may be his phrasing. What really spans −∞ to +∞ is the reactance of a shorted or open line, not the whole impedance (see the callout in chapter 4).</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>A 25 Ω resistor ends a 50 Ω line, and \(|V_0^+| = 1\) V. Is the voltage at the load a peak or a dip? What are \(|\tilde V|_{\text{max}}\) and \(|\tilde V|_{\text{min}}\)?</summary><p>\(\Gamma_L = \dfrac{25 - 50}{25 + 50} = -\tfrac13\), so \(|\Gamma_L| = \tfrac13\) and \(\theta_L = 180°\). At \(z = 0\), \(2\beta z + \theta_L = \pi\): a dip. \(|\tilde V|_{min} = 1 - \tfrac13 = 0.667\) V at the load, and \(|\tilde V|_{max} = 1.333\) V a quarter wave back. Check: \(\tilde V(0) = V_0^+(1 + \Gamma_L) = \tfrac23\) V. A resistor below \(Z_0\) always puts a dip at the load; one above puts a peak there.</p></details>
+  <details class="q"><summary>Why can no passive load give \(|\Gamma_L| > 1\)?</summary><p>With \(Z_L = R_L + jX_L\), \(|\Gamma_L|^2 = \dfrac{(R_L - Z_0)^2 + X_L^2}{(R_L + Z_0)^2 + X_L^2}\). The bottom minus the top is \(4R_LZ_0\), which is never negative when \(R_L \ge 0\). So the echo is never bigger than what arrived. Beating 1 needs negative resistance, something that supplies power, like an amplifier.</p></details>
+  <details class="q"><summary>A line ends in a short. Standing a quarter wavelength back from it, what does a voltmeter read, what does an ammeter read, and what impedance does that point look like?</summary><p>\(|\tilde V| = 2|V_0^+||\sin(\beta\lambda/4)| = 2|V_0^+|\), the biggest it gets. \(|\tilde I| = \dfrac{2|V_0^+|}{Z_0}|\cos(\pi/2)| = 0\). Voltage with no current: \(Z_{in} = \infty\). A shorted quarter-wave line looks like an open circuit. You can see it in chapter 2, step 4: at \(-\lambda/4\) the green arches peak and the blue ones touch zero.</p></details>
+  <details class="q"><summary>A 100 Ω load sits at the end of a quarter wavelength of 50 Ω line. What is \(Z_{in}\)?</summary><p>At \(\ell = \lambda/4\), \(\tan\beta\ell = \tan 90° \to \infty\). Divide top and bottom by \(\tan\beta\ell\) and only the tan terms survive: \(Z_{in} = Z_0\dfrac{jZ_0}{jZ_L} = \dfrac{Z_0^2}{Z_L}\) \(= \dfrac{2500}{100} = 25\ \Omega\). A quarter wave of line turns 100 Ω into 25 Ω. Press "λ/4" in chapter 4 to see the same thing for 150 Ω: 2500/150 = 16.7 Ω.</p></details>
+
+  <h3>Next</h3>
+  <p>Next, the Sep 14 notes pick up \(Z_{in}\) exactly where page 5 stops: half-wave and quarter-wave lines, and shorted and open stubs (<a href="../input-impedance/">Input Impedance and Special Lines</a>). For revision, <a href="../midterm-1-review/">Midterm 1 Review</a> uses all of it.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Sep 9 handwritten notes.</div></footer>
+
+<script>
+(function(){
+const r = String.raw;
+const D = Lesson.draw;
+const {txt, line, dashed, arrow, dot, ring, phasor, vec, angleArc, cplane, curve, labeler, dim, axis, path, tline, wire, fmt, clamp, RAD} = D;
+const TAU = 2 * Math.PI;
+
+/* complex helpers */
+const cx = (re, im) => ({re, im: im || 0});
+const cadd = (a, b) => cx(a.re + b.re, a.im + b.im);
+const csub = (a, b) => cx(a.re - b.re, a.im - b.im);
+const cmul = (a, b) => cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+const cexp = (ang, m) => cx((m == null ? 1 : m) * Math.cos(ang), (m == null ? 1 : m) * Math.sin(ang));
+const cabs = a => Math.hypot(a.re, a.im);
+const cstr = a => { const m = Math.max(1e-9, cabs(a)); const re = Math.abs(a.re) < 1e-3 * m ? 0 : a.re, im = Math.abs(a.im) < 1e-3 * m ? 0 : a.im;
+  if (!im) return fmt(re); if (!re) return (im < 0 ? '−' : '') + 'j' + fmt(Math.abs(im)); return fmt(re) + (im < 0 ? ' − ' : ' + ') + 'j' + fmt(Math.abs(im)); };
+
+/* a lambda-fraction label: 0.25 -> λ/4 etc. */
+const LAM = {0: '0', 0.125: 'λ/8', 0.25: 'λ/4', 0.375: '3λ/8', 0.5: 'λ/2', 0.75: '3λ/4', 1: 'λ', 1.25: '5λ/4'};
+const lamLabel = v => { const k = Math.round(Math.abs(v) * 1000) / 1000; return (v < 0 ? '−' : '') + (LAM[k] || (fmt(Math.abs(v)) + 'λ')); };
+
+/* ---------- Chapter 1: the setup, ending at Gamma_L ---------- */
+const P1 = 3;                                   /* seconds per cycle on screen */
+Lesson.walk('w-setup', {
+  ratio: w => w < 520 ? 1.0 : 0.56, minH: 320, maxH: 400, freezeT: 0.4,
+  steps: [
+    {title: 'The line and the load', html: r`<p>This is the sketch at the top of your page 1. A lossless line with characteristic impedance \(Z_0\) ends in a load \(Z_L\). The dashed left ends mean the line keeps going back toward the source.</p><p>Put the origin at the load: the load sits at \(z = 0\) and the line is everything at \(z < 0\). Lossless means \(Z_0 = \sqrt{L'/C'}\) is a real number, as your page 1 says, and the waves don't shrink as they travel.</p>`},
+    {title: 'The wave going in', html: r`<p>The source launches a wave toward the load, in the \(+z\) direction: \(V_0^+e^{-j\beta z}\). In the picture it is the orange wave sliding right.</p><p>The minus sign in the exponent is what makes it travel toward \(+z\): in real time it is \(|V_0^+|\cos(\omega t - \beta z)\), and a crest moves to larger \(z\) as \(t\) grows.</p>`},
+    {title: 'The wave coming back', html: r`<p>Unless the load is exactly right, part of the wave bounces off it and travels back in the \(-z\) direction: \(V_0^-e^{+j\beta z}\), the blue wave sliding left. The total voltage at any point is the sum, written next to "Lossless" on your page 1:</p><div class="eq">\[\tilde V(z) = V_0^+e^{-j\beta z} + V_0^-e^{j\beta z}\]</div><p>Two unknown amplitudes. The load is going to tie them together.</p>`},
+    {title: 'The circled minus sign', html: r`<p>Each wave's current is its voltage over \(Z_0\), counted in its own direction of travel. The returning wave travels toward \(-z\), so counted in the \(+z\) direction its current is negative:</p><div class="eq">\[\tilde I(z) = \frac{V_0^+}{Z_0}e^{-j\beta z} - \frac{V_0^-}{Z_0}e^{j\beta z}\]</div><p>That is the minus sign you circled in orange on page 1. In the picture each blue current arrow in the top wire points the way its wave carries it, labelled with its size. The echo's arrow points left with size \(V_0^-/Z_0\); counted toward \(+z\) that same current is \(-V_0^-/Z_0\).</p>`},
+    {title: 'At the load, V over I is the load impedance', html: r`<p>At \(z = 0\) every exponential equals 1. The load forces the ratio of voltage to current there to be its own impedance (the orange "At z = 0" line on your page 1):</p><div class="eq">\[Z_L = \frac{\tilde V(0)}{\tilde I(0)} = Z_0\,\frac{V_0^+ + V_0^-}{V_0^+ - V_0^-}\]</div><p>That is all the load can do: one equation linking the two amplitudes. The ring in the picture marks where it applies.</p>`},
+    {title: 'Solve for the echo', html: r`<p>Cross-multiply: \(Z_L(V_0^+ - V_0^-) = Z_0(V_0^+ + V_0^-)\). Collect each amplitude on one side: \(V_0^+(Z_L - Z_0) = V_0^-(Z_L + Z_0)\). So</p><div class="eq">\[\Gamma_L = \frac{V_0^-}{V_0^+} = \frac{Z_L - Z_0}{Z_L + Z_0}\]</div><p>This is the starred line on your page 2, the <b>reflection coefficient at the load</b> (your "Γ(⌀)" there means Γ at \(z = 0\)). In the picture \(Z_L = 150\ \Omega\) and \(Z_0 = 50\ \Omega\), so the blue wave is exactly half the height of the orange one.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t} = env;
+    const L = labeler(env);
+    const G = 0.5, wt = TAU * t / P1;
+    const xS = 16, xLd = w - (narrow ? 60 : 130);
+    const yT = narrow ? 70 : Math.max(70, h * 0.2), yB = yT + (narrow ? 40 : 46), ym = (yT + yB) / 2;
+    const lineEnd = xLd - 22;
+
+    /* caption */
+    const caps = ['a lossless line ending in a load at z = 0', 'the incoming wave travels toward the load', 'the load sends part of it back',
+      "the echo's current flows the other way", 'at z = 0 the load sets Ṽ/Ĩ = Z_L', 'Γ_L = (150 − 50)/(150 + 50) = 0.5'];
+    L.txt(ctx, caps[step], w / 2, 13, step === 5 ? C.accent : C.ink, 'center', 13, 700);
+
+    /* the line and the load (page 1 sketch) */
+    dashed(ctx, 2, yT, xS + 14, yT, C.muted, 2, [6, 5]);
+    dashed(ctx, 2, yB, xS + 14, yB, C.muted, 2, [6, 5]);
+    tline(ctx, xS + 16, lineEnd, yT, yB, {label: step >= 5 ? 'Z_0 = 50 Ω' : 'Z_0'});
+    L.reserve((xS + lineEnd) / 2 - 40, ym - 9, 80, 18);
+    wire(ctx, [[lineEnd, yT], [xLd, yT], [xLd, ym - 12]]);
+    wire(ctx, [[lineEnd, yB], [xLd, yB], [xLd, ym + 12]]);
+    path(ctx, [[xLd - 7, ym - 12], [xLd + 7, ym - 12], [xLd + 7, ym + 12], [xLd - 7, ym + 12]], C.ink, 2, {close: true, fill: C.card, alpha: 1});
+    L.txt(ctx, 'Z_L', xLd + (step === 4 ? 26 : 13), step >= 5 ? ym - 8 : ym, C.ink, 'left', 14, 700);
+    if (step >= 5) L.txt(ctx, '150 Ω', xLd + 13, ym + 9, C.ink, 'left', 12, 600);
+
+    /* z axis */
+    const yA = yB + 30;
+    axis(ctx, 6, yA, w - 6, yA, 'z', {});
+    L.reserve(w - 20, yA + 5, 16, 16);
+    line(ctx, xLd, yA - 5, xLd, yA + 5, C.ink, 1.6);
+    L.txt(ctx, 'z = 0', xLd, yA + 14, C.h, 'center', 12, 700);
+    L.txt(ctx, 'the line: z < 0', (xS + lineEnd) / 2, yA + 14, C.muted, 'center', 12, 600);
+
+    /* the waves */
+    const top = yA + 30, bot = h - 8, yw = (top + bot) / 2, A = Math.min(44, (bot - top) / 2 - 16);
+    const span = narrow ? 1.25 : 2;
+    const zr = x => (x - xLd) / (xLd - xS) * span;
+    line(ctx, xS, yw, xLd, yw, C.rule, 1);
+    dashed(ctx, xLd, yA + 22, xLd, bot, step === 4 ? C.accent : C.rule, step === 4 ? 2 : 1.2);
+    if (step === 0) L.txt(ctx, 'v(z, t) along the line: the waves appear here next', (xS + xLd) / 2, yw - 12, C.muted, 'center', 12, 600);
+    if (step >= 1) {
+      curve(ctx, x => yw - A * Math.cos(wt - TAU * zr(x)), xS, xLd, C.e, step >= 2 ? 2.2 : 2.8);
+      const b = L.txt(ctx, narrow ? 'V_0^+ e^{−jβz}' : 'incoming: V_0^+ e^{−jβz}', xS + 4, yw - A - 12, C.e, 'left', 13, 700);
+      arrow(ctx, b.x + b.w + 6, b.y + b.h / 2, b.x + b.w + 32, b.y + b.h / 2, C.e, 2, 7);
+      L.reserve(b.x + b.w + 4, b.y, 32, b.h);
+    }
+    if (step >= 2) {
+      curve(ctx, x => yw - A * G * Math.cos(wt + TAU * zr(x)), xS, xLd, C.h, 2.2);
+      const s = step >= 5 ? (narrow ? 'Γ_L V_0^+ e^{jβz}' : 'returning: Γ_L V_0^+ e^{jβz}') : (narrow ? 'V_0^− e^{jβz}' : 'returning: V_0^− e^{jβz}');
+      const b = L.txt(ctx, s, xS + 4, yw + A + 12, C.h, 'left', 13, 700);
+      arrow(ctx, b.x + b.w + 32, b.y + b.h / 2, b.x + b.w + 6, b.y + b.h / 2, C.h, 2, 7);
+    }
+    if (step >= 5) {                         /* heights of the two waves: 1 and 0.5 */
+      dashed(ctx, xLd + 6, yw - A, xLd + 30, yw - A, C.e, 2, [4, 3]);
+      dashed(ctx, xLd + 6, yw - A * G, xLd + 30, yw - A * G, C.h, 2, [4, 3]);
+      L.txt(ctx, '1', xLd + 36, yw - A, C.e, 'left', 12, 700);
+      L.txt(ctx, '0.5', xLd + 36, yw - A * G, C.h, 'left', 12, 700);
+    }
+    if (step === 4) {
+      dot(ctx, xLd, yw - A * Math.cos(wt), C.e, 4.5);
+      dot(ctx, xLd, yw - A * G * Math.cos(wt), C.h, 4.5);
+      ring(ctx, xLd, ym, C.accent, 19, 2.4);
+      path(ctx, [[xLd - 7, ym - 12], [xLd + 7, ym - 12], [xLd + 7, ym + 12], [xLd - 7, ym + 12]], C.ink, 2, {close: true, fill: C.card, alpha: 1});
+      L.reserve(xLd - 21, ym - 21, 42, 42);
+    }
+
+    /* current arrows in the top wire */
+    if (step >= 3) {
+      const ya = yT - 17, len = narrow ? 30 : 44;
+      const xa = xS + (narrow ? 26 : w * 0.12), xb = narrow ? lineEnd - 30 : xS + w * 0.5;
+      arrow(ctx, xa, ya, xa + len, ya, C.h, 2.6, 9);
+      L.txt(ctx, narrow ? 'V_0^+/Z_0' : 'incoming current  V_0^+/Z_0', xa + len + 6, ya, C.h, 'left', 12, 700);
+      arrow(ctx, xb, ya, xb - len, ya, C.h, 2.6, 9);
+      L.txt(ctx, narrow ? 'V_0^−/Z_0, leftward' : 'echo current  V_0^−/Z_0, toward −z', xb + 6, ya, C.h, 'left', 12, 700);
+    }
+  }
+});
+
+/* ---------- Chapter 2: short, open, matched ---------- */
+const P2 = 3;
+/* a small sketch of the end of the line and its termination, right of the load line */
+function loadIcon(ctx, env, L, x, y, kind) {
+  const {C} = env, len = 26, g = 10;
+  line(ctx, x, y - g, x + len, y - g, C.ink, 2); line(ctx, x, y + g, x + len, y + g, C.ink, 2);
+  let lab;
+  if (kind === 'short') { line(ctx, x + len, y - g, x + len, y + g, C.ink, 2.4); lab = 'short'; }
+  else if (kind === 'open') { dot(ctx, x + len, y - g, C.ink, 2.5); dot(ctx, x + len, y + g, C.ink, 2.5); lab = 'open'; }
+  else { line(ctx, x + len, y - g, x + len, y - 6, C.ink, 2); line(ctx, x + len, y + 6, x + len, y + g, C.ink, 2);
+    path(ctx, [[x + len - 4, y - 6], [x + len + 4, y - 6], [x + len + 4, y + 6], [x + len - 4, y + 6]], C.ink, 1.8, {close: true, fill: C.card, alpha: 1}); lab = 'Z_L = Z_0'; }
+  L.reserve(x - 2, y - g - 3, len + 8, 2 * g + 6);
+  L.txt(ctx, lab, x + len / 2 + 2, y + g + 14, C.ink, 'center', 12, 700);
+}
+Lesson.walk('w-three', {
+  ratio: w => w < 520 ? 0.95 : 0.54, minH: 300, maxH: 400, freezeT: 0.375,
+  steps: [
+    {title: 'Short circuit: Γ = −1', html: r`<p>Set \(Z_L = 0\). Then \(\Gamma_L = \dfrac{0 - Z_0}{0 + Z_0} = -1\), so \(V_0^- = -V_0^+\): the wave comes back the same size and upside down.</p><p>That has to happen. A short can't hold any voltage (\(V_L = 0\) on your page 2), so the returning wave must cancel the incoming one at the load. In the picture the orange and blue waves always meet at opposite values at \(z = 0.\)</p>`},
+    {title: 'Add them: a sine that stays put', html: r`<p>Your page 2 adds the two:</p><div class="eq">\[\tilde V(z) = V_0^+\left(e^{-j\beta z} - e^{j\beta z}\right)\]\[= -2jV_0^+\sin\beta z\]</div><p>Back in real time (for real \(V_0^+\)) that is \(v(z,t) = 2V_0^+\sin\beta z\,\sin\omega t\): one fixed shape, \(\sin\beta z\), that grows and shrinks in place. The black curve breathes up and down. It never slides.</p>`},
+    {title: 'The zeros never move', html: r`<p>Where \(\sin\beta z = 0\), the voltage is zero at every instant: at the load and every \(\lambda/2\) back from it, \(z = 0, -\lambda/2, -\lambda\). That is the remark on your page 3: the positions of the voltage zeros don't depend on time.</p><p>The green curve is the envelope \(|\tilde V(z)| = 2|V_0^+||\sin\beta z|\), the arches you drew. The black curve always stays inside it.</p>`},
+    {title: 'The current: biggest at the short', html: r`<p>The circled minus sign meets \(V_0^- = -V_0^+\) and becomes a plus:</p><div class="eq">\[\tilde I(z) = \frac{V_0^+}{Z_0}\left(e^{-j\beta z} + e^{j\beta z}\right)\]\[= \frac{2V_0^+}{Z_0}\cos\beta z\]</div><p>So the current is biggest exactly where the voltage is zero, at the short. The blue arches (\(Z_0|\tilde I|\), so both share one scale) have zeros at \(-\lambda/4\) and \(-3\lambda/4\): a quarter wave from the voltage zeros, as the small \(\lambda/4\) arrow on your page 3 shows.</p>`},
+    {title: 'Open circuit: Γ = +1', html: r`<p>Now \(Z_L \to \infty\). Divide top and bottom by \(Z_L\): \(\Gamma_L = \dfrac{1 - Z_0/Z_L}{1 + Z_0/Z_L} \to +1\). The wave comes back upright. (Your page 3 calls this one a "short circuit"; it is the open.)</p><div class="eq">\[\tilde V(z) = 2V_0^+\cos\beta z,\]\[\tilde I(z) = -2j\frac{V_0^+}{Z_0}\sin\beta z\]</div><p>Everything swaps. The voltage peaks at the open end and the current is zero there, since it has nowhere to go. The whole pattern is the short's, moved by \(\lambda/4\).</p>`},
+    {title: 'Matched: Γ = 0', html: r`<p>Set \(Z_L = Z_0\). Then \(\Gamma_L = 0\) and nothing comes back. Only the incoming wave is left, so \(|\tilde V(z)| = |V_0^+|\) everywhere: the flat line at the bottom of your page 3.</p><p>The black curve now really travels toward the load, and both envelopes are flat. No standing wave at all. This is the case your page 2 wished for.</p>`},
+    {title: 'Why ±1 are the extremes', html: r`<p>Put the three on the complex Γ plane: short at \(-1\), open at \(+1\), matched at the centre. Your red note on page 3, "Gamma CAN'T Greater than 1", says every passive load lands inside or on the circle of radius 1. Pure reactances, and the short and open themselves, sit on the rim. With \(Z_L = R_L + jX_L\):</p><div class="eq">\[|\Gamma_L|^2 = \frac{(R_L - Z_0)^2 + X_L^2}{(R_L + Z_0)^2 + X_L^2} \le 1\]</div><p>The bottom is bigger than the top by \(4R_LZ_0\), never negative when \(R_L \ge 0\). (The one-line proof is mine.) In words: the echo can't carry back more than arrived.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t} = env;
+    const L = labeler(env);
+    const wt = TAU * t / P2;
+    const caps = narrow
+      ? ['short: Γ_L = −1, comes back upside down', 'sum: −2jV_0^+ sin βz, breathing in place', 'zeros every λ/2, fixed in time', 'current: (2V_0^+/Z_0) cos βz', 'open: Γ_L = +1, shifted by λ/4', 'matched: Γ_L = 0, flat envelope', 'passive loads: |Γ_L| ≤ 1']
+      : ['short: Γ_L = −1, the wave comes back upside down', 'their sum: −2jV_0^+ sin βz, breathing in place', 'zeros every λ/2, fixed in time', 'current: (2V_0^+/Z_0) cos βz, biggest at the short', 'open: Γ_L = +1, everything shifts by λ/4', 'matched: Γ_L = 0, a flat envelope and a travelling wave', 'every passive load: |Γ_L| ≤ 1'];
+    L.txt(ctx, caps[step], w / 2, 13, step === 6 ? C.accent : C.ink, 'center', 13, 700);
+
+    if (step === 6) {                                  /* the Gamma plane */
+      const R = Math.min(h / 2 - 44, w * (narrow ? 0.34 : 0.26)), ox = w / 2, oy = h / 2 + 10;
+      ctx.save(); ctx.beginPath(); ctx.arc(ox, oy, R, 0, TAU); ctx.fillStyle = C.accentSoft; ctx.fill();
+      ctx.strokeStyle = C.accent; ctx.lineWidth = 2.4; ctx.stroke(); ctx.restore();
+      cplane(ctx, ox, oy, R, {re: 'Re Γ', im: 'Im Γ', circle: false});
+      L.reserve(ox + R - 30, oy + 5, 48, 16); L.reserve(ox + 4, oy - R - 26, 44, 16);
+      dot(ctx, ox - R, oy, C.ink, 5.5); dot(ctx, ox + R, oy, C.ink, 5.5); dot(ctx, ox, oy, C.ink, 5.5);
+      if (narrow) {
+        L.txt(ctx, 'short, Γ = −1', ox - R, oy + R + 18, C.ink, 'left', 12.5, 700);
+        L.txt(ctx, 'open, Γ = +1', ox + R, oy + R + 18, C.ink, 'right', 12.5, 700);
+        L.txt(ctx, '|Γ| = 1 on the rim', ox + R, oy - R - 30, C.accent, 'right', 12, 600);
+      } else {
+        L.txt(ctx, 'short, Γ = −1', ox - R - 6, oy - 14, C.ink, 'right', 13, 700);
+        L.txt(ctx, 'open, Γ = +1', ox + R + 6, oy - 14, C.ink, 'left', 13, 700);
+        L.txt(ctx, '|Γ| = 1 on the rim: everything comes back', ox + R * 0.72, oy - R * 0.72 - 12, C.accent, 'left', 12, 600);
+      }
+      L.txt(ctx, 'matched, Γ = 0', ox + 8, oy + 16, C.ink, 'left', 13, 700);
+      L.txt(ctx, narrow ? 'passive loads: in here' : 'passive loads land in here', ox, oy + R * 0.5, C.accent, 'center', 12.5, 700);
+      L.txt(ctx, 'or on the rim', ox, oy + R * 0.5 + 19, C.accent, 'center', 12.5, 700);
+      return;
+    }
+
+    const G = step <= 3 ? -1 : step === 4 ? 1 : 0;
+    const x0 = narrow ? 14 : 30, x1 = w - (narrow ? 66 : 140);
+    const top = 64, bot = h - 52, yc = (top + bot) / 2, s = (bot - top) / 2 / 2.2;
+    const zmin = -1.25;
+    const X = z => x1 + (z / -zmin) * (x1 - x0);
+    const zOf = x => (x - x1) / (x1 - x0) * -zmin;
+    /* guides and axis */
+    [-1, -0.75, -0.5, -0.25].forEach(z => line(ctx, X(z), top - 4, X(z), bot + 6, C.rule, 1));
+    line(ctx, x0, yc, x1, yc, C.muted, 1.4);
+    line(ctx, x1, top - 10, x1, bot + 10, C.ink, 2);
+    [-1, -0.75, -0.5, -0.25, 0].forEach(z => { if (narrow && (z === -0.75 || z === -0.25)) return; L.txt(ctx, lamLabel(z), X(z), h - 12, z === 0 ? C.h : C.muted, 'center', 11.5, z === 0 ? 700 : 500); });
+    loadIcon(ctx, env, L, x1 + (narrow ? 10 : 22), yc - 4, G === -1 ? 'short' : G === 1 ? 'open' : 'match');
+    L.reserve(x1 + 4, yc - 20, w - x1 - 4, 50);
+
+    const fwd = x => Math.cos(wt - TAU * zOf(x)), bwd = x => G * Math.cos(wt + TAU * zOf(x));
+    const envV = x => Math.sqrt(Math.max(0, 1 + G * G + 2 * G * Math.cos(2 * TAU * zOf(x))));
+    const envI = x => Math.sqrt(Math.max(0, 1 + G * G - 2 * G * Math.cos(2 * TAU * zOf(x))));
+    /* incoming and returning waves */
+    ctx.save(); if (step >= 1) ctx.globalAlpha = 0.28;
+    curve(ctx, x => yc - s * fwd(x), x0, x1, C.e, 2.2);
+    if (G !== 0) curve(ctx, x => yc - s * bwd(x), x0, x1, C.h, 2.2);
+    ctx.restore();
+    if (step === 0) {
+      L.txt(ctx, 'incoming', X(-1.12), yc - s - 22, C.e, 'center', 12.5, 700);
+      L.txt(ctx, 'echo, upside down', X(-0.62), yc + s + 22, C.h, 'center', 12.5, 700);
+      dot(ctx, x1, yc - s * Math.cos(wt), C.e, 4.5); dot(ctx, x1, yc + s * Math.cos(wt), C.h, 4.5);
+    }
+    /* envelopes */
+    if (step >= 2) {
+      curve(ctx, x => yc - s * envV(x), x0, x1, C.accent, 3.2);
+      curve(ctx, x => yc + s * envV(x), x0, x1, C.accent, 1.4, {dashed: [5, 4]});
+    }
+    if (step >= 3) curve(ctx, x => yc - s * envI(x), x0, x1, C.h, 3, G === 0 ? {dashed: [9, 7]} : {});
+    /* the total voltage now */
+    if (step >= 1) curve(ctx, x => yc - s * (fwd(x) + bwd(x)), x0, x1, C.ink, 2.6);
+
+    /* zeros, spacings and labels */
+    if (step >= 1 && G !== 0) {
+      const zs = G === -1 ? [-1, -0.5, 0] : [-0.75, -0.25];
+      zs.forEach(z => dot(ctx, X(z), yc, C.ink, 4.5));
+    }
+    const yd = bot + 2;
+    if (step >= 2 && step <= 3) {
+      dim(ctx, X(-1), yd, X(-0.5), yd, 'λ/2', {col: C.accent, labelCol: C.accent, size: 12});
+      dim(ctx, X(-0.5), yd, X(0), yd, 'λ/2', {col: C.accent, labelCol: C.accent, size: 12});
+      L.reserve(X(-1), yd - 8, X(0) - X(-1), 16);
+    }
+    if (step === 3) { dim(ctx, X(-0.25), yd - 18, X(0), yd - 18, 'λ/4', {col: C.h, labelCol: C.h, size: 12}); L.reserve(X(-0.25), yd - 26, X(0) - X(-0.25), 16); }
+    if (step === 4) {
+      dim(ctx, X(-0.75), yd, X(-0.25), yd, 'λ/2', {col: C.accent, labelCol: C.accent, size: 12});
+      dim(ctx, X(-0.25), yd, X(0), yd, 'λ/4', {col: C.accent, labelCol: C.accent, size: 12});
+      L.reserve(X(-0.75), yd - 8, X(0) - X(-0.75), 16);
+    }
+    if (step >= 2 && step <= 4) {
+      const zv = G === -1 ? -0.75 : -1, zi = G === -1 ? -1 : -0.75;
+      L.txt(ctx, narrow ? '|Ṽ|' : (G === -1 ? '|Ṽ| = 2|V_0^+||sin βz|' : '|Ṽ| = 2|V_0^+||cos βz|'), (step >= 3 && !narrow ? X(-0.8) : X(zv)), top - 14, C.accent, 'center', 12.5, 700);
+      if (step >= 3) L.txt(ctx, narrow ? 'Z_0|Ĩ|' : (G === -1 ? 'Z_0|Ĩ| = 2|V_0^+||cos βz|' : 'Z_0|Ĩ| = 2|V_0^+||sin βz|'), (narrow ? X(zi + 0.5) : X(-0.25)), top - 14, C.h, 'center', 12.5, 700);
+    }
+    if (step === 1) L.txt(ctx, 'v(z, t) now', X(-0.75), yc - 2 * s * Math.abs(Math.sin(wt)) - 14, C.ink, 'center', 12.5, 700);
+    if (step === 5) {
+      L.txt(ctx, narrow ? '|Ṽ| = Z_0|Ĩ| = |V_0^+|' : 'both flat: |Ṽ| = Z_0|Ĩ| = |V_0^+|', X(-0.62), yc - s - 16, C.accent, 'center', 12.5, 700);
+      L.txt(ctx, 'v(z, t) slides toward the load →', X(-0.62), yc + s + 18, C.ink, 'center', 12, 600);
+    }
+  }
+});
+
+/* ---------- Chapter 2 lab: any load on the Gamma plane ---------- */
+const sq = p => p >= 100 ? Infinity : p / (100 - p);                 /* slider position -> 0..inf */
+const sqx = q => Math.abs(q) >= 100 ? Math.sign(q) * Infinity : q / (100 - Math.abs(q));
+const unsq = r => r === Infinity ? 100 : 100 * r / (1 + r);
+const unsqx = x => Math.sign(x) * unsq(Math.abs(x));
+const gammaOf = (rn, xn) => (!isFinite(rn) || !isFinite(xn)) ? cx(1, 0) : cdiv(cx(rn - 1, xn), cx(rn + 1, xn));
+Lesson.fig('gl-cv', {
+  animate: false, ratio: w => w < 520 ? 1.4 : 0.52, minH: 300, maxH: 430,
+  sliders: {
+    r: {id: 'gl-r', fmt: v => { const x = sq(v); return x === Infinity ? '∞ (open)' : fmt(50 * x) + ' Ω'; }},
+    x: {id: 'gl-x', fmt: v => { const x = sqx(v); return !isFinite(x) ? (x > 0 ? '+j∞' : '−j∞') : (x < 0 ? '−j' : '+j') + fmt(Math.abs(50 * x)) + ' Ω'; }}
+  },
+  onInput(v) {
+    const rn = sq(v.r), xn = sqx(v.x), g = gammaOf(rn, xn), m = cabs(g);
+    Lesson.out('gl-g', cstr(g));
+    Lesson.out('gl-m', fmt(m));
+    Lesson.out('gl-a', m < 5e-4 ? 'none (Γ = 0)' : fmt(Math.atan2(g.im, g.re) / RAD) + '°');
+    let say;
+    if (rn === 0 && Math.abs(xn) < 1e-9) say = 'A short: Γ = −1, the left edge of the circle. All of the wave comes back, upside down, and the pattern has zeros at the load and every λ/2.';
+    else if (!isFinite(rn) || !isFinite(xn)) say = 'An open: Γ = +1, the right edge. All of the wave comes back upright, so the voltage peaks at the load.';
+    else if (m < 0.005) say = 'Matched: Γ = 0, the centre. Nothing comes back, so the envelope on the right is flat at 1.';
+    else if (rn === 0) say = 'A pure reactance (no resistance) lands on the rim: |Γ| = 1. Everything comes back and only its phase changes, because a reactance stores energy and gives it back instead of absorbing it.';
+    else say = 'Inside the circle: |Γ| = ' + fmt(m) + ', so ' + Math.round(m * 100) + '% of the incoming voltage comes back. ' + (xn > 1e-9 ? 'An inductive load (positive reactance) lands in the top half.' : xn < -1e-9 ? 'A capacitive load (negative reactance) lands in the bottom half.' : 'A plain resistor lands on the real axis: ' + (rn > 1 ? 'right of centre, because it is bigger than Z₀.' : 'left of centre, because it is smaller than Z₀.'));
+    Lesson.out('gl-say', say);
+  },
+  draw(ctx, env) {
+    const {w, h, C, v, narrow} = env;
+    const L = labeler(env);
+    const rn = sq(v.r), xn = sqx(v.x), g = gammaOf(rn, xn), m = cabs(g), th = Math.atan2(g.im, g.re);
+    let R, ox, oy, box;
+    if (narrow) { R = Math.min(w * 0.33, h * 0.24); ox = w / 2; oy = R + 34; box = {x: 40, y: oy + R + 72, w: w - 62, h: h - (oy + R + 72) - 32}; }
+    else { R = Math.min(w * 0.19, h / 2 - 42); ox = w * 0.25; oy = h / 2 + 6; box = {x: w * 0.56, y: 44, w: w * 0.44 - 26, h: h - 44 - 40}; }
+    /* the plane */
+    ctx.save(); ctx.beginPath(); ctx.arc(ox, oy, R, 0, TAU); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.stroke();
+    ctx.clip();
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.3;
+    if (isFinite(rn)) { ctx.beginPath(); ctx.arc(ox + R * rn / (1 + rn), oy, R / (1 + rn), 0, TAU); ctx.stroke(); }
+    if (isFinite(xn) && Math.abs(xn) > 1e-6) { ctx.beginPath(); ctx.arc(ox + R, oy - R / xn, R / Math.abs(xn), 0, TAU); ctx.stroke(); }
+    ctx.restore();
+    cplane(ctx, ox, oy, R, {re: 'Re', im: 'Im', circle: false});
+    L.reserve(ox + R - 6, oy + 4, 30, 16); L.reserve(ox + 4, oy - R - 26, 24, 16);
+    L.txt(ctx, 'short', ox - R, oy + 13, C.muted, 'center', 11.5, 600);
+    L.txt(ctx, 'open', ox + R + 4, oy - 12, C.muted, 'left', 11.5, 600);
+    L.txt(ctx, 'Γ plane', ox - R, oy - R + 4, C.muted, 'left', 12, 700);
+    const gx = ox + R * g.re, gy = oy - R * g.im;
+    if (m > 0.02) arrow(ctx, ox, oy, gx, gy, C.accent, 3, 10);
+    dot(ctx, gx, gy, C.ink, 5);
+    const ux = m > 0.02 ? g.re / m : 0.7, uy = m > 0.02 ? g.im / m : 0.7;
+    L.txt(ctx, 'Γ_L', gx + ux * 22, gy - uy * 22, C.accent, ux > 0.3 ? 'left' : ux < -0.3 ? 'right' : 'center', 14, 700);
+    L.txt(ctx, 'dashed: constant R_L, constant X_L', ox, oy + R + 22, C.muted, 'center', 11.5, 600);
+    /* the pattern this load makes */
+    const F = D.plotFrame(ctx, box, {xmin: -1, xmax: 0, ymin: 0, ymax: 2, xticks: [-1, -0.5, 0], yticks: [0, 1, 2], xfmt: lamLabel, yfmt: v => String(v), xlabel: null});
+    L.reserve(box.x - 30, box.y - 6, box.w + 40, box.h + 26);
+    dashed(ctx, F.X(-1), F.Y(1), F.X(0), F.Y(1), C.muted, 1.2);
+    curve(ctx, x => F.Y(Math.sqrt(Math.max(0, 1 + m * m + 2 * m * Math.cos(2 * TAU * ((x - box.x) / box.w - 1) + th)))), box.x, box.x + box.w, C.accent, 3);
+    txt(ctx, '|Ṽ(z)| / |V_0^+| this load makes', box.x, box.y - 22, C.accent, 'left', 12.5, 700);
+    txt(ctx, 'z', box.x + box.w + 14, box.y + box.h + 14, C.muted, 'left', 12, 600);
+  }
+});
+Lesson.presets('#glab', {
+  short: {'gl-r': 0, 'gl-x': 0},
+  open:  {'gl-r': 100, 'gl-x': 0},
+  match: {'gl-r': 50, 'gl-x': 0},
+  r150:  {'gl-r': unsq(3), 'gl-x': 0},
+  rl:    {'gl-r': 50, 'gl-x': 50},
+  rc:    {'gl-r': unsq(0.4), 'gl-x': unsqx(-0.8)}
+});
+
+/* ---------- Chapter 3: the standing-wave pattern for any Gamma ---------- */
+const P3 = 3, PROBE = 10;
+const firstMax = (g, th) => g < 1e-3 ? null : (((th / (4 * Math.PI)) % 0.5) + 0.5) % 0.5;   /* in wavelengths from the load */
+const lamFmt = v => (Math.abs(v) < 5e-4 ? '0' : fmt(v, 3).replace(/0+$/, '').replace(/\.$/, '')) + 'λ';
+Lesson.walk('w-sw', {
+  ratio: w => w < 520 ? 1.3 : 0.55, minH: 330, maxH: 430, freezeT: 7.1,
+  sliders: {g: {id: 'sw-g', fmt: v => v.toFixed(3)}, th: {id: 'sw-t', fmt: v => (v > 0 ? '+' : '') + v.toFixed(1) + '°'}},
+  onInput(v) {
+    const g = v.g, th = v.th * RAD, lm = firstMax(g, th);
+    Lesson.out('sw-max', fmt(1 + g, 3));
+    Lesson.out('sw-min', fmt(1 - g, 3));
+    Lesson.out('sw-s', g > 0.9995 ? '∞' : fmt((1 + g) / (1 - g), 3));
+    Lesson.out('sw-lmax', lm == null ? 'none (flat)' : lamFmt(lm));
+    Lesson.out('sw-lmin', lm == null ? 'none (flat)' : lamFmt((lm + 0.25) % 0.5));
+  },
+  steps: [
+    {title: 'The wave going in', html: r`<p>The orange wave is \(V_0^+e^{-j\beta z}\) in real time, \(|V_0^+|\cos(\omega t - \beta z)\), sliding toward the load at the right. On its own every crest has the same height, \(|V_0^+|\). All heights in the figure are in units of \(|V_0^+|\).</p><p>The circle on the right shows the \(\Gamma_L\) you picked with the sliders, as an arrow on the Γ plane.</p>`},
+    {title: 'The echo', html: r`<p>The blue wave is the reflected one, \(|\Gamma_L||V_0^+|\cos(\omega t + \beta z + \theta_L)\), sliding away from the load. It is smaller by the factor \(|\Gamma_L|\), and the angle \(\theta_L\) shifts it at the load.</p><p>Drag \(\theta_L\) and watch where the blue wave sits at \(z = 0\) compared with the orange one.</p>`},
+    {title: 'Add them', html: r`<p>The black curve is the total voltage at this instant. It doesn't slide smoothly like either part. In some places the two waves keep arriving in step and the black curve swings wide. In others they keep arriving out of step and it barely moves.</p><p>Set \(|\Gamma_L| = 1\) and the dips go all the way to zero, a full standing wave: with \(\theta_L = 180°\) it is the short from chapter 2 and with \(0°\) the open. Set \(|\Gamma_L| = 0\) and it is the plain travelling wave.</p>`},
+    {title: 'The envelope |V(z)|', html: r`<p>Trace how far the black curve ever swings at each \(z\) and you get the green envelope. Its formula is the third line of your page 4 (the algebra is just below the figure):</p><div class="eq">\[|\tilde V(z)| = |V_0^+|\;\times\]\[\sqrt{1 + |\Gamma_L|^2 + 2|\Gamma_L|\cos(2\beta z + \theta_L)}\]</div><p>It depends on \(2\beta z\), so it repeats every \(\lambda/2\), not every \(\lambda\). Count the bumps: two per wavelength.</p>`},
+    {title: 'Why: two arrows', html: r`<p>Factor out the incoming wave: \(\tilde V(z) = V_0^+e^{-j\beta z}\left(1 + \Gamma_L e^{j2\beta z}\right)\). The first factor has size \(|V_0^+|\) everywhere, so the bracket decides \(|\tilde V|\).</p><p>The bracket is two arrows: a fixed 1 (orange) plus the echo arrow of length \(|\Gamma_L|\) at angle \(2\beta z + \theta_L\) (blue). As the probe slides along the line the blue arrow turns around the dashed circle. Lined up, the green sum reaches \(1 + |\Gamma_L|\). Opposed, only \(1 - |\Gamma_L|.\)</p>`},
+    {title: 'Peaks and dips', html: r`<p>That gives the Max and Min lines in the middle of your page 4, just under the \(|\tilde V(z)|\) result:</p><div class="eq">\[\text{max } |V_0^+|(1 + |\Gamma_L|)\ \text{ where}\]\[2\beta z + \theta_L = 2n\pi\]\[\text{min } |V_0^+|(1 - |\Gamma_L|)\ \text{ where}\]\[2\beta z + \theta_L = (2n+1)\pi\]</div><p>Since \(2\beta\cdot\frac{\lambda}{2} = 2\pi\), neighbouring peaks are \(\lambda/2\) apart, and each dip sits \(\lambda/4\) from a peak. The figure marks them and how far the first peak is from the load.</p>`},
+    {title: 'The current mirrors it', html: r`<p>Do the same for the current. Because of the circled minus sign the echo enters with the opposite sign:</p><div class="eq">\[|\tilde I(z)| = \frac{|V_0^+|}{Z_0}\;\times\]\[\sqrt{1 + |\Gamma_L|^2 - 2|\Gamma_L|\cos(2\beta z + \theta_L)}\]</div><p>The blue curve (\(Z_0|\tilde I|\)) peaks exactly where the voltage dips: the two patterns are a quarter wave apart, as in your page 3 plots. (Not in your notes; it is the same algebra with one sign changed.)</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t, v} = env;
+    const L = labeler(env);
+    const g = v.g, th = v.th * RAD, wt = TAU * t / P3;
+    const caps = ['incoming: |V_0^+| cos(ωt − βz)', narrow ? 'echo: |Γ_L| times as tall, shifted by θ_L' : 'echo: |Γ_L||V_0^+| cos(ωt + βz + θ_L)', 'the total voltage at this instant',
+      narrow ? 'the envelope |Ṽ(z)|' : '|Ṽ(z)| = |V_0^+|√(1 + |Γ|² + 2|Γ| cos(2βz + θ_L))', 'at the probe: 1 + Γ_L e^{j2βz}', 'peaks 1 + |Γ_L|, dips 1 − |Γ_L|, λ/4 apart', 'the current peaks where the voltage dips'];
+    L.txt(ctx, caps[step], w / 2, 13, step >= 5 ? C.accent : C.ink, 'center', 13, 700);
+
+    /* layout */
+    const x0 = narrow ? 30 : 34, x1 = narrow ? w - 16 : w * 0.66;
+    const top = 62, bot = narrow ? h * 0.6 : h - 46;
+    const yc = (top + bot) / 2, s = (bot - top) / 2 / 2.12;
+    const zmin = -1.25, X = z => x1 + (z / -zmin) * (x1 - x0), zOf = x => (x - x1) / (x1 - x0) * -zmin;
+    const icx = narrow ? w / 2 : w * 0.84, icy = narrow ? h * 0.82 : h * 0.55, Ri = narrow ? Math.min(w * 0.3, h * 0.14) : Math.min(w * 0.13, h * 0.3);
+
+    /* plot frame */
+    [-1, -0.75, -0.5, -0.25].forEach(z => line(ctx, X(z), top - 4, X(z), bot + 4, C.rule, 1));
+    line(ctx, x0, yc, x1, yc, C.muted, 1.3);
+    line(ctx, x1, top - 10, x1, bot + 8, C.ink, 2.4);
+    L.txt(ctx, 'load', x1 + (narrow ? -4 : 6), top - 14, C.ink, narrow ? 'right' : 'left', 12, 700);
+    [-1, -0.75, -0.5, -0.25, 0].forEach(z => { if (narrow && (z === -0.75 || z === -0.25)) return; L.txt(ctx, lamLabel(z), X(z), bot + 16, z === 0 ? C.h : C.muted, 'center', 11.5, z === 0 ? 700 : 500); });
+    [1, 2].forEach(k => { L.txt(ctx, String(k), x0 - 8, yc - k * s, C.muted, 'right', 11); line(ctx, x0 - 4, yc - k * s, x0, yc - k * s, C.muted, 1); });
+
+    const fwd = x => Math.cos(wt - TAU * zOf(x)), bwd = x => g * Math.cos(wt + TAU * zOf(x) + th);
+    const eV = z => Math.sqrt(Math.max(0, 1 + g * g + 2 * g * Math.cos(2 * TAU * z + th)));
+    const eI = z => Math.sqrt(Math.max(0, 1 + g * g - 2 * g * Math.cos(2 * TAU * z + th)));
+    const faint = step >= 5 ? 0.16 : step >= 2 ? 0.3 : 1;
+    ctx.save(); ctx.globalAlpha = faint;
+    curve(ctx, x => yc - s * fwd(x), x0, x1, C.e, 2.2);
+    if (step >= 1) curve(ctx, x => yc - s * bwd(x), x0, x1, C.h, 2.2);
+    ctx.restore();
+    if (step === 0) L.txt(ctx, 'incoming →', X(-1.05), yc - s - 14, C.e, 'center', 12.5, 700);
+    if (step === 1) L.txt(ctx, '← echo, ' + fmt(g) + ' as tall', X(-0.55), yc + s * 1.2, C.h, 'center', 12.5, 700);
+    if (step >= 3) {
+      curve(ctx, x => yc - s * eV(zOf(x)), x0, x1, C.accent, 3.2);
+      if (step <= 4) curve(ctx, x => yc + s * eV(zOf(x)), x0, x1, C.accent, 1.4, {dashed: [5, 4]});
+      L.txt(ctx, '|Ṽ(z)|', x0 + 4, top - 14, C.accent, 'left', 13, 700);
+    }
+    if (step >= 2) {
+      ctx.save(); if (step >= 5) ctx.globalAlpha = 0.25;
+      curve(ctx, x => yc - s * (fwd(x) + bwd(x)), x0, x1, C.ink, 2.6);
+      ctx.restore();
+      if (step === 2) L.txt(ctx, 'total, now', X(-0.6), top - 14, C.ink, 'center', 12.5, 700);
+    }
+    if (step >= 6) {
+      curve(ctx, x => yc - s * eI(zOf(x)), x0, x1, C.h, 3);
+      L.txt(ctx, 'Z_0|Ĩ(z)|', x0 + 70, top - 14, C.h, 'left', 13, 700);
+    }
+
+    /* peaks and dips */
+    const lm = firstMax(g, th);
+    let peakLbl = null;
+    const zp = zmin + (-zmin) * ((t / PROBE) % 1), xp = X(zp);
+    L.reserve(x1 - 3, top - 10, 6, bot - top + 18);                 /* the load line */
+    if (step >= 5) {
+      if (lm == null) L.txt(ctx, 'Γ_L = 0: flat, no peaks or dips', X(-0.62), yc - s - 16, C.accent, 'center', 12.5, 700);
+      else {
+        const maxes = [], mins = [];
+        for (let k = 0; k < 4; k++) { const a = -lm - k / 2, b = -((lm + 0.25) % 0.5) - k / 2; if (a >= zmin - 1e-9) maxes.push(a); if (b >= zmin - 1e-9) mins.push(b); }
+        maxes.forEach(z => { if (step >= 6) dashed(ctx, X(z), yc - s * eV(z), X(z), yc, C.muted, 1.2); dot(ctx, X(z), yc - s * eV(z), C.accent, 5); });
+        mins.forEach(z => ring(ctx, X(z), yc - s * eV(z), C.accent, 4.5, 2));
+        /* keep-out areas first, so every label below steers around them */
+        L.reserve(xp - 3, top - 6, 6, bot - top + 6);                 /* the probe line, drawn below */
+        L.reserve(x0, yc - 3, x1 - x0, 6);                            /* the z axis */
+        if (step >= 6) maxes.forEach(z => L.reserve(X(z) - 2, yc - s * eV(z), 4, s * eV(z)));   /* the dashed drops from each peak */
+        /* peak label: above the first peak, kept left of the load line (and of the "load" label on phones); never pushed down into the envelope */
+        const sMax = '1 + |Γ| = ' + fmt(1 + g), tMax = D.measure(ctx, sMax, 12, 700);
+        L.txt(ctx, sMax, Math.min(X(maxes[0]), x1 - (narrow ? 36 : 8) - tMax / 2), yc - s * (1 + g) - 14, C.accent, 'center', 12, 700,
+          {halo: true, dirs: [[0, 0], [0, -1], [0.5, 0], [-0.5, 0], [1, 0], [-1, 0], [0.5, -1], [-0.5, -1], [0, -2]]});
+        /* dip label: under the first dip, kept left of the load line; never pushed up onto the axis */
+        const sMin = '1 − |Γ| = ' + fmt(1 - g), tMin = D.measure(ctx, sMin, 12, 700);
+        let yMin = yc - s * (1 - g) + 16; if (yMin + 11 > yc - 3) yMin = yc + 16;   /* no room between the dip and the axis: go under the axis */
+        const bm = L.txt(ctx, sMin, Math.min(X(mins[0]), x1 - 8 - tMin / 2), yMin, C.accent, 'center', 12, 700,
+          {halo: true, dirs: [[0, 0], [0.5, 0], [-0.5, 0], [0, 1], [0.5, 1], [-0.5, 1], [1, 0], [-1, 0], [1, 1], [-1, 1], [0, 2], [-1.5, 0], [-1, 2]]});
+        /* the first-peak distance sits under the dip label */
+        const yq = Math.max(yc + s * 0.45, bm.y + bm.h + 8);
+        if (lm > 0.01) { dim(ctx, X(maxes[0]), yq, X(0), yq, null, {col: C.muted}); L.reserve(X(maxes[0]), yq - 5, X(0) - X(maxes[0]), 10); }
+        /* the label sits right under its own arrow, always; it is drawn after the probe line (with a halo) so the moving probe passes behind it instead of pushing it away */
+        const sQ = lm > 0.01 ? (narrow ? 'peak ' : 'first peak ') + lamFmt(lm) + ' from the load' : 'peak at the load', tQ = D.measure(ctx, sQ, 12, 700);
+        L.reserve(X(0) - 8 - tQ, yq + 15 - 7.8, tQ, 15.6);
+        peakLbl = () => txt(ctx, sQ, X(0) - 8, yq + 15, C.ink, 'right', 12, 700);
+        const yd = Math.max(yc + s * 1.25, yq + 34);
+        const offProbe = (xa, xb) => { const m = (xa + xb) / 2; return Math.abs(m - xp) < 16 ? (m < xp ? -1 : 1) * Math.min(16 - Math.abs(m - xp) + 4, Math.abs(xb - xa) / 2 - 14) : 0; };   /* slide a dimension label off the probe line */
+        if (maxes.length > 1 && step === 5) { const xa = X(maxes[1]), xb = X(maxes[0]); dim(ctx, xa, yd, xb, yd, 'λ/2', {col: C.accent, labelCol: C.accent, size: 12, labelDx: offProbe(xa, xb)}); }
+        const zq = mins.find(z => Math.abs(z - (maxes[0] - 0.25)) < 1e-6) != null ? maxes[0] - 0.25 : maxes[0] + 0.25;
+        if (step === 5) { const xa = X(Math.min(zq, maxes[0])), xb = X(Math.max(zq, maxes[0])); dim(ctx, xa, yd + 22, xb, yd + 22, 'λ/4', {col: C.accent, labelCol: C.accent, size: 12, labelDx: offProbe(xa, xb)}); }
+      }
+    }
+
+    /* inset: the Gamma plane */
+    const u = step >= 4 ? Ri / 1.95 : Ri * 0.8;
+    ctx.save(); ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(icx, icy, step >= 4 ? Ri : u, 0, TAU); ctx.stroke(); ctx.restore();
+    line(ctx, icx - Ri - 6, icy, icx + Ri + 6, icy, C.muted, 1); line(ctx, icx, icy - Ri - 6, icx, icy + Ri + 6, C.muted, 1);
+    if (step < 4) {
+      L.txt(ctx, 'Γ_L at the load', icx, icy - Ri - 18, C.ink, 'center', 12.5, 700);
+      L.txt(ctx, '|Γ| = 1', icx + u * 0.72 + 4, icy + u * 0.72 + 8, C.muted, 'left', 11, 500);
+      if (g > 0.01) arrow(ctx, icx, icy, icx + u * g * Math.cos(th), icy - u * g * Math.sin(th), C.h, 2.8, 9);
+      dot(ctx, icx + u * g * Math.cos(th), icy - u * g * Math.sin(th), C.h, 3.5);
+      L.txt(ctx, fmt(g) + '∠' + fmt(v.th) + '°', icx, icy + Ri + 14, C.h, 'center', 12.5, 700);
+    } else {
+      dashed(ctx, xp, top - 6, xp, bot, C.ink, 1.4);
+      dot(ctx, xp, yc - s * eV(zp), C.ink, 5);
+      if (peakLbl) peakLbl();
+      if (!narrow) L.txt(ctx, 'probe', xp, bot + 30, C.ink, 'center', 11.5, 700);
+      const a = 2 * TAU * zp + th, tx = icx + u, ex = tx + u * g * Math.cos(a), ey = icy - u * g * Math.sin(a);
+      ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = C.h; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(tx, icy, u * g, 0, TAU); ctx.stroke(); ctx.restore();
+      arrow(ctx, icx, icy, tx, icy, C.e, 3, 9);
+      if (g > 0.01) arrow(ctx, tx, icy, ex, ey, C.h, 3, 9);
+      arrow(ctx, icx, icy, ex, ey, C.accent, 3.4, 10);
+      let bx = 0.5, bd = -1;                    /* put the "1" where the dashed circle is farthest away */
+      for (let f = 0.15; f <= 0.71; f += 0.05) { const d = Math.abs(Math.hypot(u * (1 - f), 14) - u * g); if (d > bd) { bd = d; bx = f; } }
+      L.txt(ctx, narrow ? 'at the dashed probe' : 'at the probe', icx, icy - Ri - 16, C.ink, 'center', 12.5, 700);
+      /* keep the "1" and the echo label off the three arrows (they turn as the probe moves) */
+      [[[icx, icy], [tx, icy]], [[tx, icy], [ex, ey]], [[icx, icy], [ex, ey]]].forEach(([p, q]) => { for (let f = 0.1; f <= 1.001; f += 0.1) L.reserve(p[0] + (q[0] - p[0]) * f - 3, p[1] + (q[1] - p[1]) * f - 3, 6, 6); });
+      L.txt(ctx, '1', icx + u * bx, icy + 14, C.e, 'center', 13, 700, {dirs: [[0, 0], [1, 0], [2, 0], [0, 0.5], [1, 0.5], [2, 0.5], [3, 0], [-1, 0], [-1, 0.5], [0, 1], [-2, 0]]});   /* stays just under the orange arrow */
+      const al = Math.cos(a) < -0.3 ? 'right' : 'left';   /* the echo label sits past the blue tip, on its far side */
+      L.txt(ctx, narrow ? 'Γe^{j2βz}' : 'Γ_L e^{j2βz}', ex + 8 * Math.cos(a), ey - 12, C.h, al, 12.5, 700,
+        {dirs: [[0, 0], [0, -0.6], [0, 0.6], [0.25, -0.6], [-0.25, -0.6], [0.25, 0.6], [-0.25, 0.6], [0, -1.2], [0, 1.2], [0.5, 0], [-0.5, 0]]});
+      L.txt(ctx, 'sum = ' + fmt(eV(zp)), icx, icy + Ri + 16, C.accent, 'center', 13, 700);
+    }
+  }
+});
+Lesson.presets('#sw-try', {
+  short: {'sw-g': 1, 'sw-t': 180},
+  open:  {'sw-g': 1, 'sw-t': 0},
+  match: {'sw-g': 0, 'sw-t': 0},
+  r150:  {'sw-g': 0.5, 'sw-t': 0},
+  rl:    {'sw-g': 0.447, 'sw-t': 63.4}
+});
+
+Lesson.walk('w-mag', {
+  steps: [
+    {title: 'Multiply by the conjugate', html: r`<p>The size of a complex number comes from \(|\tilde V|^2 = \tilde V\,\tilde V^*\). The star matters: \(\tilde V\cdot\tilde V\) is still complex. Factor out \(V_0^+\) and write \(\Gamma_L = |\Gamma_L|e^{j\theta_L}\):</p><div class="eq">\[|\tilde V|^2 = |V_0^+|^2\;\times\]\[\left(e^{-j\beta z} + |\Gamma_L|e^{j\theta_L}e^{j\beta z}\right)\;\times\]\[\left(e^{j\beta z} + |\Gamma_L|e^{-j\theta_L}e^{-j\beta z}\right)\]</div><p>One \(e^{j\theta_L}\) in the first bracket, not two.</p>`},
+    {title: 'Four products', html: r`<p>Multiply out. Since \(e^{-j\beta z}e^{j\beta z} = 1\), the first and last products are \(1\) and \(|\Gamma_L|^2\):</p><div class="eq">\[|\tilde V|^2 = |V_0^+|^2\Big(1 + |\Gamma_L|^2\]\[+ |\Gamma_L|e^{j(2\beta z + \theta_L)} + |\Gamma_L|e^{-j(2\beta z + \theta_L)}\Big)\]</div><p>The two cross terms are complex conjugates of each other. That is what makes the total real, as a size must be.</p>`},
+    {title: 'Conjugates add to a cosine', html: r`<p>\(e^{jx} + e^{-jx} = 2\cos x\). Take the square root:</p><div class="eq">\[|\tilde V(z)| = |V_0^+|\;\times\]\[\sqrt{1 + |\Gamma_L|^2 + 2|\Gamma_L|\cos(2\beta z + \theta_L)}\]</div><p>Checks: with \(|\Gamma_L| = 0\) it is flat at \(|V_0^+|\), the matched line. With \(\Gamma_L = -1\) (\(\theta_L = 180°\)) it is \(|V_0^+|\sqrt{2 - 2\cos 2\beta z} = 2|V_0^+||\sin\beta z|\), the short from chapter 2. The cosine runs from −1 to +1, which gives the max and min directly.</p>`}
+  ]
+});
+
+/* ---------- Chapter 4: change to l, then Z_in ---------- */
+const ZL4 = 150, Z04 = 50, G4 = (ZL4 - Z04) / (ZL4 + Z04);
+const zinOf = lw => { const b = TAU * lw; const num = cadd(cexp(b), cexp(-b, G4)), den = csub(cexp(b), cexp(-b, G4)); return cmul(cx(Z04), cdiv(num, den)); };
+const setL = val => { const el = document.getElementById('zi-l'); if (el && Math.abs(+el.value - val) > 1e-9) { el.value = val; el.dispatchEvent(new Event('input', {bubbles: true})); } };
+Lesson.walk('w-zin', {
+  animate: false, ratio: w => w < 520 ? 1.85 : 0.62, minH: 360, maxH: 700,
+  sliders: {l: {id: 'zi-l', fmt: v => { const k = Math.round(v * 1000) / 1000; return (LAM[k] && k !== 0 ? LAM[k] + ' = ' : '') + v.toFixed(3) + 'λ'; }}},
+  onStep(step) { if (step === 5) setL(0.125); if (step === 6) setL(0); },
+  steps: [
+    {title: 'Count from the load', html: r`<p>The photo on your page 4 shows the same line. Now measure distance the other way: \(\ell\) is how far you are from the load, back toward the source. So \(z = -\ell\), and the load is at \(\ell = 0\).</p><p>Your notes make this switch without writing \(z = -\ell\) down. In the figure the green ℓ axis points left from the load; drag the slider to move the probe along it.</p>`},
+    {title: 'Rewrite the two waves', html: r`<p>Put \(z = -\ell\) in, so \(e^{-j\beta z}\) becomes \(e^{+j\beta\ell}\):</p><div class="eq">\[\tilde V(\ell) = V_0^+e^{j\beta\ell} + V_0^-e^{-j\beta\ell}\]\[\tilde I(\ell) = \frac{1}{Z_0}\left(V_0^+e^{j\beta\ell} - V_0^-e^{-j\beta\ell}\right)\]</div><p>These are the orange lines on page 4, to the right of the photo. They continue the photo's two equations, the ones you flagged with the red "!". Below the line, each one is drawn (divided by \(V_0^+\)) as two arrows: \(e^{j\beta\ell}\) turning one way as ℓ grows, \(\Gamma_L e^{-j\beta\ell}\) turning the other way.</p>`},
+    {title: 'Divide', html: r`<p>Take the ratio. \(V_0^+\) cancels and \(V_0^- = \Gamma_L V_0^+\) leaves only \(\Gamma_L\):</p><div class="eq">\[Z_{in}(\ell) = \frac{\tilde V(\ell)}{\tilde I(\ell)}\]\[= Z_0\,\frac{e^{j\beta\ell} + \Gamma_L e^{-j\beta\ell}}{e^{j\beta\ell} - \Gamma_L e^{-j\beta\ell}}\]</div><p>\(Z_0\) multiplies the whole fraction. In the figure, \(Z_{in}\) is \(Z_0\) times the green top arrow divided by the green bottom one: lengths divide, angles subtract.</p>`},
+    {title: 'Put Γ in, clear the fraction', html: r`<p>Substitute \(\Gamma_L = \frac{Z_L - Z_0}{Z_L + Z_0}\) and multiply top and bottom by \(Z_L + Z_0\):</p><div class="eq">\[Z_{in} = Z_0\;\times\]\[\frac{(Z_L + Z_0)e^{j\beta\ell} + (Z_L - Z_0)e^{-j\beta\ell}}{(Z_L + Z_0)e^{j\beta\ell} - (Z_L - Z_0)e^{-j\beta\ell}}\]</div><p>Same arrows, now with lengths in ohms: \(Z_L + Z_0 = 200\ \Omega\) and \(Z_L - Z_0 = 100\ \Omega\) for our load.</p>`},
+    {title: 'Euler pairs them up', html: r`<p>Write each exponential as \(\cos \pm j\sin\). The cosines add, the sines subtract:</p><div class="eq">\[\text{top} = 2Z_L\cos\beta\ell + j\,2Z_0\sin\beta\ell\]\[\text{bottom} = 2Z_0\cos\beta\ell\]\[+\ j\,2Z_L\sin\beta\ell\]</div><p>That is the step skipped between your third and fourth lines on page 5. In the figure, the dashed sides of each green arrow are exactly these real and imaginary parts.</p>`},
+    {title: 'Divide by cos βℓ', html: r`<p>The 2s cancel. Dividing top and bottom by \(\cos\beta\ell\) gives the last equation on page 5 ("tg" is tan):</p><div class="eq">\[Z_{in}(\ell) = Z_0\,\frac{Z_L + jZ_0\tan\beta\ell}{Z_0 + jZ_L\tan\beta\ell}\]</div><p>At \(\ell = \lambda/8\), \(\beta\ell = 45°\) and \(\tan\beta\ell = 1\):</p><div class="eq">\[Z_{in} = 50\,\frac{150 + j50}{50 + j150} = 30 - j40\ \Omega\]</div><p>Check with the arrows: both green sums are 224 Ω long, at 18.4° and 71.6°. So</p><div class="eq">\[Z_{in} = 50\,\angle(18.4° - 71.6°)\]\[= 50\,\angle{-53.1°} = 30 - j40\ \Omega,\]</div><p>the sum written across the top of the figure. Capacitive, from a plain resistor: the line itself did that.</p>`},
+    {title: 'Check it', html: r`<p>At \(\ell = 0\), \(\tan 0 = 0\) and \(Z_{in} = Z_0\frac{Z_L}{Z_0} = Z_L\): standing at the load you see the load. The slider has jumped to ℓ = 0, where every arrow lies flat on the real axis.</p><p>If \(Z_L = Z_0\), top and bottom match and \(Z_{in} = Z_0\) at every ℓ. And \(\tan\) repeats every π, so \(Z_{in}\) repeats every \(\lambda/2\): slide to λ/2 and the arrows are back where they started.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, v} = env;
+    const L = labeler(env);
+    const lw = v.l, b = TAU * lw;
+    const caps = ['count back from the load: ℓ = −z', 'Ṽ and Ĩ as two turning arrows each', 'Z_{in} = Z_0 × (top sum) ÷ (bottom sum)', 'with Γ_L put in: arrows of 200 Ω and 100 Ω',
+      'real parts: cos βℓ, imaginary parts: sin βℓ', narrow ? 'Z_{in} = Z_0(Z_L + jZ_0 tan βℓ)/(Z_0 + jZ_L tan βℓ)' : 'Z_{in} = Z_0 (Z_L + jZ_0 tan βℓ) / (Z_0 + jZ_L tan βℓ)', 'check: ℓ = 0 gives Z_{in} = Z_L'];
+    L.txt(ctx, caps[step], w / 2, 13, step >= 5 ? C.accent : C.ink, 'center', narrow && step === 5 ? 11.5 : 13, 700);
+
+    /* the line, 0.5 lambda long, load at the right */
+    const xS = narrow ? 18 : 40, xLd = w - (narrow ? 74 : 150), lineEnd = xLd - 20;
+    const yT = 58, yB = 90, ym = (yT + yB) / 2;
+    dashed(ctx, 2, yT, xS, yT, C.muted, 2, [6, 5]); dashed(ctx, 2, yB, xS, yB, C.muted, 2, [6, 5]);
+    tline(ctx, xS + 2, lineEnd, yT, yB, {});
+    wire(ctx, [[lineEnd, yT], [xLd, yT], [xLd, ym - 11]]); wire(ctx, [[lineEnd, yB], [xLd, yB], [xLd, ym + 11]]);
+    path(ctx, [[xLd - 7, ym - 11], [xLd + 7, ym - 11], [xLd + 7, ym + 11], [xLd - 7, ym + 11]], C.ink, 2, {close: true, fill: C.card, alpha: 1});
+    L.txt(ctx, 'Z_L', xLd + 12, ym - 8, C.ink, 'left', 13, 700); L.txt(ctx, '150 Ω', xLd + 12, ym + 8, C.ink, 'left', 12, 600);
+    const Xl = l => xLd - (l / 0.5) * (xLd - xS - 8);
+    /* axes: z to the right (muted), l to the left (green) */
+    const yA = yB + 26;
+    axis(ctx, xS, yA, w - 8, yA, null, {});
+    L.txt(ctx, 'z', w - 12, yA + 12, C.muted, 'right', 12, 600);
+    line(ctx, xLd, yA - 5, xLd, yA + 5, C.ink, 1.6);
+    L.txt(ctx, 'z = 0, ℓ = 0', xLd + 6, yA + 14, C.h, 'left', 11.5, 700);
+    arrow(ctx, xLd, yA + 22, xS + 4, yA + 22, C.accent, 2, 8);
+    L.txt(ctx, 'ℓ = −z, distance back from the load', (xS + xLd) / 2, yA + 34, C.accent, 'center', 12, 700);
+    L.txt(ctx, 'Z_0 = 50 Ω', (xS + lineEnd) / 2, ym, C.ink, 'center', 13, 700);
+    /* the probe */
+    const xp = Xl(lw);
+    dashed(ctx, xp, yT - 14, xp, yA + 22, C.accent, 1.6);
+    dot(ctx, xp, yA + 22, C.accent, 4.5);
+    const cb = Math.cos(b), sb = Math.sin(b);
+    const tanS = Math.abs(cb) < 1e-6 ? '±∞' : fmt(Math.abs(sb / cb) < 1e-9 ? 0 : sb / cb);
+    L.txt(ctx, 'ℓ = ' + fmt(lw, 3) + 'λ' + (step === 5 ? ',  tan βℓ = ' + tanS : ''), xp, yT - 22, C.accent, 'center', 12, 700);
+    L.reserve((xS + lineEnd) / 2 - 40, ym - 9, 80, 18);
+    /* the two sums, in units of V0+ (or of 200 ohm once Gamma is put in) */
+    const topS = cadd(cexp(b), cexp(-b, G4)), botS = csub(cexp(b), cexp(-b, G4));
+    const angS = c => fmt(Math.abs(c.im) < 1e-9 ? 0 : Math.atan2(c.im, c.re) / RAD) + '°';
+    if (step >= 2) {
+      const zi = zinOf(lw);
+      let s1 = 'Z_{in} = ' + cstr(zi) + ' Ω', s2 = null;
+      if (step === 5) {
+        const zs = 'Z_{in} = 50 × ' + fmt(200 * cabs(topS)) + '∠' + angS(topS) + ' ÷ ' + fmt(200 * cabs(botS)) + '∠' + angS(botS);
+        const rs = '= ' + fmt(cabs(zi)) + '∠' + angS(zi) + ' = ' + cstr(zi) + ' Ω';
+        if (narrow) { s1 = zs; s2 = rs; } else s1 = zs + ' ' + rs;
+      }
+      L.txt(ctx, s1, narrow ? w / 2 : xS + 4, yA + 56, C.accent, narrow ? 'center' : 'left', narrow && step === 5 ? 13 : 14.5, 700);
+      if (s2) L.txt(ctx, s2, w / 2, yA + 75, C.accent, 'center', 13, 700);
+    }
+    if (step < 1) {                       /* the change of variable, at the probe */
+      const yy = yA + 90, sz = narrow ? 13 : 15;
+      L.txt(ctx, 'at the probe:  z = −' + fmt(lw, 3) + 'λ,  ℓ = +' + fmt(lw, 3) + 'λ', w / 2, yy, C.ink, 'center', sz, 700);
+      L.txt(ctx, 'incoming:  e^{−jβz}  becomes  e^{+jβℓ}', w / 2, yy + 34, C.e, 'center', sz, 700);
+      L.txt(ctx, 'returning:  e^{+jβz}  becomes  e^{−jβℓ}', w / 2, yy + 62, C.h, 'center', sz, 700);
+      L.txt(ctx, narrow ? 'its phase grows as you walk back' : 'the phase of the incoming wave grows as you walk back from the load', w / 2, yy + 96, C.muted, 'center', narrow ? 11 : 12.5, 600);
+      return;
+    }
+
+    /* two phasor panels: top (voltage-like) and bottom (current-like) of the fraction.
+       Side by side on wide screens, stacked on phones. */
+    const ptop = yA + (narrow ? 92 : 78), pbot = h - 10;
+    let R, cxs, cys, divXY;
+    if (narrow) {
+      /* every arrow stays in the upper half (Im >= 0 for 0 <= l <= lambda/2), so each panel needs little room below its axis */
+      const ph = (pbot - ptop - 40) / 2;
+      R = Math.min(ph - 72, w * 0.36);
+      cxs = [w / 2, w / 2]; cys = [ptop + 24 + R, ptop + ph + 64 + R];
+      divXY = [w / 2, ptop + ph + 22];
+    } else {
+      R = Math.min((pbot - ptop) / 2 - 16, w / 4.6 - 16);
+      const cy = ptop + (pbot - ptop) / 2 + 6;
+      cxs = [w * 0.28, w * 0.72]; cys = [cy, cy]; divXY = [w / 2, cy];
+    }
+    const ohm = step >= 3, u = R / 1.6;             /* |sum| <= 1.5 in units of V0+ (or 200 ohm), so 1.5u < R */
+    const coll = Math.abs(Math.sin(2 * b)) < 0.05;   /* all three arrows on one line: nudge them apart */
+    [0, 1].forEach(k => {
+      const ox = cxs[k], cy = cys[k], sg = k === 0 ? 1 : -1, S = k === 0 ? topS : botS;
+      line(ctx, ox - R - 4, cy, ox + R + 4, cy, C.rule, 1); line(ctx, ox, cy - R - 4, ox, cy + (narrow ? 16 : R + 4), C.rule, 1);
+      const title = ohm ? (k === 0 ? 'top of the fraction' : 'bottom of the fraction') : (k === 0 ? 'Ṽ(ℓ) / V_0^+' : 'Z_0 Ĩ(ℓ) / V_0^+');
+      L.txt(ctx, title, ox, cy - R - 12, k === 0 ? C.e : C.h, 'center', 12.5, 700);
+      const a1 = [ox + u * cb, cy - u * sb];
+      const a2 = [ox + u * S.re, cy - u * S.im];
+      const ml = Math.hypot(a2[0] - ox, a2[1] - cy), e = ml > 1 ? [(a2[0] - ox) / ml, (a2[1] - cy) / ml] : [cb, -sb], n = [-e[1], e[0]];
+      const ob = coll ? 5 : 0, og = coll ? -6 : 0;     /* sideways offsets (px) for blue and green when collinear */
+      if (step >= 4) {                     /* rectangular parts */
+        /* keep the part labels off the orange and blue arrows (shaft and head) */
+        [[[ox, cy], a1], [a1, a2]].forEach(([p, q]) => { for (let f = 0.15; f <= 1.001; f += 0.1) L.reserve(p[0] + (q[0] - p[0]) * f - 4, p[1] + (q[1] - p[1]) * f - 4, 8, 8); });
+        if (step === 5 && cabs(S) > 1e-6) { const an = Math.atan2(S.im, S.re), ra = Math.min(34, ml * 0.45); for (let f = 0; f <= 1.001; f += 0.125) L.reserve(ox + ra * Math.cos(an * f) - 3, cy - ra * Math.sin(an * f) - 3, 6, 6); }   /* and off the angle arc of step 6 */
+        dashed(ctx, ox, cy, a2[0], cy, C.ink, 1.6, [4, 3]); dashed(ctx, a2[0], cy, a2[0], a2[1], C.ink, 1.6, [4, 3]);
+        const re = k === 0 ? '2Z_L cos βℓ' : '2Z_0 cos βℓ', im = k === 0 ? 'j2Z_0 sin βℓ' : 'j2Z_L sin βℓ';
+        if (Math.abs(cb) >= 0.05) L.txt(ctx, re, (ox + a2[0]) / 2, cy + (a2[1] > cy ? -12 : 13) + (coll ? 6 : 0), C.ink, 'center', 11.5, 700);
+        if (Math.abs(sb) >= 0.05) L.txt(ctx, im, a2[0] >= ox ? Math.max(a2[0], a1[0]) + 12 : Math.min(a2[0], a1[0]) - 12, (cy + a2[1]) / 2, C.ink, a2[0] >= ox ? 'left' : 'right', 11.5, 700,
+          {dirs: [[0, 0], [0, 0.5], [0, -0.5], [0, 1], [0, -1], [0, 1.5], [0, -1.5], [0, 2], [0, -2]]});   /* slide along the dashed side only, never away from it */
+      }
+      arrow(ctx, ox, cy, a1[0], a1[1], C.e, 2.6, 9);
+      arrow(ctx, a1[0] + n[0] * ob, a1[1] + n[1] * ob, a2[0] + n[0] * ob, a2[1] + n[1] * ob, C.h, 2.6, 9);
+      if (step >= 2) arrow(ctx, ox + n[0] * og, cy + n[1] * og, a2[0] + n[0] * og, a2[1] + n[1] * og, C.accent, 3.4, 10);
+      if (step <= 3) {
+        /* the orange label goes on the side of the orange arrow away from the green one, and grows away from the arrow */
+        const sd = ((a2[0] - ox) * -sb + (a2[1] - cy) * -cb) > 0 ? -1 : 1, dx = -12 * sb * sd, dy = -12 * cb * sd;
+        L.txt(ctx, ohm ? '200e^{jβℓ}' : 'e^{jβℓ}', (ox + a1[0]) / 2 + dx, (cy + a1[1]) / 2 + dy, C.e, dx < -3 ? 'right' : dx > 3 ? 'left' : 'center', 12, 700);
+        const bl = a2[0] < a1[0] - 3;   /* the blue arrow points left: its label grows leftward from the tip */
+        L.txt(ctx, (sg > 0 ? '+' : '−') + (ohm ? '100e^{−jβℓ}' : 'Γe^{−jβℓ}'), a2[0] + (bl ? -8 : 8), a2[1] + (a2[1] > cy ? 12 : -12), C.h, bl ? 'right' : 'left', 12, 700);
+      }
+      if (step === 5 && cabs(S) > 1e-6) {  /* the angle of each sum */
+        const an = Math.atan2(S.im, S.re);
+        if (Math.abs(an) > 0.03) angleArc(ctx, ox, cy, Math.min(34, ml * 0.45), 0, an, C.accent, null, {lw: 2});
+      }
+      if (step >= 2) {
+        const m = cabs(S);
+        L.txt(ctx, ohm ? fmt(200 * m) + ' Ω' + (step === 5 ? ' ∠' + angS(S) : '') : '|sum| = ' + fmt(m), ox, cy + (narrow ? 40 : R * 0.62), C.accent, 'center', 12.5, 700);
+      }
+    });
+    if (step >= 2) L.txt(ctx, '÷', divXY[0], divXY[1], C.ink, 'center', 22, 700);
+  }
+});
+Lesson.presets('#zi-try', {l0: {'zi-l': 0}, l8: {'zi-l': 0.125}, l4: {'zi-l': 0.25}, l38: {'zi-l': 0.375}, l2: {'zi-l': 0.5}});
+
+/* ---------- Chapter 4 lab: Z_in against l ---------- */
+const zpState = {mode: 'r'};
+const zinAt = (lw, mode) => {               /* returns {re, im}; im = +-Infinity at the shorted line's quarter wave */
+  if (mode === 's') { const t = Math.tan(TAU * lw); return Math.abs(Math.cos(TAU * lw)) < 1e-6 ? cx(0, Infinity) : cx(0, Z04 * t); }
+  return zinOf(lw);
+};
+const zpL = () => { const el = document.getElementById('zi-l'); return el ? +el.value : 0.125; };
+function zpOut() {
+  const lw = zpL(), z = zinAt(lw, zpState.mode);
+  Lesson.out('zp-l', fmt(lw, 3) + 'λ');
+  Lesson.out('zp-r', fmt(z.re) + ' Ω');
+  Lesson.out('zp-x', isFinite(z.im) ? (z.im < 0 ? '−' : '+') + fmt(Math.abs(z.im)) + ' Ω' : '±∞ (open)');
+  Lesson.out('zp-say', zpState.mode === 'r'
+    ? 'The 150 Ω resistor: the input resistance falls from 150 Ω at the load to 2500/150 = 16.7 Ω at λ/4 and climbs back by λ/2. The reactance is negative (capacitive) for ℓ below λ/4 and positive (inductive) above it. Everything repeats every λ/2.'
+    : 'A shorted line: the resistance is 0 at every ℓ, and the reactance 50 tan βℓ runs from 0 up through +50 Ω at λ/8 to +∞ at λ/4, then comes back from −∞. That is the "−∞ to +∞" of page 5: it is the reactance.');
+}
+Lesson.fig('zp-cv', {
+  animate: false, ratio: w => w < 520 ? 0.95 : 0.42, minH: 260, maxH: 360,
+  onInput() { zpOut(); },
+  draw(ctx, env) {
+    const {w, h, C, narrow} = env;
+    const L = labeler(env);
+    const sh = zpState.mode === 's', ymax = sh ? 200 : 160, ymin = sh ? -200 : -80;
+    const box = {x: narrow ? 44 : 56, y: 30, w: w - (narrow ? 60 : 84), h: h - 30 - 34};
+    const F = D.plotFrame(ctx, box, {xmin: 0, xmax: 0.5, ymin, ymax, xticks: [0, 0.125, 0.25, 0.375, 0.5], yticks: sh ? [-200, -100, 0, 100, 200] : [-50, 0, 50, 100, 150],
+      xfmt: v => narrow && (v === 0.125 || v === 0.375) ? '' : lamLabel(v), yfmt: v => String(v), xlabel: null});
+    L.reserve(box.x - 40, box.y, 40, box.h + 4); L.reserve(box.x - 10, box.y + box.h + 2, box.w + 12, 18);
+    if (!narrow) L.txt(ctx, 'ℓ', box.x + box.w + 18,box.y + box.h + 14, C.muted, 'left', 12, 600);
+    L.txt(ctx, 'Ω', box.x - 28, box.y - 14, C.muted, 'center', 12, 600);
+    const lx = x => (x - box.x) / box.w * 0.5;
+    const clip = [box.y, box.y + box.h];
+    if (sh) {
+      dashed(ctx, F.X(0.25), box.y, F.X(0.25), box.y + box.h, C.muted, 1.3);
+      L.reserve(F.X(0.25) - 3, box.y, 6, box.h);
+      L.txt(ctx, '±j∞ at λ/4', F.X(0.25) + 8, box.y + 12, C.muted, 'left', 12, 700);
+      /* the reactance, in two branches either side of the asymptote */
+      const lc = Math.atan(ymax / Z04) / TAU;      /* where 50 tan(beta l) leaves the plot */
+      curve(ctx, x => F.Y(Z04 * Math.tan(TAU * lx(x))), box.x, F.X(lc), C.h, 3);
+      curve(ctx, x => F.Y(Z04 * Math.tan(TAU * lx(x))), F.X(0.5 - lc), box.x + box.w, C.h, 3);
+      line(ctx, box.x, F.Y(0), box.x + box.w, F.Y(0), C.accent, 3);
+      L.txt(ctx, 'R_{in} = 0', F.X(0.03), F.Y(0) + 16, C.accent, 'left', 12.5, 700);
+      L.txt(ctx, 'X_{in} = 50 tan βℓ', F.X(0.03), F.Y(150), C.h, 'left', 12.5, 700);
+      dot(ctx, F.X(0.125), F.Y(50), C.h, 4); L.txt(ctx, '+j50 at λ/8', F.X(0.125) + 12, F.Y(50) + 14, C.h, 'left', 12, 700);
+    } else {
+      curve(ctx, x => F.Y(zinOf(lx(x)).re), box.x, box.x + box.w, C.accent, 3, {clip});
+      curve(ctx, x => F.Y(zinOf(lx(x)).im), box.x, box.x + box.w, C.h, 3, {clip});
+      dot(ctx, F.X(0), F.Y(150), C.accent, 4); L.txt(ctx, '150 Ω', F.X(0) + 8, F.Y(150) - 4, C.accent, 'left', 12, 700);
+      dot(ctx, F.X(0.125), F.Y(30), C.accent, 4); dot(ctx, F.X(0.125), F.Y(-40), C.h, 4);
+      L.txt(ctx, narrow ? '30 − j40' : '30 − j40 Ω at λ/8', F.X(0.125) + 12, F.Y(-40) + 16, C.ink, 'left', 12, 700);
+      dot(ctx, F.X(0.25), F.Y(2500 / 150), C.accent, 4); L.txt(ctx, '16.7 Ω at λ/4', F.X(0.25), F.Y(2500 / 150) - 16, C.accent, 'center', 12, 700);
+      L.txt(ctx, 'R_{in}', F.X(0.075), F.Y(98), C.accent, 'left', 13, 700);
+      L.txt(ctx, 'X_{in}', F.X(0.2), F.Y(-48), C.h, 'center', 13, 700);
+    }
+    /* the slider's l */
+    const lw = zpL(), z = zinAt(lw, zpState.mode), xm = F.X(lw);
+    dashed(ctx, xm, box.y, xm, box.y + box.h, C.ink, 1.2);
+    if (sh) { if (isFinite(z.im) && z.im >= ymin && z.im <= ymax) ring(ctx, xm, F.Y(z.im), C.ink, 5.5, 2.2); ring(ctx, xm, F.Y(0), C.ink, 5.5, 2.2); }
+    else { ring(ctx, xm, F.Y(z.re), C.ink, 5.5, 2.2); ring(ctx, xm, F.Y(z.im), C.ink, 5.5, 2.2); }
+    L.txt(ctx, 'slider: ℓ = ' + fmt(lw, 3) + 'λ', xm, box.y - 14, C.ink, 'center', 12, 700);
+  }
+});
+(function () {
+  const row = document.getElementById('zp-load');
+  row.querySelectorAll('button[data-load]').forEach(bt => bt.addEventListener('click', () => {
+    zpState.mode = bt.dataset.load;
+    row.querySelectorAll('button[data-load]').forEach(o => o.setAttribute('aria-pressed', o === bt ? 'true' : 'false'));
+    zpOut(); Lesson.redraw();
+  }));
+  const sl = document.getElementById('zi-l');
+  if (sl) sl.addEventListener('input', () => { zpOut(); Lesson.redraw(); });
+})();
+
+
+})();
+</script>
+</body>
+</html>

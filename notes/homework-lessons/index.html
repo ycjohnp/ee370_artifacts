@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EE 370 Homework Lessons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Layout: graph-paper lesson column, same family as the Final Playbook. One tab per homework topic; each lesson is one idea, a paced walkthrough, a lab, quick checks, then a handoff to the real homework problem. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.wrap{max-width:780px;margin:0 auto;padding-inline:16px}
+a{color:var(--accent)}
+p{margin:0 0 14px;max-width:66ch}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,6vw,34px);line-height:1.12;margin:4px 0 12px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 10px;text-wrap:balance}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)} .small{font-size:14.5px}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.callout{border-radius:12px;padding:14px 16px;margin:16px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child,.callout ol:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)} .callout.insight .label{color:var(--accent)}
+.callout.bad{background:var(--bad-soft)} .callout.bad .label{color:var(--bad)}
+.callout ul,.callout ol{margin:0;padding-left:20px} .callout li{margin-bottom:5px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+.tblwrap{overflow-x:auto;margin:12px 0 18px}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 12px;max-width:100%;padding:2px 0}
+.katex{font-size:1.06em}
+.katex-display{margin:.4em 0!important}
+.figwrap{margin:6px 0 12px;overflow-x:auto}
+.figwrap svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.figwrap svg text,.lab svg text{font-family:var(--f-body)}
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:14px 0}
+.lab svg{display:block;width:100%;height:auto}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.lab-head{margin-bottom:8px}
+.lab-head .kicker{color:var(--accent);display:block}
+.lab-head p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctrl input[type=number],.ctrl select{grid-column:1/-1;width:100%;font:500 16px/1.2 var(--f-mono);padding:7px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+
+<style>
+header.top .wrap{padding-block:26px 14px}
+.lede{color:var(--muted);margin:0 0 6px;max-width:60ch}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+.chip{flex:none;font:500 13.5px/1 var(--f-body);padding:8px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.chip .n{font-family:var(--f-mono);font-size:11.5px;opacity:.8}
+.chip[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.full .n{color:var(--accent)} .chip[aria-current="page"].full .n{color:inherit}
+main .wrap{padding-block:22px 60px;min-height:60vh}
+</style>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Before the playbook · HW6 (8.x), HW7, HW8</div>
+  <h1>Learn the Homework</h1>
+  <p class="lede">Short lessons that teach only what those homework problems use. Each one ends by sending you to the real problem in the Final Playbook, so you learn it and then do it.</p>
+</div></header>
+<nav class="tabs" aria-label="Units"><div class="wrap" id="tabs"></div></nav>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0 6px}
+.rules div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:15px}
+.rules b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:2px}
+.pill{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;padding:3px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.pill.go{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.unitcard{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:12px 0}
+.unitcard .uh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.unitcard .uh .when{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.unitcard .uh .t{font-family:var(--f-display);font-weight:600;font-size:20px}
+.unitcard .uh .pill{margin-left:auto}
+.road{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:0}
+.road li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--rule);font-size:15.5px}
+.road .tick{font-family:var(--f-mono);width:18px;flex:none;color:var(--accent)}
+.road .min{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap;padding-left:8px}
+.road li.done .name{color:var(--muted)}
+/* lesson */
+.lesson{background:var(--card);border:1px solid var(--rule);border-radius:14px;margin:10px 0;overflow:hidden}
+.lesson.done{border-left:4px solid var(--accent)}
+.lesson-head{width:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;text-align:left;padding:13px 14px;background:none;border:0;color:inherit;cursor:pointer;font:inherit}
+.lesson-head .num{font-family:var(--f-mono);font-size:12px;padding:3px 8px;border-radius:6px;background:var(--paper);border:1px solid var(--rule);white-space:nowrap}
+.lesson-head .lt{font-family:var(--f-display);font-weight:600;font-size:19px;flex:1 1 120px;min-width:0}
+@media (max-width:480px){.eq .katex{font-size:.94em}.walk{padding:14px 12px}.lesson-body{padding:4px 12px 16px}}
+.lesson-head .meta{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.lesson-head .car{font-family:var(--f-mono);color:var(--muted);transition:transform .2s}
+.lesson-head[aria-expanded="true"] .car{transform:rotate(90deg)}
+.lesson-body{padding:4px 16px 18px;border-top:1px solid var(--rule)}
+.idea{background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:14px 0 14px}
+.idea .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.idea p{margin:0;font-size:18px;line-height:1.45;font-weight:500;max-width:none}
+.recall{font-size:15px;color:var(--muted);margin:0 0 6px}
+.recall ul{margin:4px 0 0;padding-left:20px} .recall li{margin-bottom:3px}
+.part{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px}
+.walk{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px;margin:8px 0}
+.walk .wnum{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.walk .wtitle{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0 0 8px;line-height:1.25}
+.walk .wbody p{font-size:16px;margin-bottom:10px}
+.walk .wstep{min-height:150px}
+.wnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--rule);padding-top:12px}
+.wnav .cnt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
+.dots{display:flex;gap:4px;flex-wrap:wrap;flex-basis:100%}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule);display:block}
+.dots i.on{background:var(--accent)} .dots i.cur{background:var(--ink)}
+/* checks */
+.check{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:8px 0;background:var(--card)}
+.check.ok{border-color:var(--accent);background:var(--accent-soft)}
+.check .q{font-weight:500;margin-bottom:8px}
+.check .q p{margin:0 0 6px}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;font:400 15.5px/1.4 var(--f-body);padding:9px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--muted);text-decoration:line-through;cursor:default}
+.opt.right{border-color:var(--accent);background:var(--card);font-weight:600;cursor:default}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.numrow input{width:150px;max-width:100%;font:500 16px/1.2 var(--f-mono);padding:8px 9px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.numrow .unit{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.fb{font-size:15px;margin-top:8px} .fb.no{color:var(--bad)} .fb p{margin:0 0 6px}
+.why{font-size:15px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--rule)}
+.why p{margin:0 0 6px}
+.handoff{border-radius:12px;padding:14px 16px;margin:18px 0 0;background:var(--accent-soft)}
+.handoff .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.handoff .row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.handoff .row:last-child{margin-bottom:0}
+.handoff .note{font-size:15px;flex:1 1 220px}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+</style>
+<main><div class="wrap" id="view"></div></main>
+<footer><div class="wrap">Progress is saved in this browser only. The worked examples and check questions here are made up for teaching; the homework problems themselves are in the Final Playbook.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>window.LEARN = { units: {}, register: function (u) { if (u && u.id) this.units[u.id] = u; } };</script>
+<script src="units/normal.js"></script>
+<script src="units/oblique.js"></script>
+<script src="units/radiate.js"></script>
+<script src="units/link.js"></script>
+<script>
+(function () {
+'use strict';
+var PLAYBOOK = '../final-playbook/';
+var ORDER = ['normal', 'oblique', 'radiate', 'link'];
+var WHEN = { normal: 'Today, first', oblique: 'Today, second', radiate: 'Monday, first', link: 'Monday, second' };
+var TABNAME = { waves: 'Plane waves', oblique: 'Oblique incidence', antennas: 'Antennas' };
+var U = LEARN.units, view = document.getElementById('view'), tabsEl = document.getElementById('tabs'), timers = [];
+
+var KEY = 'ee370-learn-homework-v1';
+var state = { checks: {}, done: {} };
+try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) state[k] = o[k]; } } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+function el(tag, attrs, kids) {
+  var n = document.createElement(tag);
+  if (attrs) for (var a in attrs) {
+    if (a === 'class') n.className = attrs[a];
+    else if (a === 'html') n.innerHTML = attrs[a];
+    else if (a === 'text') n.textContent = attrs[a];
+    else if (a.slice(0, 2) === 'on') n.addEventListener(a.slice(2), attrs[a]);
+    else if (attrs[a] !== false && attrs[a] != null) n.setAttribute(a, attrs[a]);
+  }
+  (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return n;
+}
+function math(node) {
+  if (window.renderMathInElement) { try { renderMathInElement(node, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, strict: 'ignore' }); } catch (e) {} }
+  return node;
+}
+function texBlock(tex) {
+  var wrap = el('div');
+  (Array.isArray(tex) ? tex : [tex]).forEach(function (t) {
+    var d = el('div', { class: 'eq' });
+    if (window.katex) { try { katex.render(t, d, { displayMode: true, throwOnError: false, strict: 'ignore' }); } catch (e) { d.textContent = t; } } else d.textContent = t;
+    wrap.appendChild(d);
+  });
+  return wrap;
+}
+function figNode(f) { var s = null; try { s = typeof f === 'function' ? f() : f; } catch (e) { s = null; } return s ? el('div', { class: 'figwrap', html: s }) : null; }
+function doneCount(u) { return (u.lessons || []).filter(function (L) { return state.done[L.id]; }).length; }
+function unitMinutes(u) { return (u.lessons || []).reduce(function (a, L) { return a + (L.minutes || 0); }, 0); }
+
+function makeWalk(steps, label) {
+  var i = 0, play = null;
+  var num = el('div', { class: 'wnum' }), title = el('h4', { class: 'wtitle' }), figHost = el('div'), body = el('div', { class: 'wbody' }), eq = el('div');
+  var back = el('button', { class: 'btn small', type: 'button', text: 'Back' });
+  var next = el('button', { class: 'btn small primary', type: 'button', text: 'Next' });
+  var playB = el('button', { class: 'btn small', type: 'button', text: 'Play', 'aria-pressed': 'false' });
+  var cnt = el('span', { class: 'cnt' }), dots = el('div', { class: 'dots', 'aria-hidden': 'true' });
+  steps.forEach(function () { dots.appendChild(el('i')); });
+  var box = el('div', { class: 'walk', role: 'group', 'aria-label': label || 'Walkthrough' }, [
+    el('div', { class: 'wstep', 'aria-live': 'polite' }, [num, title, figHost, body, eq]),
+    el('div', { class: 'wnav' }, [back, next, playB, cnt, dots])
+  ]);
+  function stop() { if (play) { clearInterval(play); play = null; } playB.setAttribute('aria-pressed', 'false'); playB.textContent = 'Play'; }
+  function show() {
+    var s = steps[i];
+    num.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+    title.innerHTML = s.title || ''; math(title);
+    figHost.innerHTML = ''; var f = s.fig ? figNode(s.fig) : null; if (f) figHost.appendChild(f);
+    body.innerHTML = s.body || ''; math(body);
+    eq.innerHTML = ''; if (s.tex) eq.appendChild(texBlock(s.tex));
+    back.disabled = i === 0; next.disabled = i === steps.length - 1;
+    cnt.textContent = (i + 1) + ' / ' + steps.length;
+    Array.prototype.forEach.call(dots.children, function (d, j) { d.className = j < i ? 'on' : (j === i ? 'cur' : ''); });
+  }
+  back.addEventListener('click', function () { stop(); if (i > 0) { i--; show(); } });
+  next.addEventListener('click', function () { stop(); if (i < steps.length - 1) { i++; show(); } });
+  playB.addEventListener('click', function () {
+    if (play) return stop();
+    if (i === steps.length - 1) { i = 0; show(); }
+    playB.setAttribute('aria-pressed', 'true'); playB.textContent = 'Pause';
+    play = setInterval(function () { if (!document.body.contains(box)) return stop(); if (i < steps.length - 1) { i++; show(); } else stop(); }, 10000);
+    timers.push(play);
+  });
+  box.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.key === 'ArrowRight') { next.click(); e.preventDefault(); } else if (e.key === 'ArrowLeft') { back.click(); e.preventDefault(); }
+  });
+  show();
+  return box;
+}
+
+/* ---------- quick checks ---------- */
+function parseNum(s) {
+  s = String(s).trim().replace(/−/g, '-').replace(/,/g, '').replace(/\s*[x×*]\s*10\s*\^?\s*\(?\s*(-?\d+)\s*\)?/i, 'e$1').replace(/\s+/g, '');
+  if (/^-?[\d.]+(e-?\d+)?\/-?[\d.]+(e-?\d+)?$/i.test(s)) { var p = s.split('/'); return parseFloat(p[0]) / parseFloat(p[1]); }
+  return /^-?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? parseFloat(s) : NaN;
+}
+function checkNode(L, c, idx, onSolved) {
+  var solved = !!(state.checks[L.id] && state.checks[L.id][idx]);
+  var box = el('div', { class: 'check' + (solved ? ' ok' : '') });
+  box.appendChild(math(el('div', { class: 'q', html: c.q })));
+  var fb = el('div', { class: 'fb', 'aria-live': 'polite' }), why = el('div', { class: 'why', hidden: '' });
+  function reveal(msg) {
+    solved = true; box.classList.add('ok');
+    fb.className = 'fb'; fb.textContent = msg || '';
+    why.innerHTML = c.why; math(why); why.removeAttribute('hidden');
+    if (!state.checks[L.id]) state.checks[L.id] = {};
+    state.checks[L.id][idx] = true; save(); onSolved();
+  }
+  if (c.type === 'mc') {
+    var opts = el('div', { class: 'opts' });
+    c.options.forEach(function (o, j) {
+      var b = el('button', { class: 'opt', type: 'button', html: o }); math(b);
+      b.addEventListener('click', function () {
+        if (solved || b.classList.contains('wrong')) return;
+        if (j === c.answer) { b.classList.add('right'); reveal('Right.'); }
+        else { b.classList.add('wrong'); b.disabled = true; fb.className = 'fb no'; fb.textContent = 'Not that one. Look at it again and pick another.'; }
+      });
+      if (solved && j === c.answer) b.classList.add('right');
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+  } else {
+    var id = 'chk-' + L.id + '-' + idx, tries = 0;
+    var inp = el('input', { type: 'text', inputmode: 'decimal', id: id, autocomplete: 'off', 'aria-label': 'Your answer' });
+    var go = el('button', { class: 'btn small primary', type: 'button', text: 'Check' });
+    var show = el('button', { class: 'btn small', type: 'button', text: 'Show the working', hidden: '' });
+    function test() {
+      if (solved) return;
+      var v = parseNum(inp.value);
+      if (isNaN(v)) { fb.className = 'fb no'; fb.textContent = 'Type a number, like 0.25 or 3.2e-6.'; return; }
+      var ok = c.abs != null ? Math.abs(v - c.answer) <= c.abs : Math.abs(v - c.answer) <= (c.tol || 0.02) * Math.abs(c.answer);
+      if (ok) reveal('Right.');
+      else {
+        tries++; fb.className = 'fb no';
+        var signOnly = Math.abs(v + c.answer) <= (c.abs != null ? c.abs : (c.tol || 0.02) * Math.abs(c.answer)) && c.answer !== 0;
+        fb.textContent = signOnly ? 'The size is right and the sign is wrong.' : 'Not yet. Check the units and which numbers you plugged in.';
+        if (tries >= 2) show.removeAttribute('hidden');
+      }
+    }
+    go.addEventListener('click', test);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') test(); });
+    show.addEventListener('click', function () { reveal('Here is the working. Redo it yourself before moving on.'); show.setAttribute('hidden', ''); });
+    box.appendChild(el('div', { class: 'numrow' }, [inp, c.unit ? el('span', { class: 'unit', text: c.unit }) : null, go, show]));
+  }
+  box.appendChild(fb); box.appendChild(why);
+  if (solved) { why.innerHTML = c.why; math(why); why.removeAttribute('hidden'); }
+  return box;
+}
+
+/* ---------- lesson card ---------- */
+function lessonCard(L, n, u) {
+  var card = el('article', { class: 'lesson' + (state.done[L.id] ? ' done' : ''), id: 'l-' + L.id });
+  var head = el('button', { class: 'lesson-head', type: 'button', 'aria-expanded': 'false' }, [
+    el('span', { class: 'num', text: 'Lesson ' + n }),
+    el('span', { class: 'lt', html: L.title }),
+    el('span', { class: 'meta', text: L.minutes + ' min' }),
+    el('span', { class: 'car', 'aria-hidden': 'true', text: '›' })
+  ]);
+  math(head);
+  var body = el('div', { class: 'lesson-body', hidden: '' }), built = false;
+  function build() {
+    built = true;
+    body.appendChild(math(el('div', { class: 'idea', html: '<span class="label">The idea</span><p>' + L.idea + '</p>' })));
+    if ((L.recall || []).length) body.appendChild(math(el('div', { class: 'recall', html: 'You already have these:<ul>' + L.recall.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' })));
+    body.appendChild(el('div', { class: 'part', text: '1 · Walk through it' }));
+    body.appendChild(makeWalk(L.steps, L.title));
+    var partN = 2;
+    if (L.lab) {
+      body.appendChild(el('div', { class: 'part', text: partN++ + ' · Play with it' }));
+      var lab = el('div', { class: 'lab' }), host = el('div');
+      lab.appendChild(math(el('div', { class: 'lab-head', html: '<span class="kicker">Lab · ' + L.lab.title + '</span>' + (L.lab.hint ? '<p>' + L.lab.hint + '</p>' : '') })));
+      lab.appendChild(host); body.appendChild(lab);
+      try { L.lab.mount(host); math(host); } catch (e) { host.textContent = 'This lab did not load.'; }
+    }
+    body.appendChild(el('div', { class: 'part', text: partN++ + ' · Check yourself' }));
+    var hand = el('div', { class: 'handoff' });
+    function refresh() {
+      var all = (L.checks || []).every(function (c, i) { return state.checks[L.id] && state.checks[L.id][i]; });
+      if (all && !state.done[L.id]) { state.done[L.id] = true; save(); }
+      card.classList.toggle('done', !!state.done[L.id]);
+      doneB.setAttribute('aria-pressed', String(!!state.done[L.id]));
+      doneB.textContent = state.done[L.id] ? 'Lesson done' : 'Mark lesson done';
+      paintTabs();
+    }
+    var doneB = el('button', { class: 'btn small', type: 'button' });
+    doneB.addEventListener('click', function () { state.done[L.id] = !state.done[L.id]; save(); refresh(); });
+    (L.checks || []).forEach(function (c, i) { body.appendChild(checkNode(L, c, i, refresh)); });
+    hand.appendChild(el('span', { class: 'label', text: 'Now do the real problem' }));
+    (L.unlock || []).forEach(function (x) {
+      hand.appendChild(el('div', { class: 'row' }, [
+        el('a', { class: 'btn small primary', href: PLAYBOOK + '#' + x.tab, text: x.label + ' in the playbook' }),
+        math(el('span', { class: 'note', html: (x.note || '') + ' <span class="muted">(' + (TABNAME[x.tab] || x.tab) + ' tab)</span>' }))
+      ]));
+    });
+    body.appendChild(hand);
+    body.appendChild(el('div', { class: 'btnrow' }, [doneB]));
+    refresh();
+  }
+  head.addEventListener('click', function () {
+    if (!built) build();
+    var open = body.hasAttribute('hidden'); if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', '');
+    head.setAttribute('aria-expanded', String(open));
+  });
+  card.appendChild(head); card.appendChild(body);
+  return card;
+}
+
+/* ---------- views ---------- */
+function renderStart() {
+  var w = el('div'), total = 0, done = 0, all = 0;
+  ORDER.forEach(function (id) { if (U[id]) { total += unitMinutes(U[id]); done += doneCount(U[id]); all += U[id].lessons.length; } });
+  w.appendChild(el('div', { class: 'kicker', text: done + ' of ' + all + ' lessons done · about ' + (Math.round(total / 30) / 2) + ' hours in total' }));
+  w.appendChild(el('h2', { text: 'Learn it, then do it' }));
+  w.appendChild(el('p', { text: 'If you leaned on the answer keys for these homeworks, the playbook can ask you to solve problems you have not learned yet. This page fills that gap first. Nothing here is a derivation marathon: each lesson is one idea, about ten minutes.' }));
+  w.appendChild(el('div', { class: 'rules', html:
+    '<div><b>1. Walk through it</b>Click Next at your own pace. Each step says why, then shows the equation.</div>' +
+    '<div><b>2. Play, then check</b>Move the sliders until the idea feels obvious. Then answer the quick checks without looking back.</div>' +
+    '<div><b>3. Do the real problem</b>The green box at the end opens the matching homework problem in the playbook. Do it on paper right then, while it is fresh.</div>' }));
+  ORDER.forEach(function (id, ui) {
+    var u = U[id]; if (!u) return;
+    var box = el('section', { class: 'unitcard' });
+    var dc = doneCount(u);
+    box.appendChild(el('div', { class: 'uh' }, [el('span', { class: 'when', text: WHEN[id] || '' }), el('span', { class: 't', text: u.title }), el('span', { class: 'pill' + (dc === u.lessons.length ? ' go' : ''), text: dc + ' / ' + u.lessons.length })]));
+    box.appendChild(el('p', { class: 'muted small', text: 'Unlocks ' + u.unlocks + ' · about ' + unitMinutes(u) + ' min of lessons' }));
+    var ul = el('ul', { class: 'road' });
+    u.lessons.forEach(function (L, i) {
+      ul.appendChild(el('li', { class: state.done[L.id] ? 'done' : '' }, [el('span', { class: 'tick', text: state.done[L.id] ? '✓' : '' }), math(el('span', { class: 'name', html: (i + 1) + '. ' + L.title })), el('span', { class: 'min', text: L.minutes + ' min' })]));
+    });
+    box.appendChild(ul);
+    box.appendChild(el('div', { class: 'btnrow' }, [el('a', { class: 'btn small' + (dc < u.lessons.length ? ' primary' : ''), href: '#' + id, text: dc === 0 ? 'Start ' + u.title : dc < u.lessons.length ? 'Continue ' + u.title : 'Review ' + u.title })]));
+    w.appendChild(box);
+  });
+  w.appendChild(el('div', { class: 'callout insight', html: '<span class="label">Where this fits</span><p>Today and Monday are this page plus the matching homework problems. Tuesday is Smith chart and bounce diagrams, which you already learned for midterm 2. Wednesday is fresh-number practice and the mock exam. The day-by-day list lives in the <a href="' + PLAYBOOK + '#plan">Final Playbook</a>.</p>' }));
+  return w;
+}
+function renderUnit(u) {
+  var w = el('div');
+  w.appendChild(el('div', { class: 'kicker', text: doneCount(u) + ' of ' + u.lessons.length + ' lessons done · unlocks ' + u.unlocks }));
+  w.appendChild(el('h2', { text: u.title }));
+  w.appendChild(math(el('div', { html: u.intro })));
+  var firstOpen = null;
+  u.lessons.forEach(function (L, i) { var c = lessonCard(L, i + 1, u); w.appendChild(c); if (!firstOpen && !state.done[L.id]) firstOpen = c; });
+  var idx = ORDER.indexOf(u.id), nxt = ORDER[idx + 1];
+  w.appendChild(el('div', { class: 'btnrow' }, [
+    nxt && U[nxt] ? el('a', { class: 'btn', href: '#' + nxt, text: 'Next unit: ' + U[nxt].title }) : el('a', { class: 'btn', href: PLAYBOOK + '#plan', text: 'Back to the playbook plan' })
+  ]));
+  if (firstOpen) setTimeout(function () { var h = firstOpen.querySelector('.lesson-head'); if (h && h.getAttribute('aria-expanded') === 'false') h.click(); }, 0);
+  return w;
+}
+var TABS = [{ id: 'start', label: 'Start' }].concat(ORDER.map(function (id) { return { id: id, label: U[id] ? U[id].title : id }; }));
+function current() { var h = (location.hash || '').replace('#', ''); return TABS.some(function (t) { return t.id === h; }) ? h : 'start'; }
+function paintTabs() {
+  var cur = current(); tabsEl.innerHTML = '';
+  TABS.forEach(function (t) {
+    var a = el('a', { class: 'chip', href: '#' + t.id, text: t.label });
+    if (U[t.id]) { var c = doneCount(U[t.id]), n = U[t.id].lessons.length; a.appendChild(el('span', { class: 'n', text: c + '/' + n })); if (c === n) a.classList.add('full'); }
+    if (t.id === cur) a.setAttribute('aria-current', 'page');
+    tabsEl.appendChild(a);
+  });
+}
+function route() {
+  timers.forEach(clearInterval); timers = [];
+  var id = current(); view.innerHTML = '';
+  view.appendChild(id === 'start' ? renderStart() : U[id] ? renderUnit(U[id]) : el('p', { text: 'This unit did not load. Reload the page.' }));
+  paintTabs();
+}
+window.addEventListener('hashchange', function () { route(); window.scrollTo(0, 0); });
+route();
+})();
+</script>
+</body>
+</html>

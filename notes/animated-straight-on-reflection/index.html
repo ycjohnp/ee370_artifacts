@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EE 370 Animated: Straight-On Reflection</title>
+<meta name="claude:search" content="Animated study page on normal incidence of a plane wave at a flat boundary between two media. A ten-scene captioned player shows the reflection coefficient, the transmission coefficient, standing waves, power, the magnetic field of each wave and a quarter-wave matching slab, then works one homework problem to its final answers. Below the player are a short recipe, equation-sheet formulas and common traps. Also called straight-on reflection, electromagnetics exam review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" onerror="window.__katexCssFailed=1">
+<style>
+/* Layout: one graph-paper column. Player card on top (stage, caption, one equation, transport), infographic summary below. Incident E orange, transmitted and H blue, results green. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6; --bad:#b0352a; --bad-soft:#fbe6e3;
+  --m2:rgba(43,91,208,.09);
+  --f-display:'Zilla Slab',Georgia,'Times New Roman',serif;
+  --f-body:'Spline Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'Spline Sans Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15; --bad:#ff7d6e; --bad-soft:#3a1f1c;
+    --m2:rgba(134,168,255,.11); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15; --bad:#ff7d6e; --bad-soft:#3a1f1c;
+  --m2:rgba(134,168,255,.11); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.55;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px}
+.kicker{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.katex{font-size:1.12em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+
+<style>
+header.top{padding:26px 0 14px}
+header.top h1{font-weight:700;font-size:clamp(29px,7.4vw,44px);line-height:1.05;margin:8px 0 8px}
+header.top .lede{margin:0;color:var(--muted);max-width:60ch}
+</style>
+<header class="top"><div class="wrap">
+  <div class="kicker">EE 370 · Watch first · HW6 8.2, HW7 8.9</div>
+  <h1>EE 370 Animated: Straight-On Reflection</h1>
+  <p class="lede">Press Play and watch a plane wave hit a boundary head on, split and add up, then see HW6 8.2 worked to its final answers. About two minutes.</p>
+</div></header>
+
+<style>
+.player{overflow:hidden;margin:6px 0 22px}
+.p-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 14px 10px;border-bottom:1px solid var(--rule)}
+.p-head h2{font-weight:600;font-size:20px;line-height:1.2}
+.stage-wrap{position:relative;background:var(--card);cursor:pointer}
+#stage{display:block;width:100%;height:auto;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none}
+#stage text{font-family:var(--f-body)}
+.bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;
+  font:600 19px/1 var(--f-body);padding:16px 26px 16px 22px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);cursor:pointer;
+  box-shadow:0 6px 22px rgba(0,0,0,.28)}
+.bigplay svg{width:20px;height:20px}
+.bigplay[hidden]{display:none}
+.prog{height:4px;background:var(--rule)}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+.panels{display:grid;padding:14px 14px 6px}
+.panel{grid-area:1/1;visibility:hidden;min-width:0}
+.panel.on{visibility:visible}
+.cap{margin:0 0 6px;font-size:16.5px;line-height:1.42;font-weight:500;max-width:64ch}
+.nw{white-space:nowrap}
+.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0 6px;font-size:clamp(12.5px,3.5vw,16px);white-space:nowrap}
+.eq .katex-display{margin:.2em 0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.tex:not([data-done]){font-family:var(--f-mono);font-size:.92em;white-space:normal}
+.ans-h{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:2px 0 2px}
+.answers{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:0}
+.answers li{border-top:1px solid var(--rule);padding:2px 0;min-width:0}
+.answers .eq{padding:1px 0;min-width:0;font-size:clamp(11.2px,3.15vw,15.5px)}
+.answers .katex{font-size:1em}
+.ctl{border-top:1px dashed var(--rule);margin-top:2px;padding-top:7px}
+.ctl-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14.5px}
+.ctl-row output{font-family:var(--f-mono);font-size:14px;color:var(--accent);font-weight:500}
+.ctl-row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent);height:28px;margin:0}
+.readout{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.readout div{display:inline-flex;gap:6px;align-items:baseline;background:var(--paper);border-radius:8px;padding:4px 8px;white-space:nowrap}
+.readout b{font-family:var(--f-mono);font-size:11px;font-weight:500;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:13.5px;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;background:var(--paper);padding:3px;gap:2px}
+.seg button{font:500 13.5px/1 var(--f-body);padding:8px 12px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer;min-height:32px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.transport{border-top:1px solid var(--rule);padding:12px 14px 14px;display:grid;gap:10px}
+.t-main{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:stretch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:600 14.5px/1.1 var(--f-body);padding:10px 13px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;min-height:46px}
+.btn svg{width:16px;height:16px;flex:none}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.play{background:var(--ink);color:var(--paper);border-color:var(--ink);font-size:17.5px;min-height:52px}
+.btn.play svg{width:19px;height:19px}
+.btn.small{min-height:38px;padding:7px 11px;font-size:13.5px;white-space:nowrap}
+.t-sub{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.t-dots{display:flex;gap:8px;align-items:center;flex:1 1 280px;min-width:0}
+.dots{display:flex;gap:0;align-items:center;flex:1 1 auto;min-width:0}
+.dot{flex:1 1 0;max-width:30px;min-width:0;height:32px;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
+.dot i{display:block;width:11px;height:11px;border-radius:50%;background:var(--rule)}
+.dot.seen i{background:var(--muted)}
+.dot[aria-current="true"] i{background:var(--accent);width:15px;height:15px}
+.count{font-family:var(--f-mono);font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-right{display:flex;gap:10px;align-items:center;flex:0 1 auto;justify-content:space-between}
+@media (max-width:560px){.t-right{flex:1 1 100%}}
+.hint{margin:0;font-size:13px;color:var(--muted)}
+@media (hover:none){.hint.kbd{display:none}}
+</style>
+<main><div class="wrap">
+<section class="card player" id="player" aria-label="Animated scenes">
+  <div class="p-head"><span class="kicker" id="sceneKicker">Scene 1 of 10</span><h2 id="sceneTitle">A boundary and two impedances</h2></div>
+  <div class="stage-wrap" id="stageWrap">
+    <svg id="stage" viewBox="0 0 360 300" role="img" aria-label="Animation stage" xmlns="http://www.w3.org/2000/svg"></svg>
+    <button class="bigplay" id="bigPlay" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Play</button>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  <div class="panels" id="panels"></div>
+  <div class="transport">
+    <div class="t-main">
+      <button class="btn" id="btnBack" type="button" aria-label="Back one scene"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5L5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+      <button class="btn play" id="btnPlay" type="button" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="playIcon" d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span id="playLabel">Play</span></button>
+      <button class="btn" id="btnNext" type="button" aria-label="Next scene">Next<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5L11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="t-sub">
+      <div class="t-dots"><div class="dots" id="dots" aria-label="Scenes"></div><span class="count" id="count">1 / 10</span></div>
+      <div class="t-right">
+        <button class="btn small" id="btnReplay" type="button" aria-label="Replay this scene"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2.2 2.2v3.4h3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay scene</button>
+        <div class="seg" id="speed" role="group" aria-label="Speed">
+          <button type="button" data-speed="0.75" aria-pressed="false">0.75x</button>
+          <button type="button" data-speed="1" aria-pressed="true">1x</button>
+          <button type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint kbd" id="hint">Space plays or pauses. Left and right arrows step through scenes.</p>
+  </div>
+</section>
+
+<style>
+.sum{display:grid;gap:14px;margin:0 0 26px}
+.sum .card{padding:16px 16px 14px;min-width:0}
+.sum h3{font-weight:700;font-size:23px;line-height:1.15;margin:3px 0 10px}
+.recipe{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:r}
+.recipe li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.recipe li::before{content:counter(r);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 18px/1 var(--f-display)}
+.recipe b{font-weight:600}
+.recipe p{margin:4px 0 0}
+.sheet{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.sheet li{border-top:1px solid var(--rule);padding:8px 0 6px;min-width:0}
+.sheet li:first-child{border-top:0;padding-top:0}
+.sheet .lbl{font-family:var(--f-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.sheet .note{font-size:13.5px;color:var(--muted);margin:0}
+.sheet .eq{font-size:clamp(12.5px,3.5vw,16.5px)}
+.traps{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.traps li{background:var(--bad-soft);border-left:4px solid var(--bad);border-radius:8px;padding:9px 12px}
+.traps b{display:block;font-weight:600;color:var(--bad)}
+.doit{display:grid;gap:10px}
+.doit p{margin:0;max-width:62ch}
+.cta{display:inline-flex;align-items:center;gap:8px;justify-self:start;font:600 16px/1.2 var(--f-body);padding:13px 18px;border-radius:10px;background:var(--accent);color:var(--card);text-decoration:none}
+.cta svg{width:16px;height:16px}
+footer .wrap{padding-bottom:30px;color:var(--muted);font-size:13px}
+</style>
+<section class="sum" aria-label="Summary">
+  <div class="card">
+    <div class="kicker">Every head-on problem</div>
+    <h3>The recipe</h3>
+    <ol class="recipe">
+      <li><p><b>Draw the boundary and three waves.</b> Incident and reflected in medium 1, transmitted in medium 2, with a travel arrow on each.</p></li>
+      <li><p><b>Compute both impedances.</b> η = 120π/√ε<sub>r</sub> for each side. Keep the π so it cancels.</p></li>
+      <li><p><b>Get Γ, then τ = 1 + Γ.</b> Medium 2 goes first on top. A denser medium ahead means Γ is negative.</p></li>
+      <li><p><b>Write the other two E waves.</b> Reflected: times Γ, flip the travel sign, keep k<sub>1</sub>. Transmitted: times τ, swap in k<sub>2</sub> = k<sub>1</sub>√(ε<sub>r2</sub>/ε<sub>r1</sub>).</p></li>
+      <li><p><b>Give each wave its own H.</b> Run k̂ × E three separate times, each with that wave's travel direction and its own medium's η.</p></li>
+      <li><p><b>Do the power, then check.</b> Each wave carries |E<sub>0</sub>|²/(2η). The E amplitudes, the H amplitudes and the power must all add up across the boundary.</p></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Handwrite these</div>
+    <h3>Copy to your equation sheet</h3>
+    <ul class="sheet">
+      <li><div class="lbl">Impedance and wave number</div>
+        <div class="eq tex" data-display="1" data-tex="\eta=\frac{120\pi}{\sqrt{\varepsilon_r}}\approx\frac{377}{\sqrt{\varepsilon_r}},\qquad k=\frac{\omega\sqrt{\varepsilon_r}}{c}">η = 120π/√εr ≈ 377/√εr,   k = ω√εr / c</div>
+        <p class="note">Nonmagnetic, lossless.</p></li>
+      <li><div class="lbl">Normal incidence</div>
+        <div class="eq tex" data-display="1" data-tex="\Gamma=\frac{\eta_2-\eta_1}{\eta_2+\eta_1},\qquad \tau=1+\Gamma=\frac{2\eta_2}{\eta_2+\eta_1}">Γ = (η2 − η1)/(η2 + η1),   τ = 1 + Γ = 2η2/(η2 + η1)</div>
+        <p class="note">Reflected: times Γ, flip travel, keep k<sub>1</sub>. Transmitted: times τ, use k<sub>2</sub> and η<sub>2</sub>.</p></li>
+      <li><div class="lbl">Γ straight from permittivities</div>
+        <div class="eq tex" data-display="1" data-tex="\Gamma=\frac{\sqrt{\varepsilon_{r1}}-\sqrt{\varepsilon_{r2}}}{\sqrt{\varepsilon_{r1}}+\sqrt{\varepsilon_{r2}}}">Γ = (√εr1 − √εr2)/(√εr1 + √εr2)</div>
+        <p class="note">Nonmagnetic only. The order flips because a bigger ε<sub>r</sub> gives a smaller η.</p></li>
+      <li><div class="lbl">H for each wave</div>
+        <div class="eq tex" data-display="1" data-tex="\mathbf{H}=\frac{1}{\eta}\,\hat{\mathbf{k}}\times\mathbf{E}">H = (1/η) k̂ × E</div>
+        <p class="note">Each wave uses its own k̂ and its own η.</p></li>
+      <li><div class="lbl">Power at a boundary</div>
+        <div class="eq tex" data-display="1" data-tex="S_{av}=\frac{|E_0|^2}{2\eta}\quad\text{for each wave}">S_av = |E0|²/(2η) for each wave</div>
+        <div class="eq tex" data-display="1" data-tex="\frac{S^r}{S^i}=|\Gamma|^2,\qquad \frac{S^t}{S^i}=1-|\Gamma|^2=|\tau|^2\,\frac{\eta_1}{\eta_2}">S^r/S^i = |Γ|²,   S^t/S^i = 1 − |Γ|² = |τ|² η1/η2</div></li>
+      <li><div class="lbl">Standing wave in medium 1</div>
+        <div class="eq tex" data-display="1" data-tex="S=\frac{1+|\Gamma|}{1-|\Gamma|}">S = (1 + |Γ|)/(1 − |Γ|)</div>
+        <div class="eq tex" data-display="1" data-tex="|E_1|_{max}=E_0(1+|\Gamma|),\quad |E_1|_{min}=E_0(1-|\Gamma|)">|E1|max = E0(1 + |Γ|),   |E1|min = E0(1 − |Γ|)</div>
+        <p class="note">Maxima are λ<sub>1</sub>/2 apart, with a minimum λ<sub>1</sub>/4 from each. Positive Γ puts a maximum on the boundary, negative Γ puts a minimum there.</p></li>
+      <li><div class="lbl">Boundary check</div>
+        <div class="eq tex" data-display="1" data-tex="E^i_0+E^r_0=E^t_0,\qquad H^i_0+H^r_0=H^t_0">E0^i + E0^r = E0^t,   H0^i + H0^r = H0^t</div>
+        <p class="note">Signed amplitudes along the same axis.</p></li>
+      <li><div class="lbl">Slab input impedance</div>
+        <div class="eq tex" data-display="1" data-tex="Z_{in}=\eta_2\,\frac{\eta_3+j\eta_2\tan\beta_2d}{\eta_2+j\eta_3\tan\beta_2d},\qquad \Gamma=\frac{Z_{in}-\eta_1}{Z_{in}+\eta_1}">Zin = η2 (η3 + jη2 tan β2d)/(η2 + jη3 tan β2d),   Γ = (Zin − η1)/(Zin + η1)</div></li>
+      <li><div class="lbl">Quarter-wave and half-wave slabs</div>
+        <div class="eq tex" data-display="1" data-tex="\lambda_2/4:\ Z_{in}=\frac{\eta_2^2}{\eta_3},\ \eta_2=\sqrt{\eta_1\eta_3},\ \varepsilon_{r2}=\sqrt{\varepsilon_{r1}\varepsilon_{r3}}">λ2/4: Zin = η2²/η3, η2 = √(η1η3), εr2 = √(εr1εr3)</div>
+        <div class="eq tex" data-display="1" data-tex="\lambda_2/2:\ Z_{in}=\eta_3">λ2/2: Zin = η3</div>
+        <p class="note">λ<sub>2</sub> = c/(f√ε<sub>r2</sub>), the wavelength inside the slab.</p></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Where points go missing</div>
+    <h3>Traps</h3>
+    <ul class="traps">
+      <li><b>Copying the incident H pattern for the reflected wave.</b>The reflected wave travels backward, so run k̂ × E again with k̂ reversed. H can never land on the same axis as E.</li>
+      <li><b>Using η<sub>1</sub> or k<sub>1</sub> for the transmitted wave.</b>It lives in medium 2, so divide by η<sub>2</sub> and use k<sub>2</sub>. Only ω is shared.</li>
+      <li><b>Thinking τ above 1 is an error, or using τ² for power.</b>Into a lighter medium τ is bigger than 1 and power is still conserved. The transmitted fraction is 1 − |Γ|².</li>
+    </ul>
+  </div>
+
+  <div class="card doit">
+    <div>
+      <div class="kicker">Paper first</div>
+      <h3>Now do it</h3>
+    </div>
+    <p>You just watched HW6 8.2. Cover the answers and redo it, then work HW6 8.4 and HW7 8.9 in the Playbook.</p>
+    <a class="cta" href="../final-playbook/#waves">Open the Playbook, Plane waves<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5L11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+</div></main>
+<footer><div class="wrap">Built from your EE 370 Final Playbook (Plane waves), the Learn the Homework unit Straight-on reflection, and the Oct 28 lecture page Plane Waves, Part Five.</div></footer>
+
+<script>
+(function () {
+  'use strict';
+  var R = String.raw;
+  var TAU = 2 * Math.PI, ETA0 = 120 * Math.PI;
+  var INK = 'var(--ink)', MUT = 'var(--muted)', RULE = 'var(--rule)', CARD = 'var(--card)';
+  var EC = 'var(--e)', HC = 'var(--h)', ACC = 'var(--accent)';
+
+  /* ---------------------------------------------------------------- physics */
+  function eta(er) { return ETA0 / Math.sqrt(er); }
+  // Boundary between two lossless, nonmagnetic media. Gamma = (eta2 - eta1)/(eta2 + eta1), tau = 1 + Gamma.
+  function bnd(er1, er2) {
+    var e1 = eta(er1), e2 = eta(er2), G = (e2 - e1) / (e2 + e1);
+    return { er1: er1, er2: er2, e1: e1, e2: e2, G: G, T: 1 + G, n: Math.sqrt(er2 / er1), R: G * G, Tp: 1 - G * G };
+  }
+  function swr(G) { var a = Math.abs(G); return a >= 0.9999 ? Infinity : (1 + a) / (1 - a); }
+  function cadd(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
+  function csub(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+  function cmul(a, b) { return [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]; }
+  function cdiv(a, b) { var d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }
+  // Three media in a row. theta = beta2*d. Zin = eta2 (eta3 + j eta2 tan)/(eta2 + j eta3 tan), written with cos and sin so 90 degrees is safe.
+  function slab(er1, er2, er3, theta) {
+    var e1 = eta(er1), e2 = eta(er2), e3 = eta(er3), c = Math.cos(theta), s = Math.sin(theta);
+    var Zin = cmul([e2, 0], cdiv([e3 * c, e2 * s], [e2 * c, e3 * s]));
+    var Gin = cdiv(csub(Zin, [e1, 0]), cadd(Zin, [e1, 0]));
+    var G23 = (e3 - e2) / (e3 + e2);
+    var A = cdiv(cadd([1, 0], Gin), [c + G23 * c, s - G23 * s]);   // forward wave in the slab, referenced to the back face
+    var B = [A[0] * G23, A[1] * G23];                               // backward wave in the slab
+    var T3 = [A[0] * (1 + G23), A[1] * (1 + G23)];                  // wave in medium 3
+    return { e1: e1, e2: e2, e3: e3, Zin: Zin, Gin: Gin, A: A, B: B, T3: T3, R: Gin[0] * Gin[0] + Gin[1] * Gin[1] };
+  }
+  // HW6 8.2, straight from the problem statement.
+  function hw82() {
+    var er1 = 2.25, er2 = 4, E0 = 8, w = 6 * Math.PI * 1e9, c = 3e8;
+    var b = bnd(er1, er2);
+    var k1 = w * Math.sqrt(er1) / c, k2 = k1 * Math.sqrt(er2 / er1);
+    var Er = b.G * E0, Et = b.T * E0;
+    // H = (1/eta) k x E.  incident: x × y = +z.  reflected: (−x) × (Er y) = −Er z.  transmitted: x × y = +z.
+    var Hi = E0 / b.e1, Hr = -Er / b.e1, Ht = Et / b.e2;
+    var Si = E0 * E0 / (2 * b.e1), Sr = Er * Er / (2 * b.e1), St = Et * Et / (2 * b.e2);
+    return { er1: er1, er2: er2, E0: E0, w: w, b: b, k1: k1, k2: k2, k1pi: Math.round(k1 / Math.PI * 1e6) / 1e6, k2pi: Math.round(k2 / Math.PI * 1e6) / 1e6,
+      Er: Er, Et: Et, Hi: Hi, Hr: Hr, Ht: Ht, Si: Si, Sr: Sr, St: St };
+  }
+
+  /* ---------------------------------------------------------------- formatting */
+  function mn(s) { return String(s).replace(/-/g, '−'); }
+  function fx(v, d) { var s = v.toFixed(d); if (parseFloat(s) === 0) s = (0).toFixed(d); return mn(s); }
+  function sg(v, n) { return mn(Number(v).toPrecision(n)); }
+  function ohm(v) { return Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(u) { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }
+  function fade(t, t0, d) { return clamp((t - t0) / (d || 0.6), 0, 1); }
+
+  /* ---------------------------------------------------------------- svg helpers */
+  function f1(v) { return Math.round(v * 10) / 10; }
+  function ln(x1, y1, x2, y2, col, w, dash, op) {
+    return '<line x1="' + f1(x1) + '" y1="' + f1(y1) + '" x2="' + f1(x2) + '" y2="' + f1(y2) + '" stroke="' + col + '" stroke-width="' + (w || 1.5) + '" stroke-linecap="round"' +
+      (dash ? ' stroke-dasharray="' + dash + '"' : '') + (op != null && op < 1 ? ' opacity="' + f1(op * 10) / 10 + '"' : '') + '/>';
+  }
+  function rect(x, y, w, h, fill, extra) { return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(Math.max(0, w)) + '" height="' + f1(Math.max(0, h)) + '" fill="' + fill + '"' + (extra || '') + '/>'; }
+  function arrow(x1, y1, x2, y2, col, w, op) {
+    var len = Math.hypot(x2 - x1, y2 - y1);
+    if (len < 1.5) return '';
+    w = w || 2.5;
+    var a = Math.atan2(y2 - y1, x2 - x1), L = Math.min(9, len), Wd = Math.min(4.5, len * 0.6);
+    var bx = x2 - L * Math.cos(a), by = y2 - L * Math.sin(a);
+    var o = (op != null && op < 1) ? ' opacity="' + f1(op * 10) / 10 + '"' : '';
+    return '<g' + o + '>' + (len > L ? ln(x1, y1, bx, by, col, w) : '') +
+      '<polygon points="' + f1(x2) + ',' + f1(y2) + ' ' + f1(bx + Wd * Math.sin(a)) + ',' + f1(by - Wd * Math.cos(a)) + ' ' + f1(bx - Wd * Math.sin(a)) + ',' + f1(by + Wd * Math.cos(a)) + '" fill="' + col + '"/></g>';
+  }
+  function tx(x, y, s, o) {
+    o = o || {};
+    if (o.op != null && o.op <= 0.01) return '';
+    var bg = '';
+    if (o.bg) { // solid plate behind a label that sits on top of curves
+      var n = String(s).replace(/<[^>]+>/g, '').length, sz = o.size || 12, bw = n * sz * 0.58 + 8;
+      bg = rect(o.anchor === 'end' ? x - bw + 4 : o.anchor === 'middle' ? x - bw / 2 : x - 4, y - sz, bw, sz + 5, CARD, ' rx="3" opacity="0.92"');
+    }
+    return bg + '<text x="' + f1(x) + '" y="' + f1(y) + '" font-size="' + (o.size || 12) + '" fill="' + (o.fill || INK) + '"' +
+      (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + (o.bold ? ' font-weight="600"' : '') +
+      (o.op != null && o.op < 1 ? ' opacity="' + f1(o.op * 10) / 10 + '"' : '') +
+      ' paint-order="stroke" stroke="' + CARD + '" stroke-width="3" stroke-linejoin="round">' + s + '</text>';
+  }
+  // superscript and subscript inside svg text; "rest" continues on the baseline
+  function sp(base, s, rest) { return base + '<tspan dy="-5" font-size="9">' + s + '</tspan><tspan dy="5">' + (rest || ' ') + '</tspan>'; }
+  function sb(base, s, rest) { return base + '<tspan dy="3" font-size="9">' + s + '</tspan><tspan dy="-3">' + (rest || ' ') + '</tspan>'; }
+  function outSym(x, y, col, op) { // vector out of the page
+    var o = (op != null && op < 1) ? ' opacity="' + f1(op * 10) / 10 + '"' : '';
+    return '<g' + o + '><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="8" fill="' + CARD + '" stroke="' + col + '" stroke-width="2"/><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="2.8" fill="' + col + '"/></g>';
+  }
+  function inSym(x, y, col, op) { // vector into the page
+    var o = (op != null && op < 1) ? ' opacity="' + f1(op * 10) / 10 + '"' : '';
+    return '<g' + o + '><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="8" fill="' + CARD + '" stroke="' + col + '" stroke-width="2"/>' + ln(x - 4.5, y - 4.5, x + 4.5, y + 4.5, col, 2) + ln(x - 4.5, y + 4.5, x + 4.5, y - 4.5, col, 2) + '</g>';
+  }
+  function curve(fn, x0, x1, col, w, o) {
+    o = o || {};
+    if (!(x1 - x0 > 0.5)) return '';
+    var n = Math.max(2, Math.ceil((x1 - x0) / (o.step || 2))), d = '';
+    for (var i = 0; i <= n; i++) { var x = x0 + (x1 - x0) * i / n; d += (i ? 'L' : 'M') + f1(x) + ' ' + f1(fn(x)); }
+    return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"' +
+      (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + (o.op != null && o.op < 1 ? ' opacity="' + o.op + '"' : '') + '/>';
+  }
+  // shared backdrop: medium 2 shaded, boundary line, medium labels
+  function frame(g, o) {
+    var W = g.W, H = g.H, s = '';
+    if (o.conductor) {
+      s += rect(o.bx, 0, W - o.bx, H, RULE, ' opacity="0.55"');
+      for (var y = -(W - o.bx); y < H; y += 10) s += ln(o.bx, y, W, y + (W - o.bx), MUT, 1, null, 0.5);
+    } else s += rect(o.bx, 0, W - o.bx, H, 'var(--m2)');
+    s += ln(o.bx, 0, o.bx, H, INK, 2);
+    s += tx(8, 17, o.m1[0], { bold: 1, size: 12.5 }) + (o.m1[1] ? tx(8, 32, o.m1[1], { fill: MUT, size: 11.5 }) : '');
+    s += tx(W - 8, 17, o.m2[0], { bold: 1, size: 12.5, anchor: 'end' }) + (o.m2[1] ? tx(W - 8, 32, o.m2[1], { fill: MUT, size: 11.5, anchor: 'end' }) : '');
+    if (o.zl !== '') s += tx(o.bx, H - 9, o.zl || 'z = 0', { fill: MUT, size: 11, anchor: 'middle' });
+    return s;
+  }
+  function lamLanes(g) { return clamp(g.W * 0.3, 96, 170); }
+  // Three waves on three lanes. Incident: cos(wt − k1 z). Reflected: Γ cos(wt + k1 z). Transmitted: τ cos(wt − k2 z).
+  // With c.th set, the wave has a front that reaches the boundary at t = th, so the split is visible.
+  function lanes(g, t, c) {
+    var W = g.W, yT = 46, yB = g.H - 24, band = yB - yT;
+    var yi = yT + band * 0.27, yr = yT + band * 0.76, yt = yT + band * 0.5;
+    var A = c.A || (g.small ? 26 : 30), b = c.b, bx = c.bx, lam = c.lam, steady = (c.th == null);
+    var ph = (t - (steady ? 0 : c.th)) / c.T;
+    function ramp(s) { return steady ? 1 : (s <= 0 ? 0 : ease(s / 0.75)); }
+    function inc(x) { var s = ph - (x - bx) / lam; return ramp(s) * Math.cos(TAU * s); }
+    function ref(x) { var s = ph + (x - bx) / lam; return b.G * ramp(s) * Math.cos(TAU * s); }
+    function tra(x) { var s = ph - b.n * (x - bx) / lam; return b.T * ramp(s) * Math.cos(TAU * s); }
+    var xi1 = steady ? bx : Math.min(bx, bx + ph * lam);
+    var xr0 = steady ? 6 : Math.max(6, bx - ph * lam);
+    var xt1 = steady ? W - 6 : Math.min(W - 6, bx + ph * lam / b.n);
+    var s = ln(6, yi, bx, yi, RULE, 1) + ln(6, yr, bx, yr, RULE, 1) + ln(bx, yt, W - 6, yt, RULE, 1);
+    s += curve(function (x) { return yi - A * inc(x); }, 6, xi1, EC, 2.6);
+    if (Math.abs(b.G) > 1e-9 && (steady || ph > 0)) s += curve(function (x) { return yr - A * ref(x); }, xr0, bx, EC, 2.4, { dash: '7 5' });
+    if (steady || ph > 0) s += curve(function (x) { return yt - A * tra(x); }, bx, xt1, HC, 2.6, { step: 1.5 });
+    return { svg: s, yi: yi, yr: yr, yt: yt, A: A, inc: inc, ref: ref, tra: tra };
+  }
+  // One axis: total field in medium 1 (incident + reflected) and the transmitted field in medium 2.
+  function total(g, t, c) {
+    var W = g.W, b = c.b, bx = c.bx, lam = c.lam, A = c.A, yc = c.yc, ph = t / c.T;
+    function inc(x) { return Math.cos(TAU * (ph - (x - bx) / lam)); }
+    function ref(x) { return b.G * Math.cos(TAU * (ph + (x - bx) / lam)); }
+    function tra(x) { return b.T * Math.cos(TAU * (ph - b.n * (x - bx) / lam)); }
+    function env(x) { return Math.sqrt(Math.max(0, 1 + b.G * b.G + 2 * b.G * Math.cos(2 * TAU * (x - bx) / lam))); }
+    var s = ln(6, yc, W - 6, yc, RULE, 1);
+    if (c.parts) {
+      s += curve(function (x) { return yc - A * inc(x); }, 6, bx, EC, 1.4, { op: 0.55, step: 1.5 });
+      s += curve(function (x) { return yc - A * ref(x); }, 6, bx, EC, 1.4, { op: 0.7, dash: '5 4', step: 1.5 });
+    }
+    if (c.env) {
+      s += curve(function (x) { return yc - A * env(x); }, 6, bx, ACC, 1.6, { dash: '5 4', step: 1.5 });
+      s += curve(function (x) { return yc + A * env(x); }, 6, bx, ACC, 1.6, { dash: '5 4', step: 1.5 });
+    }
+    s += curve(function (x) { return yc - A * (inc(x) + ref(x)); }, 6, bx, INK, 2.6, { step: 1.5 });
+    if (!c.noT) {
+      var lam2 = lam / b.n;
+      if (lam2 < 7) s += rect(bx, yc - A * b.T, W - 6 - bx, 2 * A * b.T, HC, ' opacity="0.4"');
+      else s += curve(function (x) { return yc - A * tra(x); }, bx, W - 6, HC, 2.6, { step: clamp(lam2 / 10, 0.5, 1.5) });
+    }
+    return { svg: s, inc: inc, ref: ref, tra: tra, env: env };
+  }
+
+  /* ---------------------------------------------------------------- scenes */
+  var scenes = [];
+
+  /* 1 */
+  scenes.push({
+    id: 'eta', title: 'A boundary and two impedances', dur: 12,
+    cap: 'A wave in medium 1 hits a flat boundary head on. Part bounces back and part goes through, and the two impedances η<sub>1</sub> and η<sub>2</sub> decide the split.',
+    tex: R`\eta=\frac{\eta_0}{\sqrt{\varepsilon_r}},\qquad \eta_0=120\pi\approx377\ \Omega`,
+    plain: 'η = η0 / √εr,   η0 = 120π ≈ 377 Ω',
+    draw: function (g, t) {
+      var b = bnd(1, 9), bx = Math.round(g.W * 0.56), lam = lamLanes(g), th = 4, T = th * lam / (bx - 6);
+      var L = lanes(g, t, { b: b, bx: bx, lam: lam, T: T, th: th });
+      var s = frame(g, { bx: bx, m1: ['medium 1: air', 'η₁ = ' + ohm(b.e1) + ' Ω'], m2: ['medium 2: εr = 9', 'η₂ = ' + ohm(b.e2) + ' Ω'] }) + L.svg;
+      s += tx(8, L.yi - L.A - 9, 'incident →  E₀ = 10 V/m', { fill: EC, bold: 1 });
+      s += tx(8, L.yr + L.A * 0.5 + 17, '← reflected', { fill: EC, bold: 1, op: fade(t, th + 0.6) });
+      s += tx(bx + 8, L.yt - L.A * 0.5 - 9, 'transmitted →', { fill: HC, bold: 1, op: fade(t, th + 0.6) });
+      return s;
+    }
+  });
+
+  /* 2 */
+  scenes.push({
+    id: 'gamma', title: 'Γ and τ', dur: 11,
+    cap: 'Γ is the reflected E amplitude over the incident one, and τ is the transmitted over the incident. Medium 2 goes first on top.',
+    tex: R`\Gamma=\frac{\eta_2-\eta_1}{\eta_2+\eta_1}=\frac{40\pi-120\pi}{40\pi+120\pi}=-0.5`,
+    plain: 'Γ = (η2 − η1)/(η2 + η1) = (40π − 120π)/(40π + 120π) = −0.5',
+    draw: function (g, t) {
+      var b = bnd(1, 9), bx = Math.round(g.W * 0.56), lam = lamLanes(g), E0 = 10;
+      var L = lanes(g, t, { b: b, bx: bx, lam: lam, T: 2.4 });
+      var s = frame(g, { bx: bx, m1: ['medium 1: air', 'η₁ = ' + ohm(b.e1) + ' Ω'], m2: ['medium 2: εr = 9', 'η₂ = ' + ohm(b.e2) + ' Ω'] }) + L.svg;
+      s += tx(8, L.yi - L.A - 9, 'incident:  E₀ = ' + E0 + ' V/m', { fill: EC, bold: 1 });
+      s += tx(8, L.yr + L.A * 0.5 + 17, 'reflected:  Γ·E₀ = ' + fx(b.G * E0, 0) + ' V/m', { fill: EC, bold: 1, op: fade(t, 1.5) });
+      s += tx(bx + 8, L.yt - L.A * 0.5 - 24, 'transmitted:', { fill: HC, bold: 1, op: fade(t, 4) });
+      s += tx(bx + 8, L.yt - L.A * 0.5 - 9, 'τ·E₀ = ' + fx(b.T * E0, 0) + ' V/m', { fill: HC, bold: 1, op: fade(t, 4) });
+      var xm = (bx + g.W) / 2;
+      s += tx(xm, L.yr - 2, 'Γ = ' + fx(b.G, 1), { fill: ACC, bold: 1, size: 16, anchor: 'middle', op: fade(t, 6.5) });
+      s += tx(xm, L.yr + 20, 'τ = 1 + Γ = ' + fx(b.T, 1), { fill: ACC, bold: 1, size: 14, anchor: 'middle', op: fade(t, 7.8) });
+      return s;
+    }
+  });
+
+  /* 3 */
+  scenes.push({
+    id: 'sign', title: 'The sign of Γ', dur: 12.5,
+    cap: 'Into a denser medium η<sub>2</sub> is smaller, so Γ is negative and the reflected E flips. Slide ε<sub>r2</sub> below 4 and the flip goes away.',
+    tex: R`\Gamma=\frac{\sqrt{\varepsilon_{r1}}-\sqrt{\varepsilon_{r2}}}{\sqrt{\varepsilon_{r1}}+\sqrt{\varepsilon_{r2}}}\quad\text{(nonmagnetic)}`,
+    plain: 'Γ = (√εr1 − √εr2)/(√εr1 + √εr2)   (nonmagnetic)',
+    ctl: { type: 'range', id: 's3-er2', label: 'ε<sub>r2</sub> of medium 2', min: 1, max: 16, step: 0.5, fmt: function (v) { return String(v); } },
+    auto: function (t) { var v = t < 2.5 ? 1 : t > 8.5 ? 16 : 1 + 15 * (t - 2.5) / 6; return Math.round(v * 2) / 2; },
+    ro: function (p) {
+      var b = bnd(4, p);
+      return [['η₂', ohm(b.e2) + ' Ω'], ['Γ', fx(b.G, 3)], ['τ', fx(b.T, 3)], ['reflected E', b.G < -1e-9 ? 'flipped' : b.G > 1e-9 ? 'same way' : 'none']];
+    },
+    draw: function (g, t, p) {
+      var b = bnd(4, p), bx = Math.round(g.W * 0.56), lam = lamLanes(g);
+      var L = lanes(g, t, { b: b, bx: bx, lam: lam, T: 2.4 }), A = L.A;
+      var s = frame(g, { bx: bx, m1: ['medium 1: εr = 4', 'η₁ = ' + ohm(b.e1) + ' Ω'], m2: ['medium 2: εr = ' + p, 'η₂ = ' + ohm(b.e2) + ' Ω'] }) + L.svg;
+      // E of each wave right at the boundary, at this instant
+      s += arrow(bx - 8, L.yi, bx - 8, L.yi - A * L.inc(bx), EC, 3);
+      s += arrow(bx - 8, L.yr, bx - 8, L.yr - A * L.ref(bx), EC, 3);
+      s += arrow(bx + 8, L.yt, bx + 8, L.yt - A * L.tra(bx), HC, 3);
+      s += tx(8, L.yi - A - 9, 'incident', { fill: EC, bold: 1 });
+      s += tx(8, L.yr + A * 0.5 + 15, 'reflected:  Γ = ' + fx(b.G, 2), { fill: EC, bold: 1 });
+      s += tx(bx + 8, L.yt - A * 1.34 - 9, 'transmitted:  τ = ' + fx(b.T, 2), { fill: HC, bold: 1 });
+      var tag = b.G < -1e-9 ? 'Γ negative: the reflected E is flipped' : b.G > 1e-9 ? 'Γ positive: the reflected E points the same way' : 'Γ = 0: matched, nothing reflects';
+      s += tx(8, L.yr + A * 0.5 + 32, tag, { fill: ACC, bold: 1, size: 12 });
+      return s;
+    }
+  });
+
+  /* 4 */
+  scenes.push({
+    id: 'tau', title: 'τ = 1 + Γ, even above 1', dur: 13,
+    cap: 'The total E must match on both sides of the boundary, so <span class="nw">τ = 1 + Γ</span>. Leaving a dense medium τ is above 1, but H drops and only 75 % of the power gets through.',
+    tex: R`E_0+\Gamma E_0=\tau E_0\ \Rightarrow\ \tau=1+\Gamma=\frac{2\eta_2}{\eta_2+\eta_1}`,
+    plain: 'E0 + Γ·E0 = τ·E0   so   τ = 1 + Γ = 2η2/(η2 + η1)',
+    ctl: { type: 'toggle', id: 's4-dir', label: 'Which way the wave goes', opts: ['air → ε<sub>r</sub> = 9', 'ε<sub>r</sub> = 9 → air'] },
+    auto: function (t) { return t < 6 ? 0 : 1; },
+    ro: function (p) {
+      var b = p ? bnd(9, 1) : bnd(1, 9);
+      return [['Γ', fx(b.G, 1)], ['τ', fx(b.T, 1)], ['H through', '× ' + fx(b.T * b.e1 / b.e2, 1)], ['power through', fx(100 * b.T * b.T * b.e1 / b.e2, 0) + ' %']];
+    },
+    draw: function (g, t, p) {
+      var W = g.W, H = g.H, b = p ? bnd(9, 1) : bnd(1, 9), bx = Math.round(W / 2), E0 = 10;
+      var lamAir = clamp(W * 0.42, 130, 220), lam = p ? lamAir / 3 : lamAir, T = 2.6;
+      var A = g.small ? 27 : 31, yc = Math.round((46 + H - 52) / 2) + 6;
+      var V = total(g, t, { b: b, bx: bx, lam: lam, T: T, A: A, yc: yc, parts: true });
+      var air = ['air', 'η = ' + ohm(eta(1)) + ' Ω'], den = ['εr = 9', 'η = ' + ohm(eta(9)) + ' Ω'];
+      var a1 = p ? den : air, a2 = p ? air : den;
+      var s = frame(g, { bx: bx, m1: ['medium 1: ' + a1[0], a1[1].replace('η', 'η₁')], m2: ['medium 2: ' + a2[0], a2[1].replace('η', 'η₂')] }) + V.svg;
+      s += '<circle cx="' + bx + '" cy="' + f1(yc - A * V.tra(bx)) + '" r="4.5" fill="' + ACC + '" stroke="' + CARD + '" stroke-width="1.5"/>';
+      s += tx(8, 50, 'total E in medium 1', { bold: 1, size: 11.5 });
+      s += tx(W - 8, 50, 'transmitted E', { fill: HC, bold: 1, size: 11.5, anchor: 'end' });
+      var Er = b.G * E0, sum = E0 + ' + ' + (Er < 0 ? '(' + fx(Er, 0) + ')' : fx(Er, 0)) + ' = ' + fx(b.T * E0, 0) + ' V/m at the boundary';
+      s += tx(W / 2, H - 46, sum, { fill: ACC, bold: 1, size: 12.5, anchor: 'middle' });
+      s += tx(W / 2, H - 28, 'τ = 1 + Γ = ' + fx(b.T, 1) + (b.T > 1 ? ', bigger than 1 and allowed' : ''), { fill: ACC, bold: 1, size: 12, anchor: 'middle' });
+      return s;
+    }
+  });
+
+  /* 5 */
+  scenes.push({
+    id: 'standing', title: 'Standing wave in medium 1', dur: 14,
+    cap: 'Incident plus reflected make a standing-wave pattern in medium 1. Its envelope swings between <span class="nw">(1 + |Γ|)E<sub>0</sub></span> and <span class="nw">(1 − |Γ|)E<sub>0</sub></span>, with maxima <span class="nw">λ<sub>1</sub>/2</span> apart.',
+    tex: R`S=\frac{|E_1|_{max}}{|E_1|_{min}}=\frac{1+|\Gamma|}{1-|\Gamma|}`,
+    plain: 'S = |E1|max / |E1|min = (1 + |Γ|)/(1 − |Γ|)',
+    ctl: { type: 'range', id: 's5-gamma', label: 'Γ (−1 is a perfect conductor)', min: -1, max: 0.8, step: 0.05, fmt: function (v) { return fx(v, 2); } },
+    auto: function (t) {
+      var v = t < 4.5 ? -0.5 : t < 7 ? -0.5 - 0.5 * (t - 4.5) / 2.5 : t < 10.5 ? -1 : t < 12.5 ? -1 + 0.5 * (t - 10.5) / 2 : -0.5;
+      return Math.round(v * 20) / 20;
+    },
+    ro: function (p) {
+      var a = Math.abs(p), S = swr(p);
+      return [['|Γ|', fx(a, 2)], ['max', fx(1 + a, 2) + ' E₀'], ['min', fx(1 - a, 2) + ' E₀'], ['S', isFinite(S) ? fx(S, 2) : '∞']];
+    },
+    draw: function (g, t, p) {
+      var W = g.W, H = g.H, G = p, a = Math.abs(G), cond = G <= -0.999;
+      var bx = W - (g.small ? 78 : 104), lam = (bx - 8) / (g.small ? 2.6 : 3.4), A = g.small ? 27 : 31, yc = Math.round((46 + H - 54) / 2) + 2, T = 2.6;
+      // nonmagnetic: eta2/eta1 = (1+Γ)/(1−Γ) and k2/k1 = eta1/eta2
+      var b = { G: G, T: 1 + G, n: cond ? 1 : (1 - G) / (1 + G) };
+      var s = frame(g, { bx: bx, m1: ['medium 1', 'incident amplitude E₀'], m2: [cond ? 'conductor' : 'medium 2', ''], conductor: cond });
+      var yMax = yc - A * (1 + a), yMin = yc - A * (1 - a);
+      s += ln(8, yMax, bx, yMax, MUT, 1, '2 4');
+      if (a > 0.07) s += ln(8, yMin, bx, yMin, MUT, 1, '2 4');
+      s += total(g, t, { b: b, bx: bx, lam: lam, T: T, A: A, yc: yc, env: true, noT: cond }).svg;
+      if (a > 0.07) {
+        s += tx(8, yMax - 5, 'max = ' + fx(1 + a, 2) + ' E₀', { fill: ACC, bold: 1, size: 11.5 });
+        s += tx(10, yMin > yMax + 19 ? yMin - 5 : yMin + 14, 'min = ' + fx(1 - a, 2) + ' E₀', { fill: ACC, bold: 1, size: 11.5, bg: 1 });
+        // two neighboring maxima of the envelope: Γ > 0 puts one on the boundary, Γ < 0 puts one a quarter wavelength back
+        var xa = bx + (G > 0 ? 0 : -lam / 4), xb = xa - lam / 2, yd = yc + 2 * A + 11;
+        s += ln(xb, yd, xa, yd, ACC, 1.5) + ln(xa, yd - 5, xa, yd + 5, ACC, 1.5) + ln(xb, yd - 5, xb, yd + 5, ACC, 1.5);
+        s += ln(xa, yc + A * (1 + a) + 3, xa, yd - 5, ACC, 1, '2 3') + ln(xb, yc + A * (1 + a) + 3, xb, yd - 5, ACC, 1, '2 3');
+        s += tx((xa + xb) / 2, yd + 15, 'λ₁/2 between maxima', { fill: ACC, bold: 1, size: 11.5, anchor: 'middle' });
+      } else {
+        s += tx(8, yMax - 5, 'flat envelope: 1.00 E₀ everywhere', { fill: ACC, bold: 1, size: 11.5 });
+      }
+      var note = cond ? 'Γ = −1: perfect conductor, E = 0 at the wall' : a <= 0.07 ? 'Γ = 0: no reflected wave, so no pattern' :
+        G > 0 ? 'Γ positive: maximum on the boundary' : 'Γ negative: minimum on the boundary';
+      s += tx(8, H - 28, note, { bold: 1, size: 12 });
+      return s;
+    }
+  });
+
+  /* 6 */
+  scenes.push({
+    id: 'power', title: 'Count the power', dur: 13,
+    cap: 'Each wave carries <span class="nw">|E<sub>0</sub>|²/(2η)</span> watts per square meter. A fraction |Γ|² bounces back and <span class="nw">1 − |Γ|²</span> goes through.',
+    tex: R`S_{av}=\frac{|E_0|^2}{2\eta},\qquad \frac{S^r}{S^i}=|\Gamma|^2,\qquad \frac{S^t}{S^i}=1-|\Gamma|^2`,
+    plain: 'S_av = |E0|²/(2η),   S^r/S^i = |Γ|²,   S^t/S^i = 1 − |Γ|²',
+    draw: function (g, t) {
+      var W = g.W, H = g.H, b = bnd(1, 9), bx = Math.round(W * 0.56), E0 = 10;
+      var Si = 1000 * E0 * E0 / (2 * b.e1), Sr = 1000 * Math.pow(b.G * E0, 2) / (2 * b.e1), St = 1000 * Math.pow(b.T * E0, 2) / (2 * b.e2);
+      var th = 3, p1 = clamp(t / th, 0, 1), p2 = clamp((t - th) / 3, 0, 1);
+      var y0 = 80, full = 40, hT = full * St / Si, hR = full * Sr / Si, r = 21, xk = bx - r - hR / 2 - 3;
+      var yA = y0 + hT + hR / 2, yB = yA + 2 * r, x0 = 8;
+      var s = frame(g, { bx: bx, m1: ['medium 1: air', 'η₁ = ' + ohm(b.e1) + ' Ω'], m2: ['medium 2: εr = 9', 'η₂ = ' + ohm(b.e2) + ' Ω'] });
+      // incident band: the top part carries on through, the bottom strip turns back
+      var xi = x0 + (bx - x0) * p1;
+      s += rect(x0, y0, xi - x0, hT, EC) + rect(x0, y0 + hT, Math.min(xi, xk) - x0, hR, EC);
+      if (p2 > 0) {
+        s += rect(bx, y0, (W - 8 - bx) * p2, hT, HC);
+        var Lr = Math.PI * r + (xk - x0);
+        s += '<path d="M' + f1(xk) + ' ' + f1(yA) + 'A' + r + ' ' + r + ' 0 0 1 ' + f1(xk) + ' ' + f1(yB) + 'H' + x0 + '" fill="none" stroke="' + EC + '" stroke-width="' + f1(hR) + '" stroke-dasharray="' + f1(Lr * p2) + ' 9999" opacity="0.6"/>';
+      }
+      // moving chevrons show which way each band flows
+      var k, x, off = (t * 26) % 34, ch = '';
+      for (k = -1; k < 14; k++) {
+        x = x0 + 14 + k * 34 + off;
+        if (x > x0 + 6 && x < xi - 4) ch += '<polyline points="' + f1(x - 4) + ',' + f1(y0 + full / 2 - 7) + ' ' + f1(x + 3) + ',' + f1(y0 + full / 2) + ' ' + f1(x - 4) + ',' + f1(y0 + full / 2 + 7) + '"/>';
+        x = bx + 14 + k * 34 + off * 0.75;
+        if (p2 > 0 && x > bx + 6 && x < bx + (W - 8 - bx) * p2 - 4) ch += '<polyline points="' + f1(x - 4) + ',' + f1(y0 + hT / 2 - 6) + ' ' + f1(x + 3) + ',' + f1(y0 + hT / 2) + ' ' + f1(x - 4) + ',' + f1(y0 + hT / 2 + 6) + '"/>';
+        x = xk - 10 - k * 34 - off;
+        if (p2 >= 1 && x > x0 + 6 && x < xk - 4) ch += '<polyline points="' + f1(x + 3) + ',' + f1(yB - 3.5) + ' ' + f1(x - 2) + ',' + f1(yB) + ' ' + f1(x + 3) + ',' + f1(yB + 3.5) + '"/>';
+      }
+      s += '<g fill="none" stroke="' + CARD + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">' + ch + '</g>';
+      s += tx(8, 54, 'incident  100 %', { fill: EC, bold: 1 });
+      s += tx(8, 69, sp('S', 'i', ' = ' + sg(Si, 4) + ' mW/m²'), { fill: EC, size: 11.5 });
+      var oT = fade(t, th + 1.2), oR = fade(t, th + 2.4);
+      s += tx(bx + 8, y0 + hT + 18, 'transmitted  ' + fx(100 * b.Tp, 0) + ' %', { fill: HC, bold: 1, op: oT });
+      s += tx(bx + 8, y0 + hT + 33, sp('S', 't', ' = ' + sg(St, 4) + ' mW/m²'), { fill: HC, size: 11.5, op: oT });
+      s += tx(bx + 8, y0 + hT + 52, '1 − |Γ|² = ' + fx(b.Tp, 2), { fill: ACC, bold: 1, op: fade(t, th + 3.4) });
+      s += tx(8, yB + 22, 'reflected  ' + fx(100 * b.R, 0) + ' %', { fill: EC, bold: 1, op: oR });
+      s += tx(8, yB + 37, sp('S', 'r', ' = ' + sg(Sr, 4) + ' mW/m²'), { fill: EC, size: 11.5, op: oR });
+      s += tx(8, yB + 56, '|Γ|² = (0.5)² = ' + fx(b.R, 2), { fill: ACC, bold: 1, op: fade(t, th + 3.4) });
+      s += tx(W / 2, H - 46, sg(Sr, 4) + ' + ' + sg(St, 4) + ' = ' + sg(Sr + St, 4) + ' mW/m²  ✓', { fill: ACC, bold: 1, size: 13, anchor: 'middle', op: fade(t, 8.6) });
+      s += tx(W / 2, H - 28, 'τ² = ' + fx(b.T * b.T, 2) + ' is not the transmitted fraction', { fill: 'var(--bad)', bold: 1, size: 11.5, anchor: 'middle', op: fade(t, 10.2) });
+      return s;
+    }
+  });
+
+  /* 7 */
+  scenes.push({
+    id: 'hfield', title: 'Each wave gets its own H', dur: 14,
+    cap: 'Run <span class="nw">k̂ × E</span> once per wave, with that wave’s travel direction and its own medium’s η. The reflected wave travels backward, so its H does not copy the incident pattern.',
+    tex: R`\mathbf{H}=\frac{1}{\eta}\,\hat{\mathbf{k}}\times\mathbf{E}`,
+    plain: 'H = (1/η) k̂ × E',
+    draw: function (g, t) {
+      var W = g.W, H = g.H, b = bnd(1, 9), bx = Math.round(W * 0.56), E0 = 10, small = g.small;
+      var Er = b.G * E0, Et = b.T * E0, LE = 5, LK = small ? 44 : 60;
+      // H = (1/η) k̂ × E with x up, z right, y out of the page: (±ẑ) × (±x̂) = ±ŷ or ∓ŷ
+      var Hi = 1000 * E0 / b.e1, Hr = 1000 * (-Er) / b.e1, Ht = 1000 * Et / b.e2;   // signed, along +ŷ
+      var s = frame(g, { bx: bx, m1: ['medium 1: air', 'η₁ = ' + ohm(b.e1) + ' Ω'], m2: ['medium 2: εr = 9', 'η₂ = ' + ohm(b.e2) + ' Ω'] });
+      function triad(ox, oy, dir, Eamp, Hs, t0, lab) {
+        var q = '', kx = ox + dir * LK * ease((t - t0) / 0.6), ey = oy - LE * Eamp * ease((t - t0 - 0.6) / 0.6), oh = fade(t, t0 + 1.5, 0.4);
+        if (t >= t0) q += arrow(ox, oy, kx, oy, INK, 2.5);
+        if (t >= t0 + 0.6) q += arrow(ox, oy, ox, ey, EC, 3);
+        if (oh > 0) q += (Hs >= 0 ? outSym : inSym)(ox, oy, HC, oh);
+        q += tx(ox + dir * (LK + 5), oy + 4, sp('k̂', lab), { size: 12, anchor: dir > 0 ? 'start' : 'end', op: fade(t, t0 + 0.3, 0.3) });
+        q += tx(ox + 7, oy - LE * Eamp * 0.5 + (Eamp > 0 ? -6 : 12), sp('E', lab), { fill: EC, bold: 1, size: 13, op: fade(t, t0 + 0.9, 0.3) });
+        return q;
+      }
+      var oi = [Math.round(bx * 0.34), 106], orr = [Math.round(bx * 0.62), H - 100], ot = [bx + Math.round((W - bx) * 0.27), 106];
+      // incident
+      s += triad(oi[0], oi[1], 1, E0, Hi, 0.4, 'i');
+      s += tx(8, oi[1] + 26, 'ẑ × x̂ = +ŷ (out of page)', { fill: HC, bold: 1, size: 11.5, op: fade(t, 1.9) });
+      s += tx(8, oi[1] + 41, sp('H', 'i', ' = 10/' + ohm(b.e1) + ' = ' + sg(Hi, 3) + ' mA/m'), { size: 11.5, op: fade(t, 2.7) });
+      // reflected
+      s += triad(orr[0], orr[1], -1, Er, Hr, 4.5, 'r');
+      s += tx(8, orr[1] + 42, '(−ẑ) × (−x̂) = +ŷ (out too)', { fill: HC, bold: 1, size: 11.5, op: fade(t, 6) });
+      s += tx(8, orr[1] + 57, sp('H', 'r', ' = 5/' + ohm(b.e1) + ' = ' + sg(Math.abs(Hr), 3) + ' mA/m'), { size: 11.5, op: fade(t, 6.9) });
+      // transmitted
+      s += triad(ot[0], ot[1], 1, Et, Ht, 8.4, 't');
+      s += tx(bx + 8, ot[1] + 26, 'ẑ × x̂ = +ŷ', { fill: HC, bold: 1, size: 11.5, op: fade(t, 9.9) });
+      s += tx(bx + 8, ot[1] + 41, sp('H', 't', ' = 5/' + ohm(b.e2)), { size: 11.5, op: fade(t, 10.6) });
+      s += tx(bx + 8, ot[1] + 56, '= ' + sg(Ht, 3) + ' mA/m', { size: 11.5, op: fade(t, 10.6) });
+      // boundary check
+      var oc = fade(t, 11.8);
+      s += tx(bx + 8, orr[1] + 8, 'H adds up across', { fill: MUT, size: 11, op: oc }) + tx(bx + 8, orr[1] + 22, 'the boundary:', { fill: MUT, size: 11, op: oc });
+      s += tx(bx + 8, orr[1] + 42, sg(Hi, 3) + ' + ' + sg(Hr, 3) + ' = ' + sg(Hi + Hr, 3) + ' ✓', { fill: ACC, bold: 1, size: 12.5, op: oc });
+      s += tx(8, H - 9, 'x up · z right · y out', { fill: MUT, size: 11 });
+      return s;
+    }
+  });
+
+  /* 8 */
+  scenes.push({
+    id: 'slab', title: 'HW7 8.9 idea: a slab that reflects nothing', dur: 13,
+    cap: 'A slab between two media acts like a piece of line with medium 3 as its load. Make it a quarter wavelength thick with <span class="nw">η<sub>2</sub> = √(η<sub>1</sub>η<sub>3</sub>)</span> and the reflection drops to zero.',
+    tex: R`d=\frac{\lambda_2}{4}\ \Rightarrow\ Z_{in}=\frac{\eta_2^2}{\eta_3}=\eta_1\ \Leftrightarrow\ \varepsilon_{r2}=\sqrt{\varepsilon_{r1}\,\varepsilon_{r3}}`,
+    plain: 'd = λ2/4  gives  Zin = η2²/η3 = η1,  which means  εr2 = √(εr1·εr3)',
+    draw: function (g, t) {
+      var W = g.W, H = g.H, er1 = 1, er2 = 3, er3 = 9, f = 1e10;
+      var frac = t < 2.5 ? 0 : t >= 9 ? 0.25 : 0.25 * ease((t - 2.5) / 6.5);
+      var k = slab(er1, er2, er3, TAU * frac);
+      var b0 = Math.round(W * 0.6), lam1 = Math.min(230, W * 0.44), lam2 = lam1 / Math.sqrt(er2 / er1), lam3 = lam1 / Math.sqrt(er3 / er1);
+      var dpx = frac * lam2, xf = b0 - dpx, A = g.small ? 27 : 31, yc = Math.round((66 + H - 52) / 2), wt = TAU * t / 2.6;
+      var Gr = k.Gin[0], Gi = k.Gin[1];
+      var s = rect(b0, 0, W - b0, H, 'var(--m2)');
+      if (dpx > 0.6) s += rect(xf, 62, dpx, H - 62 - 44, 'var(--accent-soft)', ' stroke="' + ACC + '" stroke-width="1"');
+      s += ln(b0, 0, b0, H, INK, 2);
+      s += tx(8, 17, 'medium 1: air', { bold: 1, size: 12.5 }) + tx(8, 32, 'η₁ = ' + ohm(k.e1) + ' Ω', { fill: MUT, size: 11.5 });
+      s += tx(W - 8, 17, 'medium 3: εr = 9', { bold: 1, size: 12.5, anchor: 'end' }) + tx(W - 8, 32, 'η₃ = ' + ohm(k.e3) + ' Ω', { fill: MUT, size: 11.5, anchor: 'end' });
+      s += ln(6, yc, W - 6, yc, RULE, 1);
+      // envelope of the total field in medium 1: |1 + Γin e^{j2φ}|
+      function env(x) { var ph = TAU * (x - xf) / lam1; return Math.sqrt(Math.max(0, 1 + k.R + 2 * (Gr * Math.cos(2 * ph) - Gi * Math.sin(2 * ph)))); }
+      s += curve(function (x) { return yc - A * env(x); }, 6, xf, ACC, 1.6, { dash: '5 4', step: 1.5 });
+      s += curve(function (x) { return yc + A * env(x); }, 6, xf, ACC, 1.6, { dash: '5 4', step: 1.5 });
+      s += curve(function (x) { var ph = TAU * (x - xf) / lam1; return yc - A * (Math.cos(wt - ph) + Gr * Math.cos(wt + ph) - Gi * Math.sin(wt + ph)); }, 6, xf, INK, 2.6, { step: 1.5 });
+      s += curve(function (x) { var ps = TAU * (x - b0) / lam2; return yc - A * (k.A[0] * Math.cos(wt - ps) - k.A[1] * Math.sin(wt - ps) + k.B[0] * Math.cos(wt + ps) - k.B[1] * Math.sin(wt + ps)); }, xf, b0, ACC, 2.6, { step: 1 });
+      s += curve(function (x) { var ch = TAU * (x - b0) / lam3; return yc - A * (k.T3[0] * Math.cos(wt - ch) - k.T3[1] * Math.sin(wt - ch)); }, b0, W - 6, HC, 2.6, { step: 1 });
+      var os = fade(t, 2.6);
+      if (os > 0) {
+        var xl = clamp(b0 - 10, 96, W - 96);
+        s += tx(xl, 52, 'slab: εr2 = 3,  η₂ = ' + ohm(k.e2) + ' Ω', { fill: ACC, bold: 1, size: 11.5, anchor: 'middle', op: os });
+      }
+      s += tx(8, yc - A * 1.5 - 8, 'total E', { bold: 1, size: 11.5 });
+      var pct = 100 * k.R, done = frac >= 0.2499;
+      var dmm = 1000 * 3e8 / (4 * f * Math.sqrt(er2));
+      var l1 = frac <= 0 ? 'no slab yet: ' + fx(pct, 0) + ' % of the power reflects' : done ? 'd = λ₂/4 = ' + sg(dmm, 3) + ' mm at 10 GHz: reflects 0 %' : 'd = ' + fx(frac, 2) + ' λ₂: reflects ' + fx(pct, 1) + ' %';
+      var zr = Math.round(k.Zin[0]), zi = Math.round(k.Zin[1]);
+      var l2 = frac <= 0 ? sb('Z', 'in', ' = η₃ = ' + ohm(k.e3) + ' Ω') : done ? sb('Z', 'in', ' = η₂²/η₃ = ' + ohm(k.e2) + '²/' + ohm(k.e3) + ' = ' + ohm(k.Zin[0]) + ' Ω = η₁') : sb('Z', 'in', ' = ' + zr + (zi < 0 ? ' − j' : ' + j') + Math.abs(zi) + ' Ω');
+      s += tx(W / 2, H - 27, l1, { fill: ACC, bold: 1, size: 12.5, anchor: 'middle' });
+      s += tx(W / 2, H - 9, l2, { fill: MUT, size: 11.5, anchor: 'middle' });
+      return s;
+    }
+  });
+
+  /* 9 and 10: HW6 8.2 */
+  var HW = hw82();
+  function hwFrame(g, bx) {
+    return frame(g, { bx: bx, zl: 'x = 0', m1: ['medium 1: εr1 = ' + HW.er1, 'η₁ = 80π = ' + ohm(HW.b.e1) + ' Ω'], m2: ['medium 2: εr2 = ' + HW.er2, 'η₂ = 60π = ' + ohm(HW.b.e2) + ' Ω'] });
+  }
+  scenes.push({
+    id: 'hw-a', title: 'HW6 8.2: Γ, τ and the E fields', dur: 14,
+    cap: 'HW6 8.2: an 8 V/m wave in ε<sub>r</sub> = 2.25 hits ε<sub>r</sub> = 4 head on. Scale it by <span class="nw">Γ = −1/7</span> going back, and by <span class="nw">τ = 6/7</span> with k<sub>2</sub> going through.',
+    tex: [R`\Gamma=\frac{60\pi-80\pi}{60\pi+80\pi}=-\frac{1}{7}`, R`\tau=1+\Gamma=\frac{6}{7},\qquad k_2=40\pi\ \text{rad/m}`],
+    plain: ['Γ = (60π − 80π)/(60π + 80π) = −1/7', 'τ = 1 + Γ = 6/7,   k2 = 40π rad/m'],
+    draw: function (g, t) {
+      var W = g.W, bx = Math.round(W * 0.53), lam = lamLanes(g), th = 3.5, T = th * lam / (bx - 6), b = HW.b;
+      var L = lanes(g, t, { b: b, bx: bx, lam: lam, T: T, th: th }), A = L.A;
+      var s = hwFrame(g, bx) + L.svg;
+      var k1 = HW.k1pi + 'π', k2 = HW.k2pi + 'π';
+      s += tx(8, L.yi - A - 9, sp('E', 'i', ' = ŷ ' + HW.E0 + ' cos(ωt − ' + k1 + 'x) V/m'), { fill: EC, bold: 1, size: 11.5 });
+      var orf = fade(t, th + 1.2), otr = fade(t, th + 2.6);
+      s += tx(8, L.yr + A * 0.3 + 16, sp('E', 'r', ' = ' + (HW.Er < 0 ? '−' : '') + 'ŷ ' + sg(Math.abs(HW.Er), 3) + ' cos(ωt + ' + k1 + 'x)'), { fill: EC, bold: 1, size: 11.5, op: orf });
+      s += tx(8, L.yr + A * 0.3 + 31, 'times Γ, runs backward, keeps k₁', { fill: MUT, size: 11, op: orf });
+      if (g.small) {
+        s += tx(bx + 8, L.yt - A - 23, sp('E', 't', ' = ŷ ' + sg(HW.Et, 3) + ' V/m ×'), { fill: HC, bold: 1, size: 11.5, op: otr });
+        s += tx(bx + 8, L.yt - A - 8, 'cos(ωt − ' + k2 + 'x)', { fill: HC, bold: 1, size: 11.5, op: otr });
+      } else s += tx(bx + 8, L.yt - A - 9, sp('E', 't', ' = ŷ ' + sg(HW.Et, 3) + ' cos(ωt − ' + k2 + 'x) V/m'), { fill: HC, bold: 1, size: 11.5, op: otr });
+      var y1 = L.yr - 6;
+      s += tx(bx + 8, y1, 'Γ = −1/7 = ' + fx(b.G, 3), { fill: ACC, bold: 1, op: fade(t, th + 4.2) });
+      s += tx(bx + 8, y1 + 17, 'τ = 6/7 = ' + fx(b.T, 3), { fill: ACC, bold: 1, op: fade(t, th + 5.2) });
+      s += tx(bx + 8, y1 + 34, 'k₂ = ' + k1 + '·(2/1.5) = ' + k2, { fill: ACC, bold: 1, op: fade(t, th + 6.2) });
+      s += tx(8, g.H - 9, 'ω = 6π × 10⁹ rad/s', { fill: MUT, size: 11 });
+      return s;
+    }
+  });
+
+  // final answers, built from the computed numbers
+  function hwRows() {
+    var k1 = HW.k1pi, k2 = HW.k2pi, E0 = HW.E0;
+    var er = Number(Math.abs(HW.Er)).toPrecision(3), et = Number(HW.Et).toPrecision(3);
+    var hi = Number(1000 * HW.Hi).toPrecision(3), hr = Number(1000 * Math.abs(HW.Hr)).toPrecision(3), ht = Number(1000 * HW.Ht).toPrecision(3);
+    var si = Number(HW.Si).toPrecision(3), sr = Number(1000 * HW.Sr).toPrecision(3), st = Number(HW.St).toPrecision(3);
+    var se = HW.Er < 0 ? '-' : '+', sh = HW.Hr < 0 ? '-' : '+', pm = function (c) { return c === '-' ? '−' : '+'; };
+    return [
+      { lbl: 'Medium 1', tex: R`\mathbf{E}_1=\hat{\mathbf{y}}\,[${E0}\cos(\omega t-${k1}\pi x)${se}${er}\cos(\omega t+${k1}\pi x)]\ \text{V/m}`,
+        plain: 'E1 = ŷ [' + E0 + ' cos(ωt − ' + k1 + 'πx) ' + pm(se) + ' ' + er + ' cos(ωt + ' + k1 + 'πx)] V/m' },
+      { lbl: '', tex: R`\mathbf{H}_1=\hat{\mathbf{z}}\,[${hi}\cos(\omega t-${k1}\pi x)${sh}${hr}\cos(\omega t+${k1}\pi x)]\ \text{mA/m}`,
+        plain: 'H1 = ẑ [' + hi + ' cos(ωt − ' + k1 + 'πx) ' + pm(sh) + ' ' + hr + ' cos(ωt + ' + k1 + 'πx)] mA/m' },
+      { lbl: 'Medium 2', tex: R`\mathbf{E}_2=\hat{\mathbf{y}}\,${et}\cos(\omega t-${k2}\pi x)\ \text{V/m}`,
+        plain: 'E2 = ŷ ' + et + ' cos(ωt − ' + k2 + 'πx) V/m' },
+      { lbl: '', tex: R`\mathbf{H}_2=\hat{\mathbf{z}}\,${ht}\cos(\omega t-${k2}\pi x)\ \text{mA/m}`,
+        plain: 'H2 = ẑ ' + ht + ' cos(ωt − ' + k2 + 'πx) mA/m' },
+      { lbl: 'Power', tex: R`\mathbf{S}^i_{av}=\hat{\mathbf{x}}\,${si}\ \text{W/m}^2,\quad \mathbf{S}^r_{av}=-\hat{\mathbf{x}}\,${sr}\ \text{mW/m}^2`,
+        plain: 'S^i = x̂ ' + si + ' W/m²,   S^r = −x̂ ' + sr + ' mW/m²' },
+      { lbl: '', tex: R`\mathbf{S}^t_{av}=\hat{\mathbf{x}}\,${st}\ \text{W/m}^2,\qquad \omega=6\pi\times10^9\ \text{rad/s}`,
+        plain: 'S^t = x̂ ' + st + ' W/m²,   ω = 6π × 10⁹ rad/s' }
+    ];
+  }
+  scenes.push({
+    id: 'hw-b', title: 'HW6 8.2: H, power, final answers', dur: 14,
+    cap: 'Each wave gets its own H from <span class="nw">k̂ × E</span> and its own power <span class="nw">|E<sub>0</sub>|²/(2η)</span>. These are the final answers, and all three boundary sums close.',
+    rows: hwRows(),
+    draw: function (g, t) {
+      var W = g.W, bx = Math.round(W * 0.53), lam = lamLanes(g), b = HW.b;
+      var L = lanes(g, t, { b: b, bx: bx, lam: lam, T: 2.4 }), A = L.A;
+      var s = hwFrame(g, bx) + L.svg;
+      var hi = sg(1000 * HW.Hi, 3), hr = sg(1000 * Math.abs(HW.Hr), 3), ht = sg(1000 * HW.Ht, 3);
+      s += tx(8, L.yi - A - 23, sp('H', 'i', ' = ẑ ' + hi + ' mA/m'), { fill: HC, bold: 1, size: 11.5, op: fade(t, 0.8) });
+      s += tx(8, L.yi - A - 8, sp('S', 'i', ' = x̂ ' + sg(HW.Si, 3) + ' W/m²'), { bold: 1, size: 11.5, op: fade(t, 7.6) });
+      var yq = L.yr + A * 0.3 + 15;
+      s += tx(8, yq, sp('H', 'r', ' = ' + (HW.Hr < 0 ? '−' : '+') + 'ẑ ' + hr + ' mA/m'), { fill: HC, bold: 1, size: 11.5, op: fade(t, 3) });
+      s += tx(8, yq + 15, '(−x̂) × (−ŷ) = +ẑ, never ŷ', { fill: ACC, bold: 1, size: 11, op: fade(t, 4) });
+      s += tx(8, yq + 30, sp('S', 'r', ' = −x̂ ' + sg(1000 * HW.Sr, 3) + ' mW/m²'), { bold: 1, size: 11.5, op: fade(t, 8.8) });
+      s += tx(bx + 8, L.yt - A - 23, sp('H', 't', ' = ẑ ' + ht + ' mA/m'), { fill: HC, bold: 1, size: 11.5, op: fade(t, 5.6) });
+      s += tx(bx + 8, L.yt - A - 8, sp('S', 't', ' = x̂ ' + sg(HW.St, 3) + ' W/m²'), { bold: 1, size: 11.5, op: fade(t, 10) });
+      var oc = fade(t, 11.4), y1 = L.yr - 8, E0 = HW.E0;
+      s += tx(bx + 8, y1, 'E: ' + E0 + ' − ' + sg(Math.abs(HW.Er), 4) + ' = ' + sg(HW.Et, 4) + ' ✓', { fill: ACC, bold: 1, size: 11, op: oc });
+      s += tx(bx + 8, y1 + 16, 'H: ' + sg(1000 * HW.Hi, 4) + ' + ' + hr + ' = ' + sg(1000 * (HW.Hi + HW.Hr), 4) + ' ✓', { fill: ACC, bold: 1, size: 11, op: oc });
+      s += tx(bx + 8, y1 + 32, 'S: ' + sg(1000 * HW.Si, 4) + ' − ' + sg(1000 * HW.Sr, 2) + ' = ' + sg(1000 * (HW.Si - HW.Sr), 4) + ' ✓', { fill: ACC, bold: 1, size: 11, op: oc });
+      s += tx(bx + 8, y1 + 46, '(V/m, mA/m, mW/m²)', { fill: MUT, size: 10.5, op: oc });
+      return s;
+    }
+  });
+
+  /* ---------------------------------------------------------------- player */
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), stageWrap = $('stageWrap'), panelsEl = $('panels'), dotsEl = $('dots');
+  var N = scenes.length;
+  var mqReduce = null;
+  try { mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)'); } catch (e) { mqReduce = null; }
+  function reduced() { return !!(mqReduce && mqReduce.matches); }
+  var st = { i: 0, t: scenes[0].dur, playing: false, speed: 1, started: false };
+  var userSet = [], params = [], shownP = [], seen = [], panels = [], dots = [];
+  var G = { W: 360, H: 300, small: true };
+
+  function measure() {
+    var w = stageWrap.clientWidth || 360;
+    // drawn in real pixels up to 600 wide, then the svg scales up as one piece on wider screens
+    w = clamp(Math.round(w), 300, 600);
+    var small = w < 480;
+    G = { W: w, H: small ? 300 : 330, small: small };
+    stage.setAttribute('viewBox', '0 0 ' + G.W + ' ' + G.H);
+  }
+
+  function typeset(root) {
+    if (!window.katex || window.__katexCssFailed) return;   // without its stylesheet KaTeX output is unreadable, so keep plain text
+    var list = (root || document).querySelectorAll('.tex');
+    for (var k = 0; k < list.length; k++) {
+      var el = list[k];
+      if (el.getAttribute('data-done')) continue;
+      try {
+        var html = window.katex.renderToString(el.getAttribute('data-tex'), { displayMode: el.getAttribute('data-display') === '1', throwOnError: true });
+        el.innerHTML = html; el.setAttribute('data-done', '1');
+      } catch (err) { /* keep the plain-text version */ }
+    }
+  }
+  window.__texReady = function () { typeset(document); };
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+  function buildPanels() {
+    scenes.forEach(function (sc, k) {
+      var d = document.createElement('div');
+      d.className = 'panel'; d.id = 'panel-' + sc.id;
+      var h = '<p class="cap">' + sc.cap + '</p>';
+      if (sc.tex) [].concat(sc.tex).forEach(function (tex, j) { h += '<div class="eq tex" data-display="1" data-tex="' + esc(tex) + '">' + esc([].concat(sc.plain)[j]) + '</div>'; });
+      if (sc.rows) {
+        h += '<div class="ans-h">Final answers, as the Playbook lists them</div><ul class="answers">';
+        sc.rows.forEach(function (r) { h += '<li><div class="eq tex" data-tex="' + esc(r.tex) + '">' + esc(r.plain) + '</div></li>'; });
+        h += '</ul>';
+      }
+      if (sc.ctl) {
+        var c = sc.ctl;
+        h += '<div class="ctl">';
+        if (c.type === 'range') {
+          h += '<div class="ctl-row"><label for="' + c.id + '">' + c.label + '</label><output id="' + c.id + '-out" for="' + c.id + '"></output>' +
+            '<input type="range" id="' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + sc.auto(sc.dur) + '"></div>';
+        } else {
+          h += '<div class="seg" id="' + c.id + '" role="group" aria-label="' + c.label + '">' +
+            c.opts.map(function (o, j) { return '<button type="button" data-v="' + j + '" aria-pressed="false">' + o + '</button>'; }).join('') + '</div>';
+        }
+        h += '<div class="readout" id="' + c.id + '-ro"></div></div>';
+      }
+      d.innerHTML = h;
+      panelsEl.appendChild(d);
+      panels.push(d);
+      userSet.push(false); params.push(sc.auto ? sc.auto(sc.dur) : null); shownP.push(undefined); seen.push(false);
+      if (sc.ctl) {
+        if (sc.ctl.type === 'range') {
+          var inp = d.querySelector('input');
+          inp.addEventListener('input', function () { userSet[k] = true; params[k] = parseFloat(inp.value); if (k === st.i) render(); else syncCtl(k, params[k]); });
+        } else {
+          Array.prototype.forEach.call(d.querySelectorAll('.seg button'), function (bt) {
+            bt.addEventListener('click', function () { userSet[k] = true; params[k] = parseInt(bt.getAttribute('data-v'), 10); if (k === st.i) render(); else syncCtl(k, params[k]); });
+          });
+        }
+        syncCtl(k, params[k]);
+      }
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'dot'; b.innerHTML = '<i></i>';
+      b.setAttribute('aria-label', 'Scene ' + (k + 1) + ': ' + sc.title);
+      b.addEventListener('click', function () { go(k); });
+      dotsEl.appendChild(b); dots.push(b);
+    });
+  }
+  function syncCtl(k, p) {
+    var sc = scenes[k], c = sc.ctl, d = panels[k];
+    if (!c) return;
+    if (c.type === 'range') {
+      var inp = d.querySelector('input');
+      if (parseFloat(inp.value) !== p) inp.value = String(p);
+      d.querySelector('output').textContent = c.fmt(p);
+    } else {
+      Array.prototype.forEach.call(d.querySelectorAll('.seg button'), function (bt) { bt.setAttribute('aria-pressed', String(parseInt(bt.getAttribute('data-v'), 10) === p)); });
+    }
+    var rows = sc.ro(p), h = '';
+    for (var j = 0; j < rows.length; j++) h += '<div><b>' + rows[j][0] + '</b><span>' + rows[j][1] + '</span></div>';
+    $(c.id + '-ro').innerHTML = h;
+    shownP[k] = p;
+  }
+  function curParam() {
+    var sc = scenes[st.i];
+    if (!sc.ctl) return null;
+    return userSet[st.i] ? params[st.i] : sc.auto(st.t);
+  }
+  function render() {
+    var sc = scenes[st.i], p = curParam();
+    if (sc.ctl && p !== shownP[st.i]) syncCtl(st.i, p);
+    stage.innerHTML = sc.draw(G, st.t, p);
+    $('prog').style.width = (100 * clamp(st.t / sc.dur, 0, 1)).toFixed(1) + '%';
+  }
+  function chrome() {
+    var sc = scenes[st.i];
+    seen[st.i] = true;
+    $('sceneKicker').textContent = 'Scene ' + (st.i + 1) + ' of ' + N;
+    $('sceneTitle').textContent = sc.title;
+    $('count').textContent = (st.i + 1) + ' / ' + N;
+    stage.setAttribute('aria-label', sc.title + '. ' + sc.cap.replace(/<[^>]+>/g, ''));
+    for (var k = 0; k < N; k++) {
+      panels[k].className = 'panel' + (k === st.i ? ' on' : '');
+      dots[k].setAttribute('aria-current', String(k === st.i));
+      dots[k].className = 'dot' + (seen[k] ? ' seen' : '');
+    }
+    $('btnBack').disabled = st.i === 0;
+    $('btnNext').disabled = st.i === N - 1;
+    $('playIcon').setAttribute('d', st.playing ? 'M5 3h3.6v14H5zM11.4 3H15v14h-3.6z' : 'M5 3l12 7-12 7z');
+    $('playLabel').textContent = st.playing ? 'Pause' : 'Play';
+    $('btnPlay').setAttribute('aria-label', st.playing ? 'Pause' : 'Play');
+    $('bigPlay').hidden = st.started || reduced();
+  }
+  var rafId = 0, last = 0;
+  var raf = window.requestAnimationFrame ? function (f) { return window.requestAnimationFrame(f); } : function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+  function tick(now) {
+    rafId = 0;
+    if (!st.playing) return;
+    var dt = clamp((now - last) / 1000, 0, 0.1) * st.speed;
+    last = now;
+    st.t += dt;
+    var sc = scenes[st.i];
+    if (st.t >= sc.dur) {
+      if (st.i < N - 1) { st.i += 1; st.t = 0; userSet[st.i] = false; chrome(); }
+      else { st.t = sc.dur; st.playing = false; chrome(); }
+    }
+    render();
+    if (st.playing) rafId = raf(tick);
+  }
+  function nowMs() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function play() {
+    if (st.playing) return;
+    if (st.t >= scenes[st.i].dur - 1e-6) { st.t = 0; userSet[st.i] = false; }
+    st.playing = true; st.started = true; last = nowMs();
+    chrome(); render();
+    if (!rafId) rafId = raf(tick);
+  }
+  function pause() { if (!st.playing) return; st.playing = false; chrome(); render(); }
+  function toggle() { if (st.playing) pause(); else play(); }
+  // While playing a new scene starts from its beginning. While paused it shows its finished picture.
+  function go(k) {
+    k = clamp(k, 0, N - 1);
+    st.i = k; userSet[k] = false; st.t = st.playing ? 0 : scenes[k].dur;
+    chrome(); render();
+  }
+  function next() { if (st.i < N - 1) go(st.i + 1); }
+  function back() { if (st.i > 0) go(st.i - 1); }
+  function replay() {
+    st.t = 0; userSet[st.i] = false;
+    if (st.playing) { chrome(); render(); } else { st.playing = true; st.started = true; last = nowMs(); chrome(); render(); if (!rafId) rafId = raf(tick); }
+  }
+  function setSpeed(v) {
+    st.speed = v;
+    Array.prototype.forEach.call($('speed').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(parseFloat(b.getAttribute('data-speed')) === v)); });
+  }
+
+  buildPanels();
+  measure();
+  chrome();
+  render();
+  typeset(document);
+  if (reduced()) $('hint').className = 'hint', $('hint').textContent = 'Reduced motion is on, so each scene shows its finished picture. Step with Next, or press Play to animate anyway.';
+
+  $('btnPlay').addEventListener('click', toggle);
+  $('bigPlay').addEventListener('click', function (e) { e.stopPropagation(); play(); });
+  stageWrap.addEventListener('click', toggle);
+  $('btnBack').addEventListener('click', back);
+  $('btnNext').addEventListener('click', next);
+  $('btnReplay').addEventListener('click', replay);
+  Array.prototype.forEach.call($('speed').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { setSpeed(parseFloat(b.getAttribute('data-speed'))); }); });
+
+  function isSpace(e) { return e.key === ' ' || e.key === 'Spacebar' || e.code === 'Space'; }
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    var tg = e.target || {}, tag = tg.tagName || '';
+    var typing = tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && tg.type !== 'range');
+    if (isSpace(e)) {
+      if (typing || tag === 'A') return;
+      e.preventDefault();
+      if (!e.repeat) toggle();
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      if (typing || tag === 'INPUT') return;   // arrows move a focused slider
+      e.preventDefault();
+      if (e.key === 'ArrowRight') next(); else back();
+    }
+  });
+  // Space on a focused button would also click it on keyup. Space is reserved for play and pause.
+  document.addEventListener('keyup', function (e) { if (isSpace(e) && e.target && e.target.tagName === 'BUTTON') e.preventDefault(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); });
+
+  var rz = 0;
+  function onResize() { if (rz) return; rz = raf(function () { rz = 0; var w = G.W; measure(); if (G.W !== w || !st.playing) render(); }); }
+  if (window.ResizeObserver) { try { new ResizeObserver(onResize).observe(stageWrap); } catch (e) { window.addEventListener('resize', onResize); } }
+  else window.addEventListener('resize', onResize);
+  window.addEventListener('load', function () { typeset(document); });
+
+  // exposed for the checks that ship with this page's source
+  window.__ee370 = {
+    scenes: scenes, state: st, bnd: bnd, slab: slab, swr: swr, hw82: hw82, hwRows: hwRows, eta: eta,
+    go: go, play: play, pause: pause, toggle: toggle, next: next, back: back, replay: replay, setSpeed: setSpeed, render: render,
+    tick: tick, setTime: function (t) { st.t = t; render(); }, geom: function () { return G; },
+    setGeom: function (w) { var small = w < 480; G = { W: w, H: small ? 300 : 330, small: small }; stage.setAttribute('viewBox', '0 0 ' + G.W + ' ' + G.H); render(); },
+    setParam: function (p) { userSet[st.i] = true; params[st.i] = p; render(); }
+  };
+})();
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="window.__texReady&&window.__texReady()"></script>
+</body>
+</html>

@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Where the Smith Chart Comes From</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script src="../../assets/lesson.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Mon Sep 21 notes</div>
+  <h1>Where the Smith Chart Comes From</h1>
+  <p class="lede">Last time a matching problem took a page of cosines. Today every impedance becomes a point in the plane of Γ, and the points with equal resistance, or equal reactance, turn out to lie on circles. Draw enough of those circles and you have the Smith chart.</p>
+  <p class="lede links">Before this: <a href="../matching-admittance/">Matching by Hand</a> (Sep 16, the shunt-matching example redone here) · After this: <a href="../smith-chart-swr-stubs/">Around the Smith Chart</a> (Sep 23 and 28, walking around the SWR circle)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>Every normalized impedance z = r + jx has exactly one reflection coefficient Γ, and if you mark all the Γ's that share the same r, or the same x, you get circles: print enough of them on one disc and you have the Smith chart.</p></div>
+  <p>Your notes do three things, in order. A quick look back at the matching example, five lines of algebra that turn r and x into circles, and a printed chart with one point plotted on it. Almost all of it is pictures, because the whole point of the chart is that you stop doing algebra.</p>
+  <div class="callout"><span class="label">Where this lesson comes from</span>
+    <ul>
+      <li><b>Five pages, no recording.</b> Pages 1 to 3 are your handwriting plus photos of the board. Pages 4 and 5 are printed Smith charts with your marks on them.</li>
+      <li><b>Nothing added from the lecture.</b> There are no exam remarks or quotes here, because none are written in the notes. Where I fill a gap (the completing-the-square algebra, the SWR number, the half-turn explanation) I say so.</li>
+      <li><b>In the book.</b> This is the Smith chart section of Ulaby's chapter 2, which derives the same two families of circles.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>Last time, by algebra<br><span class="t">Your page 1 board photo, then a dot that turns as you walk down the line</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>From z to Γ and back<br><span class="t">Six steps of algebra, each drawn as arrows in two planes</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Circles of constant r<br><span class="t">A slider draws any resistance circle; your A, B and C appear in turn</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Arcs of constant x<br><span class="t">A second slider adds the reactance arcs, up for inductive, down for capacitive</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>The chart, one point, half a turn<br><span class="t">Plot 0.4 + j0.8 like your page 5, then a lab: place any point and read Γ and SWR</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Wrap up<br><span class="t">Three small fixes for your notes and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Recap" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Last time, by algebra</h2>
+  <div class="idea"><span class="label">The idea</span><p>On Sep 16 a load with y<sub>L</sub> = 0.4 + j0.8 was matched by a shunt −j1.57 placed 0.062λ from it (0.063λ and −j1.58 before rounding, the pair used in Matching by Hand). That took a page of cosines. In the plane of Γ the same search is just a dot turning around a circle.</p></div>
+  <div class="walk" id="w-recap" data-label="A transmission line with a load box at its right end, a shunt element added 0.062 wavelengths from the load, and beside it the reflection-coefficient plane where a dot turns clockwise on a circle of radius 0.62 as the reference point moves away from the load"></div>
+  <p>Your page 1 says it in one line: "Previously solved analytically. Now use smith charts." The chart is that Γ plane with the circles already printed on it, so the dashed target in step 4 can be read off instead of solved for. The rest of today builds those circles.</p>
+  <p class="muted" style="font-size:14.5px">The Γ-plane half of this figure is mine. Your Sep 16 notes did the same search with \(\cos(2\beta l + 1.44) = -0.61\) (exactly \(-|\Gamma_L| = -0.620\)); the picture shows what that equation was asking. The full matching method on the chart is in <a href="../stub-matching/">Stub Matching</a>.</p>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="z ↔ Γ" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>From z to Γ and back</h2>
+  <div class="idea"><span class="label">The idea</span><p>Γ = (z − 1)/(z + 1) turns around to z = (1 + Γ)/(1 − Γ). Write Γ = Γ<sub>r</sub> + jΓ<sub>i</sub>, clear the complex bottom, and r and x each become a formula in Γ<sub>r</sub> and Γ<sub>i</sub>.</p></div>
+  <div class="walk" id="w-zg" data-label="Two planes side by side: the impedance plane with the point z equals 0.5 minus j1, and the reflection-coefficient plane with the unit circle and the matching point Gamma, plus the arrows one plus Gamma and one minus Gamma"></div>
+  <p>Step 6 is the pair of lines with the yellow brace at the top of your page 2, numbered ① and ② as on the board. Everything in the next two chapters starts from them. Keep the two directions of the map straight:</p>
+  <div class="pair">
+    <div class="card"><b>Load to Γ</b><p>When you know the load:</p><div class="eq">\[\Gamma = \frac{z-1}{z+1}\]</div><p>\(z = 0.5 - j1 \;\Rightarrow\; \Gamma = 0.077 - j0.615\)</p></div>
+    <div class="card"><b>Γ to load</b><p>When you know Γ (a point on the chart):</p><div class="eq">\[z = \frac{1+\Gamma}{1-\Gamma}\]</div><p>\(\Gamma = 0.077 - j0.615 \;\Rightarrow\; z = 0.5 - j1\)</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="r circles" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Circles of constant r</h2>
+  <div class="idea"><span class="label">The idea</span><p>Fix r and let x be anything: the Γ points form a circle with centre (r/(1+r), 0) and radius 1/(1+r). Every one of these circles touches the point Γ = 1.</p></div>
+  <div class="walk" id="w-rc" data-label="The reflection-coefficient plane with the unit circle, dots computed for one resistance value, and the constant-resistance circle through them with its centre and radius marked; circles A, B and C for r equal to 0, 1 and 2">
+    <div class="ctrls">
+      <label class="ctrl"><span>Resistance r</span> <output id="rc-r-o"></output><input type="range" id="rc-r" min="0" max="5" step="0.05" value="1"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="rc-try"><span class="lbl">Your page 2 examples:</span>
+    <button class="btn small" data-preset="a">A · r = 0</button>
+    <button class="btn small" data-preset="b">B · r = 1</button>
+    <button class="btn small" data-preset="c">C · r = 2</button>
+    <button class="btn small" data-preset="big">r = 5</button>
+  </div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Circle</th><th>Centre</th><th>Radius</th><th>Crosses the real axis at</th></tr></thead>
+    <tbody>
+      <tr><td>A · \(r = 0\)</td><td>\((0, 0)\)</td><td>\(1\)</td><td>\(\Gamma_r = -1\) and \(1\)</td></tr>
+      <tr><td>B · \(r = 1\)</td><td>\((\tfrac12, 0)\)</td><td>\(\tfrac12\)</td><td>\(\Gamma_r = 0\) and \(1\)</td></tr>
+      <tr><td>C · \(r = 2\)</td><td>\((\tfrac23, 0)\)</td><td>\(\tfrac13\)</td><td>\(\Gamma_r = \tfrac13\) and \(1\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>That is the board sketch at the bottom of your page 2: three circles nested inside each other, all kissing at the right-hand end of the axis. The left crossing is always \(\Gamma_r = \dfrac{r-1}{r+1}\), which is just \(\Gamma\) for a plain resistor.</p>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="x arcs" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Arcs of constant x</h2>
+  <div class="idea"><span class="label">The idea</span><p>Fix x and let r run from 0 to ∞: the Γ points form an arc of the circle with centre (1, 1/x) and radius 1/|x|. Positive x bends up, negative x bends down, and x = 0 is the straight real axis.</p></div>
+  <div class="walk" id="w-xc" data-label="The reflection-coefficient plane with the resistance circles A, B and C, dots computed for one reactance value, and the constant-reactance circle through them: dashed outside the unit circle, solid inside it, with its centre marked">
+    <div class="ctrls">
+      <label class="ctrl"><span>Reactance x</span> <output id="xc-x-o"></output><input type="range" id="xc-x" min="-5" max="5" step="0.05" value="1"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="xc-try"><span class="lbl">Your page 3:</span>
+    <button class="btn small" data-preset="p1">x = +1</button>
+    <button class="btn small" data-preset="m1">x = −1</button>
+    <button class="btn small" data-preset="zero">x = 0</button>
+    <button class="btn small" data-preset="half">x = 0.5</button>
+    <button class="btn small" data-preset="two">x = 2</button>
+  </div>
+  <svg class="diagram" viewBox="0 0 380 296" role="img" aria-label="The unit circle with six reactance arcs drawn from the rim to the point Gamma equals 1: x equals plus and minus 1 starting at the top and bottom of the rim, x equals plus and minus 0.5 starting further left at 126.9 degrees, and x equals plus and minus 2 starting further right at 53.1 degrees; the rim angle is 180 degrees minus 2 arctan x">
+    <line class="axis" x1="76" y1="135" x2="304" y2="135"/>
+    <circle cx="190" cy="135" r="100" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+    <path d="M130 55 A200 200 0 0 0 290 135 M130 215 A200 200 0 0 1 290 135" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4"/>
+    <path d="M250 55 A50 50 0 0 0 290 135 M250 215 A50 50 0 0 1 290 135" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4"/>
+    <path d="M190 35 A100 100 0 0 0 290 135" style="fill:none;stroke:var(--e);stroke-width:2.6"/>
+    <path d="M190 235 A100 100 0 0 1 290 135" style="fill:none;stroke:var(--h);stroke-width:2.6"/>
+    <circle cx="190" cy="35" r="4.5" style="fill:var(--e)"/>
+    <circle cx="190" cy="235" r="4.5" style="fill:var(--h)"/>
+    <circle cx="130" cy="55" r="4" style="fill:var(--muted)"/>
+    <circle cx="130" cy="215" r="4" style="fill:var(--muted)"/>
+    <circle cx="250" cy="55" r="4" style="fill:var(--muted)"/>
+    <circle cx="250" cy="215" r="4" style="fill:var(--muted)"/>
+    <circle cx="290" cy="135" r="4" style="fill:var(--ink)"/>
+    <text x="190" y="24" text-anchor="middle" class="sb te">x = +1 · 90°</text>
+    <text x="122" y="47" text-anchor="end" class="sl">x = +0.5 · 126.9°</text>
+    <text x="258" y="47" class="sl">x = +2 · 53.1°</text>
+    <text x="190" y="254" text-anchor="middle" class="sb th">x = −1 · −90°</text>
+    <text x="122" y="229" text-anchor="end" class="sl">x = −0.5 · −126.9°</text>
+    <text x="258" y="229" class="sl">x = −2 · −53.1°</text>
+    <text x="298" y="139" class="sl">Γ = 1</text>
+    <text x="84" y="139" text-anchor="end" class="sl">Γ = −1</text>
+    <text x="190" y="274" text-anchor="middle" class="sl">an arc meets the rim where Γ = e<tspan baseline-shift="super" font-size="9">jθ</tspan>,</text>
+    <text x="190" y="292" text-anchor="middle" class="sl">which is z = j·cot(θ/2), so θ = 180° − 2 arctan x</text>
+  </svg>
+  <p>That rule (mine, from putting \(\Gamma = e^{j\theta}\) into \(z = (1+\Gamma)/(1-\Gamma)\)) is how to check the dashed curves on your page 3. They leave the rim at about \((-0.6, \pm0.8)\) and \((0.6, \pm0.8)\), which is where the \(x = \pm0.5\) and \(x = \pm2\) arcs meet the rim.</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Plot it" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>The chart, one point, half a turn</h2>
+  <div class="idea"><span class="label">The idea</span><p>Print both families on one disc and you have the Smith chart. A point sits where its r circle meets its x arc, its distance from the centre is |Γ| (which the SWR ruler converts), and the point straight across the centre is its admittance.</p></div>
+  <div class="walk" id="w-plot" data-label="A Smith chart drawn from the exact circle formulas, with the r equals 0.4 circle and the x equals 0.8 arc traced in blue, their crossing marked, the distance from the centre read on an SWR ruler underneath, and a straight line through the centre to the opposite point 0.5 minus j1"></div>
+
+  <h3>Place your own point</h3>
+  <div class="lab" id="plab">
+    <div class="lab-head"><span class="kicker">Lab · z in, Γ out</span><span class="muted" style="font-size:13px">every circle computed, not traced</span></div>
+    <div class="btnrow" id="pl-try">
+      <button class="btn small" data-preset="p5">Your page 5: 0.4 + j0.8</button>
+      <button class="btn small" data-preset="sep16">Sep 16 load: 0.5 − j1</button>
+      <button class="btn small" data-preset="match">Matched: 1</button>
+      <button class="btn small" data-preset="short">Short: 0</button>
+      <button class="btn small" data-preset="ind">Pure inductor: j1</button>
+      <button class="btn small" data-preset="r2x1">2 + j1</button>
+    </div>
+    <canvas id="pl-cv" role="img" aria-label="A Smith chart with the chosen resistance circle and reactance arc highlighted, the point where they cross, its reflection coefficient drawn as an arrow from the centre, and optionally the admittance point on the opposite side"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Resistance r</span> <output id="pl-r-o"></output><input type="range" id="pl-r" min="0" max="5" step="0.05" value="0.4"></label>
+      <label class="ctrl"><span>Reactance x</span> <output id="pl-x-o"></output><input type="range" id="pl-x" min="-5" max="5" step="0.05" value="0.8"></label>
+    </div>
+    <div class="btnrow"><span class="lbl">Show:</span><button class="btn small" id="pl-y" aria-pressed="false">Admittance point (half a turn)</button></div>
+    <div class="readout">
+      <div><b>Γ</b><span id="pl-g"></span></div>
+      <div><b>|Γ| and angle</b><span id="pl-gp"></span></div>
+      <div><b>SWR</b><span id="pl-s"></span></div>
+      <div><b class="f">y = 1/z</b><span id="pl-yv"></span></div>
+    </div>
+    <p class="say" id="pl-say"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">The presets are mine, picked to match your pages. The chart here prints r = 0, 0.2, 0.5, 1, 2, 5 and x = ±0.2, ±0.5, ±1, ±2, ±5; your printed chart on page 4 has many more of the same circles. For more practice reading a chart, see <a href="../smith-chart-basics/">Smith Chart Basics</a> and <a href="../smith-chart-moves/">Smith Chart Moves</a>.</p>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>z = Z<sub>L</sub>/Z<sub>0</sub> = r + jx. Γ = (z − 1)/(z + 1), and back, z = (1 + Γ)/(1 − Γ). Constant r: circle, centre (r/(1+r), 0), radius 1/(1+r). Constant x: circle, centre (1, 1/x), radius 1/|x|, only the arc inside |Γ| = 1. SWR = (1 + |Γ|)/(1 − |Γ|). Straight across the centre is y = 1/z.</p></div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Word</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Normalized</td><td>Divided by \(Z_0\) (or by \(Y_0\) for admittance). Lowercase letters, no units</td></tr>
+      <tr><td>Γ plane</td><td>The plane with \(\Gamma_r\) across and \(\Gamma_i\) up. Passive loads fill the disc \(|\Gamma| \le 1\)</td></tr>
+      <tr><td>r circle</td><td>Every \(\Gamma\) whose load has the same resistance \(r\)</td></tr>
+      <tr><td>x arc</td><td>Every \(\Gamma\) whose load has the same reactance \(x\); upper half inductive, lower half capacitive</td></tr>
+      <tr><td>SWR circle</td><td>Circle about the centre of radius \(|\Gamma|\); every point on it has the same SWR</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Three small fixes for your notes</h3>
+  <div class="callout bad"><span class="label">Copying slips</span>
+    <ul>
+      <li><b>Page 2, the \(r_\ell = 2\) line.</b> It reads \(\left(\tfrac23, 0\right),\) and stops. The radius is missing: \(\dfrac{1}{1+2} = \tfrac13\). With it, circle C runs from \(\Gamma_r = \tfrac13\) to \(1\), which is how the board sketch draws it.</li>
+      <li><b>Page 3, top.</b> The radius of an x circle is \(\left|\dfrac{1}{x_\ell}\right|\), with the absolute value bars (the board has them). Without them \(x_\ell = -1\) would give a radius of \(-1\). Also add the line from the board photo that your handwriting skips: \(x_\ell = -1 \rightarrow (1, -1),\ 1\).</li>
+      <li><b>Page 1, the \(x_\ell\) line.</b> It reads "\(x_\ell = x_\ell = X_L/Z_0\)", with the symbol written twice. It is just \(x_\ell = X_L/Z_0\).</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>A load \(Z_L = 100 + j50\ \Omega\) sits on a 50 Ω line. Which r circle and x arc is it on, and what are Γ and the SWR?</summary><p>\(z = 2 + j1\): circle C (\(r = 2\)) and the \(x = +1\) arc.</p><div class="eq">\[\Gamma = \frac{1 + j1}{3 + j1}\]\[= 0.4 + j0.2 = 0.447\angle 26.6°\]</div><p>\(\text{SWR} = \dfrac{1.447}{0.553} = 2.62\). Check: \((0.4, 0.2)\) is \(\tfrac13\) from C's centre \((\tfrac23, 0)\) and exactly 1 from the arc's centre \((1, 1)\). The "2 + j1" preset in the chapter 5 lab shows it.</p></details>
+  <details class="q"><summary>Why does every constant-r circle pass through the point Γ = 1?</summary><p>\(\Gamma = 1\) is \(z = \infty\), an open circuit. Keep any finite \(r\) and let \(x \to \pm\infty\): \(|z|\) grows without bound, so \(\Gamma \to 1\). In the formula, put \(\Gamma_r = 1,\ \Gamma_i = 0\) into circle ①: \(\left(1 - \tfrac{r}{1+r}\right)^2 = \left(\tfrac{1}{1+r}\right)^2\), true for every \(r\). That is why the right end of the chart is so crowded.</p></details>
+  <details class="q"><summary>Where is \(z = 0.4 - j0.8\) on the chart, and what is its Γ? Use your page 5 point.</summary><p>Same r circle, but the \(x = -0.8\) arc, which is the \(x = +0.8\) arc flipped across the real axis (formula ② only changes the sign of \(\Gamma_i\)). So it is the mirror image of your red dot: \(\Gamma = 0.620\angle{-97.1°}\), same SWR of 4.27. Set x to −0.8 in the chapter 5 lab to see it.</p></details>
+  <details class="q"><summary>Your red line on page 5 goes through the centre. Why is its far end exactly 1/z?</summary><p>\(y = \dfrac1z = \dfrac{1-\Gamma}{1+\Gamma}\), which is the formula for \(z\) with \(\Gamma\) replaced by \(-\Gamma\). And \(-\Gamma\) is the same distance from the centre on the opposite side: \(0.620\angle{-82.9°}\). Reading that point with the r and x labels gives \(0.5 - j1.0 = 1/(0.4 + j0.8)\).</p></details>
+
+  <h3>Next</h3>
+  <p>Your notes stop with the point plotted and the line drawn; the page 1 matching problem is not finished on the chart yet. The next lesson, <a href="../smith-chart-swr-stubs/">Around the Smith Chart</a>, walks around the SWR circle toward the generator, which is the turning dot from chapter 1, and finishes this load with a stub on the chart. <a href="../stub-matching/">Stub Matching</a> has more practice with the shunt version.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Sep 21 handwritten notes.</div></footer>
+
+<script>
+(function(){
+const r = String.raw;
+const D = Lesson.draw;
+const {txt, line, dashed, arrow, dot, ring, path, labeler, dim, angleArc, axis, tline, fmt, clamp, loop, ease, RAD} = D;
+
+/* ---------- shared maths: exact z <-> Γ maps and the two circle families ---------- */
+const gOf = (zr, zi) => {                 /* Γ = (z − 1)/(z + 1) */
+  const ar = zr - 1, ai = zi, br = zr + 1, bi = zi, d = br * br + bi * bi;
+  return [(ar * br + ai * bi) / d, (ai * br - ar * bi) / d];
+};
+const zOf = (gr, gi) => {                 /* z = (1 + Γ)/(1 − Γ) */
+  const ar = 1 + gr, ai = gi, br = 1 - gr, bi = -gi, d = br * br + bi * bi;
+  return [(ar * br + ai * bi) / d, (ai * br - ar * bi) / d];
+};
+const deg = (gr, gi) => Math.atan2(gi, gr) / RAD;
+/* a Γ plane: centre (cx, cy) in px, unit circle radius R px */
+const plane = (cx, cy, R) => ({cx, cy, R, P: (gr, gi) => [cx + gr * R, cy - gi * R]});
+function circ(ctx, x, y, rad, col, lw, dash, fill, alpha) {
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, Math.max(rad, 0.1), 0, Math.PI * 2);
+  if (fill) { ctx.globalAlpha = alpha == null ? 0.12 : alpha; ctx.fillStyle = fill; ctx.fill(); ctx.globalAlpha = 1; }
+  if (col) { ctx.setLineDash(dash ? (Array.isArray(dash) ? dash : [5, 4]) : []); ctx.strokeStyle = col; ctx.lineWidth = lw || 1.5; ctx.stroke(); }
+  ctx.restore();
+}
+/* constant-r circle: centre r/(1+r), radius 1/(1+r) (always inside the unit disc) */
+function rCircle(ctx, pl, rr, col, lw, dash) {
+  const c = pl.P(rr / (1 + rr), 0); circ(ctx, c[0], c[1], pl.R / (1 + rr), col, lw, dash);
+}
+/* constant-x arc inside the disc, traced point by point from Γ(r + jx) for r = 0 … ∞ */
+function xPts(pl, xx, rmin) {
+  if (Math.abs(xx) < 1e-9) return [pl.P(-1, 0), pl.P(1, 0)];
+  const pts = [], n = 160, u0 = Math.atan(rmin || 0);
+  for (let i = 0; i < n; i++) { const u = u0 + (Math.PI / 2 - u0) * i / n; const g = gOf(Math.tan(u), xx); pts.push(pl.P(g[0], g[1])); }
+  pts.push(pl.P(1, 0));
+  return pts;
+}
+function xArc(ctx, pl, xx, col, lw, dash) { path(ctx, xPts(pl, xx), col, lw, {dashed: dash}); }
+/* the full x circle (centre (1, 1/x), radius 1/|x|), for showing the part outside the disc */
+function xCircleFull(ctx, pl, xx, col, lw) {
+  if (Math.abs(xx) < 1e-9) return;
+  const c = pl.P(1, 1 / xx); circ(ctx, c[0], c[1], pl.R / Math.abs(xx), col, lw, [5, 5]);
+}
+/* small × for a circle's centre */
+function cross(ctx, x, y, col, s) { s = s || 5; line(ctx, x - s, y - s, x + s, y + s, col, 2); line(ctx, x - s, y + s, x + s, y - s, col, 2); }
+/* Γ-plane axes (muted), unit circle in ink */
+function gAxes(ctx, pl, C, L, o) {
+  o = o || {};
+  const {cx, cy, R} = pl, ex = o.ext == null ? 0.25 : o.ext;
+  axis(ctx, cx - R - 10, cy, cx + R * (1 + ex) + 10, cy, null, {});
+  axis(ctx, cx, cy + R + 10, cx, cy - R - 16, null, {});
+  L.txt(ctx, 'Γ_r', cx + R * (1 + ex) + 8, cy + 14, C.muted, 'right', 12, 600);
+  L.txt(ctx, 'Γ_i', cx + 8, cy - R - 12, C.muted, 'left', 12, 600);
+  if (o.unit !== false) circ(ctx, cx, cy, R, C.ink, 1.6);
+}
+const RGRID = [0.2, 0.5, 1, 2, 5], XGRID = [0.2, 0.5, 1, 2, 5];
+/* a Smith chart grid from the formulas; labels optional */
+function chartGrid(ctx, pl, C, L, o) {
+  o = o || {};
+  const col = o.col || C.rule, lw = o.lw || 1.1, rcol = o.rcol || col, xcol = o.xcol || col;
+  ctx.save(); ctx.beginPath(); ctx.arc(pl.cx, pl.cy, pl.R, 0, Math.PI * 2); ctx.clip();
+  RGRID.forEach(rr => rCircle(ctx, pl, rr, rcol, lw));
+  XGRID.forEach(xx => { xArc(ctx, pl, xx, xcol, lw); xArc(ctx, pl, -xx, xcol, lw); });
+  ctx.restore();
+  line(ctx, pl.cx - pl.R, pl.cy, pl.cx + pl.R, pl.cy, col, lw);
+  circ(ctx, pl.cx, pl.cy, pl.R, C.ink, 1.8);
+  if (o.labels) {
+    const sz = o.size || 11;
+    [0].concat(RGRID).forEach(rr => {
+      const g = (rr - 1) / (rr + 1), p = pl.P(g, 0);
+      L.txt(ctx, rr === 0 ? '0' : String(rr), p[0] + (rr === 0 ? 3 : 2), p[1] - 8, C.muted, 'left', sz, 600);
+    });
+    XGRID.forEach(xx => {
+      [1, -1].forEach(s => {
+        const th = 2 * Math.atan(1 / xx) * s, rad = pl.R + (o.narrow ? 11 : 13);
+        L.txt(ctx, (s > 0 ? '+' : '−') + 'j' + xx, pl.cx + rad * Math.cos(th), pl.cy - rad * Math.sin(th), C.muted, Math.cos(th) > 0.3 ? 'left' : Math.cos(th) < -0.3 ? 'right' : 'center', sz, 600);
+      });
+    });
+  }
+}
+/* write a complex number like 0.4 + j0.8 */
+const cstr = (a, b, d) => { d = d == null ? 2 : d; const re = fmt(a, d), im = fmt(Math.abs(b), d); return re + (b < 0 ? ' − j' : ' + j') + im; };
+/* small load box drawn between the two conductors */
+function box(ctx, x, yT, yB, col, label, C, L, side) {
+  const bw = 16, bh = Math.min(30, (yB - yT) * 0.55), ym = (yT + yB) / 2;
+  line(ctx, x, yT, x, ym - bh / 2, C.ink, 2); line(ctx, x, ym + bh / 2, x, yB, C.ink, 2);
+  ctx.save(); ctx.fillStyle = C.card; ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.fillRect(x - bw / 2, ym - bh / 2, bw, bh); ctx.strokeRect(x - bw / 2, ym - bh / 2, bw, bh); ctx.restore();
+  if (label && L) L.txt(ctx, label, x + (side < 0 ? -bw / 2 - 6 : bw / 2 + 6), ym, col, side < 0 ? 'right' : 'left', 13, 700);
+}
+
+/* ---------- Chapter 1: the Sep 16 matching example, and Γ turning as you walk back ---------- */
+const GL = gOf(0.5, -1);                                   /* load Γ: 0.0769 − j0.615 = 0.620∠−82.9° */
+const GLm = Math.hypot(GL[0], GL[1]), GLa = Math.atan2(GL[1], GL[0]);
+const PHI_M = Math.acos(-GLm);                             /* |angle| where Re{y} = 1: 128.3° */
+const L1 = (GLa + PHI_M) / (4 * Math.PI);                  /* first crossing: 0.0631 λ */
+const L2 = (GLa + 2 * Math.PI - PHI_M) / (4 * Math.PI);    /* second crossing: 0.2067 λ */
+const gAt = l => [GLm * Math.cos(GLa - 4 * Math.PI * l), GLm * Math.sin(GLa - 4 * Math.PI * l)];
+Lesson.walk('w-recap', {
+  ratio: w => w < 520 ? 1.38 : 0.52,
+  maxH: 430,
+  freezeT: 3.2,
+  steps: [
+    {title: 'The problem from Sep 16', html: r`<p>This is the left half of the board photo on your page 1. Behind it is the Sep 16 load: a 50 Ω line ending in \(Z_L = 25 - j50\ \Omega\). Divide by \(Z_0\): \(z_L = 0.5 - j1\). Its admittance is \(y_L = 1/z_L = 0.4 + j0.8\), the number in the photo.</p><p>The yellow "NORMALIZED" is why the letters are lowercase: divided by \(Z_0\) (or by \(Y_0\) for admittance), so no units. The line is not matched, because \(z_L \ne 1\).</p>`},
+    {title: 'The answer from last time', html: r`<p>The right half of the photo. Go \(0.062\lambda\) back toward the generator. There the line looks like \(y_{in} = 1 + j1.57\): the right real part, plus a leftover susceptance.</p><p>Put a shunt element \(y_m = -j1.57\) (green) across the line at that spot. Parallel admittances add, so the total is \(1 + j1.57 - j1.57 = 1\). Matched.</p><p>These are the photo's rounded numbers. Carried one more digit they are 0.063λ and \(1 + j1.58\), the values in <a href="../matching-admittance/">Matching by Hand</a>; step 4 gets them again from this picture.</p>`},
+    {title: 'Walking back turns Γ', html: r`<p>Now the picture on the right. The load's reflection coefficient is</p><div class="eq">\[\begin{aligned}\Gamma_L &= \frac{z_L-1}{z_L+1} = \frac{-0.5-j1}{1.5-j1}\\ &= 0.620\angle{-82.9°}\end{aligned}\]</div><p>A distance \(l\) back from the load, \(\Gamma(l) = \Gamma_L e^{-j2\beta l}\): same size, angle reduced by \(2\beta l = 720°\,l/\lambda\). So as the marker on the line moves left, the orange dot turns clockwise on a circle of radius 0.62. Half a wavelength is one full turn.</p>`},
+    {title: 'Where the algebra was aiming', html: r`<p>Last time you solved \(\text{Re}\{y_{in}\} = 1\). In this plane, the \(\Gamma\)'s that give \(y = 1 + jb\) form the dashed green circle. The turning dot first reaches it after \(45.5°\), and again after \(148.8°\):</p><div class="eq">\[l_1 = \tfrac{45.5°}{720°}\lambda = 0.063\lambda\]\[l_2 = \tfrac{148.8°}{720°}\lambda = 0.207\lambda\]</div><p>At \(l_1\), \(y = 1 + j1.58\); at \(l_2\), \(y = 1 - j1.58\). Your 0.062λ and −j1.57 are the first one, rounded.</p>`},
+    {title: 'Why a chart', html: r`<p>The only hard part was finding that dashed circle. If the \(\Gamma\) plane came with circles of constant resistance and reactance already printed on it, you would read the crossing off instead of solving \(\cos(2\beta l + 1.44) = -0.61\) (exactly \(-|\Gamma_L| = -0.620\)).</p><p>That printed \(\Gamma\) plane is the Smith chart (the faint grid now in the picture). The dashed circle turns out to be one of its circles, turned half around; chapter 5 shows why.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    /* layout */
+    let xG, xLd, yT, yB, pl;
+    if (narrow) { xG = 18; xLd = w - 70; yT = 58; yB = 104; const R = Math.min(w * 0.3, (h - yB - 116) / 2); pl = plane(w * 0.62, yB + 84 + R, R); }
+    else { xG = 22; xLd = w * 0.34; yT = h * 0.3; yB = h * 0.5; const R = Math.min(h * 0.38, w * 0.2); pl = plane(w * 0.76, h * 0.53, R); }
+    const sc = (xLd - xG) / 0.25;                           /* the drawn line is a quarter wavelength long */
+    const cap = ['z_L = 0.5 − j1, so y_L = 0.4 + j0.8', 'shunt −j1.57 at 0.062λ: matched', 'walk back l: Γ turns by 2βl', 'Re{y} = 1 on the dashed circle', 'the Γ plane with circles printed on it'][step];
+    L.txt(ctx, cap, narrow ? w / 2 : (xG + xLd) / 2 + 10, 14, step === 4 ? C.accent : C.ink, 'center', 13, 700);
+
+    /* the line and the load */
+    tline(ctx, xG, xLd, yT, yB, {});
+    box(ctx, xLd + 22, yT, yB, C.ink, null, C, L);
+    line(ctx, xLd, yT, xLd + 22, yT, C.ink, 2); line(ctx, xLd, yB, xLd + 22, yB, C.ink, 2);
+    L.reserve(xLd + 12, yT, 22, yB - yT);
+    L.txt(ctx, 'y_L', xLd + 36, (yT + yB) / 2 - 9, C.ink, 'left', 13, 700);
+    L.txt(ctx, '0.4 + j0.8', xLd + 36, (yT + yB) / 2 + 9, C.ink, 'left', 12, 600);
+    L.txt(ctx, 'Z_0 = 50 Ω', (xG + xLd) / 2, yB + 18, C.muted, 'center', 12, 600);
+    if (step === 0) {
+      if (narrow) {   /* label ends above the load; arrow runs right of the load's lead down to y_L */
+        L.txt(ctx, 'normalized: no units', xLd + 24, yT - 17, C.warn, 'right', 12, 600);
+        arrow(ctx, xLd + 28, yT - 14, xLd + 38, yT + 4, C.warn, 1.4, 6);
+      } else {
+        L.txt(ctx, 'normalized: no units', xLd + 4, yT - 30, C.warn, 'center', 12, 600);
+        arrow(ctx, xLd + 30, yT - 22, xLd + 40, (yT + yB) / 2 - 20, C.warn, 1.4, 6);
+      }
+      L.txt(ctx, '← generator', xG, yT - 14, C.muted, 'left', 12, 600);
+    }
+    /* time / position along the line */
+    let l = null;
+    if (step === 2) l = 0.25 * ease(loop(env.t, 9, 1.8));
+    if (step === 3) l = L1;
+    const xs = xLd - L1 * sc;
+    if (step === 1 || step === 3) {
+      box(ctx, xs, yT, yB, C.accent, null, C, L);
+      L.reserve(xs - 10, yT, 20, yB - yT);
+      L.txt(ctx, 'y_m = −j1.57', xs, yT - 16, C.accent, 'center', 13, 700);
+      dim(ctx, xs, yB + 36, xLd, yB + 36, null, {col: C.muted});
+      L.txt(ctx, '0.062λ', (xs + xLd) / 2, yB + 50, C.ink, 'center', 12, 700);
+      L.reserve(xs, yB + 28, xLd - xs, 16);
+      if (step === 1) {
+        arrow(ctx, xs - 52, (yT + yB) / 2, xs - 12, (yT + yB) / 2, C.accent, 2.2, 8);
+        L.txt(ctx, 'y_{in} = 1', xs - 56, (yT + yB) / 2, C.accent, 'right', 13, 700);
+      }
+    }
+    if (l !== null && step === 2) {
+      const xm = xLd - l * sc;
+      dashed(ctx, xm, yT - 22, xm, yB + 8, C.e, 2);
+      dot(ctx, xm, yT - 22, C.e, 4);
+      dim(ctx, xm, yB + 36, xLd, yB + 36, null, {col: C.muted});
+      L.txt(ctx, 'l = ' + l.toFixed(3) + 'λ', Math.max(xG + 30, (xm + xLd) / 2), yB + 52, C.e, 'center', 12, 700);
+    }
+
+    /* steps 0-1: the numbers, where the Γ plane will go */
+    if (step <= 1) {
+      const lines = step === 0
+        ? [['Z_L = 25 − j50 Ω,  Z_0 = 50 Ω', C.ink, 600], ['z_L = Z_L / Z_0 = 0.5 − j1', C.ink, 700], ['y_L = 1 / z_L = 0.4 + j0.8', C.ink, 700], ['not matched: z_L ≠ 1', C.e, 700]]
+        : [['at 0.062λ from the load:', C.ink, 600], ['y_{in} = 1 + j1.57', C.ink, 700], ['add the shunt: + (−j1.57)', C.accent, 700], ['total y = 1: matched', C.accent, 700]];
+      const x0 = narrow ? 24 : xG + 8, y0 = narrow ? yB + 90 : yB + 84;
+      lines.forEach((ln, i) => L.txt(ctx, ln[0], x0, y0 + i * 22, ln[1], 'left', 13, ln[2]));
+      /* where the Γ plane will appear from step 3 on */
+      if (!narrow) {
+        circ(ctx, pl.cx, pl.cy, pl.R, C.rule, 1.4, [5, 5]);
+        line(ctx, pl.cx - pl.R, pl.cy, pl.cx + pl.R, pl.cy, C.rule, 1);
+        line(ctx, pl.cx, pl.cy - pl.R, pl.cx, pl.cy + pl.R, C.rule, 1);
+        L.txt(ctx, 'the Γ plane: from step 3', pl.cx, pl.cy - pl.R - 16, C.muted, 'center', 12, 600);
+        L.txt(ctx, step === 0 ? 'Γ_L will be a point in here' : 'the match will be a circle in here', pl.cx, pl.cy + pl.R + 18, C.muted, 'center', 11.5, 600);
+      }
+    }
+    /* Γ plane */
+    if (step >= 2) {
+      const {cx, cy, R} = pl;
+      if (step === 4) chartGrid(ctx, pl, C, L, {});
+      gAxes(ctx, pl, C, L, {ext: 0.12});
+      circ(ctx, cx, cy, GLm * R, C.muted, 1.2, [4, 4]);
+      if (step >= 3) {
+        const c = pl.P(-0.5, 0); circ(ctx, c[0], c[1], R * 0.5, C.accent, 2, [6, 4]);
+        L.txt(ctx, 'Re{y} = 1', c[0], c[1] - 13, C.accent, 'center', 12, 700);
+      }
+      const p0 = pl.P(GL[0], GL[1]);
+      const lnow = step === 2 ? l : L1;
+      /* the turned arc */
+      ctx.save(); ctx.strokeStyle = C.e; ctx.lineWidth = 3; ctx.beginPath();
+      ctx.arc(cx, cy, GLm * R, -GLa, -(GLa - 4 * Math.PI * lnow), false); ctx.stroke(); ctx.restore();
+      dot(ctx, p0[0], p0[1], C.ink, 5);
+      L.txt(ctx, 'Γ_L (load)', p0[0] + 10, p0[1] + 12, C.ink, 'left', 12, 700);
+      const g = gAt(lnow), p = pl.P(g[0], g[1]);
+      if (step === 2) {
+        arrow(ctx, cx, cy, p[0], p[1], C.e, 2.2, 8);
+        dot(ctx, p[0], p[1], C.e, 6);
+        L.txt(ctx, 'Γ(l)', p[0] - 10, p[1] - 4, C.e, 'right', 13, 700);
+        if (narrow) L.txt(ctx, '2βl = ' + Math.round(720 * l) + '°', 8, cy - R + 6, C.e, 'left', 12, 700);
+        else L.txt(ctx, '2βl = ' + Math.round(720 * l) + '°', cx + R * 0.15, cy - R - 26, C.e, 'left', 12, 700);
+        L.txt(ctx, 'clockwise', cx - R * 0.62, cy + R * 0.85, C.muted, 'right', 11, 600);
+      }
+      if (step >= 3) {
+        const q1 = gAt(L1), q2 = gAt(L2), a1 = pl.P(q1[0], q1[1]), a2 = pl.P(q2[0], q2[1]);
+        dot(ctx, a1[0], a1[1], C.accent, 6); dot(ctx, a2[0], a2[1], C.accent, 5);
+        const lx = cx - R - 10;
+        L.txt(ctx, 'y = 1 + j1.58', lx, a1[1] + 2, C.accent, 'right', 12, 700);
+        L.txt(ctx, 'at l = 0.063λ', lx, a1[1] + 18, C.muted, 'right', 11, 600);
+        L.txt(ctx, 'y = 1 − j1.58', lx, a2[1] - 18, C.accent, 'right', 12, 700);
+        L.txt(ctx, 'at l = 0.207λ', lx, a2[1] - 2, C.muted, 'right', 11, 600);
+        dashed(ctx, lx + 4, a1[1] + 2, a1[0] - 7, a1[1], C.muted, 1, [2, 3]);
+        dashed(ctx, lx + 4, a2[1] - 10, a2[0] - 7, a2[1], C.muted, 1, [2, 3]);
+        if (step === 3) L.txt(ctx, 'turned 45.5°', cx + R * 0.05, cy + R + 26, C.e, 'center', 12, 700);
+      }
+      if (narrow) L.txt(ctx, '|Γ| = 0.62', cx + R * 0.3, cy - GLm * R - 9, C.muted, 'center', 11, 600);
+      else L.txt(ctx, '|Γ| = 0.62', cx + GLm * R * 0.72 + 6, cy - GLm * R * 0.72 - 6, C.muted, 'left', 11, 600);
+    }
+  }
+});
+
+/* ---------- Chapter 2: z plane <-> Γ plane, and the two arrows 1 + Γ and 1 − Γ ---------- */
+Lesson.walk('w-zg', {
+  animate: false,
+  ratio: w => w < 520 ? 1.7 : 0.52,
+  maxH: 640,
+  steps: [
+    {title: 'Normalize first', html: r`<p>Page 1, under the "Smith Charts" heading: \(Z_L = R_L + jX_L \rightarrow z = r + jx\), with</p><div class="eq">\[r = \frac{R_L}{Z_0},\qquad x = \frac{X_L}{Z_0}\]</div><p>Your red "r" mark points at \(r\). Example, the load from chapter 1: \(25 - j50\ \Omega\) on \(50\ \Omega\) gives \(r = 0.5,\ x = -1\). In the picture, \(r\) runs across and \(x\) up. Real loads have \(r \ge 0\): the shaded right half.</p>`},
+    {title: 'Every z has a Γ', html: r`<div class="eq">\[\Gamma = \frac{z-1}{z+1}\quad\Longleftrightarrow\quad z = \frac{1+\Gamma}{1-\Gamma}\]</div><p>Turning it around is one line: \(\Gamma(z+1) = z-1\), so \(z(1-\Gamma) = 1+\Gamma\). That is the third line of your page 1, right-hand side, where you already divided out \(Z_0\). For our point, \(\Gamma = 0.077 - j0.615 = 0.620\angle{-82.9°}\).</p><p>The whole shaded half-plane folds into the disc \(|\Gamma| \le 1\) on the right. A load with \(r \ge 0\) can't send back more than it receives.</p>`},
+    {title: 'Name the parts of Γ', html: r`<p>Write \(\Gamma = \Gamma_r + j\Gamma_i\), its coordinates in the right-hand plane. (In your handwriting the \(r\) subscript often looks like a 2.) Then</p><div class="eq">\[z = \frac{1+\Gamma_r+j\Gamma_i}{1-\Gamma_r-j\Gamma_i}\]</div><p>For our point \(\Gamma_r = 0.077\) and \(\Gamma_i = -0.615\): the two dashed feet in the picture.</p>`},
+    {title: 'Top and bottom are two arrows', html: r`<p>In the picture, \(1+\Gamma\) is the arrow from the point \(-1\) to \(\Gamma\) (orange) and \(1-\Gamma\) is the arrow from \(\Gamma\) to \(+1\) (blue). So \(z\) is the orange arrow divided by the blue one: \(|z| = 1.24/1.11 = 1.12\), which is \(|0.5 - j1|\).</p><p>To split \(z\) into \(r\) and \(x\), the bottom has to be real. Multiply top and bottom by the bottom's conjugate, \((1-\Gamma_r) + j\Gamma_i\) (the orange note on page 1). The bottom becomes the blue arrow's length squared, \((1-\Gamma_r)^2 + \Gamma_i^2\).</p>`},
+    {title: 'Multiply out the top', html: r`<div class="eq">\[(1+\Gamma_r+j\Gamma_i)(1-\Gamma_r+j\Gamma_i)\]\[= \underbrace{1-\Gamma_r^2-\Gamma_i^2}_{\text{real}} + j\,\underbrace{2\Gamma_i}_{\text{imaginary}}\]</div><p>The real part (your red "HAS REAL Part") is \(1 - |\Gamma|^2\): it depends only on the distance from the centre, the dashed circle. The imaginary part (also in red/magenta on your page, "Imaginary") is twice the height \(\Gamma_i\).</p><p>Numbers: real \(1 - 0.385 = 0.615\), imaginary \(2(-0.615) = -1.231\), bottom \(0.852 + 0.379 = 1.231\).</p>`},
+    {title: 'Read off r and x', html: r`<div class="eq">\[r = \frac{1-\Gamma_r^2-\Gamma_i^2}{(1-\Gamma_r)^2+\Gamma_i^2}\quad ①\]\[x = \frac{2\Gamma_i}{(1-\Gamma_r)^2+\Gamma_i^2}\quad ②\]</div><p>Check with the numbers: \(r = 0.615/1.231 = 0.500\) and \(x = -1.231/1.231 = -1.000\). Back where we started: the green ring in the \(z\) plane.</p><p>No units anywhere, as expected: \(\Gamma\), \(r\) and \(x\) are all ratios.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const g = gOf(0.5, -1);
+    /* z plane box */
+    let zs, zx0, zy0, pl;
+    if (narrow) { zs = Math.min((w - 60) / 2.5, (h * 0.44 - 40) / 2.8); zx0 = 30 + 0.45 * zs; zy0 = 24 + 1.45 * zs; const R = Math.min(w * 0.33, (h - zy0 - 1.45 * zs - 70) / 2.3); pl = plane(w * 0.5, zy0 + 1.45 * zs + 50 + R, R); }
+    else { zs = Math.min((w * 0.4 - 30) / 2.5, (h - 60) / 2.9); zx0 = 30 + 0.45 * zs; zy0 = h * 0.52; const R = Math.min(h * 0.38, w * 0.19); pl = plane(w * 0.74, h * 0.52, R); }
+    const Zp = (a, b) => [zx0 + a * zs, zy0 - b * zs];
+    /* shaded passive half-plane */
+    ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = C.accentSoft; ctx.fillRect(zx0, zy0 - 1.35 * zs, 1.95 * zs, 2.7 * zs); ctx.restore();
+    axis(ctx, zx0 - 0.4 * zs, zy0, zx0 + 2.05 * zs, zy0, null, {});
+    axis(ctx, zx0, zy0 + 1.4 * zs, zx0, zy0 - 1.45 * zs, null, {});
+    L.txt(ctx, 'r', zx0 + 2.05 * zs, zy0 + 14, C.muted, 'right', 13, 700);
+    L.txt(ctx, 'x', zx0 + 9, zy0 - 1.42 * zs, C.muted, 'left', 13, 700);
+    L.txt(ctx, 'z plane', zx0 + 1.9 * zs, zy0 - 1.25 * zs, C.ink, 'right', 13, 700);
+    L.txt(ctx, 'r ≥ 0', zx0 + 1.55 * zs, zy0 + 0.5 * zs, C.accent, 'center', 12, 600);
+    [1].forEach(k => { line(ctx, Zp(k, 0)[0], zy0 - 4, Zp(k, 0)[0], zy0 + 4, C.muted, 1.2); L.txt(ctx, '1', Zp(k, 0)[0], zy0 + 13, C.muted, 'center', 11); });
+    const zp = Zp(0.5, -1);
+    dashed(ctx, zp[0], zp[1], zp[0], zy0, C.muted, 1.2); dashed(ctx, zp[0], zp[1], zx0, zp[1], C.muted, 1.2);
+    L.txt(ctx, 'r = 0.5', zp[0], zy0 - 11, C.ink, 'center', 12, 600);
+    L.txt(ctx, 'x = −1', zx0 - 6, zp[1], C.ink, 'right', 12, 600);
+    if (step === 3 || step === 4) { arrow(ctx, zx0, zy0, zp[0], zp[1], C.muted, 1.8, 8); L.txt(ctx, '|z| = 1.12', (zx0 + zp[0]) / 2 + 8, (zy0 + zp[1]) / 2 + 2, C.muted, 'left', 11, 600); }
+    /* step 2: landmarks that show where the half-plane goes */
+    if (step === 1) {
+      line(ctx, zx0, zy0 + 1.35 * zs, zx0, zy0 - 1.35 * zs, C.h, 3.2);
+      line(ctx, zx0, zy0, zx0 + 1.95 * zs, zy0, C.accent, 3.2);
+      L.txt(ctx, 'r = 0 (x axis)', zx0 + 6, zy0 - 1.2 * zs, C.h, 'left', 12, 700);
+      const z0 = Zp(0, 0), z1 = Zp(1, 0);
+      dot(ctx, z0[0], z0[1], C.h, 5); L.txt(ctx, 'z = 0', z0[0] - 6, z0[1] + 14, C.h, 'right', 11.5, 700);
+      dot(ctx, z1[0], z1[1], C.ink, 5); L.txt(ctx, 'z = 1', z1[0], z1[1] + 15, C.ink, 'center', 11.5, 700);
+      arrow(ctx, zx0 + 1.55 * zs, zy0, zx0 + 1.95 * zs, zy0, C.accent, 2.4, 8);
+      L.txt(ctx, 'z → ∞', zx0 + 1.95 * zs, zy0 + 15, C.accent, 'right', 11.5, 700);
+    }
+    dot(ctx, zp[0], zp[1], C.ink, 5.5);
+    L.txt(ctx, 'z = 0.5 − j1', zp[0] + (step === 5 ? 16 : 10), zp[1] + 4, C.ink, 'left', 13, 700);
+    if (step === 5) {
+      ring(ctx, zp[0], zp[1], C.accent, 11, 2.6);
+      L.txt(ctx, 'r = 0.615 / 1.231 = 0.500', zx0 + 0.15 * zs, zy0 - 0.95 * zs, C.accent, 'left', 12, 700);
+      L.txt(ctx, 'x = −1.231 / 1.231 = −1.000', zx0 + 0.15 * zs, zy0 - 0.95 * zs + 17, C.accent, 'left', 12, 700);
+    }
+    if (step === 0) {
+      L.txt(ctx, 'Z_L = 25 − j50 Ω', zx0 + 0.15 * zs, zy0 - 0.95 * zs, C.muted, 'left', 12, 600);
+      L.txt(ctx, 'divide by Z_0 = 50 Ω', zx0 + 0.15 * zs, zy0 - 0.95 * zs + 17, C.muted, 'left', 12, 600);
+      return;
+    }
+    /* Γ plane */
+    const {cx, cy, R} = pl;
+    circ(ctx, cx, cy, R, null, 0, false, C.accentSoft, 0.5);
+    gAxes(ctx, pl, C, L, {ext: 0.12});
+    L.txt(ctx, 'Γ plane', cx - R * 0.72, cy - R * 0.98, C.ink, 'right', 13, 700);
+    if (step <= 2) L.txt(ctx, '|Γ| ≤ 1', cx - R * 0.5, step === 2 ? cy - R * 0.55 : cy + R * 0.62, C.accent, 'center', 12, 600);
+    if (step === 1) {
+      circ(ctx, cx, cy, R, C.h, 3.2);
+      line(ctx, cx - R, cy, cx + R, cy, C.accent, 3.2);
+      L.txt(ctx, 'r = 0 → rim', cx + R * 0.72, cy + R * 0.86, C.h, 'left', 12, 700);
+      const a = pl.P(-1, 0), b = pl.P(0, 0), c = pl.P(1, 0);
+      dot(ctx, a[0], a[1], C.h, 5); L.txt(ctx, 'z = 0', a[0] + 6, a[1] - 13, C.h, 'left', 11.5, 700);
+      dot(ctx, b[0], b[1], C.ink, 5); L.txt(ctx, 'z = 1', b[0] - 6, b[1] - 13, C.ink, 'right', 11.5, 700);
+      dot(ctx, c[0], c[1], C.accent, 5); L.txt(ctx, 'z = ∞', c[0] - 6, c[1] + 15, C.accent, 'right', 11.5, 700);
+      L.txt(ctx, 'r axis → diameter', cx - R * 0.5, cy + 15, C.accent, 'center', 11.5, 700);
+    }
+    const gp = pl.P(g[0], g[1]), m1 = pl.P(-1, 0), p1 = pl.P(1, 0);
+    /* mapping arrow between the planes */
+    if (step === 1) {
+      if (narrow) { arrow(ctx, w * 0.1, zy0 + 1.45 * zs + 6, w * 0.1, cy - R * 0.6, C.ink, 2, 9); L.txt(ctx, 'Γ = (z − 1)/(z + 1)', w * 0.1 + 8, zy0 + 1.45 * zs + 24, C.ink, 'left', 12, 700); }
+      else { const ax0 = zx0 + 2.15 * zs, ax1 = cx - R - 16; arrow(ctx, ax0, zy0 - 0.55 * zs, ax1, zy0 - 0.55 * zs, C.ink, 2, 9); L.txt(ctx, 'Γ = (z − 1)/(z + 1)', (ax0 + ax1) / 2, zy0 - 0.55 * zs - 14, C.ink, 'center', 12, 700); L.txt(ctx, 'z = (1 + Γ)/(1 − Γ)', (ax0 + ax1) / 2, zy0 - 0.55 * zs + 14, C.muted, 'center', 12, 600); }
+    }
+    if (step === 2) {
+      dashed(ctx, gp[0], gp[1], gp[0], cy, C.muted, 1.2); dashed(ctx, gp[0], gp[1], cx, gp[1], C.muted, 1.2);
+      L.txt(ctx, 'Γ_r = 0.077', gp[0] + 6, cy - 12, C.ink, 'left', 12, 600);
+      L.txt(ctx, 'Γ_i = −0.615', cx - 6, gp[1], C.ink, 'right', 12, 600);
+    }
+    if (step >= 3) {
+      dot(ctx, m1[0], m1[1], C.ink, 4); dot(ctx, p1[0], p1[1], C.ink, 4);
+      L.txt(ctx, '−1', m1[0] - 6, m1[1] - 12, C.ink, 'right', 12, 700);
+      L.txt(ctx, '+1', p1[0] + 4, p1[1] - 12, C.ink, 'left', 12, 700);
+      if (step === 3) { arrow(ctx, m1[0], m1[1], gp[0], gp[1], C.e, 3, 10); L.txt(ctx, '1 + Γ', (m1[0] + gp[0]) / 2 + 6, (m1[1] + gp[1]) / 2 - 16, C.e, 'left', 13, 700); L.txt(ctx, 'length 1.24', cx - 10, cy + R + 14, C.e, 'right', 11, 600); }
+      arrow(ctx, gp[0], gp[1], p1[0], p1[1], C.h, 3, 10);
+      const mx = (gp[0] + p1[0]) / 2, my = (gp[1] + p1[1]) / 2;
+      L.txt(ctx, '1 − Γ', mx + 10, my + 6, C.h, 'left', 13, 700);
+      if (step === 3) L.txt(ctx, 'length 1.11', cx + 10, cy + R + 14, C.h, 'left', 11, 600);
+      else if (narrow) L.txt(ctx, '|1 − Γ|² = 1.231', cx + R * 0.3, cy + R + 16, C.h, 'left', 11, 600);
+      else L.txt(ctx, '|1 − Γ|² = 1.231', cx - 6, cy + R * 0.72, C.h, 'right', 11, 600);
+    }
+    if (step >= 4) {
+      circ(ctx, cx, cy, Math.hypot(g[0], g[1]) * R, C.e, 1.6, [5, 4]);
+      L.txt(ctx, 'real: 1 − |Γ|² = 0.615', cx - R * 0.05, cy - R * 0.68, C.e, 'right', 12, 700);
+      line(ctx, gp[0] - 14, cy, gp[0] - 14, gp[1], C.h, 2.4);
+      L.txt(ctx, 'height Γ_i = −0.615', gp[0] - 20, (cy + gp[1]) / 2 - 8, C.h, 'right', 12, 700);
+      L.txt(ctx, 'imag: ×2 = −1.231', gp[0] - 20, (cy + gp[1]) / 2 + 9, C.h, 'right', 12, 700);
+    }
+    dot(ctx, gp[0], gp[1], C.ink, 5.5);
+    L.txt(ctx, step === 1 ? 'Γ = 0.620∠−82.9°' : 'Γ', gp[0] + 10, gp[1] + 12, C.ink, 'left', 13, 700);
+  }
+});
+
+/* ---------- Chapter 3: constant-r circles, with an r slider ---------- */
+const setSlider = (id, val) => { const el = document.getElementById(id); if (el && +el.value !== val) { el.value = val; el.dispatchEvent(new Event('input', {bubbles: true})); } };
+const XDOTS = [-4, -2, -1, -0.5, 0, 0.5, 1, 2, 4];
+function abcCircles(ctx, pl, C, L, upto, lw, narrow) {
+  /* A, B, C from your page 2, coloured like the board: cyan, green, red */
+  const defs = [[0, C.h, 'A'], [1, C.accent, 'B'], [2, C.e, 'C']];
+  defs.forEach((d, i) => {
+    if (i > upto) return;
+    rCircle(ctx, pl, d[0], d[1], lw || 2.4);
+    if (d[0] > 0) { const c = pl.P(d[0] / (1 + d[0]), 0); cross(ctx, c[0], c[1], d[1], 4); }
+  });
+  defs.forEach((d, i) => {
+    if (i > upto) return;
+    const c = d[0] / (1 + d[0]), rad = 1 / (1 + d[0]);
+    /* on a small disc C's bottom sits on B's: put C's name just outside the rim, beside the point where C touches it */
+    if (narrow && i === 2) { const q = pl.P(1, -0.45); L.txt(ctx, d[2] + ' · r = ' + d[0], q[0] + 4, q[1], d[1], 'left', 12, 700); return; }
+    const p = i === 0 ? pl.P(Math.cos(2.4), Math.sin(2.4)) : pl.P(c, -rad);
+    L.txt(ctx, d[2] + ' · r = ' + d[0], p[0] + (i === 0 ? -8 : 0), p[1] + (i === 0 ? -6 : 13), d[1], i === 0 ? 'right' : 'center', 12, 700);
+  });
+}
+Lesson.walk('w-rc', {
+  animate: false,
+  ratio: w => w < 520 ? 1.02 : 0.6,
+  maxH: 470,
+  sliders: {r: {id: 'rc-r', fmt: v => v.toFixed(2)}},
+  onStep(step) { setSlider('rc-r', [1, 1, 0, 1, 2, 0.4][step]); },
+  steps: [
+    {title: 'Try it with dots first', html: r`<p>Before any algebra (this step is mine): keep \(r = 1\) and work out \(\Gamma = (z-1)/(z+1)\) for \(z = 1 + jx\) with several values of \(x\).</p><p>\(x = 0\) gives \(\Gamma = 0\), the centre. \(x = 1\) gives \(\Gamma = \dfrac{j1}{2+j1} = 0.2 + j0.4\). \(x = 2\) gives \(0.5 + j0.5\). Look at the dots: they line up on a circle. Move the slider and the dots move, still on a circle.</p>`},
+    {title: 'Complete the square', html: r`<p>Start from ① and clear the fraction, then gather the \(\Gamma_r\) and \(\Gamma_i\) terms:</p><div class="eq">\[(1+r)\Gamma_r^2 - 2r\,\Gamma_r + (1+r)\Gamma_i^2\]\[= 1-r\]</div><p>Divide by \(1+r\) and add \(\left(\tfrac{r}{1+r}\right)^2\) to both sides:</p><div class="eq">\[\left(\Gamma_r - \frac{r}{1+r}\right)^2 + \Gamma_i^2 = \left(\frac{1}{1+r}\right)^2\]</div><p>Your notes jump straight to this boxed line; the middle is mine. It has the shape of the black line on your page 2, \((x-x_0)^2+(y-y_0)^2 = \text{Radius}^2\).</p>`},
+    {title: 'A: r = 0', html: r`<p>Centre \((0, 0)\), radius 1: the unit circle, the rim of the chart. Your magenta note says it: "BTW this is the outer most circle."</p><p>\(r = 0\) is a pure reactance (or a short circuit). It absorbs nothing, so \(|\Gamma| = 1\): everything that arrives is sent back.</p>`},
+    {title: 'B: r = 1', html: r`<p>Centre \((\tfrac12, 0)\), radius \(\tfrac12\). It passes through the centre of the chart, \(\Gamma = 0\), at \(x = 0\). That point is \(z = 1\): a matched load.</p><p>So B is the circle that matching aims for. On Sep 16 the target was \(\text{Re}\{y\} = 1\). In this same \(\Gamma\) plane that is B turned half around, centre \((-\tfrac12, 0)\) (the dashed circle in chapter 1). If you plot \(y\) instead of \(z\), as on an admittance chart, it lands on B itself (chapter 5).</p>`},
+    {title: 'C: r = 2', html: r`<p>Centre \((\tfrac23, 0)\), radius \(\dfrac{1}{1+2} = \tfrac13\). Your page 2 line gives the centre but not the radius.</p><p>It crosses the real axis at \(\Gamma_r = \tfrac13\), which is just \(\Gamma\) for a plain resistor twice \(Z_0\): \(\dfrac{2-1}{2+1} = \tfrac13\). The other crossing is at 1, like every r circle.</p>`},
+    {title: 'Bigger r, smaller circle', html: r`<p>As \(r\) grows the circles shrink toward the right-hand end, and all of them touch at \(\Gamma = 1\). That point is \(z = \infty\), an open circuit: any \(r\) with a big enough \(x\) ends up there.</p><p>A fresh number for chapter 5: \(r = 0.4\) gives centre \(0.4/1.4 = 0.286\) and radius \(1/1.4 = 0.714\), crossing the axis at \(-0.429\). Drag the slider to try others.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, v, narrow} = env;
+    const L = labeler(env);
+    let pl, px, py;
+    if (narrow) { const R = Math.min(w * 0.4, (h - 130) / 2.2); pl = plane(w * 0.44, R + 30, R); px = 14; py = pl.cy + R + 34; }
+    else { const R = Math.min(h * 0.42, w * 0.26); pl = plane(w * 0.33, h * 0.5, R); px = pl.cx + R * 1.32 + 28; py = h * 0.2; }
+    const {cx, cy, R} = pl;
+    const rr = v.r, c = rr / (1 + rr), rad = 1 / (1 + rr);
+    /* axes; the unit circle is circle A, so draw it faintly until step 2 */
+    gAxes(ctx, pl, C, L, {ext: 0.2, unit: false});
+    circ(ctx, cx, cy, R, step >= 2 ? null : C.rule, 1.4);
+    L.reserve(cx - 4, cy - R - 26, 30, 18); L.reserve(cx + R * 1.2 - 20, cy + 5, 30, 18);
+    [-1, 1].forEach(k => { const p = pl.P(k, 0); L.txt(ctx, k > 0 ? '1' : '−1', p[0] + (k > 0 ? 5 : -5), p[1] + 12, C.muted, k > 0 ? 'left' : 'right', 11, 600); });
+    if (step >= 2 && step <= 4) abcCircles(ctx, pl, C, L, step - 2, null, narrow);
+    if (step === 5) {
+      rCircle(ctx, pl, 0, C.h, 2.2);
+      const pa = pl.P(Math.cos(2.4), Math.sin(2.4));
+      L.txt(ctx, 'r = 0 (A)', pa[0] - 8, pa[1] - 6, C.h, 'right', 11.5, 700);
+      [0.2, 0.5, 1, 2, 5].forEach(k => {
+        rCircle(ctx, pl, k, C.muted, 1.1);
+        const q = pl.P((k - 1) / (k + 1), 0);
+        L.txt(ctx, 'r=' + k, q[0] + 3, q[1] - 9, C.muted, 'left', 11, 700);
+      });
+    }
+    /* the slider's circle (in steps 2-4 only once it differs from the circle being shown) */
+    const preset = step >= 2 && step <= 4 ? [0, 1, 2][step - 2] : null;
+    if (step >= 1 && !(preset !== null && Math.abs(rr - preset) < 1e-9)) {
+      rCircle(ctx, pl, rr, C.ink, step >= 2 && step <= 4 ? 1.4 : 2.4, step >= 2 && step <= 4 ? [3, 3] : false);
+      const cc = pl.P(c, 0); cross(ctx, cc[0], cc[1], C.ink, 5);
+      if (step === 1 || step === 5) {
+        const a = -0.8, e = [cc[0] + rad * R * Math.cos(a), cc[1] - rad * R * Math.sin(a)];
+        line(ctx, cc[0], cc[1], e[0], e[1], C.muted, 1.6);
+        /* inside the circle, below-left of the radius line, when it fits; on a small disc the panel carries the number */
+        if (rad * R >= 70) L.txt(ctx, 'radius ' + fmt(rad, 3), (cc[0] + e[0]) / 2 - 4, (cc[1] + e[1]) / 2 + 10, C.ink, 'right', 12, 600);
+        else if (!narrow) L.txt(ctx, 'radius ' + fmt(rad, 3), (cc[0] + e[0]) / 2 + 6, (cc[1] + e[1]) / 2 + 4, C.ink, 'left', 12, 600);
+        if (step === 1) L.txt(ctx, 'centre', cc[0], cc[1] - 13, C.ink, 'center', 11, 600);
+      }
+      if (step === 5 && !narrow) {
+        const top = pl.P(c, rad);
+        L.txt(ctx, Math.abs(rr - 0.4) < 1e-9 ? 'r = 0.4: the one we need in ch5' : 'r = ' + fmt(rr, 2), top[0], top[1] - 12, C.ink, 'center', 12, 700);
+      }
+    }
+    if (step === 3) {
+      dot(ctx, cx, cy, C.accent, 5.5);
+      if (narrow) { L.txt(ctx, 'z = 1', cx - 8, cy - 14, C.accent, 'right', 12, 700); L.txt(ctx, '(matched)', cx - 8, cy + 14, C.accent, 'right', 12, 700); }
+      else L.txt(ctx, 'z = 1 (matched)', cx - 8, cy - 14, C.accent, 'right', 12, 700);
+    }
+    /* dots for many x at this r */
+    if (step <= 1 || step === 5) {
+      if (step === 0) XDOTS.forEach(xx => { const g = gOf(rr, xx), p = pl.P(g[0], g[1]); L.reserve(p[0] - 5, p[1] - 5, 10, 10); });
+      XDOTS.forEach(xx => {
+        const g = gOf(rr, xx), p = pl.P(g[0], g[1]);
+        dot(ctx, p[0], p[1], C.e, 4.5);
+        if (step === 0 && [-2, -1, 1, 2].includes(xx)) L.txt(ctx, 'x = ' + fmt(xx), p[0] + 8, p[1] + (xx > 0 ? -10 : 10), C.e, 'left', 11, 700);
+        if (step === 0 && xx === 0) L.txt(ctx, 'x = 0', p[0] - 6, p[1] + 12, C.e, 'right', 11, 700);
+      });
+    }
+    if (step === 5) {
+      const p = pl.P(1, 0); ring(ctx, p[0], p[1], C.accent, 7, 2.6);
+      if (!narrow) {
+        const ty = cy - R * 0.96;
+        line(ctx, p[0] - 2, ty + 8, p[0], p[1] - 9, C.accent, 1.4);
+        L.txt(ctx, 'all touch at Γ = 1', p[0] + 8, ty, C.accent, 'right', 12, 700);
+      }
+    }
+    /* readout panel */
+    const lines = step === 0
+      ? [['r = ' + rr.toFixed(2) + ', many x', C.ink, 700], ['dots: Γ = (z − 1)/(z + 1)', C.e, 600], ['they line up on a circle', C.muted, 600]]
+      : [['r = ' + rr.toFixed(2), C.ink, 700], ['centre r/(1+r) = ' + c.toFixed(3), C.ink, 600], ['radius 1/(1+r) = ' + rad.toFixed(3), C.ink, 600], ['crosses Γ_r = ' + fmt((rr - 1) / (rr + 1), 3) + ' and 1', C.muted, 600]];
+    if (step === 5 && narrow) {   /* no room on the small disc: the two notes go in the panel */
+      if (Math.abs(rr - 0.4) < 1e-9) lines[0] = ['r = 0.40: the one we need in ch5', C.ink, 700];
+      lines[3] = ['all touch at Γ = 1 (the ring)', C.accent, 700];
+    }
+    lines.forEach((ln, i) => L.txt(ctx, ln[0], px, py + i * 20, ln[1], 'left', 12.5, ln[2]));
+  }
+});
+Lesson.presets('#rc-try', {a: {'rc-r': 0}, b: {'rc-r': 1}, c: {'rc-r': 2}, big: {'rc-r': 5}});
+
+/* ---------- Chapter 4: constant-x arcs, with an x slider ---------- */
+const RDOTS = [0, 0.2, 0.5, 1, 2, 5, 20];
+const rimDeg = xx => { let a = 180 - 2 * Math.atan(xx) / RAD; if (a > 180) a -= 360; return a; };
+Lesson.walk('w-xc', {
+  animate: false,
+  ratio: w => w < 520 ? 1.1 : 0.62,
+  maxH: 480,
+  sliders: {x: {id: 'xc-x', fmt: v => (v > 0 ? '+' : '') + fmt(v, 2)}},
+  onStep(step) { setSlider('xc-x', [1, 1, 1, -1, 0, 0.8][step]); },
+  steps: [
+    {title: 'Dots again', html: r`<p>Same trick as last chapter (mine): keep \(x = 1\) and let \(r\) run. \(r = 0\) gives \(\Gamma = \dfrac{-1+j1}{1+j1} = j\), the top of the rim. \(r = 1\) gives \(\dfrac{j1}{2+j1} = 0.2 + j0.4\). Big \(r\) creeps toward \(\Gamma = 1\).</p><p>The dots bend along an arc, from the rim to the right-hand end. The faint circles are A, B and C from chapter 3; each dot sits on its own r circle.</p>`},
+    {title: 'Complete the square', html: r`<p>Start from ②, clear the fraction and move everything to one side:</p><div class="eq">\[(\Gamma_r-1)^2 + \Gamma_i^2 - \frac{2}{x}\Gamma_i = 0\]</div><p>Add \(1/x^2\) to both sides:</p><div class="eq">\[(\Gamma_r-1)^2 + \left(\Gamma_i - \frac1x\right)^2 = \left(\frac1x\right)^2\]</div><p>A circle with centre \((1, \tfrac1x)\) and radius \(\left|\tfrac1x\right|\). Only the solid part inside the disc is used: the dashed part outside would need \(r < 0\), a load that gives power back.</p>`},
+    {title: 'x = +1', html: r`<p>Centre \((1, 1)\), radius 1. The arc runs from \(\Gamma = j\) on the rim (\(z = j1\), a pure inductor) down to \(\Gamma = 1\).</p><p>This is the solid purple arc in the upper half of your page 3 board photo (orange here). Every positive \(x\) is inductive and lives in the upper half of the chart.</p>`},
+    {title: 'x = −1', html: r`<p>Centre \((1, -1)\), radius 1: the mirror image. Changing the sign of \(x\) in ② just flips the sign of \(\Gamma_i\).</p><p>Negative \(x\) is capacitive and lives in the lower half. This case is on the board photo (\(x_\ell = -1 \Rightarrow (1,-1),\ 1\)) but not in your handwriting.</p>`},
+    {title: 'x = 0', html: r`<p>Your page 3: \(x_\ell = 0 \rightarrow (1, \infty),\ \infty\). A circle whose centre has gone off to infinity, with infinite radius, is a straight line: the real axis.</p><p>That makes sense: a plain resistor has a real \(\Gamma\). For example \(r = 2\) gives \(\Gamma = \tfrac13\) and \(r = 0.5\) gives \(\Gamma = -\tfrac13\), the two green dots.</p>`},
+    {title: 'Your dashed family', html: r`<p>The dashed curves on your page 3 are the other arcs, sketched by hand. Where an arc meets the rim tells you its \(x\) (the diagram below): \(x = \pm0.5\) meets it at \((-0.6, \pm0.8)\) and \(x = \pm2\) at \((0.6, \pm0.8)\). Small \(|x|\) means a big, flat circle; big \(|x|\) a small one tucked near \(\Gamma = 1\).</p><p>Fresh number for chapter 5: \(x = 0.8\) has centre \((1, 1.25)\), radius 1.25, and meets the rim at \(102.7°\).</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, v, narrow} = env;
+    const L = labeler(env);
+    let pl, px, py;
+    if (narrow) { const R = Math.min(w * 0.38, (h - 125) / 2.6); pl = plane(w * 0.42, R * 1.3 + 14, R); px = 14; py = pl.cy + R * 1.3 + 22; }
+    else { const R = Math.min(h * 0.36, w * 0.25); pl = plane(w * 0.3, h * 0.52, R); px = pl.cx + R * 1.3 + 14; py = pl.cy + R * 0.32; }
+    const {cx, cy, R} = pl, xx = v.x;
+    /* faint r circles A, B, C as context */
+    rCircle(ctx, pl, 1, C.muted, 1.1); rCircle(ctx, pl, 2, C.muted, 1.1);
+    gAxes(ctx, pl, C, L, {ext: 0.35, unit: false});
+    circ(ctx, cx, cy, R, C.ink, 1.6);
+    L.reserve(cx - 4, cy - R - 26, 30, 18); L.reserve(cx + R * 1.35 - 20, cy + 5, 30, 18);
+    if (step <= 1) { L.txt(ctx, 'A (rim)', cx - R * 0.8, cy - R * 0.8, C.ink, 'right', 12, 700); L.txt(ctx, 'B', cx + R * 0.5, cy + R * 0.5 + 12, C.muted, 'center', 12, 700); L.txt(ctx, 'C', cx + R * 0.667, cy + R * 0.333 + 12, C.muted, 'center', 12, 700); }
+    /* the slider's arc */
+    if (Math.abs(xx) < 1e-9) {
+      line(ctx, cx - R, cy, cx + R, cy, C.accent, 3.2);
+      if (step === 4) [0.5, 2].forEach(rr => {
+        const g = gOf(rr, 0), p = pl.P(g[0], g[1]);
+        dot(ctx, p[0], p[1], C.accent, 5);
+        if (rr > 1) {
+          /* the axis near Γ = 1/3 is crowded by B, C and the x = −1 arc: lead the label out to the clear lower left */
+          const q = pl.P(-0.06, -0.42);
+          line(ctx, p[0] - 3, p[1] + 4, q[0] + 4, q[1] - 6, C.accent, 1.2);
+          L.txt(ctx, 'r = 2: Γ = 1/3', q[0], q[1], C.accent, 'right', 11.5, 700);
+        } else if (narrow) { L.txt(ctx, 'r = 0.5:', p[0], p[1] - 37, C.accent, 'center', 11.5, 700); L.txt(ctx, 'Γ = −1/3', p[0], p[1] - 19, C.accent, 'center', 11.5, 700); }
+        else L.txt(ctx, 'r = 0.5: Γ = −1/3', p[0], p[1] - 18, C.accent, 'center', 11.5, 700);
+      });
+    } else {
+      /* in steps 3-4 the slider's arc shows only once it differs from the fixed arc */
+      const same = (step === 2 && Math.abs(xx - 1) < 1e-9) || (step === 3 && Math.abs(xx + 1) < 1e-9);
+      if (step >= 1 && !same) { if (step === 1) xCircleFull(ctx, pl, xx, C.muted, 1.2); const c = pl.P(1, 1 / xx); if (c[1] > 4 && c[1] < h - 4) { cross(ctx, c[0], c[1], C.ink, 5); if (step === 5) L.txt(ctx, '(1, ' + fmt(1 / xx, 2) + ')', c[0] + 9, c[1], C.ink, 'left', 12, 700); } }
+      if (!same) xArc(ctx, pl, xx, C.ink, 2.8);
+      if (step === 5) { const th = 2 * Math.atan(1 / xx), co = Math.cos(th), lab = 'x = ' + (xx > 0 ? '+' : '') + fmt(xx, 2), ly = cy - (R + 16) * Math.sin(th);
+        /* on a small disc a centred label near the top would sit on the Γ_i axis: keep it to one side */
+        if (narrow && Math.abs(co) <= 0.3) L.txt(ctx, lab, co < 0 ? cx - 5 : cx + 5, ly, C.ink, co < 0 ? 'right' : 'left', 11, 700);
+        else L.txt(ctx, lab, cx + (R + 16) * co, ly, C.ink, co > 0.3 ? 'left' : co < -0.3 ? 'right' : 'center', 12, 700); }
+    }
+    /* fixed arcs that build up */
+    if (step >= 2) { xArc(ctx, pl, 1, C.e, 2.6); const c = pl.P(1, 1); dot(ctx, c[0], c[1], C.e, 4); L.txt(ctx, '(1, 1)', c[0] + 7, c[1] - 2, C.e, 'left', 12, 700); L.txt(ctx, 'x = +1', pl.P(0.25, 0.78)[0], pl.P(0.25, 0.78)[1], C.e, 'center', 12, 700); }
+    if (step >= 3) { xArc(ctx, pl, -1, C.h, 2.6); const c = pl.P(1, -1); dot(ctx, c[0], c[1], C.h, 4); L.txt(ctx, '(1, −1)', c[0] + 7, c[1] + 2, C.h, 'left', 12, 700); L.txt(ctx, 'x = −1', pl.P(0.25, -0.78)[0], pl.P(0.25, -0.78)[1], C.h, 'center', 12, 700); }
+    if (step === 2 || step === 3) L.txt(ctx, 'upper half: inductive', cx - R * 0.95, cy - R * 1.02, C.e, 'right', narrow ? 11 : 12, 600);
+    if (step === 3) L.txt(ctx, 'lower half: capacitive', cx - R * 0.95, cy + R * 1.02, C.h, 'right', narrow ? 11 : 12, 600);
+    if (step === 5) {
+      [0.5, 2].forEach(k => [1, -1].forEach(s => {
+        xArc(ctx, pl, k * s, C.ink, 1.6, [6, 4]);
+        const th = 2 * Math.atan(1 / k) * s, p = pl.P(Math.cos(th), Math.sin(th));
+        dot(ctx, p[0], p[1], C.ink, 4);
+        L.txt(ctx, (s > 0 ? '+' : '−') + k, p[0] + (Math.cos(th) > 0 ? 7 : -7), p[1] + (s > 0 ? -9 : 9), C.ink, Math.cos(th) > 0 ? 'left' : 'right', 12, 700);
+      }));
+    }
+    if (step === 0) {
+      RDOTS.forEach(rr => { const g = gOf(rr, xx), p = pl.P(g[0], g[1]); L.reserve(p[0] - 5, p[1] - 5, 10, 10); });
+      RDOTS.forEach(rr => {
+        const g = gOf(rr, xx), p = pl.P(g[0], g[1]);
+        dot(ctx, p[0], p[1], C.e, 4.5);
+        if (rr === 0) L.txt(ctx, 'r = 0', p[0] - 8, p[1] - 9, C.e, 'right', 11, 700);
+        if (rr === 1) L.txt(ctx, 'r = 1', p[0] + 8, p[1] - 26, C.e, 'left', 11, 700);
+        if (rr === 5) { if (narrow) { const q = pl.P(1, 0.3); L.txt(ctx, 'r = 5', q[0] + 4, q[1], C.e, 'left', 11, 700); } else L.txt(ctx, 'r = 5', p[0] + 6, p[1] - 12, C.e, 'left', 11, 700); }
+      });
+    }
+    /* readout panel */
+    const lines = Math.abs(xx) < 1e-9
+      ? [['x = 0', C.ink, 700], ['centre (1, ∞), radius ∞', C.ink, 600], ['so: the real axis', C.accent, 700]]
+      : [['x = ' + (xx > 0 ? '+' : '') + fmt(xx, 2) + (xx > 0 ? ' (inductive)' : ' (capacitive)'), C.ink, 700], ['centre (1, 1/x) = (1, ' + fmt(1 / xx, 3) + ')', C.ink, 600], ['radius 1/|x| = ' + fmt(1 / Math.abs(xx), 3), C.ink, 600], ['meets the rim at ' + fmt(rimDeg(xx), 1) + '°', C.muted, 600]];
+    if (step === 0) lines.splice(1, 3, ['dots: r = 0, 0.2, 0.5, 1, 2, 5, 20', C.e, 600], ['they bend along an arc', C.muted, 600]);
+    lines.forEach((ln, i) => L.txt(ctx, ln[0], px, py + i * 20, ln[1], 'left', 12.5, ln[2]));
+  }
+});
+Lesson.presets('#xc-try', {p1: {'xc-x': 1}, m1: {'xc-x': -1}, zero: {'xc-x': 0}, half: {'xc-x': 0.5}, two: {'xc-x': 2}});
+
+/* ---------- Chapter 5: the chart, your page 5 point, SWR, and the half turn ---------- */
+const GZ = gOf(0.4, 0.8);                                   /* −0.0769 + j0.6154 = 0.620∠97.1° */
+const GZm = Math.hypot(GZ[0], GZ[1]), GZa = Math.atan2(GZ[1], GZ[0]);
+const SWRZ = (1 + GZm) / (1 - GZm);                          /* 4.27 */
+function xPtsRange(pl, xx, r0, r1) { const pts = []; for (let i = 0; i <= 80; i++) { const g = gOf(r0 + (r1 - r0) * i / 80, xx); pts.push(pl.P(g[0], g[1])); } return pts; }
+/* the radial SWR ruler under a chart: from the centre (|Γ| = 0) to the rim (|Γ| = 1) */
+function swrRuler(ctx, x0, y, len, C, L, mark) {
+  line(ctx, x0, y, x0 + len, y, C.ink, 1.6);
+  L.txt(ctx, 'SWR', x0 - 8, y, C.ink, 'right', 12, 700);
+  [[1, '1'], [1.5, '1.5'], [2, '2'], [3, '3'], [4, null], [5, '5'], [10, '10'], [Infinity, '∞']].forEach(([S, lab]) => {
+    const u = isFinite(S) ? (S - 1) / (S + 1) : 1, x = x0 + u * len;
+    line(ctx, x, y - 5, x, y + 5, C.ink, 1.3);
+    if (lab) txt(ctx, lab, x, y + 15, C.muted, 'center', 11, 600);
+  });
+  L.reserve(x0 - 22, y - 22, len + 40, 44);
+  txt(ctx, 'centre', x0, y - 14, C.muted, 'center', 11, 600);
+  txt(ctx, 'rim', x0 + len, y - 14, C.muted, 'center', 11, 600);
+  if (mark != null) { const x = x0 + mark * len; dot(ctx, x, y, C.accent, 5); }
+}
+Lesson.walk('w-plot', {
+  ratio: w => w < 520 ? 1.42 : 0.66,
+  maxH: 540,
+  freezeT: 4.2,
+  steps: [
+    {title: 'Both families on one disc', html: r`<p>Put chapter 3's circles and chapter 4's arcs on the same disc and you have the printed chart on your page 4 (its red grid). Every crossing of a circle and an arc is one impedance.</p><p>The centre is \(z = 1\), matched. The left end is \(z = 0\), a short; the right end, where everything pinches together, is \(z = \infty\), an open. Upper half inductive (\(+jx\)), lower half capacitive (\(-jx\)), exactly as the capital-letter labels on your printed chart say.</p>`},
+    {title: 'Find the r = 0.4 circle', html: r`<p>Your page 5, first blue curve. Find 0.4 on the horizontal axis (your red "0.4") and follow that resistance circle up.</p><p>From chapter 3 it has centre \((0.286, 0)\) and radius \(0.714\), and it leaves the axis at \(\Gamma_r = -0.429\). The printed chart saves you that arithmetic: the circle is already there, labelled.</p>`},
+    {title: 'Find the x = 0.8 arc', html: r`<p>Second blue curve. Find 0.8 among the reactance labels at the rim (your red "0.8", near the top) and follow that arc inward.</p><p>From chapter 4 it is the circle with centre \((1, 1.25)\) and radius 1.25, starting on the rim at \(102.7°\). Positive, so it is in the upper half.</p>`},
+    {title: 'Where they cross', html: r`<p>The red dot on your page 5 is where the two blue curves meet. The chart has done this division for you:</p><div class="eq">\[\Gamma = \frac{z-1}{z+1} = \frac{-0.6+j0.8}{1.4+j0.8}\]</div><p>Top: length 1 at \(126.9°\). Bottom: length \(\sqrt{2.6} = 1.612\) at \(29.7°\). So \(|\Gamma| = 1/1.612 = 0.620\) and the angle is \(126.9° - 29.7° = 97.1°\): the green arrow, 0.62 of the radius long and just past straight up.</p>`},
+    {title: 'SWR from the ruler', html: r`<p>Every point 0.620 from the centre has the same SWR: the dashed circle. Your page 4 circles the SWR ruler under the chart and writes the formula it uses. Lay the distance from the centre along the ruler and read</p><div class="eq">\[\text{SWR} = \frac{1+|\Gamma_L|}{1-|\Gamma_L|}\]\[= \frac{1 + 0.6202}{1 - 0.6202} = 4.27\]</div><p>A check of my own: the dashed circle crosses the right half of the axis at \(r = 4.27\). There \(\Gamma\) is real and positive, and \(r = (1+\Gamma)/(1-\Gamma)\) is the same formula.</p>`},
+    {title: 'Half a turn', html: r`<p>Your red line runs from the dot straight through the centre to the other side. Why that gives the admittance (the notes draw it without saying; this is my addition):</p><div class="eq">\[y = \frac1z = \frac{1-\Gamma}{1+\Gamma}\]</div><p>That is the formula for \(z\) with \(\Gamma\) replaced by \(-\Gamma\). And \(-\Gamma\) is the same distance from the centre on the opposite side. So the far end, read with the same labels, is \(y = 0.5 - j1.0\). Check: \(\dfrac{1}{0.4+j0.8} = \dfrac{0.4-j0.8}{0.8} = 0.5 - j1.0\).</p>`},
+    {title: 'Read it as an admittance', html: r`<p>Look at the pair: \(0.4 + j0.8\) and \(0.5 - j1\). They are the \(y_L\) and \(z_L\) of the Sep 16 load from chapter 1. So the picture also reads the other way: treat the chart as an admittance chart, plot \(y_L = 0.4 + j0.8\), and the labels mean \(g\) and \(b\) ("OR CONDUCTANCE COMPONENT (G/Yo)" on your printed chart). The blue grid printed there is the red grid turned half around.</p><p>Half a turn is also a quarter wavelength on the outer ring: from 0.115λ to 0.365λ, where your red line meets the scale. Walking around that ring is next lesson.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    let pl, rulerY, px, py;
+    if (narrow) { const R = Math.min(w / 2 - 36, (h - 190) / 2.1); pl = plane(w / 2, R + 32, R); rulerY = pl.cy + R + 40; px = 14; py = rulerY + 44; }
+    else { const R = Math.min(h * 0.37, w * 0.27); pl = plane(R + 44, R + 32, R); rulerY = pl.cy + R + 42; px = pl.cx + R + 58; py = h * 0.14; }
+    const {cx, cy, R} = pl;
+    chartGrid(ctx, pl, C, L, step === 0 ? {labels: true, narrow, rcol: C.h, xcol: C.e, lw: 1.3} : {labels: true, narrow});
+    const pz = pl.P(GZ[0], GZ[1]), py0 = pl.P(-GZ[0], -GZ[1]);
+    const panel = [];
+    if (step === 0) {
+      dot(ctx, cx, cy, C.accent, 5);
+      L.txt(ctx, 'z = 1', cx + 8, cy - 11, C.accent, 'left', 12, 700);
+      L.txt(ctx, 'short', cx - R + 6, cy + 13, C.ink, 'left', 11.5, 700);
+      L.txt(ctx, 'open', cx + R - 4, cy + 13, C.ink, 'right', 11.5, 700);
+      L.txt(ctx, 'inductive (+jx)', cx, cy - R * 0.55, C.ink, 'center', 12, 700);
+      L.txt(ctx, 'capacitive (−jx)', cx, cy + R * 0.55, C.ink, 'center', 12, 700);
+      panel.push(['every circle from the formulas', C.ink, 700], ['blue: constant r (ch3)', C.h, 700], ['r = 0 (rim), 0.2, 0.5, 1, 2, 5', C.muted, 600], ['orange: constant x (ch4)', C.e, 700], ['x = ±0.2, ±0.5, ±1, ±2, ±5', C.muted, 600]);
+    }
+    /* the two traces */
+    if (step >= 1) {
+      rCircle(ctx, pl, 0.4, C.h, 1.2);
+      const c = pl.P(0.4 / 1.4, 0), a = Math.atan2(GZ[1], GZ[0] - 0.4 / 1.4);
+      ctx.save(); ctx.strokeStyle = C.h; ctx.lineWidth = 3.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(c[0], c[1], R / 1.4, -Math.PI, -a, false); ctx.stroke(); ctx.restore();
+      L.txt(ctx, step === 6 ? 'g = 0.4' : 'r = 0.4', pl.P(-0.4286, 0)[0] + 4, cy + 13, C.h, 'left', 12.5, 700);
+      if (step === 1) panel.push(['r = 0.4 circle', C.h, 700], ['centre 0.286, radius 0.714', C.ink, 600], ['leaves the axis at −0.429', C.muted, 600]);
+    }
+    if (step >= 2) {
+      path(ctx, xPts(pl, 0.8), C.h, 1.2);
+      path(ctx, xPtsRange(pl, 0.8, 0, 0.4), C.h, 3.4);
+      const rim = pl.P(Math.cos(102.68 * RAD), Math.sin(102.68 * RAD));
+      L.txt(ctx, step === 6 ? 'b = 0.8' : 'x = 0.8', rim[0] + 10, rim[1] + 16, C.h, 'left', 12.5, 700);
+      if (step === 2) panel.push(['x = 0.8 arc', C.h, 700], ['centre (1, 1.25), radius 1.25', C.ink, 600], ['starts on the rim at 102.7°', C.muted, 600]);
+    }
+    if (step >= 3) {
+      if (step <= 4) {
+        arrow(ctx, cx, cy, pz[0], pz[1], C.accent, 2.6, 9);
+        angleArc(ctx, cx, cy, R * 0.2, 0, GZa, C.accent, null);
+        L.txt(ctx, '97.1°', cx + R * 0.2 + 4, cy - R * 0.2 - 4, C.accent, 'left', 12, 700);
+        L.txt(ctx, 'Γ', (cx + pz[0]) / 2 + 10, (cy + pz[1]) / 2, C.accent, 'left', 13, 700);
+      }
+      if (step === 3) panel.push(['z = 0.4 + j0.8', C.e, 700], ['Γ = −0.077 + j0.615', C.ink, 600], ['|Γ| = 0.620, angle 97.1°', C.accent, 700]);
+    }
+    if (step >= 4) {
+      circ(ctx, cx, cy, GZm * R, C.accent, 1.8, [6, 4]);
+      swrRuler(ctx, cx, rulerY, R, C, L, GZm);
+      const xr = cx + GZm * R;
+      dashed(ctx, xr, cy, xr, rulerY - 6, C.accent, 1.2, [3, 3]);
+      if (step === 4) {
+        txt(ctx, '4.27', xr, rulerY + 30, C.accent, 'center', 12.5, 700);
+        L.reserve(xr - 16, rulerY + 22, 32, 16);
+        L.txt(ctx, 'r = 4.27 here', xr - 6, cy + 14, C.accent, 'right', 11.5, 700);
+        panel.push(['every point on the dashed', C.ink, 600], ['circle has SWR = 4.27', C.accent, 700], ['(1 + 0.6202)/(1 − 0.6202)', C.muted, 600]);
+      }
+    }
+    if (step >= 5) {
+      const u = step === 5 ? ease(loop(env.t, 5, 1.6)) : 1;
+      const ex = pz[0] + (py0[0] - pz[0]) * u, ey = pz[1] + (py0[1] - pz[1]) * u;
+      line(ctx, pz[0], pz[1], ex, ey, C.e, 2.6);
+      if (u > 0.5) dot(ctx, cx, cy, C.ink, 3.5);
+      if (u > 0.98) {
+        dot(ctx, py0[0], py0[1], C.h, 6.5);
+        L.txt(ctx, step === 6 ? 'z_L = 0.5 − j1' : 'y = 0.5 − j1.0', py0[0], py0[1] + R * 0.2, C.h, 'center', 13, 700);   /* below the dot, between the dashed circle and the rim */
+      }
+      if (step === 5) panel.push(['straight through the centre:', C.ink, 600], ['Γ → −Γ, so z → 1/z', C.ink, 700], ['y = 1/z = 0.5 − j1.0', C.h, 700]);
+      else panel.push(['as an admittance chart:', C.ink, 600], ['y_L = 0.4 + j0.8  (Sep 16)', C.e, 700], ['z_L = 0.5 − j1  (Sep 16)', C.h, 700], ['0.115λ → 0.365λ: λ/4', C.muted, 600]);
+      if (step === 6) {
+        [[GZa, '0.115λ'], [GZa + Math.PI, '0.365λ']].forEach(([a, lab]) => {
+          const c1 = Math.cos(a), s1 = Math.sin(a);
+          line(ctx, cx + (R + 2) * c1, cy - (R + 2) * s1, cx + (R + 9) * c1, cy - (R + 9) * s1, C.e, 2.2);
+          L.txt(ctx, lab, cx + (R + 24) * c1 + (c1 > 0 ? 6 : -6), cy - (R + 24) * s1, C.e, c1 > 0 ? 'left' : 'right', 12, 700);
+        });
+      }
+    }
+    if (step >= 3) {
+      dot(ctx, pz[0], pz[1], C.e, 6.5);
+      L.txt(ctx, step === 6 ? 'y_L = 0.4 + j0.8' : 'z = 0.4 + j0.8', pz[0] - 10, pz[1] - 12, C.e, 'right', 13, 700);
+    }
+    panel.forEach((ln, i) => L.txt(ctx, ln[0], px, py + i * 20, ln[1], 'left', 12.5, ln[2]));
+  }
+});
+
+/* ---------- Chapter 5 lab: place a point by r and x ---------- */
+let showY = false;
+const labState = v => {
+  const g = gOf(v.r, v.x), m = Math.hypot(g[0], g[1]);
+  const d = v.r * v.r + v.x * v.x;
+  return {g, m, ang: deg(g[0], g[1]), swr: m > 0.9995 ? Infinity : (1 + m) / (1 - m), y: d < 1e-9 ? null : [v.r / d, -v.x / d]};
+};
+Lesson.fig('pl-cv', {
+  animate: false,
+  ratio: w => w < 520 ? 1.0 : 0.62,
+  minH: 300, maxH: 470,
+  sliders: {r: {id: 'pl-r', fmt: v => fmt(v, 2)}, x: {id: 'pl-x', fmt: v => (v > 0 ? '+' : '') + fmt(v, 2)}},
+  onInput(v) {
+    const s = labState(v);
+    Lesson.out('pl-g', cstr(s.g[0], s.g[1], 3));
+    Lesson.out('pl-gp', fmt(s.m, 3) + (s.m < 0.0005 ? '' : ' ∠ ' + fmt(s.ang, 1) + '°'));
+    Lesson.out('pl-s', isFinite(s.swr) ? fmt(s.swr, 2) : '∞');
+    Lesson.out('pl-yv', s.y ? cstr(s.y[0], s.y[1], 2) : '∞ (a short)');
+    let say;
+    const near = (a, b) => Math.abs(v.r - a) < 0.001 && Math.abs(v.x - b) < 0.001;
+    if (s.m < 0.0005) say = 'Matched: the point is the centre of the chart. Nothing reflects, and the SWR is 1.';
+    else if (near(0.4, 0.8)) say = 'Your page 5 point: |Γ| = 0.620 at 97.1°, SWR 4.27. Turn on the admittance point to see the other end of your red line, 0.5 − j1.0.';
+    else if (near(0.5, -1)) say = 'The Sep 16 load z_L. Its Γ is exactly minus the page 5 point\'s: same circle, opposite side. Its admittance is 0.4 + j0.8.';
+    else if (v.r === 0) say = 'r = 0 puts the point on the rim: a pure reactance' + (v.x === 0 ? ' (here a short, Γ = −1)' : '') + '. It absorbs nothing, so |Γ| = 1 and the SWR is infinite.';
+    else if (v.x === 0) say = 'x = 0 puts the point on the real axis: a plain resistor with a real Γ = (r − 1)/(r + 1).' + (v.r > 1 ? ' On this right half the SWR equals r.' : ' On this left half the SWR equals 1/r.');
+    else say = 'z = ' + cstr(v.r, v.x) + ' sits where the r = ' + fmt(v.r, 2) + ' circle meets the x = ' + fmt(v.x, 2) + ' arc, in the ' + (v.x > 0 ? 'upper (inductive)' : 'lower (capacitive)') + ' half, ' + fmt(s.m, 3) + ' of the way out to the rim.';
+    Lesson.out('pl-say', say);
+  },
+  draw(ctx, env) {
+    const {w, h, C, v, narrow} = env;
+    const L = labeler(env);
+    const R = Math.min(h / 2 - 34, w / 2 - 40), pl = plane(w / 2, h / 2, R), {cx, cy} = pl;
+    chartGrid(ctx, pl, C, L, {labels: true, narrow});
+    const s = labState(v);
+    /* SWR circle */
+    if (s.m > 0.004 && s.m < 0.999) circ(ctx, cx, cy, s.m * R, C.muted, 1.3, [5, 4]);
+    /* chosen r circle and x arc */
+    rCircle(ctx, pl, v.r, C.h, 2.6);
+    if (Math.abs(v.x) < 1e-9) line(ctx, cx - R, cy, cx + R, cy, C.e, 2.6); else xArc(ctx, pl, v.x, C.e, 2.6);
+    const rc = v.r / (1 + v.r), rrad = 1 / (1 + v.r);
+    if (v.r < 2) { const rl = pl.P((v.r - 1) / (v.r + 1), 0); L.txt(ctx, 'r = ' + fmt(v.r, 2), rl[0] + 4, rl[1] + 14, C.h, 'left', 12.5, 700); }
+    else { const up = v.x <= 0, rt = pl.P(rc, up ? rrad : -rrad); L.txt(ctx, 'r = ' + fmt(v.r, 2), rt[0], rt[1] + (up ? -12 : 12), C.h, 'center', 12.5, 700); }
+    if (Math.abs(v.x) > 1e-9) { const th = 2 * Math.atan(1 / v.x), far = Math.abs(v.x) > 2.5, k = far ? 1.1 : 0.86, rp = pl.P(k * Math.cos(th), k * Math.sin(th)); const side = far || v.r < 0.15; L.txt(ctx, 'x = ' + fmt(v.x, 2), rp[0] + (side ? 8 : 0), rp[1], C.e, side ? 'left' : 'center', 12.5, 700); }
+    const p = pl.P(s.g[0], s.g[1]);
+    if (s.m > 0.004) {
+      arrow(ctx, cx, cy, p[0], p[1], C.accent, 2.6, 9);
+      if (s.m > 0.25) { const dx = p[0] - cx, dy = p[1] - cy, dl = Math.hypot(dx, dy), nx = -dy / dl, ny = dx / dl; L.txt(ctx, 'Γ', (cx + p[0]) / 2 + nx * 10, (cy + p[1]) / 2 + ny * 10, C.accent, 'center', 13, 700); }
+    }
+    if (showY && s.m > 0.004) {
+      const q = pl.P(-s.g[0], -s.g[1]);
+      line(ctx, p[0], p[1], q[0], q[1], C.ink, 1.6, [6, 4]);
+      ring(ctx, q[0], q[1], C.ink, 6, 2.6);
+      L.txt(ctx, s.y ? 'y = ' + cstr(s.y[0], s.y[1]) : 'y = ∞', q[0] + 10, q[1] + 12, C.ink, 'left', 12.5, 700);
+    }
+    dot(ctx, p[0], p[1], C.accent, 6.5);
+    /* put the z label outside the r circle, along its outward normal */
+    const ccp = pl.P(rc, 0); let ux = p[0] - ccp[0], uy = p[1] - ccp[1]; const ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
+    if (s.m > 0.999) { ux = (p[0] - cx) / R; uy = (p[1] - cy) / R; }
+    const zl = 'z = ' + cstr(v.r, v.x);
+    if (Math.hypot(1 - s.g[0], s.g[1]) < 0.45) L.txt(ctx, zl, p[0] - 12, p[1] + (v.x < 0 ? 18 : -18), C.accent, 'right', 13, 700);   /* crowded right end: below/above-left, off the arrow */
+    else L.txt(ctx, zl, p[0] + ux * 18, p[1] + uy * 18 + (uy < -0.3 ? -4 : uy > 0.3 ? 4 : 0), C.accent, ux > 0.3 ? 'left' : ux < -0.3 ? 'right' : 'center', 13, 700);
+  }
+});
+Lesson.presets('#pl-try', {
+  p5: {'pl-r': 0.4, 'pl-x': 0.8}, sep16: {'pl-r': 0.5, 'pl-x': -1}, match: {'pl-r': 1, 'pl-x': 0},
+  short: {'pl-r': 0, 'pl-x': 0}, ind: {'pl-r': 0, 'pl-x': 1}, r2x1: {'pl-r': 2, 'pl-x': 1}
+});
+(function () {
+  const b = document.getElementById('pl-y');
+  b.addEventListener('click', () => { showY = !showY; b.setAttribute('aria-pressed', String(showY)); Lesson.redraw(); });
+})();
+
+})();
+</script>
+</body>
+</html>

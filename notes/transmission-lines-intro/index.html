@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>When a Wire Becomes a Line</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script src="../../assets/lesson.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Early September notes · Transmission lines begin</div>
+  <h1>When a Wire Becomes a Line</h1>
+  <p class="lede">Why ordinary circuit theory breaks once a wire is a sizeable fraction of a wavelength long. Then the fix: chop the line into tiny circuit cells, write KVL and KCL on one of them, and out come two equations whose solution is a pair of travelling waves.</p>
+  <p class="lede links">Before this: <a href="../impedance-resonance/">Impedance, Then Resonance</a> (phasors and jω, which this lesson leans on) · After this: <a href="../characteristic-impedance/">Z0 and the Lossless Line</a> (what ties the current waves to the voltage waves)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>Once a line is longer than about 1% of a wavelength, the voltage is different at different points along it, so you model the line as a ladder of tiny R′, L′, G′, C′ cells, and KVL plus KCL on one cell give a wave equation whose answer is V<sub>0</sub><sup>+</sup>e<sup>−γz</sup> + V<sub>0</sub><sup>−</sup>e<sup>+γz</sup>.</p></div>
+  <p>Your five pages are almost all derivation. Page 1 is the reason, page 2 is the circuit model, pages 3 and 4 are the algebra, and page 5 is the payoff. So most chapters here are one derivation, broken into steps, with a picture that changes at each step.</p>
+  <div class="callout"><span class="label">Where this lesson comes from</span>
+    <ul>
+      <li><b>Only your notes.</b> This lesson is built from your five handwritten pages alone, so nothing here is quoted from the lecture. Where I add an explanation, a number or an example, I say so.</li>
+      <li><b>The file name.</b> The PDF is called "Transmission Lines 4", but it is the first set of transmission-line notes. The next set picks up with \(Z_0\) and the lossless line.</li>
+      <li><b>No worked numbers in the notes.</b> Your pages are all symbols. Every number on this page is mine, chosen to be realistic (a common 50 Ω coax at 100 MHz), and checked.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>When a wire stops being short<br><span class="t">Your page 1 sketch with the wave moving along it, then a lab: slide length and frequency</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>A line is a ladder of tiny cells<br><span class="t">R′, L′, G′, C′ per meter, drawn one slice at a time</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>KVL and KCL on one cell<br><span class="t">One cell, loop and node built up step by step into the telegrapher's equations</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Phasors, then the wave equation<br><span class="t">Spinning arrows turn ∂/∂t into jω, then γ appears on the complex plane</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Two waves, one each way<br><span class="t">Forward and backward waves animated, with a slider that adds loss</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Wrap up<br><span class="t">Fixes for your notes, your page 5 question, four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Short?" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>When a wire stops being short</h2>
+  <div class="idea"><span class="label">The idea</span><p>A signal needs time to travel down a wire. If that delay is a noticeable part of one cycle, the two ends of the wire are at different voltages at the same instant, and "a wire is one node" stops being true.</p></div>
+  <div class="walk" id="w-delay" data-label="Your page 1 sketch: a source on the left, two thick wires, a load on the right, and the voltage along the line at one instant drawn under it"></div>
+
+  <h3>Is your line short?</h3>
+  <p>The rule of thumb at the top of your page 2: use transmission-line theory when \(\ell/\lambda > 10^{-2}\). Below that the phase delay is under 3.6°, and treating the wire as one node is fine.</p>
+  <div class="lab" id="slab">
+    <div class="lab-head"><span class="kicker">Lab · is it short?</span><span class="muted" style="font-size:13px">voltage along the line at one instant</span></div>
+    <div class="btnrow">
+      <button class="btn small" data-preset="sketch">Your page 1 sketch</button>
+      <button class="btn small" data-preset="pcb">10 cm trace, 1 GHz</button>
+      <button class="btn small" data-preset="grid1">Power line, 1 km</button>
+      <button class="btn small" data-preset="grid500">Power line, 500 km</button>
+      <button class="btn small" data-preset="audio">Audio cable</button>
+    </div>
+    <canvas id="sl-cv" role="img" aria-label="A transmission line with the voltage along it at one instant drawn above it, and below it a logarithmic scale of length over wavelength with the 0.01 threshold marked"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Length ℓ</span> <output id="sl-l-o"></output><input type="range" id="sl-l" min="-3" max="6" step="0.0001" value="-0.1249"></label>
+      <label class="ctrl"><span>Frequency f</span> <output id="sl-f-o"></output><input type="range" id="sl-f" min="1" max="10" step="0.0001" value="8"></label>
+      <label class="ctrl"><span>Filling ε<sub>r</sub></span> <output id="sl-e-o"></output><input type="range" id="sl-e" min="1" max="10" step="0.1" value="1"></label>
+    </div>
+    <div class="readout">
+      <div><b>Wavelength λ</b><span id="sl-lam"></span></div>
+      <div><b class="f">ℓ / λ</b><span id="sl-ratio"></span></div>
+      <div><b class="f">Delay t<sub>d</sub></b><span id="sl-td"></span></div>
+      <div><b class="f">Phase delay 2πℓ/λ</b><span id="sl-ph"></span></div>
+    </div>
+    <p class="say" id="sl-say"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">The "Your page 1 sketch" preset keeps your ℓ = λ/4; the 75 cm and 100 MHz behind it, and the other presets, are mine. The ε<sub>r</sub> slider is my addition too: it answers the "high epsilon materials (???)" question at the bottom of your page 5. More on that in the wrap up.</p>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Ladder" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>A line is a ladder of tiny cells</h2>
+  <div class="idea"><span class="label">The idea</span><p>You can't treat the whole line as one circuit, but you can treat a very short piece of it as one. Each piece of length Δz is a little circuit with series R′Δz and L′Δz and shunt G′Δz and C′Δz, and the line is a long chain of them.</p></div>
+  <div class="walk" id="w-ladder" data-label="A two-conductor line cut into slices of length delta z, one slice redrawn as a circuit with a series resistor and inductor and a shunt conductance and capacitor, then many slices chained into a ladder"></div>
+
+  <h3>The four line constants</h3>
+  <p>The primes mean "per unit length". Multiply by the length of the piece to get an ordinary circuit value. That is the line on your page 2 with the four units.</p>
+  <div class="zoo">
+    <div class="card"><b>R′, series resistance</b><p>The metal of both conductors is not perfect. Current heats it.</p><div class="spec">unit <b>Ω/m</b><br>example <b>5 Ω/m</b></div></div>
+    <div class="card"><b>L′, series inductance</b><p>Current in the wires makes a magnetic field in the space between them.</p><div class="spec">unit <b>H/m</b><br>example <b>250 nH/m</b></div></div>
+    <div class="card"><b>G′, shunt conductance</b><p>The insulator between the conductors leaks a little current across.</p><div class="spec">unit <b>S/m</b><br>example <b>≈ 0 S/m</b></div></div>
+    <div class="card"><b>C′, shunt capacitance</b><p>Two conductors facing each other, with charge on each, are a capacitor.</p><div class="spec">unit <b>F/m</b><br>example <b>100 pF/m</b></div></div>
+  </div>
+  <p class="muted" style="font-size:14.5px">The example values are mine. L′ = 250 nH/m and C′ = 100 pF/m are close to a common 50 Ω coax cable, and I'll use this same line for every number in the lesson. R′ = 5 Ω/m is more loss than real coax has at 100 MHz; I picked it so the loss shows up clearly in chapter 5.</p>
+  <div class="callout"><span class="label">One careful point about G′</span><p>The orange note on your page 2 says the shunt conductance is "1/R". It is not 1/R′. R′ comes from the metal of the conductors; G′ comes from the insulator between them, and the two are unrelated. What is true is that the shunt path of one cell has resistance \(1/(G'\Delta z)\): conductance is 1 over the resistance <b>of that same path</b>.</p></div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="KVL, KCL" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>KVL and KCL on one cell</h2>
+  <div class="idea"><span class="label">The idea</span><p>Voltage drops along the line because current flows through R′ and L′. Current drops along the line because some of it leaks across through G′ and C′. Write those two facts for one cell, shrink the cell to zero, and you have the telegrapher's equations.</p></div>
+  <div class="walk" id="w-cell" data-label="One cell of the line with the voltage at each end, the currents in and out, the KVL loop around the outside and the KCL node where the shunt branch meets the top wire"></div>
+  <h3>A check that it makes sense</h3>
+  <p>Not in your notes, but worth doing once. At DC nothing changes in time, so the \(\partial/\partial t\) terms vanish and the first equation says \(\partial v/\partial z = -R' i\). That is Ohm's law along the wire. With \(R' = 5\ \Omega/\text{m}\) and a steady 2 A, the voltage falls by \(5 \times 2 = 10\ \text{V}\) every meter, which is just Ohm's law for each meter of line (R′ already counts both conductors).</p>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Wave eq." hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Phasors, then the wave equation</h2>
+  <div class="idea"><span class="label">The idea</span><p>With a single-frequency source every time derivative becomes "multiply by jω", the two equations lose their t, and combining them gives one equation for Ṽ(z) with one constant in it: γ.</p></div>
+  <div class="walk" id="w-phasor" data-label="A current phasor spinning on the complex plane with its time derivative ninety degrees ahead of it, then the voltage drop and current leak of one cell drawn as phasor sums"></div>
+  <p>That is the warning-triangle heading at the top of your page 4, and the two cloud-boxed equations under it. Now combine them.</p>
+  <div class="walk" id="w-gamma" data-label="The complex plane with the series impedance per meter and the shunt admittance per meter drawn as arrows, their product gamma squared, and its square root gamma split into alpha and beta">
+    <div class="ctrls">
+      <label class="ctrl"><span>Series loss R′/ωL′</span> <output id="gm-r-o"></output><input type="range" id="gm-r" min="0" max="1" step="0.0001" value="0.5"></label>
+      <label class="ctrl"><span>Shunt loss G′/ωC′</span> <output id="gm-g-o"></output><input type="range" id="gm-g" min="0" max="1" step="0.0001" value="0.3"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="gm-try"><span class="lbl">Try:</span>
+    <button class="btn small" data-preset="start">Lossy (start)</button>
+    <button class="btn small" data-preset="ex">Example line (R′ = 5 Ω/m)</button>
+    <button class="btn small" data-preset="ll">No loss</button>
+    <button class="btn small" data-preset="big">Very lossy</button>
+  </div>
+  <p class="muted" style="font-size:14.5px">The sliders are ratios so the picture works for any line. They start on a deliberately lossy line (R′ = 0.5 ωL′, G′ = 0.3 ωC′) so that every arrow, and α, is big enough to see. The example preset is our 50 Ω coax at 100 MHz with R′ = 5 Ω/m and G′ = 0: there ωL′ = 157 Ω/m, so R′/ωL′ = 0.032, and α is too small to see in the figure (the numbers are still in the readout).</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Waves" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Two waves, one each way</h2>
+  <div class="idea"><span class="label">The idea</span><p>V<sub>0</sub><sup>+</sup>e<sup>−γz</sup> is a wave travelling toward +z (the load) and V<sub>0</sub><sup>−</sup>e<sup>+γz</sup> is a wave travelling toward −z (the source). β sets how fast the phase turns along the line, α how fast each wave shrinks as it travels.</p></div>
+  <div class="walk" id="w-waves" data-label="The voltage along six meters of line at one instant: a forward wave moving right, a backward wave moving left, their decaying envelopes, and their sum">
+    <div class="ctrls">
+      <label class="ctrl"><span>Attenuation α</span> <output id="wv-a-o"></output><input type="range" id="wv-a" min="0" max="0.3" step="0.005" value="0.05"></label>
+      <label class="ctrl"><span>Backward size |V<sub>0</sub><sup>−</sup>| / |V<sub>0</sub><sup>+</sup>|</span> <output id="wv-b-o"></output><input type="range" id="wv-b" min="0" max="1" step="0.01" value="0.5"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="wv-try"><span class="lbl">Try:</span>
+    <button class="btn small" data-preset="ex">Example line, α = 0.05</button>
+    <button class="btn small" data-preset="none">No loss</button>
+    <button class="btn small" data-preset="lossy">Lossy, α = 0.3</button>
+    <button class="btn small" data-preset="equal">Equal waves, no loss</button>
+  </div>
+  <h3>And the current?</h3>
+  <p>Your page 5 also writes \(\tilde I(z) = I_0^+e^{-\gamma z} + I_0^-e^{\gamma z}\). The current obeys the same wave equation (differentiate the second telegrapher equation instead of the first), so it is the same pair of waves with the same γ. But \(I_0^+\) and \(I_0^-\) are not new unknowns. The first telegrapher equation ties each current wave to its voltage wave, and the ratio is the characteristic impedance \(Z_0\). That is exactly where the next lesson, <a href="../characteristic-impedance/">Z0 and the Lossless Line</a>, starts.</p>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>Phase delay φ = 2πℓ/λ; use line theory when ℓ/λ &gt; 0.01. −∂v/∂z = R′i + L′∂i/∂t. −∂i/∂z = G′v + C′∂v/∂t. Phasors: −dṼ/dz = (R′ + jωL′)Ĩ, −dĨ/dz = (G′ + jωC′)Ṽ. γ = √((R′ + jωL′)(G′ + jωC′)) = α + jβ. Ṽ(z) = V<sub>0</sub><sup>+</sup>e<sup>−γz</sup> + V<sub>0</sub><sup>−</sup>e<sup>γz</sup>.</p></div>
+
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Word</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Lumped</td><td>A circuit small enough that each wire is one node: the same voltage all along it</td></tr>
+      <tr><td>Distributed</td><td>R, L, G, C spread along the length, so voltage and current change with \(z\)</td></tr>
+      <tr><td>\(R', L', G', C'\)</td><td>Line constants per meter: Ω/m, H/m, S/m, F/m</td></tr>
+      <tr><td>Telegrapher's equations</td><td>KVL and KCL on one cell, in the limit \(\Delta z \to 0\)</td></tr>
+      <tr><td>Propagation constant \(\gamma\)</td><td>\(\sqrt{(R'+j\omega L')(G'+j\omega C')}\), units 1/m</td></tr>
+      <tr><td>Attenuation constant \(\alpha\)</td><td>Real part of γ, in Np/m: each wave shrinks by \(e^{-\alpha}\) per meter it travels</td></tr>
+      <tr><td>Phase constant \(\beta\)</td><td>Imaginary part of γ, in rad/m: \(\beta = 2\pi/\lambda\)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Fixes for your notes</h3>
+  <div class="callout bad"><span class="label">Copying slips</span>
+    <ul>
+      <li><b>Page 4, the second-derivative line.</b> This is the one that matters. Differentiating \(\dfrac{d\tilde V}{dz} = -(R'+j\omega L')\tilde I\) gives \(\dfrac{d^2\tilde V}{dz^2} = -(R'+j\omega L')\dfrac{d\tilde I}{dz}\), with a minus sign. Your line has no minus. Your next line is still right, because the second equation brings its own minus and the two cancel. But if you carried your line forward as written, that minus would leave you with \(-\gamma^2\) and the wrong wave equation. On the same line, \((G + j\omega C')\) should be \((G' + j\omega C')\) and \(v(z)\) should be \(\tilde V(z)\).</li>
+      <li><b>Page 3, first line.</b> \(-R'(z,t)\) is missing the current: it is \(-R'\,i(z,t)\). Your limit line just below has it right.</li>
+      <li><b>Page 2, the KVL lines.</b> \(v(z,\tau)\) and \(\partial i/\partial\tau\) should be \(v(z,t)\) and \(\partial i/\partial t\). There is no τ in this derivation. The circuit's series parts should also read \(R'\Delta z\) and \(L'\Delta z\), as your equations use them.</li>
+      <li><b>Page 2, the orange note on the shunt branch.</b> "Conductance = 1/R" is only true for the shunt path itself: one cell's shunt path has resistance \(1/(G'\Delta z)\). G′ is not 1/R′. R′ comes from the metal, G′ from the insulator (see chapter 2).</li>
+      <li><b>Page 2, the magenta note.</b> "emittance = 1/conductance" should be <b>admittance</b> \(= 1/\text{impedance}\), \(Y = G + jB\). Conductance is the real part of admittance, and 1/conductance is a resistance. The shunt branch of one cell has admittance \((G' + j\omega C')\Delta z\).</li>
+      <li><b>Page 5, the β label.</b> β is the <b>phase constant</b> (rad/m). γ as a whole is the propagation constant. Your "phase" written next to it is the right word.</li>
+    </ul>
+  </div>
+
+  <h3>Your page 5 question: high epsilon materials</h3>
+  <p>Your notes end with "high epsilon materials (???)" and an arrow. Here is my answer; it is not from the notes. Fill the space between the conductors with a material of relative permittivity \(\epsilon_r\) and the wave slows down to \(u_p = c/\sqrt{\epsilon_r}\). The frequency is set by the source, so the wavelength shrinks: \(\lambda = \lambda_0/\sqrt{\epsilon_r}\). A shorter wavelength means a bigger \(\ell/\lambda\), so the same piece of wire starts acting like a line sooner. On a circuit board with \(\epsilon_r = 4\), the wavelength is half what it is in air. You can see it in the chapter 1 lab: move ε<sub>r</sub> from 1 to 4 and watch \(\ell/\lambda\) double. (It shows up in the line constants as a bigger \(C'\), since capacitance grows with ε.)</p>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>A 10 cm trace on a board with ε<sub>r</sub> = 4 carries a 2.4 GHz signal. Short or not, and what is the phase delay end to end?</summary><p>\(\lambda = \dfrac{c}{f\sqrt{\epsilon_r}} = \dfrac{3\times10^8}{2.4\times10^9\times 2} = 6.25\ \text{cm}\), so \(\ell/\lambda = 10/6.25 = 1.6\), far above 0.01. Phase delay \(= 2\pi\times1.6 = 10.1\ \text{rad} = 576°\). The trace holds more than one and a half full cycles at once, so it is definitely a transmission line.</p></details>
+  <details class="q"><summary>In the KCL on your page 3 the shunt current uses v(z + Δz, t), but the final equation has v(z, t). Is that a slip?</summary><p>No. The difference between \(v(z+\Delta z,t)\) and \(v(z,t)\) goes to zero as \(\Delta z \to 0\). It doesn't matter which end of the cell you hang the shunt branch on: that choice only changes terms that vanish in the limit.</p></details>
+  <details class="q"><summary>What is γ when R′ = G′ = 0? Put numbers on it for L′ = 250 nH/m, C′ = 100 pF/m at 100 MHz.</summary><p>\(\gamma = \sqrt{(j\omega L')(j\omega C')} = \sqrt{-\omega^2L'C'} = j\omega\sqrt{L'C'}\), so \(\alpha = 0\) and \(\beta = \omega\sqrt{L'C'} = 2\pi(10^8)\sqrt{2.5\times10^{-17}} = 3.14\ \text{rad/m}\). That gives \(\lambda = 2\pi/\beta = 2.00\ \text{m}\). No loss means no shrinking: the "No loss" preset in chapter 5.</p></details>
+  <details class="q"><summary>The backward wave V<sub>0</sub><sup>−</sup>e<sup>+γz</sup> grows as z increases. Doesn't a lossy line make waves shrink?</summary><p>It does, and this one shrinks too. It travels toward \(-z\), so in its own direction of travel \(e^{\alpha z}\) gets smaller. It is biggest where it starts (at the load end) and fades as it heads back to the source. Turn on the backward wave in the chapter 5 figure and watch the blue envelope.</p></details>
+
+  <h3>Next</h3>
+  <p>The next set of notes picks up where page 5 stops: the ratio of the voltage and current waves, \(Z_0\), and the lossless line where \(\alpha = 0\). That is <a href="../characteristic-impedance/">Z0 and the Lossless Line</a>. The <a href="../midterm-1-review/">Midterm 1 Review</a> comes back to the telegrapher's-equation derivation in its Problem 3.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your early September transmission-line handwritten notes.</div></footer>
+
+<script>
+(function(){
+const r = String.raw;
+const D = Lesson.draw;
+const {txt, line, dashed, arrow, arrow2, dot, ring, phasor, angleArc, cplane, curve, path, labeler, dim, brace, vec, axis,
+       resistor, inductor, capacitor, source, wire, node, terminal, tline, fmt, clamp, RAD} = D;
+
+/* ---------- shared: the page 1 schematic (source, two thick wires, load) ---------- */
+function drawLine(ctx, env, g, o) {
+  const {C} = env; o = o || {};
+  const yM = (g.yT + g.yB) / 2;
+  wire(ctx, [[g.xS, g.yT], [g.xA, g.yT]]);
+  wire(ctx, [[g.xS, g.yB], [g.xA, g.yB]]);
+  source(ctx, g.xS, g.yB, g.xS, g.yT, {kind: 'ac'});
+  tline(ctx, g.xA, g.xB, g.yT, g.yB, {h: o.thick || 10, col: C.ink, fill: C.rule});
+  wire(ctx, [[g.xB, g.yT], [g.xL, g.yT], [g.xL, yM - 13]]);
+  wire(ctx, [[g.xB, g.yB], [g.xL, g.yB], [g.xL, yM + 13]]);
+  ctx.save(); ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.fillStyle = C.card;
+  ctx.beginPath(); ctx.rect(g.xL - 7, yM - 13, 14, 26); ctx.fill(); ctx.stroke(); ctx.restore();
+}
+
+/* ---------- Chapter 1: the page 1 sketch, animated ---------- */
+const P1 = 3;                                   /* seconds per cycle on screen */
+Lesson.walk('w-delay', {
+  ratio: w => w < 520 ? 1.15 : 0.56,
+  maxH: 400,
+  freezeT: 1.125,                                /* ωt = 3π/4: v(0) = −0.71, v(ℓ) = +0.71 for ℓ = λ/4 */
+  steps: [
+    {title: 'Your page 1 sketch', html: r`<p>A source \(V_g\) on the left drives two long conductors (your "thick wires"), and a load \(Z_L\) sits across the far end. The source end is the <b>sending end</b>, the load end is the <b>receiving end</b>, and the line between them has length \(\ell\).</p><p>In circuits class this whole picture is one loop: the top wire is one node, the bottom wire another. The rest of this chapter is about when that stops being true.</p>`},
+    {title: 'At low frequency: one node', html: r`<p>Here the line is only 0.002 of a wavelength long. The orange curve is the voltage between the wires at each point along the line, at one instant.</p><p>Watch it: the whole line goes up and down together. At any instant both ends have practically the same voltage, so treating each wire as one node is fine. This is the world of ordinary circuit theory.</p>`},
+    {title: 'At high frequency: not uniform', html: r`<p>Now the line is a quarter wavelength long, as in your sketch. At one instant the voltage is <b>different</b> at different points along the line. That is your first line on page 1: the voltage along the line is no longer uniform.</p><p>Watch the curve slide toward the load. It is a wave travelling down the line, and it needs time to get there.</p>`},
+    {title: 'The time delay', html: r`<p>Follow one crest (the green dot). It leaves the sending end and reaches the receiving end a time \(t_d\) later. If the signal travels at speed \(c\):</p><div class="eq">\[\ell = c\,t_d \quad\Rightarrow\quad t_d = \frac{\ell}{c}\]</div><p>So the receiving end sees what the sending end did \(t_d\) ago: \(V_L = V_0\cos\big(\omega(t - t_d)\big)\). Example (mine): a 10 cm line in air has \(t_d = 0.1/(3\times10^8) = 0.33\ \text{ns}\).</p>`},
+    {title: 'The phase delay', html: r`<p>Put \(t_d = \ell/c\) inside the cosine, as your green arrow does:</p><div class="eq">\[V_L = V_0\cos\!\left(\omega t - \frac{\omega\ell}{c}\right)\]\[\phi = \frac{\omega\ell}{c} = 2\pi f\frac{\ell}{c} = 2\pi\frac{\ell}{\lambda}\ \ [\text{rad}]\]</div><p>Here \(\ell = \lambda/4\), so \(\phi = \pi/2 = 90°\): the receiving end is at its peak while the sending end is at zero. The 10 cm line at 1 GHz (\(\lambda = 30\) cm) has \(\phi = 2\pi/3 = 120°\). Strictly \(c\) is the speed on the line, which is \(c\) only in air.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const om = 2 * Math.PI / P1;
+    const t = step === 4 ? P1 / 4 : (env.still && step === 3 ? 0.45 : env.t);   /* step 5: ωt = π/2; step 4 still: a crest mid-line */
+    const g = narrow
+      ? {xS: 26, xA: 56, xB: w - 52, xL: w - 26, yT: 62, yB: 112}
+      : {xS: w * 0.07, xA: w * 0.14, xB: w * 0.78, xL: w * 0.85, yT: 58, yB: 112};
+    drawLine(ctx, env, g);
+    const yM = (g.yT + g.yB) / 2;
+    L.reserve(g.xS - 16, yM - 16, 32, 32); L.reserve(g.xL - 9, yM - 15, 18, 30);
+    L.reserve(g.xA, g.yT - 6, g.xB - g.xA, 12); L.reserve(g.xA, g.yB - 6, g.xB - g.xA, 12);
+    L.txt(ctx, 'V_g', g.xS - 18, yM, C.ink, 'right', 13, 700);
+    L.txt(ctx, 'Z_L', g.xL + 12, yM, C.ink, 'left', 13, 700);
+    const cap = ['source, line of length ℓ, load', 'ℓ = 0.002 λ: the line moves as one', 'ℓ = λ/4: not uniform along the line', 'a crest takes t_d = ℓ/c to arrive', 'φ = 2πℓ/λ = 90° here'][step];
+    L.txt(ctx, cap, w / 2, 14, step === 4 ? C.accent : C.ink, 'center', 13, 700);
+    L.txt(ctx, 'sending end', g.xA + 2, g.yT - 20, C.e, 'left', 12.5, 600);
+    L.txt(ctx, 'receiving end', g.xB - 2, g.yT - 20, C.e, 'right', 12.5, 600);
+    L.txt(ctx, narrow ? 'thick wires' : 'two thick wires: the line', (g.xA + g.xB) / 2, yM, C.muted, 'center', 12, 500);
+
+    /* the voltage along the line */
+    const y0 = narrow ? h * 0.61 : h * 0.66, A = narrow ? h * 0.13 : h * 0.16;
+    dashed(ctx, g.xA, g.yB + 10, g.xA, y0 + A + 6, C.muted, 1.2);
+    dashed(ctx, g.xB, g.yB + 10, g.xB, y0 + A + 6, C.muted, 1.2);
+    dim(ctx, g.xA, g.yB + 22, g.xB, g.yB + 22, 'ℓ', {col: C.muted});
+    L.reserve((g.xA + g.xB) / 2 - 10, g.yB + 12, 20, 20); L.reserve(g.xA, g.yB + 16, g.xB - g.xA, 12);   /* the whole ℓ dimension line */
+    if (step >= 1) {
+      line(ctx, g.xA, y0, g.xB, y0, C.rule, 1);
+      txt(ctx, '0', g.xA - 10, y0, C.muted, 'right', 11.5, 600);
+      L.reserve(g.xA - 22, y0 - 8, 14, 16);
+      const frac = step === 1 ? 0.002 : 0.25;           /* ℓ/λ */
+      const X = z => g.xA + z * (g.xB - g.xA);            /* z as a fraction of ℓ */
+      const v = z => Math.cos(om * t - 2 * Math.PI * frac * z);
+      curve(ctx, x => y0 - A * v((x - g.xA) / (g.xB - g.xA)), g.xA, g.xB, C.e, 3);
+      const v0 = v(0), vL = v(1);
+      dot(ctx, g.xA, y0 - A * v0, C.ink, 4.5); dot(ctx, g.xB, y0 - A * vL, C.ink, 4.5);
+      L.reserve(g.xA - 6, y0 - A - 8, 12, 2 * A + 16); L.reserve(g.xB - 6, y0 - A - 8, 12, 2 * A + 16);
+      const zc = step === 3 ? ((om * t) % (2 * Math.PI)) / (2 * Math.PI * frac) : 2;   /* step 4: where the followed crest is (crest at 2π·frac·z = ωt mod 2π) */
+      if (zc <= 1) L.reserve(X(zc) + 4, y0 - A - 20, 40, 16);   /* its arrow, before any label is placed */
+      for (let x = g.xA; x <= g.xB; x += 6) { const yy = y0 - A * v((x - g.xA) / (g.xB - g.xA)); L.reserve(x - 3, yy - 3, 6, 6); }   /* keep the label off the curve */
+      L.txt(ctx, narrow ? 'v(z) now' : 'v(z) at this instant', g.xA + 8, y0 - A - 15, C.e, 'left', 12, 600, {dirs: [[0, 0], [1, 0], [1, -1], [0, 1], [0, 2]]});
+      if (step === 1 || step === 2) {                     /* the two end values, against the zero line */
+        const f2 = x => Math.abs(x) < 0.005 ? '0.00' : (x < 0 ? '−' : '+') + Math.abs(x).toFixed(2);
+        L.txt(ctx, 'v(0) = ' + f2(v0) + ' V_0', g.xA + 10, y0 - A * v0 + (v0 > 0 ? -16 : 16), C.ink, 'left', 12, 700);
+        L.txt(ctx, 'v(ℓ) = ' + f2(vL) + ' V_0', g.xB - 10, y0 - A * vL + (vL > 0 ? -16 : 16), C.ink, 'right', 12, 700);
+        if (!narrow) L.txt(ctx, step === 1 ? 'practically the same at both ends' : 'the ends are a quarter cycle apart', (g.xA + g.xB) / 2, y0 + A + 4, step === 1 ? C.muted : C.accent, 'center', 12, 700, {dirs: [[0, 0], [0, 1]]});   /* below the curve, never on it */
+      }
+      if (step === 3) {                                   /* follow the crest that is inside the line */
+        if (zc <= 1) {
+          dot(ctx, X(zc), y0 - A, C.accent, 6);
+          arrow(ctx, X(zc) + 8, y0 - A - 12, X(zc) + 38, y0 - A - 12, C.accent, 2, 7);
+        } else {
+          L.txt(ctx, 'no crest on the line', g.xB - 4, y0 - A - 15, C.accent, 'right', 12, 600, {dirs: [[0, 0], [0, 1], [0, 2]]});
+        }
+        /* the trip a crest makes: sending end → receiving end in t_d */
+        const ya = y0 + A + 16;
+        arrow(ctx, g.xA + 4, ya, g.xB - 4, ya, C.accent, 1.8, 8);
+        L.reserve(g.xA, ya - 5, g.xB - g.xA, 10);
+        L.txt(ctx, 'a crest needs t_d = ℓ/c to cross', (g.xA + g.xB) / 2, ya + 14, C.accent, 'center', 12, 700);
+      }
+      const yl = narrow ? h - 34 : h - 22;
+      L.txt(ctx, 'V_0 cos ωt', g.xA - 4, yl, C.ink, 'left', 12.5, 600);
+      L.txt(ctx, step === 4 ? 'V_L = V_0 cos(ωt − φ)' : 'V_L = V_0 cos(ω(t − t_d))', g.xB + 4, narrow ? yl + 18 : yl, C.ink, 'right', 12.5, 600);
+      if (step === 4) {
+        L.txt(ctx, 'zero', g.xA + 10, y0 - A * v0 + 14, C.muted, 'left', 11.5, 500);
+        L.txt(ctx, 'peak', g.xB - 10, y0 - A * vL - 14, C.muted, 'right', 11.5, 500);
+        L.txt(ctx, 'receiving end: a quarter cycle behind', (g.xA + g.xB) / 2, y0 + A + 2, C.accent, 'center', 12.5, 700);
+      }
+    }
+  }
+});
+
+/* ---------- Chapter 1 lab: is it short? ---------- */
+const c0 = 3e8;
+const fmtLen = m => m >= 1000 ? fmt(m / 1000) + ' km' : m >= 1 ? fmt(m) + ' m' : m >= 0.01 ? fmt(m * 100) + ' cm' : fmt(m * 1000) + ' mm';
+const fmtF = f => f >= 1e9 ? fmt(f / 1e9) + ' GHz' : f >= 1e6 ? fmt(f / 1e6) + ' MHz' : f >= 1e3 ? fmt(f / 1e3) + ' kHz' : fmt(f) + ' Hz';
+const fmtT = s => s >= 1e-3 ? fmt(s * 1e3) + ' ms' : s >= 1e-6 ? fmt(s * 1e6) + ' µs' : s >= 1e-9 ? fmt(s * 1e9) + ' ns' : fmt(s * 1e12) + ' ps';
+const lineNums = v => {
+  const l = Math.pow(10, v.l), f = Math.pow(10, v.f), up = c0 / Math.sqrt(v.e), lam = up / f;
+  return {l, f, lam, ratio: l / lam, td: l / up, ph: 360 * l / lam};
+};
+Lesson.fig('sl-cv', {
+  ratio: w => w < 520 ? 0.95 : 0.46,
+  minH: 250, maxH: 380,
+  freezeT: 0.9,
+  sliders: {
+    l: {id: 'sl-l', fmt: v => fmtLen(Math.pow(10, v))},
+    f: {id: 'sl-f', fmt: v => fmtF(Math.pow(10, v))},
+    e: {id: 'sl-e', fmt: v => v.toFixed(1)}
+  },
+  onInput(v) {
+    const n = lineNums(v);
+    Lesson.out('sl-lam', fmtLen(n.lam));
+    Lesson.out('sl-ratio', fmt(n.ratio));
+    Lesson.out('sl-td', fmtT(n.td));
+    Lesson.out('sl-ph', n.ph < 1000 ? fmt(n.ph) + '°' : fmt(n.ph / 360) + ' cycles');
+    let say;
+    if (n.ratio < 0.01) say = 'Short. ℓ/λ = ' + fmt(n.ratio) + ' is under 0.01, so the far end lags by only ' + fmt(n.ph) + '°. Both ends are at practically the same voltage: ordinary circuit theory works.';
+    else if (n.ratio < 0.1) say = 'Not short any more. ℓ/λ = ' + fmt(n.ratio) + ' is over 0.01 and the far end lags by ' + fmt(n.ph) + '°. Small, but by the rule of thumb you now need transmission-line theory.';
+    else say = 'A transmission line. ℓ/λ = ' + fmt(n.ratio) + ': the line holds ' + (n.ratio < 1 ? 'a sizeable part of a cycle' : fmt(n.ratio) + ' wavelengths') + ' at once, so the voltage changes a lot from one end to the other.';
+    if (v.e > 1.05) say += ' The filling (εr = ' + v.e.toFixed(1) + ') slows the wave and shortens λ by a factor √εr = ' + Math.sqrt(v.e).toFixed(2) + '.';
+    Lesson.out('sl-say', say);
+  },
+  draw(ctx, env) {
+    const {w, h, C, v, narrow, t} = env;
+    const L = labeler(env);
+    const n = lineNums(v);
+    const om = 2 * Math.PI / P1;
+    const x0 = narrow ? 30 : 46, x1 = w - (narrow ? 30 : 46);
+    /* voltage snapshot */
+    const y0 = h * (narrow ? 0.26 : 0.27), A = h * (narrow ? 0.12 : 0.15);
+    line(ctx, x0, y0, x1, y0, C.rule, 1);
+    L.reserve(x0 - 4, y0 - A - 6, x1 - x0 + 8, 2 * A + 12);
+    if (n.ratio <= 30) {
+      curve(ctx, x => y0 - A * Math.cos(om * t - 2 * Math.PI * n.ratio * (x - x0) / (x1 - x0)), x0, x1, C.e, 2.6, {steps: Math.ceil((x1 - x0) / 1.2)});
+    } else {
+      ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = C.e; ctx.fillRect(x0, y0 - A, x1 - x0, 2 * A); ctx.restore();
+      txt(ctx, 'too many cycles to draw', (x0 + x1) / 2, y0, C.e, 'center', 12.5, 700);
+    }
+    dot(ctx, x0, y0 - A * Math.cos(om * t), C.ink, 4.5);
+    dot(ctx, x1, y0 - A * Math.cos(om * t - 2 * Math.PI * n.ratio), C.ink, 4.5);
+    L.txt(ctx, 'voltage along the line, now', x0, y0 - A - 14, C.e, 'left', 12, 600);
+    /* the line itself */
+    const yT = y0 + A + 18, yB = yT + 18;
+    tline(ctx, x0, x1, yT, yB, {h: 7, col: C.ink, fill: C.rule});
+    L.reserve(x0, yT - 5, x1 - x0, yB - yT + 10);
+    L.txt(ctx, 'source', x0 - 2, yB + 16, C.muted, 'left', 11.5, 500);
+    L.txt(ctx, 'load', x1 + 2, yB + 16, C.muted, 'right', 11.5, 500);
+    L.txt(ctx, 'ℓ = ' + fmtLen(n.l), (x0 + x1) / 2, yB + 16, C.ink, 'center', 12.5, 700);
+    /* log gauge of ℓ/λ */
+    const gy = h - (narrow ? 44 : 40), lo = -6, hi = 3;
+    const G = p => x0 + (p - lo) / (hi - lo) * (x1 - x0);
+    const pc = G(-2);
+    ctx.save(); ctx.globalAlpha = 0.14; ctx.fillStyle = C.accent; ctx.fillRect(x0, gy - 9, pc - x0, 18); ctx.fillStyle = C.e; ctx.fillRect(pc, gy - 9, x1 - pc, 18); ctx.restore();
+    line(ctx, x0, gy, x1, gy, C.muted, 1.2);
+    for (let p = lo; p <= hi; p++) {
+      line(ctx, G(p), gy - 4, G(p), gy + 4, C.muted, 1);
+      if (!narrow || p % 3 === 0) txt(ctx, p === 0 ? '1' : '10^{' + p + '}', G(p), gy + 18, C.muted, 'center', 11);
+    }
+    L.reserve(x0 - 10, gy + 10, x1 - x0 + 20, 16);
+    line(ctx, pc, gy - 16, pc, gy + 10, C.e, 2, [4, 3]);
+    L.txt(ctx, 'ℓ/λ = 0.01', pc + 4, gy - 22, C.e, 'left', 12, 700);
+    L.txt(ctx, narrow ? 'short' : 'short: one node', x0 + 4, gy - 22, C.accent, 'left', 12, 700);
+    L.txt(ctx, narrow ? 'line' : 'transmission line', x1 - 2, gy - 22, C.e, 'right', 12, 700);
+    const p = clamp(Math.log10(n.ratio), lo, hi);
+    dot(ctx, G(p), gy, C.ink, 6);
+    L.reserve(G(p) - 7, gy - 7, 14, 14);
+  }
+});
+Lesson.presets('#slab', {
+  sketch:  {'sl-l': -0.1249, 'sl-f': 8, 'sl-e': 1},
+  pcb:     {'sl-l': -1, 'sl-f': 9, 'sl-e': 1},
+  grid1:   {'sl-l': 3, 'sl-f': 1.7782, 'sl-e': 1},
+  grid500: {'sl-l': 5.699, 'sl-f': 1.7782, 'sl-e': 1},
+  audio:   {'sl-l': 0.301, 'sl-f': 4.301, 'sl-e': 1}
+});
+
+/* ---------- shared: one lumped cell (series R'Δz, L'Δz; shunt G'Δz ∥ C'Δz at the right end) ---------- */
+function cellGeom(x0, x1, yT, yB, fN) {
+  const W = x1 - x0;
+  const xR = x0 + W * 0.36, xN = x0 + W * (fN || 0.68), gw = Math.min(26, W * 0.13);
+  return {x0, x1, yT, yB, xR, xN, xg: xN - gw, xc: xN + gw, ys: yT + Math.min(16, (yB - yT) * 0.18), ye: yB - Math.min(16, (yB - yT) * 0.18)};
+}
+function drawCell(ctx, env, k, o) {
+  const {C} = env; o = o || {};
+  const sz = o.size || 13, lab = o.labels !== false;
+  const cs = o.seriesCol || C.ink, ch = o.shuntCol || C.ink;
+  const L = o.L;
+  /* wires first */
+  wire(ctx, [[k.xN, k.yT], [k.x1, k.yT]]);
+  wire(ctx, [[k.x0, k.yB], [k.x1, k.yB]]);
+  wire(ctx, [[k.xN, k.yT], [k.xN, k.ys]]); wire(ctx, [[k.xg, k.ys], [k.xc, k.ys]]);
+  wire(ctx, [[k.xg, k.ye], [k.xc, k.ye]]); wire(ctx, [[k.xN, k.ye], [k.xN, k.yB]]);
+  const boxes = [];
+  boxes.push(resistor(ctx, k.x0, k.yT, k.xR, k.yT, {col: cs, side: o.seriesSide && o.seriesSide[0], label: lab ? (o.names ? o.names[0] : 'R′Δz') : null, value: o.vals ? o.vals[0] : null, size: sz, labelCol: o.labelCol}));
+  boxes.push(inductor(ctx, k.xR, k.yT, k.xN, k.yT, {col: cs, side: o.seriesSide && o.seriesSide[1], label: lab ? (o.names ? o.names[1] : 'L′Δz') : null, value: o.vals ? o.vals[1] : null, size: sz, labelCol: o.labelCol}));
+  boxes.push(resistor(ctx, k.xg, k.ys, k.xg, k.ye, {col: ch, side: -1, label: lab ? (o.names ? o.names[2] : 'G′Δz') : null, value: o.vals ? o.vals[2] : null, size: sz, labelCol: o.labelCol}));
+  boxes.push(capacitor(ctx, k.xc, k.ys, k.xc, k.ye, {col: ch, label: lab ? (o.names ? o.names[3] : 'C′Δz') : null, value: o.vals ? o.vals[3] : null, size: sz, labelCol: o.labelCol, labelGap: o.capGap}));
+  node(ctx, k.xN, k.yT); node(ctx, k.xN, k.yB);
+  if (o.terms !== false) { terminal(ctx, k.x0, k.yT); terminal(ctx, k.x0, k.yB); terminal(ctx, k.x1, k.yT); terminal(ctx, k.x1, k.yB); }
+  if (L) boxes.forEach(b => b && L.reserve(b.x, b.y, b.w, b.h + (o.vals ? sz * 1.3 : 0)));
+  return boxes;
+}
+
+/* ---------- Chapter 2: the ladder ---------- */
+Lesson.walk('w-ladder', {
+  animate: false,
+  ratio: w => w < 520 ? 1.3 : 0.56,                /* 1.3 on phones: the step 2 zoom inset and its caption need ~390px of height at 360px */
+  maxH: 420, minH: 300,
+  steps: [
+    {title: 'Two conductors', html: r`<p>Start from the left half of your page 2: a line is just two conductors side by side, with a pair of terminals at each end. Position along the line is \(z\).</p><p>The trouble from chapter 1 is that the voltage between the conductors changes with \(z\). So there is no single "voltage of the line" to write KVL with.</p>`},
+    {title: 'Cut it into short slices', html: r`<p>Chop the line into slices of length \(\Delta z\). Make them short enough and each slice is much shorter than a wavelength, so <b>within one slice</b> the chapter 1 problem goes away: the slice is a lumped circuit.</p><p>The box zooms in on one slice: \(v\) at its two ends is almost the same. (Each drawn slice is a few hundredths of a wavelength; real ones can be far shorter still.) That is the trick of the whole derivation. Ordinary circuit laws work on one slice, even though they fail on the whole line.</p>`},
+    {title: 'One slice is a little circuit', html: r`<p>This is the right half of your page 2. Each slice has a series resistor and inductor along the top, and a shunt conductance and capacitor across the two conductors:</p><div class="eq">\[\text{series: } R'\Delta z,\ \ L'\Delta z\]\[\text{shunt: } G'\Delta z,\ \ C'\Delta z\]</div><p>Your drawing writes \(\Delta z\) only on the shunt parts; the series parts carry it too, as your KVL line uses them.</p>`},
+    {title: 'Where each part comes from', html: r`<p>The series parts describe the <b>conductors</b>: their metal has resistance, and current in them makes a magnetic field, which is inductance. The resistance of both wires is lumped into the top wire, which is why the bottom wire is drawn plain.</p><p>The shunt parts describe the <b>insulator between them</b>: the two conductors hold opposite charge (capacitance), and a little current leaks across (conductance).</p>`},
+    {title: 'Numbers for one slice', html: r`<p>Per-meter values times the slice length give ordinary values. For our example line (mine: \(R' = 5\ \Omega/\text{m}\), \(L' = 250\ \text{nH/m}\), \(G' \approx 0\), \(C' = 100\ \text{pF/m}\)) and \(\Delta z = 1\ \text{cm}\):</p><div class="eq">\[R'\Delta z = 0.05\ \Omega,\]\[L'\Delta z = 2.5\ \text{nH},\]\[C'\Delta z = 1\ \text{pF}\]</div><p>Tiny parts. At 100 MHz the inductor's impedance is \(\omega L'\Delta z = 1.57\ \Omega\) and the capacitor's is \(1/\omega C'\Delta z = 1590\ \Omega\).</p>`},
+    {title: 'The line is a ladder', html: r`<p>Put the slices back end to end and the line becomes a ladder of identical cells, from the source to the load. Each cell's output is the next cell's input.</p><p>No single cell does anything dramatic. But a signal has to pass through thousands of them, a tiny bit of delay and change at each, and that adds up to a wave. The next chapter writes KVL and KCL for one cell.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const caps = ['a two-conductor line', 'cut into slices Δz', 'one slice ≡ a lumped circuit', 'conductors in series, insulator in shunt', 'one 1 cm slice of the example line', 'the line ≡ a ladder of cells'];
+    L.txt(ctx, caps[step], w / 2, 13, step === 5 ? C.accent : C.ink, 'center', 13, 700);
+    /* the line at the top */
+    const lx0 = narrow ? 30 : w * 0.1, lx1 = narrow ? w - 30 : w * 0.9;
+    const yT = 58, yB = 84;
+    wire(ctx, [[lx0 - 16, yT], [lx0, yT]]); wire(ctx, [[lx0 - 16, yB], [lx0, yB]]);
+    wire(ctx, [[lx1, yT], [lx1 + 16, yT]]); wire(ctx, [[lx1, yB], [lx1 + 16, yB]]);
+    tline(ctx, lx0, lx1, yT, yB, {h: 9, col: C.ink, fill: C.rule});
+    [[lx0 - 16, yT], [lx0 - 16, yB], [lx1 + 16, yT], [lx1 + 16, yB]].forEach(p => terminal(ctx, p[0], p[1]));
+    L.reserve(lx0 - 22, yT - 8, lx1 - lx0 + 44, yB - yT + 16);
+    axis(ctx, lx0, yB + 20, lx0 + 60, yB + 20, null, {});
+    L.txt(ctx, 'z', lx0 + 66, yB + 20, C.muted, 'left', 12, 600);
+    L.reserve(lx0, yB + 14, 60, 12);
+    const cT = narrow ? 166 : 156, cB = Math.min(h - (narrow ? 60 : 48), cT + (narrow ? 200 : 175));
+    /* slices: 40 across the line (24 on phones), so one slice is 0.02 λ (0.033 λ) of the curve below */
+    const N = narrow ? 24 : 40, sw_ = (lx1 - lx0) / N;
+    const vz = u => Math.cos(2 * Math.PI * 0.8 * u - 0.6);       /* u = position as a fraction of the drawn line */
+    const k0 = Math.floor((0.6 + Math.PI) / (2 * Math.PI * 0.8) * N);   /* the slice holding the trough */
+    if (step <= 1) {
+      const y0 = cT + 60, A = 34;
+      line(ctx, lx0, y0, lx1, y0, C.rule, 1);
+      curve(ctx, x => y0 - A * vz((x - lx0) / (lx1 - lx0)), lx0, lx1, C.e, 2.6);
+      L.reserve(lx0, y0 - A - 4, lx1 - lx0, 2 * A + 8);
+      if (step === 0) L.txt(ctx, narrow ? 'v between the conductors changes with z' : 'v between the conductors, one instant: it changes with z', w / 2, y0 + A + 22, C.e, 'center', 12, 600);
+      if (step === 1) {
+        const bx = lx0 + k0 * sw_;
+        ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = C.accent; ctx.fillRect(bx, y0 - A - 6, sw_, 2 * A + 12); ctx.restore();
+        /* zoom inset of that one slice, same vertical scale as the curve above */
+        const iw = narrow ? w - 70 : 280, ih = 64, ix = w / 2 - iw / 2, iy = y0 + A + 34;
+        dashed(ctx, bx, y0 + A + 6, ix, iy, C.accent, 1, [3, 4]);
+        dashed(ctx, bx + sw_, y0 + A + 6, ix + iw, iy, C.accent, 1, [3, 4]);
+        ctx.save(); ctx.strokeStyle = C.accent; ctx.lineWidth = 1.2; ctx.fillStyle = C.card; ctx.fillRect(ix, iy, iw, ih); ctx.strokeRect(ix, iy, iw, ih); ctx.restore();
+        const u0 = k0 / N, u1 = (k0 + 1) / N, um = vz((u0 + u1) / 2), ym = iy + ih / 2 + 6;
+        const IX = u => ix + 16 + (u - u0) / (u1 - u0) * (iw - 32);
+        curve(ctx, x => ym - A * (vz(u0 + (x - ix - 16) / (iw - 32) * (u1 - u0)) - um), ix + 16, ix + iw - 16, C.e, 2.6);
+        dot(ctx, IX(u0), ym - A * (vz(u0) - um), C.ink, 4); dot(ctx, IX(u1), ym - A * (vz(u1) - um), C.ink, 4);
+        L.reserve(ix - 4, iy - 4, iw + 8, ih + 8);
+        txt(ctx, 'v(z)', IX(u0) + 2, iy + 13, C.ink, 'left', 11.5, 700);
+        txt(ctx, 'v(z+Δz)', IX(u1) - 2, iy + 13, C.ink, 'right', 11.5, 700);
+        L.txt(ctx, narrow ? 'one slice, zoomed: almost flat' : 'one slice, zoomed in: v barely changes across it', w / 2, iy + ih + 16, C.accent, 'center', 12, 700);
+      }
+    }
+    if (step >= 1 && step <= 4) {
+      for (let i = 1; i < N; i++) dashed(ctx, lx0 + i * sw_, yT - 12, lx0 + i * sw_, yB + 12, C.muted, 1.1, [3, 3]);
+      ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = C.accent; ctx.fillRect(lx0 + k0 * sw_, yT - 12, sw_, yB - yT + 24); ctx.restore();
+      dim(ctx, lx0 + k0 * sw_, yT - 22, lx0 + (k0 + 1) * sw_, yT - 22, null, {col: C.muted, ext: 3});
+      L.txt(ctx, 'Δz', lx0 + (k0 + 0.5) * sw_, yT - 22 - 1, C.ink, 'center', 12.5, 700, {dirs: [[0, 0], [1, 0], [-1, 0]]});
+    }
+    /* the enlarged cell */
+    if (step >= 2 && step <= 4) {
+      const cx0 = narrow ? 34 : w * 0.2, cx1 = narrow ? w - 34 : w * 0.8;
+      dashed(ctx, lx0 + k0 * sw_, yB + 12, cx0, cT - 14, C.accent, 1, [3, 4]);
+      dashed(ctx, lx0 + (k0 + 1) * sw_, yB + 12, cx1, cT - 14, C.accent, 1, [3, 4]);
+      const k = cellGeom(cx0, cx1, cT, cB);
+      const vals = step === 4 ? ['0.05 Ω', '2.5 nH', '≈ 0', '1 pF'] : null;
+      /* with values shown, the series labels go inside the cell, clear of the zoom leaders (on phones only R′Δz: L′Δz would hit the shunt wire) */
+      drawCell(ctx, env, k, {L, vals, seriesSide: step === 4 ? (narrow ? [-1, undefined] : [-1, -1]) : undefined, size: narrow ? 12 : 13, seriesCol: step === 3 ? C.e : C.ink, shuntCol: step === 3 ? C.h : C.ink});
+      dim(ctx, cx0, cB + 22, cx1, cB + 22, null, {col: C.muted});
+      L.txt(ctx, step === 4 ? 'Δz = 1 cm' : 'Δz', (cx0 + cx1) / 2, cB + 22, C.ink, 'center', 12.5, 700, {dirs: [[0, 0]]});
+      L.reserve(cx0, cB + 16, cx1 - cx0, 12);
+      if (step === 3) {
+        L.txt(ctx, narrow ? 'conductors' : 'conductors: metal + magnetic field', (cx0 + k.xg) / 2, cT + 30, C.e, 'center', 12, 600);
+        L.txt(ctx, narrow ? 'insulator' : 'insulator: leak + charge', narrow ? k.xc + 14 : k.xc + 80, narrow ? k.ye - 10 : (cT + cB) / 2 + 22, C.h, 'left', 12, 600);
+      }
+      L.txt(ctx, '≡', cx0 - (narrow ? 18 : 30), cT + 34, C.ink, 'center', 22, 700);
+    }
+    if (step === 5) {
+      const n = narrow ? 2 : 4, gx0 = narrow ? 52 : w * 0.12, gx1 = narrow ? w - 52 : w * 0.88, cw = (gx1 - gx0) / n;
+      const yt = cT + 10, yb = cB - 10;
+      for (let i = 0; i < n; i++) {
+        const k = cellGeom(gx0 + i * cw, gx0 + (i + 1) * cw, yt, yb);
+        drawCell(ctx, env, k, {labels: false, terms: false});
+        if (i > 0) { node(ctx, k.x0, yt); node(ctx, k.x0, yb); }
+        L.reserve(k.x0, yt - 8, cw, yb - yt + 16);
+      }
+      /* source and load stubs */
+      wire(ctx, [[gx0 - 30, yt], [gx0, yt]]); wire(ctx, [[gx0 - 30, yb], [gx0, yb]]);
+      source(ctx, gx0 - 30, yb, gx0 - 30, yt, {kind: 'ac', r: 11});
+      wire(ctx, [[gx1, yt], [gx1 + 28, yt], [gx1 + 28, (yt + yb) / 2 - 12]]);
+      wire(ctx, [[gx1, yb], [gx1 + 28, yb], [gx1 + 28, (yt + yb) / 2 + 12]]);
+      ctx.save(); ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.fillStyle = C.card; ctx.beginPath(); ctx.rect(gx1 + 21, (yt + yb) / 2 - 12, 14, 24); ctx.fill(); ctx.stroke(); ctx.restore();
+      L.reserve(gx0 - 44, yt, 28, yb - yt); L.reserve(gx1 + 18, (yt + yb) / 2 - 14, 22, 28);
+      L.txt(ctx, 'source', gx0 - 30, yb + 18, C.muted, 'center', 11.5, 500);
+      L.txt(ctx, 'load', gx1 + 28, yb + 18, C.muted, 'center', 11.5, 500);
+      for (let i = 0; i < n; i++) L.txt(ctx, 'cell ' + (i + 1), gx0 + (i + 0.5) * cw, yt - 16, C.muted, 'center', 11.5, 500);
+      L.txt(ctx, '… thousands of cells, Δz → 0', w / 2, yb + 34, C.accent, 'center', 12.5, 700);
+    }
+  }
+});
+
+/* ---------- Chapter 3: KVL and KCL on one cell ---------- */
+/* inset for the two limit steps: a difference over Δz (secant) turning into a derivative (tangent) */
+function secantInset(ctx, env, L, b, kind) {
+  const {C, narrow} = env;
+  const col = kind === 'v' ? C.e : C.h, q = kind;
+  const f = u => 0.85 - 0.9 * u + 0.55 * u * u, fp = u => -0.9 + 1.1 * u;   /* a made-up smooth profile */
+  ctx.save(); ctx.strokeStyle = C.rule; ctx.lineWidth = 1.2; ctx.fillStyle = C.card; ctx.fillRect(b.x, b.y, b.w, b.h); ctx.strokeRect(b.x, b.y, b.w, b.h); ctx.restore();
+  L.reserve(b.x - 2, b.y - 2, b.w + 4, b.h + 4);
+  const pw = narrow ? b.w * 0.52 : b.w - 20;
+  const px0 = b.x + 10, px1 = px0 + pw, py0 = b.y + 28, py1 = narrow ? b.y + b.h - 22 : b.y + b.h - 82;
+  const X = u => px0 + u * (px1 - px0), Y = val => py1 - 4 - (val - 0.4) / 0.5 * (py1 - py0 - 4);
+  txt(ctx, q + '(z) near one cell', b.x + 8, b.y + 13, col, 'left', 11.5, 700, {halo: false});
+  line(ctx, px0, py1, px1, py1, C.rule, 1);
+  const u0 = 0.18, u1 = 0.8, um = 0.45;
+  const seg = (ua, ub, slope, x0, x1) => [X(x0), Y(f(ua) + slope * (x0 - ua)), X(x1), Y(f(ua) + slope * (x1 - ua))];
+  ctx.save(); ctx.beginPath(); ctx.rect(px0, py0 - 6, px1 - px0, py1 - py0 + 6); ctx.clip();
+  const sBig = (f(u1) - f(u0)) / (u1 - u0), sMid = (f(um) - f(u0)) / (um - u0);
+  let sg = seg(u0, u1, sBig, 0.02, 0.98); line(ctx, sg[0], sg[1], sg[2], sg[3], C.muted, 1.6);
+  sg = seg(u0, um, sMid, 0.02, 0.98); line(ctx, sg[0], sg[1], sg[2], sg[3], C.muted, 1.2, [4, 3]);
+  sg = seg(u0, u0, fp(u0), 0.0, 0.75); line(ctx, sg[0], sg[1], sg[2], sg[3], C.accent, 2.4);
+  ctx.restore();
+  curve(ctx, x => Y(f((x - px0) / (px1 - px0))), px0, px1, col, 2.6);
+  dot(ctx, X(u0), Y(f(u0)), C.ink, 4); dot(ctx, X(u1), Y(f(u1)), C.ink, 4); dot(ctx, X(um), Y(f(um)), C.muted, 3.2);
+  txt(ctx, 'z', X(u0), py1 + 11, C.muted, 'center', 11, 600);
+  txt(ctx, 'z+Δz', X(u1), py1 + 11, C.muted, 'center', 11, 600);
+  const lx = narrow ? px1 + 12 : b.x + 10, ly = narrow ? b.y + 34 : py1 + 28;
+  line(ctx, lx, ly, lx + 16, ly, C.muted, 1.6);
+  txt(ctx, '[' + q + '(z+Δz) − ' + q + '(z)]/Δz', lx + 22, ly, C.muted, 'left', 11, 600, {halo: false});
+  line(ctx, lx, ly + 18, lx + 16, ly + 18, C.muted, 1.2, [4, 3]);
+  txt(ctx, 'smaller Δz', lx + 22, ly + 18, C.muted, 'left', 11, 600, {halo: false});
+  line(ctx, lx, ly + 36, lx + 16, ly + 36, C.accent, 2.4);
+  txt(ctx, 'Δz → 0: ∂' + q + '/∂z', lx + 22, ly + 36, C.accent, 'left', 11.5, 700, {halo: false});
+}
+Lesson.walk('w-cell', {
+  animate: false,
+  ratio: w => w < 520 ? 1.4 : 0.5,
+  maxH: 520, minH: 300,
+  steps: [
+    {title: 'Label the cell', html: r`<p>One cell from the ladder, between \(z\) and \(z + \Delta z\). The voltage between the conductors (orange) is \(v(z,t)\) at the left and \(v(z+\Delta z,t)\) at the right. The current along the top (blue) is \(i(z,t)\) coming in and \(i(z+\Delta z,t)\) going out.</p><p>Everything is a function of two things now: where you are and when you look.</p>`},
+    {title: 'KVL around the outside', html: r`<p>Walk the green loop: up the left side, through the series parts, down the right side. The series current is \(i(z,t)\) the whole way, because the shunt branch is at the far end. A resistor drops \(R'\Delta z\,i\) and an inductor drops \(L'\Delta z\,\partial i/\partial t\):</p><div class="eq">\[v(z,t) - R'\Delta z\,i(z,t)\;-\]\[L'\Delta z\,\frac{\partial i(z,t)}{\partial t} - v(z+\Delta z,t) = 0\]</div><p>That is your page 2 KVL (with \(t\) where the page has τ).</p>`},
+    {title: 'Divide by Δz, then shrink it', html: r`<p>Move the voltages to one side and divide by \(\Delta z\):</p><div class="eq">\[\frac{v(z+\Delta z,t) - v(z,t)}{\Delta z} =\]\[-R'\,i(z,t) - L'\frac{\partial i(z,t)}{\partial t}\]</div><p>As \(\Delta z \to 0\) the left side is the definition of a derivative. The small plot shows it: the left side is the slope of the grey line through \(v(z)\) and \(v(z+\Delta z)\); shrink the cell and that line turns into the green tangent, \(\partial v/\partial z\). That gives the <b>first telegrapher's equation</b>, your blue brace on page 3:</p><div class="eq">\[-\frac{\partial v(z,t)}{\partial z} = R'\,i(z,t) + L'\frac{\partial i(z,t)}{\partial t}\]</div>`},
+    {title: 'KCL at the node', html: r`<p>Now the green node, where the shunt branch meets the top wire. Current in equals current out: some continues along the line, some leaks down through \(G'\Delta z\) (Ohm's law, \(G\,v\)) and some through \(C'\Delta z\) (a capacitor passes \(C\,\partial v/\partial t\)):</p><div class="eq">\[i(z,t) = i(z+\Delta z,t)\;+\]\[G'\Delta z\,v(z+\Delta z,t)\;+\]\[C'\Delta z\,\frac{\partial v(z+\Delta z,t)}{\partial t}\]</div><p>The shunt voltage is the right-hand one, \(v(z+\Delta z,t)\). That is the orange part of your page 3.</p>`},
+    {title: 'Divide by Δz, shrink again', html: r`<div class="eq">\[\frac{i(z+\Delta z,t) - i(z,t)}{\Delta z} =\]\[-G'\,v(z+\Delta z,t)\;-\]\[C'\frac{\partial v(z+\Delta z,t)}{\partial t}\]</div><p>As \(\Delta z \to 0\), \(v(z+\Delta z,t)\) becomes \(v(z,t)\), and the left side becomes a derivative, the same secant-to-tangent move as before, now on \(i(z)\). The <b>second telegrapher's equation</b>:</p><div class="eq">\[-\frac{\partial i(z,t)}{\partial z} = G'\,v(z,t) + C'\frac{\partial v(z,t)}{\partial t}\]</div>`},
+    {title: 'Read the pair in words', html: r`<p>The first says: voltage falls along the line because current pushes through the series parts (orange). The second says: current falls along the line because some of it leaks across through the shunt parts (blue).</p><p>Each equation has \(v\) and \(i\) both in it, so they are coupled: you can't solve one without the other. The name is history (mine, not from the notes): they were first worked out for long telegraph cables in the 1880s.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const lim = step === 2 || step === 4;            /* the two "divide by Δz, shrink it" steps */
+    /* wide limit steps: the cell starts further left so the ghost of its old right edge (cx0 + 0.6w) stays clear of the inset */
+    const cx0 = narrow ? 42 : (lim ? w * 0.13 : w * 0.2), cx1 = narrow ? w - 50 : (lim ? cx0 + w * 0.6 * 0.55 : w * 0.8);
+    const cT = narrow ? 92 : 78, cB = narrow ? (lim ? cT + 165 : h - 86) : h - 70;
+    const k = cellGeom(cx0, cx1, cT, cB, narrow ? 0.62 : 0.68);   /* on phones the shunt branch sits a little left, so C′Δz clears the right side */
+    if (lim) {
+      if (!narrow) {                                   /* ghost of the cell's full width, then the inset */
+        const gx = cx0 + w * 0.6;                      /* where the right edge was before the shrink */
+        dashed(ctx, gx, cT, gx, cB, C.muted, 1.2, [3, 4]);
+        dashed(ctx, cx1 + 40, cT, gx, cT, C.muted, 1, [2, 4]); dashed(ctx, cx1 + 40, cB, gx, cB, C.muted, 1, [2, 4]);
+        arrow(ctx, gx - 4, cB + 24, cx1 + 34, cB + 24, C.muted, 1.4, 7);
+        L.reserve(gx - 4, cT - 4, 8, cB - cT + 8);
+      }
+      const b = narrow ? {x: 14, y: cB + 70, w: w - 28, h: h - cB - 78} : {x: w * 0.76, y: cT - 6, w: w * 0.24 - 12, h: cB - cT + 40};
+      secantInset(ctx, env, L, b, step === 2 ? 'v' : 'i');
+    }
+    const caps = ['one cell, between z and z + Δz', 'KVL around the outside loop', '−∂v/∂z = R′i + L′∂i/∂t', 'KCL at the node', '−∂i/∂z = G′v + C′∂v/∂t', 'series: voltage drops · shunt: current leaks'];
+    L.txt(ctx, caps[step], w / 2, 13, (step === 2 || step === 4 || step === 5) ? C.accent : C.ink, 'center', 13, 700);
+    drawCell(ctx, env, k, {L, size: narrow ? 12 : 13, seriesCol: step === 5 ? C.e : C.ink, shuntCol: step === 5 ? C.h : C.ink, capGap: (step === 1 || step === 2) ? 15 : undefined});
+    /* voltages at the two ends (orange) */
+    const vy0 = cB - 10, vy1 = cT + 10;
+    arrow(ctx, cx0 - 20, vy0, cx0 - 20, vy1, C.e, 2.4, 8);
+    arrow(ctx, cx1 + 20, vy0, cx1 + 20, vy1, C.e, 2.4, 8);
+    txt(ctx, '+', cx0 - 9, cT + 16, C.e, 'center', 12, 700); txt(ctx, '+', cx1 + 9, cT + 16, C.e, 'center', 12, 700);
+    L.reserve(cx0 - 26, vy1, 12, vy0 - vy1); L.reserve(cx1 + 14, vy1, 12, vy0 - vy1);
+    if (narrow) {
+      L.txt(ctx, 'v(z)', cx0 - 20, cB + 12, C.e, 'center', 12.5, 700);
+      L.txt(ctx, 'v(z+Δz)', cx1 + 20, cB + 12, C.e, 'center', 12.5, 700);
+    } else {
+      L.txt(ctx, 'v(z, t)', cx0 - 28, (cT + cB) / 2, C.e, 'right', 13, 700);
+      L.txt(ctx, 'v(z+Δz, t)', cx1 + 28, (cT + cB) / 2, C.e, 'left', 13, 700);
+    }
+    /* currents (blue) */
+    const iy = cT;
+    arrow(ctx, cx0 - 36, iy, cx0 - 8, iy, C.h, 2.6, 8);
+    arrow(ctx, cx1 + 8, iy, cx1 + 36, iy, C.h, 2.6, 8);
+    L.reserve(cx0 - 38, iy - 6, 32, 12); L.reserve(cx1 + 6, iy - 6, 32, 12);
+    L.txt(ctx, narrow ? 'i(z)' : 'i(z, t)', cx0 - 20, iy - 18, C.h, 'center', 13, 700);
+    L.txt(ctx, narrow ? 'i(z+Δz)' : 'i(z+Δz, t)', cx1 + 18, iy - 18, C.h, 'center', 13, 700);
+    /* z axis marks */
+    const dy = narrow ? cB + 34 : cB + 24;
+    dim(ctx, cx0, dy, cx1, dy, null, {col: C.muted});
+    L.reserve(cx0, dy - 6, cx1 - cx0, 12);
+    L.txt(ctx, 'z', cx0, dy + 18, C.muted, 'center', 12, 600);
+    L.txt(ctx, 'z + Δz', cx1, dy + 18, C.muted, 'center', 12, 600);
+    L.txt(ctx, (step === 2 || step === 4) ? 'Δz → 0' : 'Δz', (cx0 + cx1) / 2, dy, (step === 2 || step === 4) ? C.accent : C.ink, 'center', 12.5, 700, {dirs: [[0, 0], [0, 1]]});
+    if (step === 1 || step === 2) {
+      /* the KVL loop, clockwise along the wires: up the left gap, along the top, down the right gap, back along the bottom */
+      path(ctx, [[cx0 - 4, cB], [cx0 - 4, cT], [cx1 + 4, cT], [cx1 + 4, cB]], C.accent, 1, {close: true, fill: C.accent, alpha: 0.07});
+      ctx.save(); ctx.globalAlpha = 0.45; path(ctx, [[cx0, cT], [cx1, cT]], C.accent, 6); path(ctx, [[cx1, cB], [cx0, cB]], C.accent, 6); ctx.restore();
+      dashed(ctx, cx0 - 4, cB - 6, cx0 - 4, cT + 6, C.accent, 2, [5, 4]); dashed(ctx, cx1 + 4, cT + 6, cx1 + 4, cB - 6, C.accent, 2, [5, 4]);
+      arrow(ctx, (cx0 + k.xR) / 2 - 30, cB, (cx0 + k.xR) / 2 - 50, cB, C.accent, 2.4, 10);
+      arrow(ctx, k.xN + 1, cT, k.xN + 30, cT, C.accent, 2.4, 10);
+      L.txt(ctx, 'KVL loop', (cx0 + k.xR) / 2, cB - 16, C.accent, 'center', 12.5, 700);
+      if (step === 1) {
+        L.txt(ctx, 'R′Δz i', (cx0 + k.xR) / 2, cT + 26, C.e, 'center', 12.5, 700);
+        L.txt(ctx, 'L′Δz ∂i/∂t', (k.xR + k.xN) / 2, cT + 26, C.e, 'center', 12.5, 700);
+      }
+    }
+    if (step === 3 || step === 4) {
+      ring(ctx, k.xN, cT, C.accent, 8, 2.4);
+      L.reserve(k.xN - 10, cT - 10, 20, 20);
+      L.txt(ctx, 'node', k.xN, cT - 22, C.accent, 'center', 12.5, 700);
+      const ay0 = k.ys + 8, ay1 = k.ys + 30;
+      arrow(ctx, k.xg - 14, ay0, k.xg - 14, ay1, C.h, 2.4, 8);
+      arrow(ctx, k.xc + 16, ay0, k.xc + 16, ay1, C.h, 2.4, 8);
+      if (step === 3) {
+        L.reserve(k.xc - 14, (k.ys + k.ye) / 2 - 8, 28, 16);     /* the capacitor plates */
+        L.txt(ctx, 'G′Δz v', k.xg - 20, (ay0 + ay1) / 2, C.h, 'right', 12.5, 700);
+        if (narrow) L.txt(ctx, 'C′Δz ∂v/∂t', k.xc + 20, ay0 + 4, C.h, 'left', 11, 700, {dirs: [[0, 0], [0, -1], [0, 1]]});
+        else L.txt(ctx, 'C′Δz ∂v/∂t', k.xc + 22, (ay0 + ay1) / 2, C.h, 'left', 12.5, 700);
+      }
+    }
+    if (step === 5) {
+      L.txt(ctx, 'voltage drops here', (cx0 + k.xN) / 2, cT + 30, C.e, 'center', 12, 600);
+      txt(ctx, narrow ? 'leaks' : 'current leaks here', k.xc + 12, k.ye - 4, C.h, 'left', 12, 600);
+    }
+  }
+});
+
+/* ---------- Chapter 4a: phasors turn ∂/∂t into jω ---------- */
+const P4 = 4;
+Lesson.walk('w-phasor', {
+  ratio: w => w < 520 ? 1.0 : 0.52,
+  maxH: 380, minH: 290,
+  freezeT: 0.15,
+  steps: [
+    {title: 'A phasor is a frozen spinning arrow', html: r`<p>The heading on your page 4. With a single-frequency source, every voltage and current on the line is a cosine at the same ω, with a size and phase that depend on \(z\). So write</p><div class="eq">\[i(z,t) = \text{Re}\big[\tilde I(z)\,e^{j\omega t}\big]\]\[v(z,t) = \text{Re}\big[\tilde V(z)\,e^{j\omega t}\big]\]</div><p>In the picture \(\tilde I e^{j\omega t}\) is the blue arrow spinning at rate ω. Its shadow on the real axis is the actual current \(i(z,t)\) at one point \(z\).</p>`},
+    {title: 'A time derivative is a quarter turn', html: r`<p>Differentiate the spinning arrow: \(\dfrac{\partial}{\partial t}\big[\tilde I e^{j\omega t}\big] = j\omega\,\tilde I e^{j\omega t}\). Multiplying by \(j\) turns an arrow 90° forward, and \(\omega\) stretches it.</p><p>So the green arrow is always a quarter turn ahead of the blue one, and its shadow is \(\partial i/\partial t\). (The two have different units, so only the angle between them means anything in the picture.) That is the whole trick: <b>\(\partial/\partial t\) becomes \(j\omega\)</b>.</p>`},
+    {title: 'The first equation in phasors', html: r`<p>Put the phasor forms into the first telegrapher's equation, as your page 4 does. \(\partial/\partial z\) passes through Re, and \(\partial/\partial t\) becomes \(j\omega\):</p><div class="eq">\[\text{Re}\Big[\frac{d\tilde V}{dz}e^{j\omega t}\Big] =\]\[\text{Re}\Big[\big(-R'\tilde I - j\omega L'\tilde I\big)e^{j\omega t}\Big]\]</div><p>True at every instant, so the arrows inside are equal. Drop the Re and the \(e^{j\omega t}\): your red cloud,</p><div class="eq">\[\frac{d\tilde V(z)}{dz} = -(R' + j\omega L')\,\tilde I(z)\]</div><p>The picture is the voltage drop across one cell: \(R'\Delta z\,\tilde I\) along \(\tilde I\), plus \(j\omega L'\Delta z\,\tilde I\) a quarter turn ahead.</p>`},
+    {title: 'The second equation in phasors', html: r`<p>The same move on the second equation gives your green cloud:</p><div class="eq">\[\frac{d\tilde I(z)}{dz} = -(G' + j\omega C')\,\tilde V(z)\]</div><p>The picture is the current that leaks out of one cell: \(G'\Delta z\,\tilde V\) in step with \(\tilde V\), plus \(j\omega C'\Delta z\,\tilde V\) a quarter turn ahead. No more \(t\) anywhere: two ordinary differential equations in \(z\), which is why I write \(d/dz\) from here on.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const caps = ['i(z,t) = Re[Ĩ e^{jωt}]', '∂/∂t ↔ multiply by jω', 'drop across one cell: (R′ + jωL′)Δz Ĩ', 'leak from one cell: (G′ + jωC′)Δz Ṽ'];
+    L.txt(ctx, caps[step], w / 2, 13, step >= 2 ? C.accent : C.ink, 'center', 13, 700);
+    if (step <= 1) {
+      const om = 2 * Math.PI / P4, t = env.t, R = Math.min(narrow ? w * 0.34 : h * 0.36, 120);
+      const cx = narrow ? w / 2 : w * 0.3, cy = narrow ? h * 0.5 : h * 0.55;
+      cplane(ctx, cx, cy, R, {});
+      L.reserve(cx + R - 6, cy + 4, 26, 16); L.reserve(cx + 4, cy - R - 26, 24, 16);
+      const a = om * t + 0.5, A = 0.82 * R;
+      const tx = cx + A * Math.cos(a), ty = cy - A * Math.sin(a);
+      dashed(ctx, tx, ty, tx, cy, C.h, 1.2);
+      line(ctx, cx, cy, tx, cy, C.h, 5);
+      phasor(ctx, cx, cy, A, a, C.h, null, {lw: 3});
+      const B = 0.62 * R, b = a + Math.PI / 2;
+      const ux = cx + B * Math.cos(b), uy = cy - B * Math.sin(b);
+      if (step === 1) {
+        dashed(ctx, ux, uy, ux, cy, C.accent, 1.2);
+        line(ctx, cx, cy, ux, cy, C.accent, 3);
+        phasor(ctx, cx, cy, B, b, C.accent, null, {lw: 3});
+        angleArc(ctx, cx, cy, 22, a, b, C.ink, '90°', {labelR: 36, size: 12});
+      }
+      /* the spinning picture moves every frame: reserve the arrows, their dashed drops, both axes and the 90° mark before any label goes down */
+      const segs = [[cx, cy, tx, ty], [tx, ty, tx, cy]];
+      if (step === 1) segs.push([cx, cy, ux, uy], [ux, uy, ux, cy]);
+      for (const [x1, y1, x2, y2] of segs) for (let k = 0; k <= 10; k++) L.reserve(x1 + (x2 - x1) * k / 10 - 3, y1 + (y2 - y1) * k / 10 - 3, 6, 6);
+      L.reserve(cx - R, cy - 3, 2 * R, 6); L.reserve(cx - 3, cy - R, 6, 2 * R);
+      if (step === 1) {
+        for (let k = 0; k <= 6; k++) { const q = a + (Math.PI / 2) * k / 6; L.reserve(cx + 22 * Math.cos(q) - 3, cy - 22 * Math.sin(q) - 3, 6, 6); }
+        const m = a + Math.PI / 4; L.reserve(cx + 36 * Math.cos(m) - 13, cy - 36 * Math.sin(m) - 9, 26, 18);
+      }
+      L.txt(ctx, 'Ĩ e^{jωt}', tx + 12 * Math.cos(a), ty - 12 * Math.sin(a), C.h, Math.cos(a) > 0.2 ? 'left' : Math.cos(a) < -0.2 ? 'right' : 'center', 13, 700);
+      if (step === 1) L.txt(ctx, 'jω Ĩ e^{jωt}', ux + 12 * Math.cos(b), uy - 12 * Math.sin(b), C.accent, Math.cos(b) > 0.2 ? 'left' : Math.cos(b) < -0.2 ? 'right' : 'center', 13, 700);
+      L.txt(ctx, 'i(z,t)', (cx + tx) / 2, cy + (Math.sin(a) > 0 ? 14 : -14), C.h, 'center', 12, 700);
+      if (step === 1) L.txt(ctx, '∂i/∂t', (cx + ux) / 2, cy + (Math.sin(b) > 0 ? 14 : -14), C.accent, 'center', 12, 700);
+      if (!narrow) {
+        const x0 = w * 0.6, x1 = w - 20, yc = cy, amp = A * 0.8;
+        axis(ctx, x0, yc, x1, yc, 'time', {});
+        L.reserve(x1 - 34, yc + 4, 36, 16);
+        const span = 1.5 * P4, X = tau => x1 - 30 - (t - tau) / span * (x1 - 30 - x0);
+        curve(ctx, x => yc - amp * Math.cos(om * (t - (x1 - 30 - x) / (x1 - 30 - x0) * span) + 0.5), x0, x1 - 30, C.h, 2.4);
+        L.txt(ctx, 'i(z,t)', x0 + 4, yc - amp - 12, C.h, 'left', 12, 700);
+        if (step === 1) {
+          curve(ctx, x => yc - amp * 0.75 * Math.cos(om * (t - (x1 - 30 - x) / (x1 - 30 - x0) * span) + 0.5 + Math.PI / 2), x0, x1 - 30, C.accent, 2.4);
+          L.txt(ctx, '∂i/∂t', x0 + 60, yc - amp - 12, C.accent, 'left', 12, 700);
+        }
+        dot(ctx, x1 - 30, yc - amp * Math.cos(om * t + 0.5), C.ink, 4);
+        L.txt(ctx, 'now', x1 - 18, yc - amp * Math.cos(om * t + 0.5), C.muted, 'left', 11.5, 500);
+      }
+    } else {
+      /* one cell's phasor diagram, frozen. Shown for a lossy line: R' = 0.5 ωL', G' = 0.3 ωC' */
+      const ref = step === 2 ? C.h : C.e, piece = step === 2 ? C.e : C.h;
+      const r_ = step === 2 ? 0.5 : 0.3;
+      const U = narrow ? Math.min(w * 0.42, h * 0.32) : Math.min(h * 0.55, w * 0.3);
+      const ox = narrow ? w * 0.18 : w * 0.16, oy = narrow ? h * 0.72 : h * 0.68;
+      line(ctx, ox - 10, oy, ox + 1.9 * U, oy, C.rule, 1);
+      /* reference phasor (Ĩ or Ṽ) along the real axis */
+      arrow(ctx, ox, oy + 40, ox + 1.4 * U, oy + 40, ref, 2.4, 9);
+      L.reserve(ox, oy + 34, 1.4 * U, 12);
+      L.txt(ctx, step === 2 ? 'Ĩ (reference)' : 'Ṽ (reference)', ox + 1.4 * U + 8, oy + 40, ref, 'left', 13, 700);
+      const p1 = [ox + r_ * U, oy], p2 = [ox + r_ * U, oy - U];
+      arrow(ctx, ox, oy, p1[0], p1[1], piece, 3, 9);
+      arrow(ctx, p1[0], p1[1], p2[0], p2[1], piece, 3, 9);
+      arrow(ctx, ox, oy, p2[0], p2[1], C.accent, 3.6, 11);
+      for (let k = 0; k <= 12; k++) {                     /* reserve the three sides, not the whole box */
+        const f = k / 12;
+        L.reserve(ox + f * r_ * U - 4, oy - f * U - 4, 8, 8);
+        L.reserve(p1[0] - 4, oy - f * U - 4, 8, 8);
+        L.reserve(ox + f * r_ * U - 4, oy - 4, 8, 8);
+      }
+      L.txt(ctx, step === 2 ? 'R′Δz Ĩ' : 'G′Δz Ṽ', (ox + p1[0]) / 2, oy + 16, piece, 'center', 12.5, 700, {dirs: [[0, 0], [1, 0]]});
+      L.txt(ctx, step === 2 ? 'jωL′Δz Ĩ' : 'jωC′Δz Ṽ', p1[0] + 10, oy - U * 0.55, piece, 'left', 12.5, 700);
+      { const hl = Math.hypot(r_ * U, U), nx = -U / hl, ny = -r_ * U / hl;     /* outward normal of the hypotenuse */
+        L.txt(ctx, step === 2 ? '−ΔṼ' : '−ΔĨ', ox + r_ * U / 2 + 14 * nx, oy - U / 2 + 14 * ny, C.accent, 'right', 14, 700, {dirs: [[0, 0], [-1, 0], [0, -1]]}); }
+      const ang = Math.atan2(1, r_);
+      angleArc(ctx, ox, oy, 26, 0, ang, C.ink, null);
+      L.reserve(ox, oy - 26, 26, 26);
+      const note = step === 2 ? 'drawn for R′ = 0.5 ωL′ so both pieces show' : 'drawn for G′ = 0.3 ωC′ so both pieces show';
+      const said = step === 2 ? 'the voltage falls by this much across one cell' : 'this much current leaks out of one cell';
+      if (narrow) {
+        L.txt(ctx, said, w / 2, 40, C.muted, 'center', 11.5, 500);
+        L.txt(ctx, note, w / 2, h - 12, C.muted, 'center', 11.5, 500);
+      } else {
+        L.txt(ctx, said, w * 0.62, h * 0.38, C.muted, 'left', 12, 500);
+        L.txt(ctx, note, w * 0.62, h * 0.38 + 20, C.muted, 'left', 12, 500);
+        L.txt(ctx, 'angle = ' + Math.round(ang / RAD) + '° ahead of ' + (step === 2 ? 'Ĩ' : 'Ṽ'), w * 0.62, h * 0.38 + 40, C.ink, 'left', 12, 600);
+      }
+    }
+  }
+});
+
+/* ---------- Chapter 4b: γ on the complex plane ---------- */
+const gam = v => {                          /* everything normalised: Z'/ωL' = r + j, Y'/ωC' = g + j, γ/ω√(L'C') */
+  const zr = v.r, zi = 1, yr = v.g, yi = 1;
+  const g2r = zr * yr - zi * yi, g2i = zr * yi + zi * yr;
+  const m = Math.sqrt(Math.hypot(g2r, g2i)), a = Math.atan2(g2i, g2r) / 2;
+  return {zr, zi, yr, yi, g2r, g2i, al: m * Math.cos(a), be: m * Math.sin(a)};
+};
+Lesson.walk('w-gamma', {
+  animate: false,
+  ratio: w => w < 520 ? 1.45 : 0.56,
+  maxH: 520, minH: 300,
+  sliders: {r: {id: 'gm-r', fmt: v => v.toFixed(3)}, g: {id: 'gm-g', fmt: v => v.toFixed(3)}},
+  steps: [
+    {title: 'Differentiate again (watch the sign)', html: r`<p>Two equations, two unknowns. To get one equation for \(\tilde V\), differentiate the first once more. The bracket is a constant, and the minus sign comes along:</p><div class="eq">\[\frac{d^2\tilde V}{dz^2} = -(R' + j\omega L')\,\frac{d\tilde I}{dz}\]</div><p>That minus is missing on your page 4. The orange arrow is the series part \(R' + j\omega L'\) per meter, divided by \(\omega L'\) so that it fits. The figure starts on a deliberately lossy line, \(R' = 0.5\,\omega L'\), so the tilt shows; for a low-loss line like our coax it points almost straight up.</p>`},
+    {title: 'Substitute the second equation', html: r`<p>Replace \(d\tilde I/dz\) using the second equation. It brings its own minus sign, and the two cancel:</p><div class="eq">\[\frac{d^2\tilde V}{dz^2} =\]\[-(R' + j\omega L')\cdot\big[-(G' + j\omega C')\tilde V\big]\]\[= (R' + j\omega L')(G' + j\omega C')\,\tilde V\]</div><p>So your final line was right after all. The blue arrow is the shunt part \(G' + j\omega C'\), divided by \(\omega C'\), and drawn 1.5 times longer so it doesn't hide the orange one. It starts at \(G' = 0.3\,\omega C'\).</p>`},
+    {title: 'Name the product γ²: the wave equation', html: r`<p>Multiplying complex numbers multiplies their lengths and <b>adds their angles</b>. With the starting sliders the two arrows sit at 63° and 73°, so their product (the dark arrow) sits at 137°. For a low-loss line both are near 90° and the product points almost straight left. Call it \(\gamma^2\):</p><div class="eq">\[\frac{d^2\tilde V}{dz^2} - \gamma^2\,\tilde V = 0\]\[\gamma^2 = (R' + j\omega L')(G' + j\omega C')\]</div><p>That is the boxed <b>wave equation</b> on your page 5. The same steps starting from the second equation give the identical equation for \(\tilde I\).</p>`},
+    {title: 'Two square roots, two waves', html: r`<p>Try \(\tilde V = e^{-\gamma z}\): two derivatives bring down \((-\gamma)^2 = \gamma^2\), so it works. So does \(e^{+\gamma z}\). A second-order equation has two independent solutions, and the general one adds them with two constants:</p><div class="eq">\[\tilde V(z) = V_0^+e^{-\gamma z} + V_0^-e^{+\gamma z}\]</div><p>In the picture: γ² has two square roots, \(+\gamma\) (green) and \(-\gamma\) (dashed), each at half its angle. We call γ the root with \(\alpha \ge 0\) (and \(\beta > 0\) when there is no loss), so that \(e^{-\gamma z}\) is the wave that travels toward \(+z\) and does not grow.</p>`},
+    {title: 'γ = α + jβ', html: r`<p>Split γ into its parts: \(\gamma = \alpha + j\beta\). The real part α is the <b>attenuation constant</b> (Np/m); the imaginary part β is the <b>phase constant</b> (rad/m). Your page 5 labels β "propagation constant"; that name belongs to γ as a whole. Your page 4 already has it right: the orange "Propagation Constant" arrow points at γ.</p><p>Example (mine): our coax at 100 MHz with \(R' = 5\ \Omega/\text{m}\), \(G' = 0\): \(\omega L' = 157\ \Omega/\text{m}\), \(\omega C' = 0.0628\ \text{S/m}\), and</p><div class="eq">\[\gamma = \sqrt{(5 + j157)(j0.0628)}\]\[= 0.0500 + j3.142\ \text{m}^{-1}\]</div>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, v, narrow} = env;
+    const L = labeler(env);
+    const q = gam(v);
+    const caps = ['series: (R′ + jωL′)/ωL′', 'shunt: (G′ + jωC′)/ωC′', 'γ² = product: lengths ×, angles +', 'two roots: ±γ', 'γ = α + jβ'];
+    L.txt(ctx, caps[step], w / 2, 13, step === 4 ? C.accent : C.ink, 'center', 13, 700);
+    const U = narrow ? Math.min(w * 0.3, (h - 200) / 3.8) : Math.min((h - 60) / 3.8, w * 0.13);
+    const cx = narrow ? w * 0.5 : w * 0.36, cy = 36 + 2.2 * U;
+    const P = (re, im) => [cx + re * U, cy - im * U];
+    /* axes and a unit circle */
+    axis(ctx, cx - 2.2 * U, cy, cx + 2.2 * U, cy, 'Re', {});
+    axis(ctx, cx, cy + 1.6 * U, cx, cy - 2.2 * U, 'Im', {});
+    L.reserve(cx + 2.2 * U - 22, cy + 4, 24, 16); L.reserve(cx + 4, cy - 2.2 * U - 6, 22, 16);
+    ctx.save(); ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, U, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+    txt(ctx, '1', cx + U + 4, cy + 10, C.muted, 'left', 11);
+    L.reserve(cx + U, cy + 2, 12, 14);
+    L.reserve(cx - 4, cy - 2.2 * U, 8, 3.8 * U); L.reserve(cx - 2.2 * U, cy - 4, 4.4 * U, 8);   /* keep labels off both axes */
+    const head = (re, im, col, lw, lab, dashedTo) => {
+      const p = P(re, im);
+      if (dashedTo) line(ctx, cx, cy, p[0], p[1], col, lw, [6, 4]); else arrow(ctx, cx, cy, p[0], p[1], col, lw, 10);
+      if (lab) {
+        const a = Math.atan2(im, re), ux = Math.cos(a), uy = -Math.sin(a);
+        L.txt(ctx, lab, p[0] + ux * 14, p[1] + uy * 14, col, ux > 0.05 ? 'left' : ux < -0.05 ? 'right' : 'center', 13, 700, {dirs: [[0, 0], [0, -1], [0, 1], [1, 0], [-1, 0]]});
+      }
+      L.reserve(Math.min(cx, p[0]) - 2, Math.min(cy, p[1]) - 2, Math.abs(p[0] - cx) + 4, Math.abs(p[1] - cy) + 4);
+    };
+    const az = Math.atan2(q.zi, q.zr), ay = Math.atan2(q.yi, q.yr), a2 = Math.atan2(q.g2i, q.g2r);
+    const dim_ = step >= 3;
+    if (step === 2) { angleArc(ctx, cx, cy, 0.42 * U, 0, az, C.e, null); angleArc(ctx, cx, cy, 0.55 * U, az, az + ay, C.h, null); }
+    ctx.save(); if (dim_) ctx.globalAlpha = 0.22;          /* from step 4 on, Z′ and Y′ are only ghosts */
+    if (step >= 1) head(1.5 * q.yr, 1.5 * q.yi, C.h, dim_ ? 2 : 3, dim_ ? null : (narrow ? 'Y′ (×1.5)' : 'G′ + jωC′ (drawn ×1.5)'));
+    head(q.zr, q.zi, C.e, dim_ ? 2 : 3, dim_ ? null : (narrow ? 'Z′' : 'R′ + jωL′'));
+    ctx.restore();
+    if (step >= 2) head(q.g2r, q.g2i, C.ink, dim_ ? 2 : 3, 'γ²');
+    if (step >= 3) {
+      head(q.al, q.be, C.accent, 3.6, step === 4 ? null : '+γ');
+      head(-q.al, -q.be, C.muted, 2, '−γ', true);
+    }
+    if (step === 4) {
+      const p = P(q.al, q.be);
+      dashed(ctx, p[0], p[1], p[0], cy, C.accent, 1.2); dashed(ctx, p[0], p[1], cx, p[1], C.accent, 1.2);
+      line(ctx, cx, cy + 1, p[0], cy + 1, C.accent, 5);
+      line(ctx, cx - 1, cy, cx - 1, p[1], C.accent, 5);
+      L.txt(ctx, 'γ', p[0] + 10, p[1] - 8, C.accent, 'left', 15, 700);
+      L.txt(ctx, 'α', (cx + p[0]) / 2, cy + 14, C.accent, 'center', 14, 700, {dirs: [[0, 0], [1, 0], [0, 1]]});
+      L.txt(ctx, 'β', cx - 10, (cy + p[1]) / 2, C.accent, 'right', 14, 700);
+    }
+    if (step >= 3 && q.al < 1e-6) L.txt(ctx, 'no loss: α = 0, γ = jβ', cx + 0.4 * U, cy - 1.9 * U, C.muted, 'left', 11.5, 600);
+    else if (step >= 3 && q.al < 0.06) L.txt(ctx, 'at this loss α is too small to see', cx + 0.4 * U, cy - 1.9 * U, C.muted, 'left', 11.5, 600);
+    /* the numbers */
+    const ex = Math.PI;                        /* ω√(L'C') for the example line at 100 MHz, rad/m */
+    const lines = [
+      ['R′/ωL′ = ' + v.r.toFixed(3) + ',  G′/ωC′ = ' + v.g.toFixed(3), C.muted],
+      step >= 2 ? ['γ²/(ω²L′C′) = ' + fmt(q.g2r, 3) + (q.g2i >= 0 ? ' + j' : ' − j') + fmt(Math.abs(q.g2i), 3), C.ink] : null,
+      step >= 3 ? ['γ/(ω√(L′C′)) = ' + fmt(q.al, 3) + ' + j' + fmt(q.be, 3), C.accent] : null,
+      step === 4 ? ['this line, with ω√(L′C′) = 3.14 rad/m:', C.muted] : null,
+      step === 4 ? ['α = ' + fmt(q.al * ex, 3) + ' Np/m,  β = ' + fmt(q.be * ex, 3) + ' rad/m', C.accent] : null,
+      step === 4 ? ['example coax (R′ = 5 Ω/m, G′ = 0):', C.muted] : null,
+      step === 4 ? ['α = 0.0500 Np/m,  β = 3.14 rad/m', C.ink] : null
+    ].filter(Boolean);
+    const tx = narrow ? 12 : w * 0.655, ty = narrow ? cy + 1.6 * U + 24 : 58;
+    lines.forEach((ln, i) => txt(ctx, ln[0], tx, ty + i * 21, ln[1], 'left', narrow ? 12 : 12.5, step === 4 && (i === lines.length - 1 || i === lines.length - 3) ? 700 : 600));
+  }
+});
+Lesson.presets('#gm-try', {
+  start: {'gm-r': 0.5, 'gm-g': 0.3},
+  ex:  {'gm-r': 0.0318, 'gm-g': 0},
+  ll:  {'gm-r': 0, 'gm-g': 0},
+  big: {'gm-r': 1, 'gm-g': 1}
+});
+
+/* ---------- Chapter 5: forward and backward waves ---------- */
+const P5 = 2.5, BETA = Math.PI, ZMIN = -6;          /* example line: β = 3.14 rad/m (λ = 2 m), 6 m shown */
+const setSlider = (id, val) => { const el = document.getElementById(id); if (el && +el.value !== val) { el.value = val; el.dispatchEvent(new Event('input', {bubbles: true})); } };
+Lesson.walk('w-waves', {
+  ratio: w => w < 520 ? 1.0 : 0.56,
+  maxH: 400, minH: 290,
+  freezeT: 0.35,
+  sliders: {a: {id: 'wv-a', fmt: v => v.toFixed(3) + ' Np/m'}, b: {id: 'wv-b', fmt: v => v.toFixed(2)}},
+  onStep(step, {v}) {
+    if (step === 0) setSlider('wv-a', 0);
+    if (step >= 1 && v.a === 0) setSlider('wv-a', 0.05);     /* steps 2–5 show the example line */
+    if (step >= 2 && v.b === 0) setSlider('wv-b', 0.5);
+  },
+  steps: [
+    {title: 'The forward wave', html: r`<p>Take the first term alone and turn it back into a real voltage, with \(\gamma = \alpha + j\beta\) (and \(V_0^+\) real, to keep it simple):</p><div class="eq">\[v^+(z,t) = \text{Re}\big[V_0^+e^{-\alpha z}e^{-j\beta z}e^{j\omega t}\big]\]\[= V_0^+e^{-\alpha z}\cos(\omega t - \beta z)\]</div><p>Here α = 0. Follow the black dot on a crest: to keep \(\omega t - \beta z\) fixed as \(t\) grows, \(z\) must grow. So this wave travels toward \(+z\), from the source to the load at \(z = 0\).</p>`},
+    {title: 'Add loss: α', html: r`<p>Now α is on (0.05 Np/m, our example line). The factor \(e^{-\alpha z}\) is the dashed envelope: the wave is biggest at the source end and shrinks as it travels toward the load.</p><p>Over the 6 m shown it shrinks by \(e^{-0.05\times6} = e^{-0.3} = 0.74\). Over 10 m it would be \(e^{-0.5} = 0.61\), a loss of 4.3 dB. In decibels the loss is \(8.686\alpha = 8.686\times0.05 = 0.43\ \text{dB}\) per meter. Push α up and the shrinking is obvious.</p>`},
+    {title: 'The backward wave', html: r`<p>The second term, \(V_0^-e^{+\gamma z}\), in real form:</p><div class="eq">\[v^-(z,t) = V_0^-e^{+\alpha z}\cos(\omega t + \beta z)\]</div><p>To keep \(\omega t + \beta z\) fixed as \(t\) grows, \(z\) must <b>shrink</b>: this wave (blue) travels toward \(-z\), back toward the source. Its envelope \(e^{\alpha z}\) is biggest at the load and shrinks as it travels left. Both waves fade in their own direction of travel.</p>`},
+    {title: 'What a voltmeter sees: the sum', html: r`<p>The real voltage is the sum of the two (green). It is no longer one clean travelling wave: where the waves meet in step it is big (about \(1 + |V_0^-|/|V_0^+|\)), where they meet out of step it is small (about \(1 - |V_0^-|/|V_0^+|\)), and that pattern, the dashed green envelope, stays roughly in place while the sum wiggles inside it.</p><p>Press "Equal waves, no loss" and the sum stops travelling altogether: a <b>standing wave</b>. Where a backward wave comes from (a reflection at the load) and what the pattern looks like are the topics of the next lessons.</p>`},
+    {title: 'Reading β: wavelength and speed', html: r`<p>β is how fast the phase turns along the line, in rad/m. One full turn, \(2\pi\), takes one wavelength:</p><div class="eq">\[\lambda = \frac{2\pi}{\beta},\qquad u_p = \frac{\omega}{\beta} = f\lambda\]</div><p>For our example line \(\beta = 3.14\ \text{rad/m}\), so \(\lambda = 2.00\ \text{m}\) and \(u_p = 10^8 \times 2 = 2.00\times10^8\ \text{m/s}\), two thirds of the speed of light. That is the speed \(c\) in chapter 1 should really be.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, v, narrow} = env;
+    const L = labeler(env);
+    const om = 2 * Math.PI / P5, a = v.a, b = step >= 2 ? v.b : 0;
+    const t = env.still && step === 3 ? 0 : env.t;     /* still frame of the sum: ωt = 0, where it touches its envelope's peaks */
+    const M = Math.exp(-a * ZMIN) + b;                 /* largest possible |v| on screen */
+    const ymax = M <= 2 ? 2 : Math.ceil(M);            /* same scale in every step unless the loss is large */
+    const box = {x: narrow ? 36 : 46, y: 40, w: w - (narrow ? 56 : 80), h: h - (narrow ? 118 : 108)};
+    const yt = ymax <= 2 ? [-ymax, -1, 0, 1, ymax] : [-ymax, 0, ymax];
+    const F = D.plotFrame(ctx, box, {xmin: ZMIN, xmax: 0, ymin: -ymax, ymax: ymax, xticks: [-6, -5, -4, -3, -2, -1, 0], yticks: yt,
+      xfmt: z => z === 0 ? '0' : String(z).replace('-', '−'), yfmt: y => fmt(y), grid: true});
+    L.reserve(box.x - 34, box.y - 8, 34, box.h + 16); L.reserve(box.x, box.y + box.h + 6, box.w + 10, 16);
+    L.txt(ctx, '← source side', box.x, box.y + box.h + 32, C.muted, 'left', 11.5, 500);
+    L.txt(ctx, 'z (m); load at z = 0', box.x + box.w + 6, box.y + box.h + 32, C.muted, 'right', 11.5, 600);
+    txt(ctx, 'v / V_0^+', box.x - (narrow ? 32 : 40), box.y - 14, C.muted, 'left', 11.5, 600);
+    const vf = z => Math.exp(-a * z) * Math.cos(om * t - BETA * z);
+    const vb = z => b * Math.exp(a * z) * Math.cos(om * t + BETA * z);
+    const X = F.X, Y = F.Y;
+    const fz = x => ZMIN + (x - box.x) / box.w * (0 - ZMIN);
+    const caps = ['forward wave: V_0^+ e^{−γz}, moving toward +z', 'with loss: envelope e^{−αz}', 'backward wave: V_0^− e^{+γz}, moving toward −z', 'the sum: what you would measure', 'λ = 2π/β = 2 m,  u_p = ω/β'];
+    L.txt(ctx, narrow ? caps[step].replace(', moving toward +z', '').replace(', moving toward −z', '') : caps[step], w / 2, 13, step === 3 || step === 4 ? C.accent : C.ink, 'center', 13, 700);
+    const faded = step === 3;
+    /* envelopes */
+    if (step >= 1 && a > 0) {
+      curve(ctx, x => Y(Math.exp(-a * fz(x))), box.x, box.x + box.w, C.e, 1.4, {dashed: [5, 4]});
+      curve(ctx, x => Y(-Math.exp(-a * fz(x))), box.x, box.x + box.w, C.e, 1.4, {dashed: [5, 4]});
+    }
+    if (step >= 2 && b > 0 && a > 0) {
+      curve(ctx, x => Y(b * Math.exp(a * fz(x))), box.x, box.x + box.w, C.h, 1.4, {dashed: [5, 4]});
+    }
+    /* waves */
+    ctx.save(); if (faded) ctx.globalAlpha = 0.55;
+    curve(ctx, x => Y(vf(fz(x))), box.x, box.x + box.w, C.e, faded ? 2 : 2.8, {steps: Math.ceil(box.w / 1.5)});
+    if (step >= 2 && b > 0) curve(ctx, x => Y(vb(fz(x))), box.x, box.x + box.w, C.h, faded ? 2 : 2.8, {steps: Math.ceil(box.w / 1.5)});
+    ctx.restore();
+    if (step === 3) {
+      /* the pattern that stays put: ±|V0+ e^{−γz} + V0− e^{γz}| */
+      const env_ = z => { const A_ = Math.exp(-a * z), B_ = b * Math.exp(a * z); return Math.sqrt(A_ * A_ + B_ * B_ + 2 * A_ * B_ * Math.cos(2 * BETA * z)); };
+      curve(ctx, x => Y(env_(fz(x))), box.x, box.x + box.w, C.accent, 1.6, {dashed: [6, 4], steps: Math.ceil(box.w / 1.5)});
+      curve(ctx, x => Y(-env_(fz(x))), box.x, box.x + box.w, C.accent, 1.6, {dashed: [6, 4], steps: Math.ceil(box.w / 1.5)});
+      curve(ctx, x => Y(vf(fz(x)) + vb(fz(x))), box.x, box.x + box.w, C.accent, 3.2, {steps: Math.ceil(box.w / 1.5)});
+      if (b > 0.05) {
+        const zMax = -1, zMin = -1.5;                    /* β = π: in step at whole meters, out of step half way between */
+        /* labels in the free bands near ±ymax, each with a leader to the envelope point it names */
+        const yTop = Y(ymax * 0.92), yBot = Y(-ymax * 0.92);
+        dot(ctx, X(zMax), Y(env_(zMax)), C.accent, 3.5); dot(ctx, X(zMin), Y(-env_(zMin)), C.accent, 3.5);
+        line(ctx, X(zMax), Y(env_(zMax)) - 5, X(zMax), yTop + 8, C.accent, 1);
+        line(ctx, X(zMin), Y(-env_(zMin)) + 5, X(zMin), yBot - 8, C.accent, 1);
+        txt(ctx, 'in step: ≈ 1 + ' + b.toFixed(2), X(zMax), yTop, C.accent, 'center', 12, 700);
+        txt(ctx, 'out of step: ≈ 1 − ' + b.toFixed(2), X(zMin), yBot, C.accent, 'center', 12, 700);
+      }
+    }
+    /* crest markers */
+    const crest = (sign, near) => {             /* crest of cos(ωt ∓ βz): z = ±(ωt − 2πn)/β, nearest to 'near' */
+      const z0 = sign * (om * t) / BETA, n = Math.round((z0 - near) / 2);
+      return z0 - 2 * n;
+    };
+    if (step <= 2 || step === 4) {
+      const zc = crest(1, -3.5);
+      dot(ctx, X(zc), Y(vf(zc)), C.ink, 5);
+      arrow(ctx, X(zc) + 8, Y(vf(zc)) - 14, X(zc) + 34, Y(vf(zc)) - 14, C.e, 2.2, 8);
+      L.reserve(X(zc) - 6, Y(vf(zc)) - 22, 44, 28);
+      if (step === 0) L.txt(ctx, 'forward', X(zc) + 38, Y(vf(zc)) - 14, C.e, 'left', 12.5, 700);
+    }
+    if (step === 2 && b > 0) {
+      const zc = crest(-1, -2.5);
+      dot(ctx, X(zc), Y(vb(zc)), C.ink, 5);
+      arrow(ctx, X(zc) - 8, Y(vb(zc)) - 14, X(zc) - 34, Y(vb(zc)) - 14, C.h, 2.2, 8);
+      L.reserve(X(zc) - 44, Y(vb(zc)) - 22, 50, 28);
+      for (let x = box.x; x <= box.x + box.w; x += 6) {   /* keep the label off the forward wave and the zero line */
+        L.reserve(x - 4, Y(vf(fz(x))) - 4, 8, 8); L.reserve(x - 4, Y(vb(fz(x))) - 4, 8, 8);
+      }
+      L.reserve(box.x, Y(0) - 3, box.w, 6);
+      L.txt(ctx, 'backward', X(zc) - 38, Y(vb(zc)) - 14, C.h, 'right', 12.5, 700, {dirs: [[0, 0], [0, -1], [0, -2], [-1, 0], [0, 1]]});
+    }
+    if (step === 4) {
+      const z1 = crest(1, -3.5), z2 = z1 + 2 <= 0 ? z1 + 2 : z1 - 2;
+      const za = Math.min(z1, z2), zb = Math.max(z1, z2);
+      const yy = box.y + 8;
+      dashed(ctx, X(za), Y(vf(za)), X(za), yy, C.muted, 1);
+      dashed(ctx, X(zb), Y(vf(zb)), X(zb), yy, C.muted, 1);
+      dim(ctx, X(za), yy, X(zb), yy, null, {col: C.ink});
+      L.reserve(X(za), yy - 6, X(zb) - X(za), 12);
+      L.reserve(X(za) - 3, yy, 6, Y(vf(za)) - yy); L.reserve(X(zb) - 3, yy, 6, Y(vf(zb)) - yy);
+      L.txt(ctx, 'λ = 2 m', (X(za) + X(zb)) / 2, yy + 14, C.ink, 'center', 13, 700);
+    }
+    /* envelope labels go on top of the moving waves and after the crest marks and λ guides are reserved (their halo keeps them readable as a crest sweeps through); in the sum step the green sum runs past both envelopes, so they stay unlabelled there */
+    if (step >= 1 && step !== 3 && a > 0) L.txt(ctx, 'e^{−αz}', X(-5.6), Y(Math.exp(-a * -5.6)) - 12, C.e, 'left', 12.5, 700);
+    if (step >= 2 && step !== 3 && b > 0 && a > 0) L.txt(ctx, '|V_0^−| e^{αz}', X(-0.2), Y(b * Math.exp(-0.2 * a)) - 14, C.h, 'right', 12.5, 700);
+    /* footer reading */
+    const foot = step === 0 ? 'β = 3.14 rad/m, α = ' + a.toFixed(3) + ' Np/m'
+      : 'forward wave shrinks ×' + fmt(Math.exp(-a * 6), 3) + ' over 6 m' + (step >= 2 ? ', backward ×' + fmt(Math.exp(-a * 6), 3) + ' on its way back' : '');
+    txt(ctx, narrow ? foot.replace('forward wave shrinks', 'forward').replace(' on its way back', '').replace(' over 6 m', ' in 6 m') : foot, w / 2, h - 10, C.muted, 'center', narrow ? 11.5 : 12, 500);
+  }
+});
+Lesson.presets('#wv-try', {
+  ex:    {'wv-a': 0.05, 'wv-b': 0.5},
+  none:  {'wv-a': 0, 'wv-b': 0.5},
+  lossy: {'wv-a': 0.3, 'wv-b': 0.5},
+  equal: {'wv-a': 0, 'wv-b': 1}
+});
+
+})();
+</script>
+</body>
+</html>

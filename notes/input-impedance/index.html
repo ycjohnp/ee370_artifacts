@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Input Impedance and Special Lines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script src="../../assets/lesson.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Mon Sep 14 notes</div>
+  <h1>Input Impedance and Special Lines</h1>
+  <p class="lede">What a load looks like from further up the line. First the general formula, then the lengths and loads that make it do something useful: the half-wave line, the quarter-wave transformer, and shorted and open lines that act as inductors and capacitors. Last, the same formula with loss.</p>
+  <p class="lede links">Before this: <a href="../reflection-standing-waves/">Reflections, Then Standing Waves</a> (Sep 9, where Z<sub>in</sub> was first derived) · After this: <a href="../line-power/">Power on a Line</a> (mid-September, how much power reaches the load)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>The impedance you see looking into a line depends on how far you stand from the load: it repeats every half wavelength, turns into Z<sub>0</sub>²/Z<sub>L</sub> at a quarter wavelength, and with a shorted or open end it becomes a pure inductor or capacitor.</p></div>
+  <p>Your notes run six pages. Pages 1 and 2 redo the input impedance derivation from Sep 9 and try two special lengths. Pages 2 and 3 use the quarter-wave line to match a load. Page 4 plots a shorted and an open line, page 5 asks why you would want them, and pages 5 and 6 redo the whole thing for a line with loss.</p>
+  <div class="callout"><span class="label">Where this lesson comes from</span>
+    <ul>
+      <li><b>No recording.</b> This lesson is built only from your six handwritten pages and the board photo pasted on page 6. Nothing here is quoted from the lecture.</li>
+      <li><b>Notation.</b> \(\ell\) is the distance from the load back toward the source, so the load sits at \(\ell = 0\), as in chapter 4 of <a href="../reflection-standing-waves/">Reflections, Then Standing Waves</a>. \(V(\ell)\) and \(I(\ell)\) are the same phasors written \(\tilde V\) and \(\tilde I\) on the other pages; the tilde is dropped here, as on your pages. A plain \(\Gamma\) is the load's reflection coefficient \(\Gamma_L\). Your page 4 writes tg and cotg: they are tan and cot.</li>
+      <li><b>What is mine.</b> The formulas, the page 2 to 4 sketches and the board photo are yours. The arrow and impedance-plane pictures in chapters 1, 2 and 5, the numbers (mostly a 50 Ω line and a 100 Ω load), the labs and the answers to your open questions are my additions, and I say so where they appear.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>Z<sub>in</sub> from V and I<br><span class="t">Your page 1 derivation in seven steps, with the voltage and current drawn as arrows</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Half a wave, a quarter wave<br><span class="t">Walk away from the load and watch Z<sub>in</sub> go round a circle</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>The quarter-wave transformer<br><span class="t">Your page 3 sketch built up, then a lab: tune Z<sub>0</sub> and the frequency</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Shorted and open lines<br><span class="t">Your two page 4 plots redrawn, with a slider and the L and C regions shaded</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Lines with loss<br><span class="t">Turn on loss and the circle becomes a spiral into Z<sub>0</sub></span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Wrap up<br><span class="t">Fixes for your notes and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="V over I" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Z<sub>in</sub> from V and I</h2>
+  <div class="idea"><span class="label">The idea</span><p>At any point on the line, the input impedance is just the voltage there divided by the current there. Both are a forward wave plus a reflected wave, so the ratio changes as you move.</p></div>
+  <p>You derived this on Sep 9 and your pages 1 and 2 do it again, all the way to the tan form at the top of page 2. Here it is one move per step, with the two waves drawn as arrows so you can see why the answer depends on \(\ell\).</p>
+  <div class="walk" id="w-der" data-label="A transmission line ending in a 100 ohm load, a probe at distance l from the load, and two complex-plane diagrams that add the forward and reflected waves into the voltage and the current at the probe">
+    <div class="ctrls">
+      <label class="ctrl"><span>Distance from the load ℓ</span> <output id="der-l-o"></output><input type="range" id="der-l" min="0" max="0.5" step="0.005" value="0.125"></label>
+    </div>
+  </div>
+  <p class="muted" style="font-size:14.5px">The numbers are mine: \(Z_0 = 50\ \Omega\) and \(Z_L = 100\ \Omega\), so \(\Gamma = \tfrac13\). With the slider at \(\ell = \lambda/8\) the figure reads \(Z_{in} = 40 - j30\ \Omega\), the same number the last step gets from the tan form.</p>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="λ/2, λ/4" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Half a wave, a quarter wave</h2>
+  <div class="idea"><span class="label">The idea</span><p>As you walk away from the load, Z<sub>in</sub> goes round a closed loop and is back at Z<sub>L</sub> after half a wavelength. Halfway round, at a quarter wavelength, it is Z<sub>0</sub>²/Z<sub>L</sub>.</p></div>
+  <p>Your page 2 tries two lengths in the tan form and leaves a "?" box for the middle step of each. The figure fills both boxes, and shows the whole path that the two special points sit on.</p>
+  <div class="walk" id="w-sweep" data-label="A line with a probe sweeping away from the load, and the complex impedance plane where Z in traces a circle that passes through Z L at zero and half a wavelength and through Z0 squared over Z L at a quarter wavelength"></div>
+  <h3>The pattern along the line</h3>
+  <svg class="diagram" viewBox="0 0 360 150" role="img" aria-label="A transmission line with its load at the right. Marks at zero, a quarter, a half and three quarters of a wavelength from the load show the input impedance alternating between Z L and Z0 squared over Z L.">
+    <defs><marker id="mk-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--e)"/></marker></defs>
+    <rect x="22" y="40" width="280" height="6" rx="2" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="22" y="66" width="280" height="6" rx="2" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+    <path class="wire" d="M302 43 H326 V52 M326 62 V69 H302"/>
+    <rect x="320" y="52" width="12" height="10" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+    <text x="338" y="61" class="sb">Z<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+    <line x1="300" y1="92" x2="36" y2="92" stroke="var(--e)" stroke-width="2" marker-end="url(#mk-e)"/>
+    <text x="24" y="96" class="sb te">ℓ</text>
+    <g class="guide"><path d="M300 30 V84"/><path d="M234 30 V84"/><path d="M168 30 V84"/><path d="M102 30 V84"/></g>
+    <text x="300" y="110" text-anchor="middle" class="sl">0</text>
+    <text x="234" y="110" text-anchor="middle" class="sl">λ/4</text>
+    <text x="168" y="110" text-anchor="middle" class="sl">λ/2</text>
+    <text x="102" y="110" text-anchor="middle" class="sl">3λ/4</text>
+    <text x="300" y="130" text-anchor="middle" class="sb ta">Z<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+    <text x="234" y="130" text-anchor="middle" class="sb ta">Z<tspan baseline-shift="sub" font-size="9">0</tspan>²/Z<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+    <text x="168" y="130" text-anchor="middle" class="sb ta">Z<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+    <text x="102" y="130" text-anchor="middle" class="sb ta">Z<tspan baseline-shift="sub" font-size="9">0</tspan>²/Z<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+    <text x="162" y="22" text-anchor="middle" class="sl">what you see looking toward the load, at each mark</text>
+  </svg>
+  <p>That is the two "If" lines of your page 2, put on one ruler. Everything repeats every \(\lambda/2,\) because \(\tan\beta\ell\) repeats every time \(\beta\ell\) grows by \(\pi\). So "\(\lambda/4 + n\lambda/2\)" in your square bracket gives the same flip as \(\lambda/4\) itself.</p>
+  <p class="muted" style="font-size:14.5px">These lengths are electrical: a quarter wavelength is a quarter of the wavelength on the line at one frequency. Change the frequency and the same piece of cable is no longer a quarter wave. Chapter 3's lab shows what that costs.</p>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Transformer" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>The quarter-wave transformer</h2>
+  <div class="idea"><span class="label">The idea</span><p>To stop a real load Z<sub>L</sub> reflecting on a line Z<sub>1</sub>, put a quarter wave of line with Z<sub>0</sub> = √(Z<sub>1</sub>Z<sub>L</sub>) in front of it. Seen from the old line, the load plus section is just Z<sub>1</sub>.</p></div>
+  <div class="walk" id="w-qwt" data-label="A line of impedance Z1 feeding a mismatched load, then the same line with a quarter-wave section inserted inside an orange box, so the box looks like Z1 and the reflection disappears"></div>
+  <h3>Put numbers on it</h3>
+  <div class="lab" id="qlab">
+    <div class="lab-head"><span class="kicker">Lab · tune the quarter-wave section</span><span class="muted" style="font-size:13px">Z<sub>1</sub> = 50 Ω main line</span></div>
+    <div class="btnrow">
+      <button class="btn small" data-preset="design">Your page 3 design</button>
+      <button class="btn small" data-preset="wrongz">Z<sub>0</sub> = 60 Ω</button>
+      <button class="btn small" data-preset="off">f = 1.2 f<sub>0</sub></button>
+      <button class="btn small" data-preset="twice">f = 2 f<sub>0</sub></button>
+      <button class="btn small" data-preset="big">200 Ω load</button>
+    </div>
+    <canvas id="qw-cv" role="img" aria-label="Size of the reflection coefficient seen by the main line plotted against frequency, with the no-transformer level as a dashed line and a dot at the current frequency"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Section impedance Z<sub>0</sub></span> <output id="qw-z0-o"></output><input type="range" id="qw-z0" min="20" max="160" step="0.1" value="70.7"></label>
+      <label class="ctrl"><span>Frequency f / f<sub>0</sub></span> <output id="qw-f-o"></output><input type="range" id="qw-f" min="0.2" max="3" step="0.01" value="1"></label>
+      <label class="ctrl"><span>Load Z<sub>L</sub> (real)</span> <output id="qw-zl-o"></output><input type="range" id="qw-zl" min="10" max="300" step="1" value="100"></label>
+    </div>
+    <div class="readout">
+      <div><b>Section length</b><span id="qw-len"></span></div>
+      <div><b class="f">Z<sub>in</sub> at the junction</b><span id="qw-zin"></span></div>
+      <div><b class="f">|Γ| on the main line</b><span id="qw-g"></span></div>
+      <div><b class="f">√(Z<sub>1</sub>Z<sub>L</sub>)</b><span id="qw-best"></span></div>
+    </div>
+    <p class="say" id="qw-say"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">The lab and its presets are mine. It shows two things your notes don't say: the match is exact only at the design frequency (and its odd multiples, \(3f_0, 5f_0, \dots\), where the section is an odd number of quarter waves); in between, reflection comes back. And at twice that frequency the section is a half wave, so (chapter 2) it does nothing at all.</p>
+  <div class="callout"><span class="label">The complex-load paragraph on your page 3</span><p>You wondered whether a complex \(Z_L\) needs a lossy matching line, and marked it "(?)". It doesn't. \(\sqrt{Z_1 Z_L}\) does come out complex, and no plain lossless line has a complex \(Z_0\). But loss would only waste power. The usual fix is step 5 above: first move along the line to a point where the impedance is real, or cancel the load's reactance with a stub (chapter 4), and then add the quarter-wave section.</p></div>
+  <p>The same quarter-wave trick comes back much later for plane waves: a coating a quarter wavelength thick between two materials removes the reflection in exactly the same way. See <a href="../layers-oblique-incidence/">Three Layers, Then Oblique</a>.</p>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Stubs" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Shorted and open lines</h2>
+  <div class="idea"><span class="label">The idea</span><p>End a lossless line in a short or an open and Z<sub>in</sub> is a pure reactance: jZ<sub>0</sub> tan βℓ or −jZ<sub>0</sub> cot βℓ. Pick the length and you can make it act like any inductor or capacitor you want.</p></div>
+  <div class="walk" id="w-stub" data-label="A shorted or open stub of length l drawn above a plot of its input reactance against length, with l growing to the left, inductive values shaded above the axis and capacitive values below">
+    <div class="ctrls">
+      <label class="ctrl"><span>Stub length ℓ</span> <output id="st-l-o"></output><input type="range" id="st-l" min="0" max="1" step="0.005" value="0.125"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="st-try"><span class="lbl">Try:</span>
+    <button class="btn small" data-preset="l8">ℓ = λ/8</button>
+    <button class="btn small" data-preset="l4">ℓ = λ/4</button>
+    <button class="btn small" data-preset="l38">ℓ = 3λ/8</button>
+    <button class="btn small" data-preset="l2">ℓ = λ/2</button>
+  </div>
+  <h3>Stubs as parts</h3>
+  <p>Your page 5 answers its own second question: you make a line short or open to "allow it to behave as capacitor or Inductor to match circuit". Set the reactance equal to the part's, \(X = \omega L\) or \(X = -1/\omega C\), and solve for the part:</p>
+  <div class="pair">
+    <div class="card"><b>Shorted stub</b><p>\(X = Z_0\tan\beta\ell\). Inductive for \(0 &lt; \ell &lt; \lambda/4{:}\)</p><div class="eq">\[L_{eq} = \frac{Z_0\tan\beta\ell}{\omega}\]</div><p>Example: 50 Ω, 1 GHz, \(\lambda/8\): \(L_{eq} = 50/(2\pi\times10^9) = 7.96\ \text{nH}\).</p></div>
+    <div class="card"><b>Open stub</b><p>\(X = -Z_0\cot\beta\ell\). Capacitive for \(0 &lt; \ell &lt; \lambda/4{:}\)</p><div class="eq">\[C_{eq} = \frac{\tan\beta\ell}{\omega Z_0}\]</div><p>Example: 50 Ω, 1 GHz, \(\lambda/8\): \(C_{eq} = 1/(2\pi\times10^9\times50) = 3.18\ \text{pF}\).</p></div>
+  </div>
+  <p>One catch: \(\tan\beta\ell\) depends on frequency in a different way from \(\omega L\), so a stub copies a given inductor or capacitor at one frequency, not at all of them. That is fine for matching, which happens at one frequency anyway. The lessons <a href="../matching-admittance/">Matching by Hand</a> and <a href="../stub-matching/">Stub Matching</a> use exactly these stubs.</p>
+  <div class="callout"><span class="label">Your page 5 question: short or open?</span><p>Left blank in your notes, so this answer is mine. Either one can make any reactance, since their lengths differ by \(\lambda/4\). In coax and waveguide, shorted stubs are usual: a short is easy to make cleanly, while an "open" end leaks a little fringing capacitance and can radiate. On a printed circuit board (microstrip), open stubs are usual, because a short needs a via drilled down to the ground plane.</p></div>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Loss" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Lines with loss</h2>
+  <div class="idea"><span class="label">The idea</span><p>With loss, γ = α + jβ takes the place of jβ, and j tan βℓ becomes tanh γℓ. The reflected wave fades on its round trip, so Z<sub>in</sub> no longer circles: it spirals in toward Z<sub>0</sub>.</p></div>
+  <div class="walk" id="w-loss" data-label="The impedance plane with the lossless circle dashed and the lossy input impedance spiralling in toward Z0, and the input resistance plotted against distance from the load, swinging less and less">
+    <div class="ctrls">
+      <label class="ctrl"><span>Loss αλ (nepers per wavelength)</span> <output id="ls-a-o"></output><input type="range" id="ls-a" min="0" max="1.5" step="0.01" value="0.4"></label>
+    </div>
+  </div>
+  <p class="muted" style="font-size:14.5px">The figure keeps \(Z_0 = 50\ \Omega\) real. On a lossy line \(Z_0\) is slightly complex in general; for a low-loss line it is very nearly real, and the formulas hold either way.</p>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>Z<sub>in</sub> = Z<sub>0</sub>(Z<sub>L</sub> + jZ<sub>0</sub> tan βℓ)/(Z<sub>0</sub> + jZ<sub>L</sub> tan βℓ). Half-wave line: Z<sub>in</sub> = Z<sub>L</sub>. Quarter-wave line: Z<sub>in</sub> = Z<sub>0</sub>²/Z<sub>L</sub>, so match a real load with Z<sub>0</sub> = √(Z<sub>1</sub>Z<sub>L</sub>). Short: Z<sub>in</sub> = jZ<sub>0</sub> tan βℓ. Open: Z<sub>in</sub> = −jZ<sub>0</sub> cot βℓ. With loss: Z<sub>in</sub> = Z<sub>0</sub>(Z<sub>L</sub> + Z<sub>0</sub> tanh γℓ)/(Z<sub>0</sub> + Z<sub>L</sub> tanh γℓ), i.e. j tan βℓ → tanh γℓ.</p></div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Line</th><th>What you see at the input</th></tr></thead>
+    <tbody>
+      <tr><td>Any length \(\ell\)</td><td>\(Z_0\dfrac{Z_L + jZ_0\tan\beta\ell}{Z_0 + jZ_L\tan\beta\ell}\), a circle in the impedance plane</td></tr>
+      <tr><td>\(\ell = n\lambda/2\)</td><td>\(Z_L\): the line is invisible</td></tr>
+      <tr><td>\(\ell = \lambda/4 + n\lambda/2\)</td><td>\(Z_0^2/Z_L\): big looks small, a short looks open</td></tr>
+      <tr><td>Shorted end</td><td>\(jZ_0\tan\beta\ell\): inductive below \(\lambda/4\)</td></tr>
+      <tr><td>Open end</td><td>\(-jZ_0\cot\beta\ell\): capacitive below \(\lambda/4\)</td></tr>
+      <tr><td>Long and lossy</td><td>\(Z_0\), whatever the load</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Fixes for your notes</h3>
+  <div class="callout bad"><span class="label">Copying slips</span>
+    <ul>
+      <li><b>Page 1, the line where Γ is put in.</b> The fraction in the denominator is written \(\frac{Z_L - Z_0}{Z_L - Z_0}\), which is just 1. It is \(\Gamma\) again, \(\frac{Z_L - Z_0}{Z_L + Z_0}.\)</li>
+      <li><b>Page 1, the line after it.</b> It should read<div class="eq">\[Z_0\,\frac{\begin{gathered}(Z_L+Z_0)e^{j\beta\ell}\\ + (Z_L-Z_0)e^{-j\beta\ell}\end{gathered}}{\begin{gathered}(Z_L+Z_0)e^{j\beta\ell}\\ - (Z_L-Z_0)e^{-j\beta\ell}\end{gathered}}\]</div>The second bracket on top has a minus, and \(Z_0\) multiplies the whole fraction. Your next line is right, so nothing after it is affected.</li>
+      <li><b>Page 2, the sketch at the bottom.</b> The load box is labelled \(Z_1\). It is the load, \(Z_L\), as the \(Z_1 \ne Z_L\) next to it says.</li>
+      <li><b>Page 3, the complex-load paragraph.</b> A complex load does not call for a lossy matching line. Move along the line to where the impedance is real (or cancel the reactance with a stub), then add the quarter-wave section. Chapter 3, step 5 works one out.</li>
+      <li><b>Page 4, both plots.</b> The short-circuit line is \(jZ_0\tan\beta\ell\) (tg, not "+ g"). The vertical axes are the reactance \(X_{in}\), which goes negative, not \(|Z|\). In the open-circuit plot the asymptotes are at 0, \(\lambda/2\) and \(\lambda\); \(\lambda/4\) and \(3\lambda/4\) are where the curve crosses zero.</li>
+      <li><b>Page 5, the last line.</b> The exponent in the denominator is written \(e^{2\gamma\ell}\). It is \(e^{-2\gamma\ell}\), as in the line above it and in the board photo on page 6. With the plus sign, the algebra would not lead to the cosh and sinh form.</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>A 300 Ω antenna is to be fed from a 75 Ω line at 100 MHz. What quarter-wave section matches them, and how long is it if waves on it travel at the speed of light?</summary><p>\(Z_0 = \sqrt{75\times300} = \sqrt{22\,500} = 150\ \Omega\). The wavelength is \(\lambda = c/f = 3\times10^8/10^8 = 3\ \text{m}\), so the section is \(\lambda/4 = 75\ \text{cm}\) long. As always, the section's impedance lands between the two it joins.</p></details>
+  <details class="q"><summary>A shorted 50 Ω stub is 3λ/8 long. What is its input impedance, and what part does it imitate at 1 GHz?</summary><p>\(\beta\ell = 135°\) and \(\tan 135° = -1\), so \(Z_{in} = j50\times(-1) = -j50\ \Omega\). Negative reactance is a capacitor: \(C = 1/(\omega\cdot 50)\) \(= 1/(2\pi\times10^9\times50)\) \(= 3.18\ \text{pF}\). The same as an open \(\lambda/8\) stub, because the two lengths differ by \(\lambda/4\).</p></details>
+  <details class="q"><summary>The chapter 3 transformer (50 Ω line, 70.7 Ω section, 100 Ω load) is driven at twice its design frequency. What reflection does the 50 Ω line see?</summary><p>At \(2f_0\) the section is \(\lambda/2\) long, so it passes the load straight through: \(Z_{in} = Z_L = 100\ \Omega\) and \(\Gamma = \frac{100 - 50}{100 + 50} = \frac13\). Exactly as bad as no transformer at all. Check it in the chapter 3 lab with the "f = 2 f₀" preset.</p></details>
+  <details class="q"><summary>A very long, lossy 50 Ω cable ends in a short circuit. Roughly what impedance do you see at its input, and why?</summary><p>About 50 Ω. The reflection seen at the input is \(\Gamma_L e^{-2\gamma\ell}\), and its size \(|\Gamma_L|e^{-2\alpha\ell}\) dies away on the long round trip, so \(Z_{in} \to Z_0\) (equivalently \(\tanh\gamma\ell \to 1\)). A long lossy cable hides whatever is at its far end.</p></details>
+
+  <h3>Next</h3>
+  <p>Now that you can find what the source sees, the next notes ask how much power actually reaches the load: <a href="../line-power/">Power on a Line</a>. The stubs from chapter 4 come back as matching tools in <a href="../matching-admittance/">Matching by Hand</a>, and all of this is collected for the exam in <a href="../midterm-1-review/">Midterm 1 Review</a>.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Sep 14 handwritten notes.</div></footer>
+
+<script>
+(function(){
+const r = String.raw;
+const D = Lesson.draw;
+const {txt, line, dashed, arrow, dot, ring, path, curve, labeler, dim, brace, angleArc, cplane, plotFrame,
+       resistor, inductor, capacitor, wire, node, terminal, tline, fmt, clamp, lerp, loop, RAD} = D;
+
+/* ---------- complex helpers (all numbers here are [re, im]) ---------- */
+const cx_ = (a, b) => [a, b];
+const cadd = (p, q) => [p[0] + q[0], p[1] + q[1]];
+const csub = (p, q) => [p[0] - q[0], p[1] - q[1]];
+const cmul = (p, q) => [p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0]];
+const cdiv = (p, q) => { const d = q[0] * q[0] + q[1] * q[1]; return [(p[0] * q[0] + p[1] * q[1]) / d, (p[1] * q[0] - p[0] * q[1]) / d]; };
+const cexp = (re, im) => { const m = Math.exp(re); return [m * Math.cos(im), m * Math.sin(im)]; };
+const cabs = p => Math.hypot(p[0], p[1]);
+/* lossless input impedance, l in wavelengths */
+const zin = (ZL, Z0, l) => {
+  const b = 2 * Math.PI * l, t = Math.tan(b);
+  if (!isFinite(t) || Math.abs(t) > 1e9) return cabs(ZL) < 1e-9 ? [0, Infinity] : cdiv([Z0 * Z0, 0], ZL);
+  return cmul([Z0, 0], cdiv(cadd(ZL, [0, Z0 * t]), cadd([Z0, 0], cmul([0, t], ZL))));
+};
+/* impedance as text: "40 − j30 Ω" */
+const zs = (z, d) => {
+  const re = Math.abs(z[0]) < 0.005 ? 0 : z[0], im = Math.abs(z[1]) < 0.005 ? 0 : z[1];
+  const f = v => (d == null ? fmt(v) : fmt(v, d)).replace('−', '');
+  if (Math.abs(re) > 9e4 || Math.abs(im) > 9e4) return '∞';
+  if (im === 0) return fmt(re, d) + ' Ω';
+  if (re === 0) return (im < 0 ? '−j' : 'j') + f(Math.abs(im)) + ' Ω';
+  return fmt(re, d) + (im < 0 ? ' − j' : ' + j') + f(Math.abs(im)) + ' Ω';
+};
+const lamTxt = l => {           /* a length in wavelengths, as a fraction when it is a nice one */
+  const nice = {0: '0', 0.125: 'λ/8', 0.25: 'λ/4', 0.375: '3λ/8', 0.5: 'λ/2', 0.625: '5λ/8', 0.75: '3λ/4', 0.875: '7λ/8', 1: 'λ'};
+  const k = Object.keys(nice).find(q => Math.abs(+q - l) < 1e-6);
+  return k != null ? nice[k] : l.toFixed(3) + 'λ';
+};
+
+/* a label on a card-coloured patch, so curves running behind it don't cut through the letters */
+const boxTxt = (L, ctx, C, s, x, y, col, align, size, weight, opts) => {
+  const b = L.txt(ctx, s, x, y, col, align, size, weight, opts);
+  ctx.save(); ctx.globalAlpha = 0.92; ctx.fillStyle = C.card; ctx.fillRect(b.x - 3, b.y, b.w + 6, b.h); ctx.restore();
+  txt(ctx, s, b.x, b.y + size * 0.65, col, 'left', size, weight);
+  return b;
+};
+
+/* draw a line of characteristic impedance Z0 from xA to xB, a vertical load box at xR, and an l ruler that grows to the left */
+function lineWithLoad(ctx, env, L, o) {
+  const {C} = env;
+  tline(ctx, o.xA, o.xB, o.yT, o.yB, {col: o.lineCol || C.ink});
+  wire(ctx, [[o.xB, o.yT], [o.xR, o.yT]]); wire(ctx, [[o.xB, o.yB], [o.xR, o.yB]]);
+  if (o.load === 'short') { line(ctx, o.xR, o.yT, o.xR, o.yB, C.ink, 3); }
+  else if (o.load === 'open') { terminal(ctx, o.xR, o.yT); terminal(ctx, o.xR, o.yB); }
+  else {
+    resistor(ctx, o.xR, o.yT, o.xR, o.yB, {body: Math.min(30, (o.yB - o.yT) * 0.8)});
+    if (o.loadLabel) L.txt(ctx, o.loadLabel, o.xR + 12, (o.yT + o.yB) / 2, C.ink, 'left', 12.5, 700);
+  }
+}
+
+/* ==================================================================
+   Chapter 1: the derivation, with V and I drawn as sums of two arrows
+   ================================================================== */
+const Z0a = 50, ZLa = [100, 0], GAM = 1 / 3;
+Lesson.walk('w-der', {
+  animate: false,
+  ratio: w => w < 520 ? 1.9 : 0.58,
+  maxH: 700,
+  sliders: {l: {id: 'der-l', fmt: v => lamTxt(v)}},
+  steps: [
+    {title: 'Measure from the load', html: r`<p>Your page 1 writes everything in \(\ell\), the distance from the load back toward the source (the page 4 plots draw it as an arrow pointing left, with the load at the right). So the load is at \(\ell = 0\), and \(\ell = -z\) in Sep 9's coordinate.</p><p>Cut the line at the green probe and look toward the load. Whatever is to the right (line plus load) behaves like one impedance, \(Z_{in}(\ell)\). Slide \(\ell\) and the probe moves.</p>`},
+    {title: 'The voltage is two arrows added', html: r`<p>With \(z = -\ell\), the wave heading toward the load becomes \(V_0^+e^{j\beta\ell}\) (your blue "forward propagating" brace) and the reflected one becomes \(V_0^-e^{-j\beta\ell}\). Write \(V_0^- = \Gamma V_0^+\):</p><div class="eq">\[V(\ell) = V_0^+\left(e^{j\beta\ell} + \Gamma e^{-j\beta\ell}\right)\]</div><p>In the first plane (on the left; on a phone, the top one) the orange forward arrow turns one way as \(\ell\) grows and the blue reflected arrow turns the other way. Their sum is the green \(V\).</p>`},
+    {title: 'The current subtracts them', html: r`<p>Each wave's current is its voltage over \(Z_0\), but the reflected wave's current flows the other way, so it enters with a minus sign:</p><div class="eq">\[I(\ell) = \frac{V_0^+}{Z_0}\left(e^{j\beta\ell} - \Gamma e^{-j\beta\ell}\right)\]</div><p>The second plane (right, or below on a phone) is the same orange arrow with the blue one flipped. So the green \(I\) points somewhere else than \(V\).</p>`},
+    {title: 'Divide', html: r`<p>\(V_0^+\) cancels, which is why the answer cannot depend on how hard you drive the line:</p><div class="eq">\[Z_{in}(\ell) = \frac{V(\ell)}{I(\ell)}\]\[= Z_0\,\frac{e^{j\beta\ell} + \Gamma e^{-j\beta\ell}}{e^{j\beta\ell} - \Gamma e^{-j\beta\ell}}\]</div><p>Graphically: the second plane now lays the green \(V\) arrow over the green \(I\) arrow. The angle from \(I\) to \(V\) is the angle of \(Z_{in}\), and the ratio of their lengths, times \(Z_0\), is \(|Z_{in}|\). At \(\ell = \lambda/8\) the two are equally long and \(V\) lags \(I\) by 36.9°, so \(Z_{in} = 50\angle{-36.9°} = 40 - j30\ \Omega\). Slide \(\ell\): the two arrows turn by different amounts, so the angle and the ratio change.</p>`},
+    {title: 'Put Γ in, clear the fractions', html: r`<p>Substitute your orange \(\Gamma = \dfrac{Z_L - Z_0}{Z_L + Z_0}\) (here \(\tfrac{100-50}{100+50} = \tfrac13\)) and multiply top and bottom by \(Z_L + Z_0\):</p><div class="eq">\[Z_{in} = Z_0\,\frac{\begin{gathered}(Z_L+Z_0)e^{j\beta\ell}\\ + (Z_L-Z_0)e^{-j\beta\ell}\end{gathered}}{\begin{gathered}(Z_L+Z_0)e^{j\beta\ell}\\ - (Z_L-Z_0)e^{-j\beta\ell}\end{gathered}}\]</div><p>Then collect the \(Z_L\) terms and the \(Z_0\) terms. That gives the last line of your page 1:</p><div class="eq">\[= Z_0\,\frac{\begin{gathered}Z_L(e^{j\beta\ell}+e^{-j\beta\ell})\\ + Z_0(e^{j\beta\ell}-e^{-j\beta\ell})\end{gathered}}{\begin{gathered}Z_L(e^{j\beta\ell}-e^{-j\beta\ell})\\ + Z_0(e^{j\beta\ell}+e^{-j\beta\ell})\end{gathered}}\]</div><p>(Two lines above it have small slips; see the wrap up.)</p>`},
+    {title: 'See this and think Euler', html: r`<p>Your red margin note. The regrouped line holds only two combinations:</p><div class="eq">\[e^{j\beta\ell} + e^{-j\beta\ell} = 2\cos\beta\ell,\]\[e^{j\beta\ell} - e^{-j\beta\ell} = 2j\sin\beta\ell\]</div><p>The planes now show why. Two unit arrows turned by \(\pm\beta\ell\): added, the up and down parts cancel and the sum lies flat; subtracted, the sideways parts cancel and the difference stands straight up.</p>`},
+    {title: 'Cancel the 2s, divide by cos', html: r`<p>The top of your page 2:</p><div class="eq">\[Z_{in} = Z_0\,\frac{Z_L\cos\beta\ell + jZ_0\sin\beta\ell}{Z_0\cos\beta\ell + jZ_L\sin\beta\ell}\]\[= Z_0\,\frac{Z_L + jZ_0\tan\beta\ell}{Z_0 + jZ_L\tan\beta\ell}\]</div><p>Check at \(\ell = \lambda/8\): \(\beta\ell = 45°\) and \(\tan\beta\ell = 1\), so \(Z_{in} = 50\,\dfrac{100 + j50}{50 + j100} = 40 - j30\ \Omega\). The same as the arrows gave in step 4. And at \(\ell = 0\): \(\tan 0 = 0\) and \(Z_{in} = Z_L\), as it must be.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, v, narrow} = env;
+    const L = labeler(env);
+    const l = v.l, a = 2 * Math.PI * l;
+    /* the line */
+    const xA = narrow ? 14 : 26, xB = narrow ? w - 92 : w - 128, xR = xB + (narrow ? 26 : 34);
+    const yT = 58, yB = 90, yR = 114;
+    const pxl = (xB - xA) / 0.55, X = q => xB - q * pxl;
+    /* plane geometry */
+    const yP0 = 150;
+    let R, c1, c2, cy1, cy2;
+    if (narrow) {               /* phones: the two planes stacked, each as big as the width allows */
+      const q = (h - yP0 - 18) / 2;
+      R = Math.min(w * 0.3, q / 2 - 30); c1 = c2 = w / 2; cy1 = yP0 + q / 2 + 8; cy2 = yP0 + q + q / 2 + 8;
+    } else {
+      R = Math.min((h - yP0) / 2 - 30, w * 0.17); c1 = w * 0.27; c2 = w * 0.73; cy1 = cy2 = yP0 + (h - yP0) / 2 + 4;
+    }
+
+    /* caption */
+    const Vp = cadd(cexp(0, a), [GAM * Math.cos(a), -GAM * Math.sin(a)]);
+    const Ip = csub(cexp(0, a), [GAM * Math.cos(a), -GAM * Math.sin(a)]);
+    const Z = cmul([Z0a, 0], cdiv(Vp, Ip));
+    const caps = [
+      'ℓ = distance from the load, toward the source',
+      narrow ? 'V = V_0^+ (e^{jβℓ} + Γe^{−jβℓ})' : 'V(ℓ) = V_0^+ (e^{jβℓ} + Γ e^{−jβℓ})',
+      narrow ? 'I = (V_0^+/Z_0)(e^{jβℓ} − Γe^{−jβℓ})' : 'I(ℓ) = (V_0^+ / Z_0)(e^{jβℓ} − Γ e^{−jβℓ})',
+      'Z_{in} = Z_0 · V / I = ' + zs(Z),
+      'Γ = (Z_L − Z_0)/(Z_L + Z_0) = (100 − 50)/(100 + 50) = 1/3',
+      narrow ? 'Euler: sum lies flat, difference stands up' : 'Euler: the sum lies flat, the difference stands straight up',
+      narrow ? 'tan form: Z_{in} = ' + zs(Z) : 'Z_{in} = Z_0 (Z_L + jZ_0 tan βℓ)/(Z_0 + jZ_L tan βℓ) = ' + zs(Z)
+    ];
+    let cap = caps[step];
+    if (narrow && step === 4) cap = 'Γ = (100 − 50)/(100 + 50) = 1/3';
+    L.txt(ctx, cap, w / 2, 12, step === 6 ? C.accent : C.ink, 'center', narrow ? 12.5 : 13, 700);
+
+    /* line, load, ruler */
+    lineWithLoad(ctx, env, L, {xA, xB, xR, yT, yB, loadLabel: null});
+    L.txt(ctx, 'Z_L', xR + 12, (yT + yB) / 2 - 8, C.ink, 'left', 13, 700);
+    L.txt(ctx, '100 Ω', xR + 12, (yT + yB) / 2 + 9, C.muted, 'left', 12, 500);
+    const xp = X(l);
+    /* Z0 label on whichever side of the probe has more room (the Z_in arrow takes ~70px right of the probe from step 4) */
+    const rOcc = step >= 3 ? 72 : 0, leftRoom = xp - xA - 4, rightRoom = xB - xp - rOcc;
+    const z0s = Math.max(leftRoom, rightRoom) < 84 ? 'Z_0' : 'Z_0 = 50 Ω';
+    const z0x = leftRoom >= rightRoom ? (xA + xp) / 2 : (xp + rOcc + xB) / 2;
+    L.txt(ctx, z0s, z0x, (yT + yB) / 2, C.ink, 'center', 12.5, 700);
+    /* ruler: l grows to the left, as on your page 4 */
+    D.axis(ctx, xB, yR, X(0.55) - 2, yR, null, {col: C.e});
+    L.txt(ctx, 'ℓ', X(0.55) + 4, yR - 9, C.e, 'left', 14, 700);
+    [0, 0.125, 0.25, 0.375, 0.5].forEach(q => {
+      line(ctx, X(q), yR - 4, X(q), yR + 4, C.muted, 1.2);
+      if (!narrow || q !== 0.125 && q !== 0.375) L.txt(ctx, lamTxt(q), X(q), yR + 14, C.muted, 'center', 11, 500);
+    });
+    /* probe */
+    dashed(ctx, xp, yT - 14, xp, yB + 10, C.accent, 2, [4, 3]);
+    dot(ctx, xp, yR, C.accent, 4.5);
+    if (step >= 3) {
+      const ax = Math.min(xp + 30, xB - 30), my = (yT + yB) / 2;
+      arrow(ctx, xp + 2, my, ax, my, C.accent, 2.4, 8);
+      L.txt(ctx, 'Z_{in}', ax + 4, my, C.accent, 'left', 13, 700);
+    }
+    /* the two travelling waves above the line */
+    if (step >= 1 && step <= 4) {
+      const y0 = narrow ? 44 : 34, x1 = xA + 10, x2 = x1 + Math.min(110, (xB - xA) * 0.3);
+      arrow(ctx, x1, y0, x2, y0, C.e, 2.6, 9);
+      if (narrow) L.txt(ctx, 'forward', x1, y0 - 13, C.e, 'left', 12, 700, {dirs: [[0, 0]]});
+      else L.txt(ctx, 'forward', x2 + 6, y0, C.e, 'left', 12, 700);
+      const x3 = xB - 8, x4 = x3 - Math.min(70, (xB - xA) * 0.22);
+      arrow(ctx, x3, y0, x4, y0, C.h, step === 4 ? 3.4 : 2, 8);
+      const rs = step === 4 ? (narrow ? 'reflected, 1/3' : 'reflected, Γ = 1/3') : 'reflected';
+      if (narrow) L.txt(ctx, rs, x3, y0 - 13, C.h, 'right', 12, 700, {dirs: [[0, 0]]});
+      else L.txt(ctx, rs, x4 - 6, y0, C.h, 'right', 12, 700);
+    }
+    if (step === 0) L.txt(ctx, 'look toward the load', xp + 8, yT - 20, C.accent, 'left', 12, 600);
+
+    /* the two planes */
+    const euler = step >= 5;
+    const u = R / (euler ? 2.12 : 1.42);
+    const P = (c, cy, p) => [c + u * p[0], cy - u * p[1]];
+    const plane = (c, cy, title) => {
+      cplane(ctx, c, cy, R, {re: 'Re', im: 'Im'});
+      L.reserve(c + R - 8, cy + 4, 26, 16); L.reserve(c + 4, cy - R - 18, 22, 16);
+      L.txt(ctx, title, c, cy - R - 32, C.ink, 'center', narrow ? 11.5 : 12.5, 700, {dirs: [[0, 0], [0, -1], [0, 1]]});
+      /* unit circle reference, dashed */
+      ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = C.rule; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(c, cy, u, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    };
+    const f = cexp(0, a);
+    const rf = euler ? [Math.cos(a), -Math.sin(a)] : [GAM * Math.cos(a), -GAM * Math.sin(a)];
+    const o1 = P(c1, cy1, [0, 0]), o2 = P(c2, cy2, [0, 0]);
+    const thick = step === 4 ? 3.4 : 2.4;
+    if (step === 0) {
+      plane(c1, cy1, 'V(ℓ) / V_0^+'); plane(c2, cy2, 'I(ℓ) Z_0 / V_0^+');
+      L.txt(ctx, 'voltage at the probe', c1, cy1 + R + 14, C.muted, 'center', 11.5, 600);
+      L.txt(ctx, 'current at the probe', c2, cy2 + R + 14, C.muted, 'center', 11.5, 600);
+      return;
+    }
+    /* the βℓ angle mark, labelled (and −βℓ for the reflected arrow in the Euler steps) */
+    const betaArc = (o, neg, tri) => {
+      const ra = Math.min(26, u * 0.42);
+      angleArc(ctx, o[0], o[1], ra, 0, neg ? -a : a, neg ? C.h : C.muted, null);
+      if (a > 0.05) {
+        const m = (neg ? -a : a) / 2, lr = ra + 13;
+        const lab = neg ? '−βℓ' : step >= 2 && !euler ? 'βℓ = ' + fmt(a / RAD, 0) + '°' : 'βℓ';
+        /* Euler sum plane: the blue e^{−jβℓ} arrow closes a triangle over the arc, so the label goes at the triangle's incentre when it fits there */
+        let inc = null;
+        if (tri && !neg) {
+          const [p1, p2] = tri, d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+          const la = d(p1, p2), lb = d(o, p2), lc = d(o, p1), sum = la + lb + lc;
+          const area = Math.abs((p1[0] - o[0]) * (p2[1] - o[1]) - (p2[0] - o[0]) * (p1[1] - o[1])) / 2;
+          if (sum > 0 && 2 * area / sum >= 9) inc = [(la * o[0] + lb * p1[0] + lc * p2[0]) / sum, (la * o[1] + lb * p1[1] + lc * p2[1]) / sum];
+          if (inc && d(o, inc) < ra + 10) inc = null;            /* too close to the arc itself */
+        }
+        /* before the Euler steps the green sum sits right on the arc's middle, so the label goes under the Re axis */
+        if (inc) L.txt(ctx, lab, inc[0], inc[1], C.muted, 'center', 11, 700);
+        else if (euler || neg) L.txt(ctx, lab, o[0] + lr * Math.cos(m) + 6, o[1] - lr * Math.sin(m), neg ? C.h : C.muted, 'left', 11.5, 700);
+        else L.txt(ctx, lab, o[0] + 6, o[1] + 13, C.muted, 'left', 11.5, 700);
+      }
+    };
+    /* left plane: forward + reflected */
+    plane(c1, cy1, euler ? 'e^{jβℓ} + e^{−jβℓ}' : 'V(ℓ) / V_0^+');
+    const f1 = P(c1, cy1, f), s1 = P(c1, cy1, cadd(f, rf));
+    arrow(ctx, o1[0], o1[1], f1[0], f1[1], C.e, 2.4, 9);
+    arrow(ctx, f1[0], f1[1], s1[0], s1[1], C.h, thick, 8);
+    if (cabs(cadd(f, rf)) > 0.03) arrow(ctx, o1[0], o1[1], s1[0], s1[1], C.accent, 3.4, 10);
+    betaArc(o1, false, euler ? [f1, s1] : null);
+    if (euler) betaArc(o1, true);
+    L.txt(ctx, 'e^{jβℓ}', o1[0] + (f1[0] - o1[0]) * 0.5 - 10 * Math.sin(a) - 4, o1[1] + (f1[1] - o1[1]) * 0.5 - 12 * Math.cos(a), C.e, 'right', 12.5, 700);
+    L.txt(ctx, euler ? 'e^{−jβℓ}' : 'Γe^{−jβℓ}', (f1[0] + s1[0]) / 2 + 8, (f1[1] + s1[1]) / 2 - 10, C.h, 'left', 12.5, 700);
+    L.txt(ctx, euler ? '2 cos βℓ' : 'V', s1[0] + 4, s1[1] + 14, C.accent, euler ? 'center' : 'left', 13, 700);
+    /* right plane: forward − reflected */
+    if (step >= 2) {
+      plane(c2, cy2, euler ? 'e^{jβℓ} − e^{−jβℓ}' : step === 3 ? 'V and I together' : 'I(ℓ) Z_0 / V_0^+');
+      const f2 = P(c2, cy2, f), s2 = P(c2, cy2, csub(f, rf));
+      if (step === 3) {
+        /* Divide: V laid over I. The angle between them is arg Z_in, the length ratio is |Z_in| / Z0 */
+        const Vv = cadd(f, rf), Iv = csub(f, rf), sv = P(c2, cy2, Vv);
+        const aV = Math.atan2(Vv[1], Vv[0]), aI = Math.atan2(Iv[1], Iv[0]);
+        arrow(ctx, o2[0], o2[1], s2[0], s2[1], C.accent, 3.4, 10);
+        arrow(ctx, o2[0], o2[1], sv[0], sv[1], C.accent, 2.2, 9);
+        line(ctx, o2[0], o2[1], sv[0], sv[1], C.card, 1, [3, 3]);
+        L.txt(ctx, 'I', s2[0] - 8, s2[1] - 2, C.accent, 'right', 13, 700);
+        L.txt(ctx, 'V', sv[0] + 8, sv[1], C.accent, 'left', 13, 700);
+        const ra = u * 0.62;
+        let dA = aV - aI; while (dA > Math.PI) dA -= 2 * Math.PI; while (dA < -Math.PI) dA += 2 * Math.PI;
+        angleArc(ctx, o2[0], o2[1], ra, aI, aI + dA, C.ink, null, {lw: 2});
+        const m = aI + dA / 2;
+        L.txt(ctx, 'arg Z_{in} = ' + fmt(dA / RAD, 1) + '°', o2[0] + (ra + 10) * Math.cos(m), o2[1] - (ra + 10) * Math.sin(m), C.ink, Math.cos(m) >= 0 ? 'left' : 'right', 12, 700);
+        L.txt(ctx, '|V| / |I| = ' + fmt(cabs(Vv) / cabs(Iv), 2) + ',  so |Z_{in}| = ' + fmt(Z0a * cabs(Vv) / cabs(Iv)) + ' Ω', c2, cy2 + R + 16, C.ink, 'center', narrow ? 11.5 : 12, 700);
+      } else {
+        arrow(ctx, o2[0], o2[1], f2[0], f2[1], C.e, 2.4, 9);
+        arrow(ctx, f2[0], f2[1], s2[0], s2[1], C.h, thick, 8);
+        if (cabs(csub(f, rf)) > 0.03) arrow(ctx, o2[0], o2[1], s2[0], s2[1], C.accent, 3.4, 10);
+        if (euler) { betaArc(o2, false); betaArc(o2, true); }
+        L.txt(ctx, euler ? '−e^{−jβℓ}' : '−Γe^{−jβℓ}', (f2[0] + s2[0]) / 2 + 8, (f2[1] + s2[1]) / 2 + 4, C.h, 'left', 12.5, 700);
+        L.txt(ctx, euler ? '2j sin βℓ' : 'I', s2[0] - 8, s2[1] - 2, C.accent, 'right', 13, 700);
+      }
+    }
+    if (step === 6) {
+      const t = Math.tan(a);
+      L.txt(ctx, Math.abs(t) > 1e3 ? 'tan βℓ = ∞' : 'βℓ = ' + fmt(a / RAD, 0) + '°,  tan βℓ = ' + fmt(t, 2), w / 2, h - 10, C.accent, 'center', 12.5, 700);
+    }
+  }
+});
+
+/* ==================================================================
+   Chapter 2: Z_in travels round a circle as l grows (animated)
+   ================================================================== */
+const SWEEP_T = 10, SWEEP_HOLD = 1.5;
+Lesson.walk('w-sweep', {
+  ratio: w => w < 520 ? 1.5 : 0.6,
+  maxH: 560,
+  freezeT: 2.125,                       /* l = λ/8 in the still frame */
+  steps: [
+    {title: 'Start at the load', html: r`<p>At \(\ell = 0\) there is no line in front of the load, so \(Z_{in} = Z_L = 100\ \Omega\). That is the dot on the real axis.</p><p>The right side is the complex impedance plane: resistance across, reactance up. Above the axis means inductive, below means capacitive. (This picture is my addition, not from your notes. It is the first step toward the Smith chart.)</p>`},
+    {title: 'Walk back from the load', html: r`<p>Now let \(\ell\) grow. \(Z_{in}\) leaves the real axis going down (capacitive), crosses it again at 25 Ω, comes back up on the inductive side and closes the loop.</p><p>For a real load the path is a circle that cuts the real axis at \(Z_L\) and at \(Z_0^2/Z_L\). At \(\ell = \lambda/8\) it passes \(40 - j30\ \Omega\), the number from chapter 1.</p><p>On a wide screen the same walk is also drawn under the line as two curves against \(\ell\): the resistance \(R_{in}\) (orange) and the reactance \(X_{in}\) (blue). The circle is just these two plotted against each other.</p>`},
+    {title: 'Half a wavelength: back where you started', html: r`<p>Your first "If": \(\ell = n\lambda/2\) gives \(\beta\ell = \dfrac{2\pi}{\lambda}\cdot\dfrac{n\lambda}{2} = n\pi\), and \(\tan n\pi = 0\). The red "?" box is</p><div class="eq">\[Z_{in} = Z_0\,\frac{Z_L + j Z_0\cdot 0}{Z_0 + jZ_L\cdot 0} = Z_L\]</div><p>So a half-wave line is invisible: the source sees the load as if the line were not there. Your red note says \(n = 1, 2, 3, \dots\); \(n = 0\) works too, trivially.</p>`},
+    {title: 'A quarter wavelength: the flip', html: r`<p>Your second "If": \(\ell = \lambda/4\) gives \(\beta\ell = \pi/2\) and \(\tan\beta\ell \to \infty\). Divide top and bottom by \(\tan\beta\ell\) and let it grow. The black "?" box is</p><div class="eq">\[Z_{in} = Z_0\,\frac{Z_L/\tan\beta\ell + jZ_0}{Z_0/\tan\beta\ell + jZ_L}\]\[\to\; Z_0\,\frac{jZ_0}{jZ_L} = \frac{Z_0^2}{Z_L}\]</div><p>Here \(50^2/100 = 25\ \Omega\), the far side of the circle. A big load looks small and a small one looks big: the "\(\lambda/4\) transformer".</p>`},
+    {title: 'A complex load does the same', html: r`<p>Swap in \(Z_L = 25 + j25\ \Omega\). The loop is still a circle centred on the real axis, just a bigger one; only the starting point \(Z_L\) now sits above the axis. At \(\lambda/4\):</p><div class="eq">\[Z_{in} = \frac{50^2}{25 + j25}\]\[= \frac{2500\,(25 - j25)}{25^2 + 25^2}\]\[= 50 - j50\ \Omega\]</div><p>At \(\lambda/2\) it is back at \(25 + j25\). The circle crosses the real axis at 130.9 Ω and 19.1 Ω. Remember those two: chapter 3 uses them.</p>`},
+    {title: 'A short becomes an open', html: r`<p>Last, a short: \(Z_L = 0\). Then \(Z_0^2/Z_L \to \infty\): a quarter wavelength of shorted line looks like an open circuit.</p><p>In between, \(Z_{in}\) never leaves the imaginary axis. It runs up to \(+j\infty\) at \(\lambda/4\) and comes back from \(-j\infty\). A pure reactance, positive or negative depending on length: that is chapter 4.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, t, narrow, still} = env;
+    const L = labeler(env);
+    const load = step <= 3 ? [100, 0] : step === 4 ? [25, 25] : [0, 0];
+    const sweep = step === 1 || step >= 4;
+    /* the still frame of the short (step 6) stops at 0.4λ, past the λ/4 jump, so both halves of the trip show */
+    const l = step === 0 ? 0 : step === 2 ? 0.5 : step === 3 ? 0.25 : step === 5 && still ? 0.4 : 0.5 * loop(t, SWEEP_T, SWEEP_HOLD);
+
+    /* layout */
+    const lw = narrow ? w : w * 0.46;
+    const xA = 14, xB = lw - (narrow ? 78 : 70), xR = xB + 24;
+    const yT = 46, yB = 74, yR = 98;
+    const X = q => xB - q * (xB - xA - 8) / 0.5;
+    const RMAX = 160;                      /* the plane runs 0..160 Ω across and ±80 Ω up, so 130.9 Ω clears the axis label */
+    let bx, by, s;
+    if (narrow) { s = Math.min((w - 70) / RMAX, (h - 220) / RMAX); bx = 42; by = 206; }
+    else { s = Math.min((w - lw - 60) / RMAX, (h - 64) / RMAX); bx = lw + 44; by = 34; }
+    const box = {x: bx, y: by, w: RMAX * s, h: RMAX * s};
+
+    /* caption */
+    const caps = ['start at the load: Z_{in} = Z_L', 'walk back: Z_{in} goes round a loop', 'ℓ = λ/2: back to Z_L',
+                  'ℓ = λ/4: Z_{in} = Z_0² / Z_L', 'a complex load: still a circle', 'a short: at λ/4 it looks open'];
+    L.txt(ctx, caps[step], w / 2, 12, step === 3 ? C.accent : C.ink, 'center', 13, 700);
+
+    /* line, load, ruler, probe */
+    lineWithLoad(ctx, env, L, {xA, xB, xR, yT, yB, load: step === 5 ? 'short' : 'r'});
+    L.txt(ctx, 'Z_L', xR + 10, (yT + yB) / 2, C.ink, 'left', 13, 700);
+    D.axis(ctx, xB, yR, xA, yR, null, {col: C.e});
+    const xp = X(l);
+    L.txt(ctx, 'ℓ', xp < xA + 20 ? xp + 8 : xA + 4, yR - 10, C.e, 'left', 14, 700);   /* out of the probe's way when it reaches λ/2 */
+    [0, 0.25, 0.5].forEach(q => { line(ctx, X(q), yR - 4, X(q), yR + 4, C.muted, 1.2); L.txt(ctx, lamTxt(q), X(q), yR + 13, C.muted, 'center', 11); });
+    /* Z0 label on whichever side of the moving probe has more room, so the probe never runs through it (as in chapter 1) */
+    const leftRoom = xp - xA - 4, rightRoom = xB - xp;
+    L.txt(ctx, Math.max(leftRoom, rightRoom) < 84 ? 'Z_0' : 'Z_0 = 50 Ω', leftRoom >= rightRoom ? (xA + xp) / 2 : (xp + xB) / 2, (yT + yB) / 2, C.ink, 'center', 12, 700);
+    dashed(ctx, xp, yT - 12, xp, yB + 10, C.accent, 2, [4, 3]);
+    dot(ctx, xp, yR, C.accent, 4.5);
+
+    /* readout list under the line */
+    const Zc = zin(load, 50, l);
+    const rows = [];
+    if (step <= 3) rows.push(['Z_L = 100 Ω', C.ink]);
+    if (step === 4) rows.push(['Z_L = 25 + j25 Ω', C.ink]);
+    if (step === 5) rows.push(['Z_L = 0 (short)', C.ink]);
+    rows.push(['ℓ = ' + (sweep ? l.toFixed(3) + 'λ' : lamTxt(l)) + ':  Z_{in} = ' + zs(Zc), C.accent]);
+    if (!narrow) {
+      if (step === 3) rows.push(['ℓ = λ/2:  Z_{in} = 100 Ω, back to Z_L', C.muted]);
+      if (step === 3) rows.push(['ℓ = λ/4:  50² / 100 = 25 Ω', C.muted]);
+      if (step === 4) rows.push(['ℓ = λ/4:  2500 / (25 + j25) = 50 − j50 Ω', C.muted]);
+      if (step === 5) rows.push(['ℓ = λ/4:  50² / 0 → ∞, an open', C.muted]);
+    } else if (step === 3) rows.push(['50² / 100 = 25 Ω', C.muted]);
+    else if (step === 4) rows.push(['real axis: 130.9 Ω (0.162λ), 19.1 Ω (0.412λ)', C.e]);
+    rows.forEach((q, i) => L.txt(ctx, q[0], 14, (narrow ? 134 : 140) + i * 22, q[1], 'left', 12.5, 700));
+
+    /* wide layout: the same walk as two curves against ℓ, sharing the ruler above (ℓ grows to the left) */
+    const ok = (z) => isFinite(z[0]) && isFinite(z[1]);
+    if (!narrow && h - 30 - 214 >= 90) {
+      const py0 = 214, py1 = h - 30, ymin = -90, ymax = 140;
+      const Yp = v => py1 - (py1 - py0) * (v - ymin) / (ymax - ymin);
+      [-50, 0, 50, 100].forEach(v => {
+        line(ctx, X(0.5), Yp(v), xB, Yp(v), v === 0 ? C.muted : C.rule, v === 0 ? 1.4 : 1);
+        L.txt(ctx, v === 0 ? '0' : fmt(v), xB + 6, Yp(v), C.muted, 'left', 11);
+      });
+      D.axis(ctx, xB, py1, xB, py0 - 6, null, {});
+      L.txt(ctx, 'R_{in}, X_{in} (Ω)', xB + 8, py0 - 12, C.muted, 'left', 12, 600);
+      [0, 0.25, 0.5].forEach(q => { line(ctx, X(q), py1, X(q), py1 + 4, C.muted, 1); L.txt(ctx, lamTxt(q), X(q), py1 + 13, C.muted, 'center', 11); });
+      L.reserve(X(0.5) - 10, py1 + 5, xB - X(0.5) + 20, 16);
+      ctx.save(); ctx.beginPath(); ctx.rect(X(0.5) - 2, py0, xB - X(0.5) + 4, py1 - py0); ctx.clip();
+      const curveL = (k, l1, col, lw2, dash) => {
+        const n = 240, pts = [];
+        const flush = () => { if (pts.length > 1) path(ctx, pts.slice(), col, lw2, {dashed: dash}); pts.length = 0; };
+        let prev = null;
+        for (let i = 0; i <= n; i++) {
+          const q = l1 * i / n, z = zin(load, 50, q), v = z[k];
+          if (!isFinite(v) || (prev != null && Math.abs(v - prev) > 300)) flush();
+          prev = v; if (!isFinite(v)) continue;
+          pts.push([X(q), Yp(clamp(v, ymin - 60, ymax + 60))]);
+        }
+        flush();
+      };
+      if (step >= 1) { curveL(0, 0.5, C.e, 1.3, [4, 4]); curveL(1, 0.5, C.h, 1.3, [4, 4]); }
+      if (l > 0) { curveL(0, l, C.e, 2.6, false); curveL(1, l, C.h, 2.6, false); }
+      ctx.restore();
+      dashed(ctx, xp, py0, xp, py1, C.accent, 1.2, [3, 3]);
+      if (ok(Zc)) {
+        if (Zc[0] <= ymax) dot(ctx, xp, Yp(Zc[0]), C.e, 4.5);
+        if (Math.abs(Zc[1]) < 200) dot(ctx, xp, Yp(clamp(Zc[1], ymin, ymax)), C.h, 4.5);
+      }
+      /* names in the top-left corner, above every curve (all curves stay below 105 Ω there); boxed so the moving probe passes behind */
+      const lx0 = X(0.5) + 4, lx = xp > lx0 - 8 && xp < lx0 + 70 ? xp + 8 : lx0;   /* step aside when the probe reaches them */
+      const rb2 = boxTxt(L, ctx, C, 'R_{in}', lx, Yp(128), C.e, 'left', 12, 700);
+      boxTxt(L, ctx, C, 'X_{in}', rb2.x + rb2.w + 12, Yp(128), C.h, 'left', 12, 700);
+    }
+
+    /* impedance plane */
+    const F = plotFrame(ctx, box, {xmin: 0, xmax: RMAX, ymin: -80, ymax: 80, xticks: [0, 25, 50, 75, 100, 125, 150], yticks: [-50, 0, 50],
+                                   xlabel: 'R (Ω)', ylabel: null, xfmt: v => narrow && v % 50 ? '' : String(v),
+                                   yfmt: v => v === 0 ? (step === 5 ? '' : '0') : (v > 0 ? 'j' : '−j') + Math.abs(v)});
+    if (step === 5) L.txt(ctx, '0', box.x - 13, F.Y(0), C.muted, 'right', 11);
+    L.txt(ctx, 'X (Ω)', box.x + (step === 5 ? 16 : 8), box.y + 4, C.muted, 'left', 12, 600);
+    L.reserve(box.x - 34, box.y, 32, box.h + 18); L.reserve(box.x, box.y + box.h + 6, box.w + 10, 16);
+    L.reserve(box.x + box.w - 24, F.Y(0) + 6, 40, 16);        /* "R (Ω)" at the axis tip */
+    L.txt(ctx, 'inductive', box.x + box.w - 4, box.y + 12, C.muted, 'right', 11.5, 600);
+    L.txt(ctx, 'capacitive', box.x + box.w - 4, box.y + box.h - 12, C.muted, 'right', 11.5, 600);
+    const dxs = step === 5 ? 5 : 0;                            /* the short's path runs up the X axis: draw it just beside it */
+    const Pz = z => [F.X(z[0]) + dxs, F.Y(z[1])];
+    ctx.save(); ctx.beginPath(); ctx.rect(box.x, box.y - 2, box.w + 2, box.h + 4); ctx.clip();
+    const traceTo = (l1, col, lw2, dash) => {
+      const n = 240, pts = [];
+      const flush = () => { if (pts.length > 1) path(ctx, pts.slice(), col, lw2, {dashed: dash}); pts.length = 0; };
+      for (let i = 0; i <= n; i++) {
+        const q = l1 * i / n, z = zin(load, 50, q);
+        if (!ok(z) || Math.abs(z[1]) > 400 || Math.abs(z[0]) > 400) { flush(); continue; }
+        pts.push(Pz(z));
+      }
+      flush();
+    };
+    if (step >= 1) traceTo(0.5, C.muted, 1.4, [5, 4]);     /* the whole loop, faint */
+    if (step >= 1) traceTo(l, C.accent, 3.2, false);       /* the part walked so far */
+    ctx.restore();
+    /* Z0 reference on the axis */
+    line(ctx, F.X(50), F.Y(0) - 5, F.X(50), F.Y(0) + 5, C.ink, 2);
+    L.txt(ctx, 'Z_0', F.X(50), F.Y(0) + 14, C.muted, 'center', 11.5, 600);
+    /* special points; labels sit outside the circle (or well inside it), never on it */
+    const ringAt = (z, col) => { const p = Pz(z); ring(ctx, p[0], p[1], col, 5.5, 2.4); return p; };
+    if (step <= 3) {
+      const p = ringAt([100, 0], C.ink);
+      L.txt(ctx, step >= 2 ? 'Z_L (ℓ = 0, λ/2)' : 'Z_L', p[0] + 10, p[1] - 14, C.ink, 'left', 12, 700);
+      if (step === 3) { const q = ringAt([25, 0], C.accent); L.txt(ctx, 'Z_0²/Z_L (λ/4)', q[0] + 10, q[1] - 14, C.accent, 'left', 12, 700); }
+    } else if (step === 4) {
+      const p = ringAt([25, 25], C.ink);
+      L.txt(ctx, 'Z_L (0, λ/2)', p[0] + 10, p[1] + 14, C.ink, 'left', 12, 700);
+      const q = ringAt([50, -50], C.accent);
+      L.txt(ctx, 'λ/4', q[0] - 9, q[1] + 12, C.accent, 'right', 12, 700);
+      /* the two real-axis crossings, used again in chapter 3 */
+      const m1 = ringAt([130.9, 0], C.e), m2 = ringAt([19.1, 0], C.e);
+      /* on a phone there is no free spot next to the 19.1 Ω ring (Z_L's label is just above it), so both values go in the list under the line instead */
+      if (!narrow) {
+        L.txt(ctx, '130.9 Ω (0.162λ)', m1[0] - 10, m1[1] + 14, C.e, 'right', 12, 700);
+        L.txt(ctx, '19.1 Ω (0.412λ)', m2[0] + 10, m2[1] - 14, C.e, 'left', 12, 700);
+      }
+    } else {
+      ringAt([0, 0], C.ink);
+      L.txt(ctx, 'Z_L = 0', F.X(0) + 12, F.Y(0) + 14, C.ink, 'left', 12, 700);
+      const xa = F.X(0) + dxs + 14;
+      arrow(ctx, xa, box.y + 52, xa, box.y + 18, C.accent, 2, 8);
+      L.txt(ctx, 'to +j∞ at λ/4', xa + 8, box.y + 34, C.accent, 'left', 12, 700);
+      arrow(ctx, xa, box.y + box.h - 6, xa, box.y + box.h - 40, C.accent, 2, 8);
+      L.txt(ctx, 'back from −j∞ after λ/4', xa + 8, box.y + box.h - 22, C.accent, 'left', 12, 700);
+    }
+    /* the moving point */
+    if (ok(Zc) && Math.abs(Zc[1]) <= 80 && Zc[0] <= RMAX) { const p = Pz(Zc); dot(ctx, p[0], p[1], C.accent, 6); }
+    else { const yy = Zc[1] > 0 ? box.y + 4 : box.y + box.h - 4; dot(ctx, F.X(Math.min(isFinite(Zc[0]) ? Zc[0] : 0, RMAX)) + dxs, yy, C.accent, 6); }
+  }
+});
+
+/* ==================================================================
+   Chapter 3: the quarter-wave transformer (your page 2-3 sketches)
+   ================================================================== */
+Lesson.walk('w-qwt', {
+  animate: false,
+  ratio: w => w < 520 ? 1.22 : 0.5,
+  maxH: 440,
+  steps: [
+    {title: 'The mismatch', html: r`<p>The sketch at the bottom of your page 2: a line with characteristic impedance \(Z_1\) ends in a load \(Z_L\). (Your sketch labels the load box \(Z_1\) too; it is the load, \(Z_L\).)</p><p>Since \(Z_1 \ne Z_L\), \(\Gamma_L = \dfrac{Z_L - Z_1}{Z_L + Z_1}\) is not zero and part of every wave comes back (the blue arrow). With 50 Ω and 100 Ω, \(\Gamma_L = \tfrac13\): a ninth of the power, about 11%, is reflected.</p>`},
+    {title: 'Insert a quarter-wave section', html: r`<p>Your page 3 sketch: "add a line to match Z". Between the old line and the load, put a piece of a different line, a quarter wavelength long, with its own characteristic impedance \(Z_0\).</p><p>Draw the orange box around everything to the right of the junction. The old line can't see inside the box. It only sees one impedance at the junction, and that is chapter 2's \(Z_{in}\) at \(\ell = \lambda/4\).</p>`},
+    {title: 'Choose Z₀ so the box looks like Z₁', html: r`<p>A quarter wave turns the load into \(Z_0^2/Z_L\). Ask for that to be \(Z_1\):</p><div class="eq">\[Z_{in}\!\left(\tfrac{\lambda}{4}\right) = \frac{Z_0^2}{Z_L} = Z_1\]\[\Rightarrow\; Z_0 = \sqrt{Z_1 Z_L}\]</div><p>That is your orange "POV → it is just = \(Z_1\)". From the old line's point of view the box is a load equal to its own \(Z_1\), so nothing comes back up the main line.</p><p>Why, in terms of waves: two echoes reach the junction (the blue arrows). One bounces straight off the step from \(Z_1\) to \(Z_0\). The other goes through, bounces off the load and comes back, a round trip of \(\lambda/4 + \lambda/4 = \lambda/2\), which turns it by 180°. Same size, opposite sign: they cancel. (The weaker echoes from further bounces inside the section make the cancellation exact.)</p>`},
+    {title: 'With numbers', html: r`<p>\(Z_1 = 50\ \Omega\) and \(Z_L = 100\ \Omega\) (my numbers):</p><div class="eq">\[Z_0 = \sqrt{50\times100} = \sqrt{5000}\]\[= 70.7\ \Omega\]</div><p>Check: \(70.7^2/100 = 5000/100 = 50\ \Omega = Z_1\). The two echoes are \(\frac{70.7-50}{70.7+50} = +0.17\) off the step and \(\frac{100-70.7}{100+70.7} = 0.17\) off the load, which arrives turned by 180° as \(-0.17\). The section's impedance is the geometric mean of the two it joins, so it always lies between them. Only real \(Z_1\) and \(Z_L\) work here, which is the next step.</p>`},
+    {title: 'A complex load: go to a real spot first', html: r`<p>If \(Z_L\) is complex, \(\sqrt{Z_1Z_L}\) is complex too, and no ordinary line has a complex \(Z_0\). So first use chapter 2's circle: walk along the original line until \(Z_{in}\) is real, and put the section there.</p><p>For \(Z_L = 25 + j25\ \Omega\) on 50 Ω, the impedance is a real 130.9 Ω at \(\ell = 0.162\lambda\) from the load. So the section needs \(Z_0 = \sqrt{50\times130.9} = 80.9\ \Omega\). (At \(0.412\lambda\) it is 19.1 Ω, and \(Z_0 = 30.9\ \Omega\) works too.)</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const yT = narrow ? 110 : Math.max(110, h * 0.36), yB = yT + (narrow ? 34 : 40);
+    const xA = 10, xJ = narrow ? w * 0.3 : w * 0.34, xR = w - (narrow ? 70 : 96);
+    const complex = step === 4;
+    const caps = ['Z_1 ≠ Z_L: part of the wave comes back', 'add a λ/4 line to match Z', 'POV of the old line: it is just Z_1',
+                  'Z_0 = √(50 × 100) = 70.7 Ω', 'complex load: move to a real Z, then add λ/4'];
+    L.txt(ctx, caps[step], w / 2, 12, step === 2 || step === 3 ? C.accent : C.ink, 'center', narrow ? 12.5 : 13, 700);
+
+    /* main line */
+    tline(ctx, xA, xJ - 18, yT, yB, {});
+    wire(ctx, [[xJ - 18, yT], [xJ, yT]]); wire(ctx, [[xJ - 18, yB], [xJ, yB]]);
+    L.txt(ctx, step >= 3 ? 'Z_1 = 50 Ω' : 'Z_1', (xA + xJ - 18) / 2, narrow ? yB + 14 : (yT + yB) / 2, C.ink, 'center', 13, 700);
+    /* incident and reflected waves on the main line */
+    const ay = yT - 22, a0 = xA + 8, a1 = Math.min(xJ - 26, a0 + 90);
+    arrow(ctx, a0, ay, a1, ay, C.e, 2.6, 9);
+    L.txt(ctx, 'incident', a0, ay - 14, C.e, 'left', 12, 700);
+    if (step === 0 || step === 1) {
+      const by = yB + 22, b0 = xJ - 26, b1 = b0 - (a1 - a0) / 3;
+      arrow(ctx, b0, by, b1, by, C.h, 2.6, 8);
+      /* on a phone the orange box of step 2 starts just right of the arrow, so the label goes on two short lines left of it */
+      if (narrow && step === 1) { L.txt(ctx, 'reflected,', xA, by + 16, C.h, 'left', 12, 700); L.txt(ctx, 'Γ_L = 1/3', xA, by + 34, C.h, 'left', 12, 700); }
+      else L.txt(ctx, 'reflected, Γ_L = 1/3', b1 - 4, by + 16, C.h, narrow ? 'left' : 'center', 12, 700);
+    }
+
+    if (step === 0) {
+      /* load straight on the line */
+      wire(ctx, [[xJ, yT], [xR, yT]]); wire(ctx, [[xJ, yB], [xR, yB]]);
+      resistor(ctx, xR, yT, xR, yB, {body: 30});
+      L.txt(ctx, 'Z_L', xR + 12, (yT + yB) / 2 - 8, C.ink, 'left', 13, 700);
+      L.txt(ctx, '100 Ω', xR + 12, (yT + yB) / 2 + 9, C.muted, 'left', 12);
+      terminal(ctx, xJ, yT); terminal(ctx, xJ, yB);
+      L.txt(ctx, 'Γ_L = (Z_L − Z_1)/(Z_L + Z_1) ≠ 0', (xJ + xR) / 2, yB + 60, C.ink, 'center', 12.5, 700);
+      /* one echo and nothing to cancel it (compare step 3) */
+      const ox = narrow ? 30 : xA + 28, oy = narrow ? yB + 170 : yB + 124, len = 30;
+      dot(ctx, ox, oy, C.ink, 3.5);
+      arrow(ctx, ox, oy, ox, oy - len, C.h, 2.8, 9);
+      L.txt(ctx, 'the echo at the end of the line', ox - 6, oy - len - 18, C.muted, 'left', 11.5, 600);
+      L.txt(ctx, 'echo off the load: +1/3', ox + 12, oy - len + 4, C.h, 'left', 12, 700);
+      L.txt(ctx, 'nothing cancels it', ox + 12, oy, C.ink, 'left', 12.5, 700);
+      return;
+    }
+
+    /* the orange box */
+    const bx0 = xJ - 6, bx1 = w - 8, by0 = yT - 62, by1 = yB + 56;
+    ctx.save(); ctx.strokeStyle = C.e; ctx.lineWidth = 2; ctx.strokeRect(bx0, by0, bx1 - bx0, by1 - by0); ctx.restore();
+    terminal(ctx, xJ, yT); terminal(ctx, xJ, yB);
+    let s0 = xJ + 22, s1 = complex ? xJ + (xR - xJ) * 0.48 : xR - 34;
+    tline(ctx, s0, s1, yT, yB, {col: C.e});
+    wire(ctx, [[xJ, yT], [s0, yT]]); wire(ctx, [[xJ, yB], [s0, yB]]);
+    const secLab = complex ? '80.9 Ω' : step >= 3 ? '70.7 Ω' : '√(Z_1 Z_L)';
+    L.txt(ctx, secLab, (s0 + s1) / 2, (yT + yB) / 2, C.e, 'center', 12.5, 700);
+    dim(ctx, s0, yB + 22, s1, yB + 22, 'λ/4', {col: C.e, labelCol: C.e, size: 12.5});
+    L.reserve((s0 + s1) / 2 - 14, yB + 14, 28, 16);
+    let xLoadStart = s1;
+    if (complex) {
+      const p0 = s1 + 16, p1 = xR - 16;
+      wire(ctx, [[s1, yT], [p0, yT]]); wire(ctx, [[s1, yB], [p0, yB]]);
+      node(ctx, s1 + 8, yT); node(ctx, s1 + 8, yB);
+      tline(ctx, p0, p1, yT, yB, {});
+      L.txt(ctx, '50 Ω', (p0 + p1) / 2, (yT + yB) / 2, C.ink, 'center', 12, 700);
+      dim(ctx, p0, yB + 22, p1, yB + 22, '0.162λ', {col: C.muted, size: 12});
+      L.reserve((p0 + p1) / 2 - 22, yB + 14, 44, 16);
+      L.txt(ctx, 'Z = 130.9 Ω here', s1 + 8, yT - 22, C.accent, 'center', 12, 700);
+      xLoadStart = p1;
+    }
+    wire(ctx, [[xLoadStart, yT], [xR, yT]]); wire(ctx, [[xLoadStart, yB], [xR, yB]]);
+    resistor(ctx, xR, yT, xR, yB, {body: 30});
+    L.txt(ctx, 'Z_L', xR + 12, (yT + yB) / 2 - 8, C.ink, 'left', 13, 700);
+    /* on a phone '25 + j25 Ω' would run through the box's right edge: put it above the load instead */
+    if (complex && narrow) L.txt(ctx, '25 + j25 Ω', bx1 - 6, yT - 14, C.muted, 'right', 12);
+    else L.txt(ctx, complex ? '25 + j25 Ω' : '100 Ω', xR + 12, (yT + yB) / 2 + 9, C.muted, 'left', 12);
+    L.txt(ctx, 'Add a line to match Z', narrow ? 8 : (xA + xJ) / 2, narrow ? by1 + 44 : yB + 50, C.ink, narrow ? 'left' : 'center', 12, 600);
+
+    if (step >= 2) {
+      /* what the old line sees */
+      const zy = by1 + 22;
+      L.txt(ctx, complex ? 'POV → it is just 50 Ω again' : step >= 3 ? 'POV → 70.7² / 100 = 50 Ω = Z_1' : 'POV → it is just = Z_1', (bx0 + bx1) / 2, zy, C.e, 'center', 13, 700);
+      arrow(ctx, xJ - 46, (yT + yB) / 2, xJ - 8, (yT + yB) / 2, C.accent, 2.4, 8);
+      L.txt(ctx, 'Z_{in}', xJ - 50, (yT + yB) / 2, C.accent, 'right', 12.5, 700);
+      L.txt(ctx, 'no reflection', xJ - 30, narrow ? yB + 34 : yB + 24, C.accent, 'right', 12, 700);
+    }
+    if (step === 2 || step === 3) {
+      /* the round trip inside the section: there along the top, back just above it */
+      const r0 = s0 + 6, r1 = s1 - 6, yGo = yT - 14, yBack = yT - 30;
+      arrow(ctx, r0, yGo, r1, yGo, C.e, 1.8, 7);
+      line(ctx, r1, yGo, r1 + 4, yGo, C.e, 1.8);
+      line(ctx, r1 + 4, yGo, r1 + 4, yBack, C.h, 1.8);
+      arrow(ctx, r1 + 4, yBack, r0, yBack, C.h, 1.8, 7);
+      L.txt(ctx, narrow ? 'λ/2 round trip → 180°' : 'λ/4 there + λ/4 back = λ/2 round trip → turned 180°', (r0 + r1) / 2, yT - 46, C.ink, 'center', 12, 700, {dirs: [[0, 0]]});
+      /* the two echoes at the junction, as phasors: equal and opposite */
+      const ox = narrow ? 30 : xA + 28, oy = narrow ? by1 + 114 : yB + 124, len = 30;
+      dot(ctx, ox, oy, C.ink, 3.5);
+      arrow(ctx, ox, oy, ox, oy - len, C.h, 2.8, 9);
+      arrow(ctx, ox, oy, ox, oy + len, C.h, 2.8, 9);
+      L.txt(ctx, step === 3 ? 'echo off the step: +0.17' : 'echo off the step', ox + 12, oy - len + 4, C.h, 'left', 12, 700);
+      L.txt(ctx, step === 3 ? 'echo off the load, λ/2 later: −0.17' : 'echo off the load, λ/2 later: flipped', ox + 12, oy + len - 4, C.h, 'left', 12, 700);
+      L.txt(ctx, 'sum = 0', ox + 12, oy, C.accent, 'left', 12.5, 700);
+      L.txt(ctx, 'the two echoes at the junction', ox - 6, oy - len - 18, C.muted, 'left', 11.5, 600, {dirs: [[0, 0], [0, -1], [0, 1]]});
+    }
+  }
+});
+
+/* lab: |Γ| on the main line against frequency */
+const Z1q = 50;
+const qwG = (Z0, ZL, f) => { const Zi = zin([ZL, 0], Z0, 0.25 * f); return cdiv(csub(Zi, [Z1q, 0]), cadd(Zi, [Z1q, 0])); };
+Lesson.fig('qw-cv', {
+  animate: false,
+  ratio: w => w < 520 ? 0.9 : 0.45,
+  minH: 250, maxH: 380,
+  sliders: {z0: {id: 'qw-z0', fmt: v => v.toFixed(1) + ' Ω'}, f: {id: 'qw-f', fmt: v => v.toFixed(2)}, zl: {id: 'qw-zl', fmt: v => v + ' Ω'}},
+  onInput(v) {
+    const g = cabs(qwG(v.z0, v.zl, v.f)), best = Math.sqrt(Z1q * v.zl), g0 = Math.abs((v.zl - Z1q) / (v.zl + Z1q));
+    const Zi = zin([v.zl, 0], v.z0, 0.25 * v.f);
+    Lesson.out('qw-len', (0.25 * v.f).toFixed(3) + ' λ = ' + (90 * v.f).toFixed(0) + '°');
+    Lesson.out('qw-zin', zs(Zi, 1));
+    Lesson.out('qw-g', g.toFixed(3) + ' (' + (100 * g * g).toFixed(1) + '%)');
+    Lesson.out('qw-best', best.toFixed(1) + ' Ω');
+    let say;
+    const rightZ = Math.abs(v.z0 - best) < 0.6, rightF = Math.abs(v.f - 1) < 0.005 || Math.abs(v.f - 3) < 0.005;
+    if (Math.abs(v.zl - Z1q) < 0.5) say = 'The load already equals Z₁, so there is nothing to fix: with Z₀ = 50 Ω too the section is just more of the same line.';
+    else if (rightZ && rightF) say = 'Matched: the section is an odd number of quarter waves and Z₀ = √(50 × ' + v.zl + ') = ' + best.toFixed(1) + ' Ω, so the box looks like exactly 50 Ω and nothing comes back.';
+    else if (Math.abs(v.f - 2) < 0.02) say = 'At twice the design frequency the section is half a wavelength long. A half-wave line is invisible, so the main line sees the bare load again: |Γ| is back to the dashed level.';
+    else if (rightF) say = 'Right frequency, wrong Z₀: the section is still an odd number of quarter waves, so the junction sees Z₀² / load = ' + fmt(v.z0 * v.z0 / v.zl) + ' Ω, not 50 Ω.';
+    else if (rightZ) {
+      const k = Math.max(1, 2 * Math.round((v.f - 1) / 2) + 1);       /* nearest odd number of quarter waves */
+      say = 'Right Z₀, wrong frequency: the section is ' + (90 * v.f).toFixed(0) + '° long instead of ' + 90 * k + '° (' + (k === 1 ? 'a quarter wave' : k + ' quarter waves') + '), so the flip is incomplete. The width of the dip in the curve is how much frequency you can get away with.';
+    }
+    else say = 'Neither the frequency nor Z₀ is the design value, so some reflection remains. Bring Z₀ to ' + best.toFixed(1) + ' Ω and f to f₀ to remove it.';
+    Lesson.out('qw-say', say);
+  },
+  draw(ctx, env) {
+    const {w, h, C, v, narrow} = env;
+    const L = labeler(env);
+    const box = {x: narrow ? 40 : 52, y: 30, w: w - (narrow ? 56 : 80), h: h - 74};
+    const F = plotFrame(ctx, box, {xmin: 0, xmax: 3, ymin: 0, ymax: 1, xticks: [0, 0.5, 1, 1.5, 2, 2.5, 3], yticks: [0, 0.25, 0.5, 0.75, 1],
+                                   xlabel: null, yfmt: q => q.toFixed(2), xfmt: q => String(q)});
+    L.reserve(box.x - 40, box.y - 6, 38, box.h + 12); L.reserve(box.x - 6, box.y + box.h + 6, box.w + 20, 18);
+    L.txt(ctx, 'f / f_0', box.x + box.w / 2, box.y + box.h + 32, C.muted, 'center', 12, 600, {dirs: [[0, 0]]});
+    L.txt(ctx, '|Γ| seen by the main line', box.x + 8, 12, C.ink, 'left', 13, 700);
+    const g0 = Math.abs((v.zl - Z1q) / (v.zl + Z1q));
+    dashed(ctx, box.x, F.Y(g0), box.x + box.w, F.Y(g0), C.h, 1.6);
+    L.txt(ctx, 'no section: |Γ_L| = ' + g0.toFixed(2), box.x + box.w - 4, F.Y(g0) - 11, C.h, 'right', 12, 700);
+    /* odd quarter-wave frequencies */
+    [1, 3].forEach(q => {
+      dashed(ctx, F.X(q), box.y, F.X(q), box.y + box.h, C.muted, 1.2, [3, 4]);
+      L.txt(ctx, q === 1 ? 'section λ/4' : '3λ/4', F.X(q) + (q === 3 ? -5 : 5), box.y + 8, C.muted, q === 3 ? 'right' : 'left', 11.5, 600);
+    });
+    curve(ctx, x => F.Y(cabs(qwG(v.z0, v.zl, (x - box.x) / box.w * 3))), box.x, box.x + box.w, C.accent, 2.8, {steps: 400});
+    const g = cabs(qwG(v.z0, v.zl, v.f));
+    const px = F.X(v.f), py = F.Y(g);
+    dashed(ctx, px, py, px, box.y + box.h, C.muted, 1.2);
+    dot(ctx, px, py, C.ink, 5.5);
+    /* label above the curve, on the side the curve is falling away from */
+    const slope = cabs(qwG(v.z0, v.zl, Math.min(3, v.f + 0.02))) - cabs(qwG(v.z0, v.zl, Math.max(0.2, v.f - 0.02)));
+    let al = slope > 0 ? 'right' : 'left';
+    if (px > box.x + box.w - 120) al = 'right'; else if (px < box.x + 120) al = 'left';
+    boxTxt(L, ctx, C, '|Γ| = ' + g.toFixed(3), px + (al === 'left' ? 10 : -10), py - 30, C.ink, al, 12.5, 700);
+  }
+});
+Lesson.presets('#qlab', {
+  design: {'qw-z0': 70.7, 'qw-f': 1, 'qw-zl': 100},
+  wrongz: {'qw-z0': 60, 'qw-f': 1, 'qw-zl': 100},
+  off:    {'qw-z0': 70.7, 'qw-f': 1.2, 'qw-zl': 100},
+  twice:  {'qw-z0': 70.7, 'qw-f': 2, 'qw-zl': 100},
+  big:    {'qw-z0': 100, 'qw-f': 1, 'qw-zl': 200}
+});
+
+/* ==================================================================
+   Chapter 4: shorted and open lines (your two page 4 plots)
+   ================================================================== */
+const OMEGA1G = 2 * Math.PI * 1e9;
+const partTxt = (X) => {                 /* X in ohms at 1 GHz -> equivalent part */
+  if (!isFinite(X) || Math.abs(X) > 5e4) return 'like an open circuit';
+  if (Math.abs(X) < 0.05) return 'like a short circuit';
+  return X > 0 ? 'like L = ' + fmt(X / OMEGA1G * 1e9) + ' nH' : 'like C = ' + fmt(-1 / (OMEGA1G * X) * 1e12) + ' pF';
+};
+Lesson.walk('w-stub', {
+  animate: false,
+  ratio: w => w < 520 ? 1.28 : 0.62,
+  maxH: 470,
+  sliders: {l: {id: 'st-l', fmt: v => lamTxt(v)}},
+  onStep(step) { if (step === 5) Lesson.slider('st-l').value = 0.125; },
+  steps: [
+    {title: 'Short the end', html: r`<p>Top of your page 4: set \(Z_L = 0\) in the tan form. The \(Z_L\) terms drop out:</p><div class="eq">\[Z_{in}^{sc} = Z_0\,\frac{0 + jZ_0\tan\beta\ell}{Z_0 + 0}\]\[= jZ_0\tan\beta\ell\]</div><p>(Your line reads like "\(jZ_0 + g(\beta\ell)\)"; it is tg, which is tan.) There is no real part. A lossless line ending in a short can't absorb power, only store it, so \(Z_{in}\) is a pure reactance \(jX\).</p>`},
+    {title: 'Plot the reactance', html: r`<p>Your first plot, same layout: the load at the origin and \(\ell\) growing to the left, along the orange arrow. The curve is \(X_{in}/Z_0 = \tan\beta\ell\).</p><p>It starts at 0 (a short is a short), climbs to \(+\infty\) at \(\lambda/4\) (chapter 2's open), comes back from \(-\infty\) and is a short again at \(\lambda/2\). Your vertical axis says \(|Z|\), but the curve goes negative: it is the reactance \(X_{in}\), not a magnitude.</p>`},
+    {title: 'Inductive above, capacitive below', html: r`<p>Your magenta and green hatching. A positive reactance acts like an inductor, \(j\omega L\). A negative one acts like a capacitor, \(-j/\omega C\).</p><p>So a shorted line is inductive for \(0 < \ell < \lambda/4\), capacitive for \(\lambda/4 < \ell < \lambda/2\), and then it repeats. Slide \(\ell\): the label on the dot says which part the line is imitating (at 1 GHz, with \(Z_0 = 50\ \Omega\)).</p>`},
+    {title: 'Open the end', html: r`<p>Bottom of your page 4: let \(Z_L \to \infty\). Divide top and bottom by \(Z_L\) first, then let \(Z_0/Z_L \to 0\):</p><div class="eq">\[Z_{in}^{oc} = Z_0\,\frac{1 + j\frac{Z_0}{Z_L}\tan\beta\ell}{\frac{Z_0}{Z_L} + j\tan\beta\ell}\]\[\to \frac{Z_0}{j\tan\beta\ell}\]\[= -jZ_0\cot\beta\ell\]</div><p>Now the curve starts at \(-\infty\) (an open is an open), crosses zero at \(\lambda/4\) and runs up to \(+\infty\) at \(\lambda/2\). The dashed asymptotes are at 0, \(\lambda/2\) and \(\lambda\). Your sketch also has dashed lines at \(\lambda/4\) and \(3\lambda/4\), but for the open line those are zeros.</p>`},
+    {title: 'The same curve, a quarter wave over', html: r`<p>Put the two side by side: the open-circuit curve is the short-circuit curve slid by \(\lambda/4\). That fits chapter 2: a quarter wave turns a short into an open, so an open line of length \(\ell\) acts like a shorted line of length \(\ell + \lambda/4\).</p><p>Not in your notes, but a handy check: \(Z_{in}^{sc}\,Z_{in}^{oc}\) \(= (jZ_0\tan\beta\ell)(-jZ_0\cot\beta\ell)\) \(= Z_0^2\) at every length.</p>`},
+    {title: 'A stub is a part', html: r`<p>A length of line used only for its reactance is a <b>stub</b>, your green "STUB". Example (mine): \(Z_0 = 50\ \Omega\) at 1 GHz, \(\ell = \lambda/8\), so \(\beta\ell = 45°\).</p><p>Shorted: \(Z_{in} = j50\tan45° = j50\ \Omega\), the same as \(L = 50/(2\pi\times10^9) = 7.96\ \text{nH}\). Open: \(Z_{in} = -j50\cot45° = -j50\ \Omega\), the same as \(C = 1/(2\pi\times10^9\times50) = 3.18\ \text{pF}\). In air \(\lambda = 30\) cm at 1 GHz, so each stub is 3.75 cm long.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, v, narrow} = env;
+    const L = labeler(env);
+    const l = v.l;
+    const right = narrow ? 50 : 70;
+    const box = {x: narrow ? 34 : 44, y: 96, w: w - (narrow ? 34 : 44) - right, h: h - 96 - 52};
+    const X = q => box.x + box.w * (1 - q);            /* l = 0 at the right, λ at the left */
+    const ymax = 4, Y = q => box.y + box.h / 2 - q / ymax * box.h / 2;
+    const open = step >= 3, both = step >= 4;
+    const caps = ['Z_L = 0:  Z_{in} = jZ_0 tan βℓ', 'X_{in} / Z_0 = tan βℓ', 'above: inductive · below: capacitive',
+                  'Z_L = ∞:  Z_{in} = −jZ_0 cot βℓ', 'open = short slid by λ/4', 'a stub stands in for an L or a C'];
+    L.txt(ctx, caps[step], w / 2, 12, step === 5 ? C.accent : C.ink, 'center', 13, 700);
+
+    /* the stub itself, aligned with the plot's l axis */
+    const sT = 36, sB = 58, xs = X(l), x0 = X(0);
+    if (xs < x0 - 2) tline(ctx, xs, x0, sT, sB, {h: 6});
+    if (!open || step === 5) {
+      line(ctx, x0, sT, x0, sB, C.ink, 3.2);
+      L.txt(ctx, 'short', x0 + 8, (sT + sB) / 2, C.ink, 'left', 12, 700);
+    } else {
+      terminal(ctx, x0 + 6, sT); terminal(ctx, x0 + 6, sB);
+      wire(ctx, [[x0, sT], [x0 + 3, sT]]); wire(ctx, [[x0, sB], [x0 + 3, sB]]);
+      L.txt(ctx, 'open', x0 + 14, (sT + sB) / 2, C.ink, 'left', 12, 700);
+    }
+    terminal(ctx, xs, sT); terminal(ctx, xs, sB);
+    arrow(ctx, xs - 30, (sT + sB) / 2, xs - 6, (sT + sB) / 2, C.accent, 2.2, 7);
+    L.txt(ctx, 'Z_{in}', xs - 33, (sT + sB) / 2, C.accent, 'right', 12.5, 700);
+    if (step === 5) L.txt(ctx, '(or open: same length)', x0 - 4, sB + 14, C.muted, 'right', 11.5, 600);
+
+    /* bands */
+    if (step >= 2) {
+      ctx.save(); ctx.globalAlpha = 0.08; ctx.fillStyle = C.e; ctx.fillRect(box.x, box.y, box.w, box.h / 2);
+      ctx.fillStyle = C.h; ctx.fillRect(box.x, box.y + box.h / 2, box.w, box.h / 2); ctx.restore();
+      /* top right (short lengths) has no curve above X/Z0 = 1; bottom left (near λ) has none below −2 */
+      /* band labels are drawn after the curves (below) so their card patches sit on top */
+      /* legend parts, right of the origin as on your page */
+      const lx0 = X(0) + 12, lx1 = w - 8;
+      inductor(ctx, lx0, box.y + box.h * 0.2, lx1, box.y + box.h * 0.2, {col: C.e, body: Math.min(30, lx1 - lx0 - 4)});
+      L.txt(ctx, 'jωL', (lx0 + lx1) / 2, box.y + box.h * 0.2 + 18, C.e, 'center', 12, 700);
+      capacitor(ctx, lx0, box.y + box.h * 0.8, lx1, box.y + box.h * 0.8, {col: C.h});
+      L.txt(ctx, '1/jωC', (lx0 + lx1) / 2, box.y + box.h * 0.8 + 22, C.h, 'center', 12, 700);
+    }
+
+    /* axes and grid */
+    [-4, -2, 2, 4].forEach(q => { line(ctx, box.x, Y(q), box.x + box.w, Y(q), C.rule, 1); L.txt(ctx, (q > 0 ? '+' : '−') + Math.abs(q), box.x - 6, Y(q), C.muted, 'right', 11); });
+    L.txt(ctx, '0', box.x - 6, Y(0), C.muted, 'right', 11);
+    D.axis(ctx, box.x, Y(0), X(0) + (narrow ? 30 : 44), Y(0), null, {});
+    L.txt(ctx, 'z', X(0) + (narrow ? 32 : 46), Y(0) + 12, C.e, 'right', 12, 700);
+    D.axis(ctx, X(0), box.y + box.h, X(0), box.y - 6, null, {});
+    /* on a phone, step 6's "(or open: same length)" takes the spot left of the axis tip, so the axis name goes right of it */
+    if (narrow && step === 5) L.txt(ctx, 'X_{in} / Z_0', X(0) + 6, box.y - 10, C.e, 'left', 12, 700);
+    else L.txt(ctx, 'X_{in} / Z_0', X(0) - 6, box.y - 10, C.e, 'right', 12, 700);
+    [0, 0.25, 0.5, 0.75, 1].forEach(q => { line(ctx, X(q), Y(0) - 4, X(q), Y(0) + 4, C.ink, 1.4); L.txt(ctx, lamTxt(q), X(q), box.y + box.h + 14, C.muted, 'center', 11); });
+    dot(ctx, X(0), Y(0), C.ink, 3.5);
+    /* the orange l arrow under the plot, pointing left */
+    arrow(ctx, X(0) - 6, box.y + box.h + 32, X(0) - Math.min(90, box.w * 0.3), box.y + box.h + 32, C.e, 2, 8);
+    L.txt(ctx, 'ℓ', X(0) - Math.min(90, box.w * 0.3) - 6, box.y + box.h + 32, C.e, 'right', 14, 700);
+    L.reserve(box.x, box.y + box.h + 6, box.w, 16);
+
+    /* asymptotes: blue dashed for the line being discussed, dotted in the short's colour once both are drawn */
+    const fsc = q => Math.tan(2 * Math.PI * q), foc = q => -1 / Math.tan(2 * Math.PI * q);
+    const shortCol = step === 5 ? C.ink : open ? C.muted : C.accent;
+    if (step >= 1) {
+      if (!open) [0.25, 0.75].forEach(q => dashed(ctx, X(q), box.y, X(q), box.y + box.h, C.h, 1.4, [4, 4]));
+      else {
+        [0, 0.5, 1].forEach(q => dashed(ctx, X(q), box.y, X(q), box.y + box.h, C.h, 1.4, [4, 4]));
+        [0.25, 0.75].forEach(q => dashed(ctx, X(q), box.y, X(q), box.y + box.h, shortCol, 1.4, [2, 4]));
+      }
+    }
+    /* curves */
+    const plot = (f, col, lw, dash) => {
+      const pts = []; const n = 600;
+      const flush = () => { if (pts.length > 1) path(ctx, pts.slice(), col, lw, {dashed: dash}); pts.length = 0; };
+      let prev = null;
+      for (let i = 0; i <= n; i++) {
+        const q = i / n, y = f(q);
+        if (!isFinite(y) || (prev != null && Math.abs(y - prev) > 2 * ymax)) flush();
+        prev = y;
+        if (!isFinite(y)) continue;
+        pts.push([X(q), clamp(Y(y), box.y - 60, box.y + box.h + 60)]);
+      }
+      flush();
+    };
+    ctx.save(); ctx.beginPath(); ctx.rect(box.x - 2, box.y, box.w + 4, box.h); ctx.clip();
+    if (step >= 1) {
+      /* one colour per line: short = green while it is alone, then grey (dashed in steps 4-5, solid in 6); open = green */
+      if (!open) plot(fsc, C.accent, 3);
+      else { plot(fsc, shortCol, step === 5 ? 2.4 : 1.6, step === 5 ? false : [5, 4]); plot(foc, C.accent, 3); }
+    }
+    ctx.restore();
+    if (step >= 2) {
+      boxTxt(L, ctx, C, 'X > 0: inductive', X(0) - 10, box.y + 11, C.e, 'right', 12, 700);
+      boxTxt(L, ctx, C, 'X < 0: capacitive', box.x + 8, box.y + box.h - 11, C.h, 'left', 12, 700);
+    }
+    if (open) {
+      boxTxt(L, ctx, C, 'short', X(0.62) - 4, Y(fsc(0.62)) - 15, shortCol, 'left', 11.5, 700);
+      boxTxt(L, ctx, C, 'open', X(0.38) - 4, Y(foc(0.38)) - 15, C.accent, 'left', 11.5, 700);
+    }
+    if (step === 4) {
+      const ya = Y(0) + 26;
+      arrow(ctx, X(0.5), ya, X(0.25) - 0, ya, C.ink, 2, 8);
+      L.txt(ctx, 'slide by λ/4', (X(0.5) + X(0.25)) / 2, ya + 14, C.ink, 'center', 12, 700);
+    }
+
+    /* marker(s) */
+    const markers = step === 5 ? [[fsc, 'short', C.ink], [foc, 'open', C.accent]] : [[open ? foc : fsc, null, C.accent]];
+    markers.forEach(([f, name, mcol]) => {
+      const xv = f(l), inf = !isFinite(xv) || Math.abs(xv) > 1e4;
+      const yy = inf ? (xv > 0 ? box.y + 4 : box.y + box.h - 4) : clamp(Y(xv), box.y + 4, box.y + box.h - 4);
+      const px = X(l);
+      dashed(ctx, px, Y(0), px, yy, C.muted, 1.2);
+      dot(ctx, px, yy, mcol, 6);
+      const Xo = 50 * xv;
+      let s1 = inf ? 'X = ∞' : (narrow && name ? '' : 'Z_{in} = ') + zs([0, Xo]);
+      if (step === 0) s1 += narrow ? ' (pure jX)' : ' (pure reactance, R = 0)';
+      if (step >= 2) s1 += narrow && name ? ' ≈ ' + partTxt(inf ? Infinity : Xo).replace('like ', '') : ', ' + partTxt(inf ? Infinity : Xo);
+      if (name) s1 = name + ': ' + s1;
+      const al = px < box.x + box.w * 0.5 ? 'left' : 'right';
+      boxTxt(L, ctx, C, s1, px + (al === 'left' ? 10 : -10), yy + (yy < Y(0) ? -14 : 14), mcol, al, 12, 700);
+    });
+  }
+});
+Lesson.presets('#st-try', {l8: {'st-l': 0.125}, l4: {'st-l': 0.25}, l38: {'st-l': 0.375}, l2: {'st-l': 0.5}});
+
+/* ==================================================================
+   Chapter 5: the lossy line, Z_in spirals in to Z0 (animated)
+   ================================================================== */
+const zinLossy = (ZL, Z0, l, al) => {          /* l in wavelengths, al = αλ in nepers */
+  const G = cdiv(csub(ZL, [Z0, 0]), cadd(ZL, [Z0, 0]));
+  const e = cmul(G, cexp(-2 * al * l, -4 * Math.PI * l));
+  return cmul([Z0, 0], cdiv(cadd([1, 0], e), csub([1, 0], e)));
+};
+const LOSS_T = 12, LOSS_HOLD = 2, LMAX = 2;
+Lesson.walk('w-loss', {
+  ratio: w => w < 520 ? 1.5 : 0.5,
+  maxH: 560,
+  freezeT: 6.5,
+  sliders: {a: {id: 'ls-a', fmt: v => v.toFixed(2) + ' Np'}},
+  onStep(step) {
+    /* step 1 is the lossless picture: the loss slider means nothing there, so it is hidden */
+    const ctl = document.getElementById('ls-a').closest('.ctrl'); if (ctl) ctl.hidden = step === 0;
+    if (step === 3) Lesson.slider('ls-a').value = 0.4;           /* the worked numbers: αℓ = 0.1 at λ/4 */
+    if (step === 4) Lesson.slider('ls-a').value = 1;             /* enough loss that 2λ is "long" */
+  },
+  steps: [
+    {title: 'Loss: jβ becomes γ', html: r`<p>Real conductors have resistance and real insulation leaks, so a wave dies out as it travels. Pages 5 and 6 redo everything with \(\gamma = \alpha + j\beta\) in place of \(j\beta\):</p><div class="eq">\[V(\ell) = V_0^+\left(e^{\gamma\ell} + \Gamma_L e^{-\gamma\ell}\right),\]\[I(\ell) = \frac{V_0^+}{Z_0}\left(e^{\gamma\ell} - \Gamma_L e^{-\gamma\ell}\right)\]</div><p>\(\alpha\) sets how fast the waves shrink, \(\beta\) still sets the wavelength. The figure starts lossless: \(Z_{in}\) goes round chapter 2's circle forever.</p>`},
+    {title: 'Divide: the same shape as before', html: r`<p>Divide, and \(V_0^+\) cancels again:</p><div class="eq">\[Z(\ell) = Z_0\,\frac{1 + \Gamma_L e^{-2\gamma\ell}}{1 - \Gamma_L e^{-2\gamma\ell}}\]</div><p>Now \(\Gamma_Le^{-2\gamma\ell} = \Gamma_L\,e^{-2\alpha\ell}\,e^{-j2\beta\ell}\). The last factor still turns it as \(\ell\) grows, but the middle one shrinks it. So \(Z_{in}\) spirals in toward \(Z_0\) instead of circling. Slide the loss.</p>`},
+    {title: 'Why it spirals: the echo fades', html: r`<p>The reflected part of what you see at the probe has travelled down to the load and back, a round trip of \(2\ell\). It loses a factor \(e^{-\alpha}\) per metre each way, hence \(e^{-2\alpha\ell}\).</p><p>So the farther you stand from the load, the fainter its echo compared with the incident wave. In the \(R_{in}\) plot, \(R_{in}\) swings between two dashed envelopes that close in on 50 Ω.</p>`},
+    {title: 'Put in Γ, clear the fractions', html: r`<p>Substitute \(\Gamma_L = \frac{Z_L - Z_0}{Z_L + Z_0}\) (page 5; both exponents are \(-2\gamma\ell\), as in the board photo) and multiply top and bottom by \((Z_L + Z_0)e^{\gamma\ell}\). That gives the top of page 6:</p><div class="eq">\[Z = Z_0\,\frac{\begin{gathered}Z_L(e^{\gamma\ell} + e^{-\gamma\ell})\\ + Z_0(e^{\gamma\ell} - e^{-\gamma\ell})\end{gathered}}{\begin{gathered}Z_L(e^{\gamma\ell} - e^{-\gamma\ell})\\ + Z_0(e^{\gamma\ell} + e^{-\gamma\ell})\end{gathered}}\]</div><p>Numbers (mine): \(Z_L = 100\ \Omega\), \(\ell = \lambda/4\), \(\alpha\ell = 0.1\) Np. Then \(\Gamma_Le^{-2\gamma\ell} = \tfrac13 e^{-0.2}e^{-j\pi} = -0.273\) and \(Z_{in} = 50\,\frac{1 - 0.273}{1 + 0.273} = 28.6\ \Omega\), not the lossless 25 Ω.</p>`},
+    {title: 'Name them cosh and sinh', html: r`<p>Your page 6 definitions, \(\sinh x = \frac{e^x - e^{-x}}{2}\) and \(\cosh x = \frac{e^x + e^{-x}}{2}\), absorb the brackets (the 2s cancel). Divide by cosh for the tanh form your page sets up but doesn't write:</p><div class="eq">\[Z_{in} = Z_0\,\frac{Z_L\cosh\gamma\ell + Z_0\sinh\gamma\ell}{Z_0\cosh\gamma\ell + Z_L\sinh\gamma\ell}\]\[= Z_0\,\frac{Z_L + Z_0\tanh\gamma\ell}{Z_0 + Z_L\tanh\gamma\ell}\]</div><p>On a long lossy line \(\tanh\gamma\ell \to 1\), so \(Z_{in} \to Z_0\) whatever the load. That is the end of the spiral.</p><p>The figure turns the loss up to \(\alpha\lambda = 1\) Np here, so that \(2\lambda\) of line is "long": the echo is down to \(\tfrac13 e^{-4} = 0.006\) and \(Z_{in} = 50.6\ \Omega\).</p>`},
+    {title: 'Check: no loss gives chapter 1 back', html: r`<p>Set \(\alpha = 0\), so \(\gamma = j\beta\). Then \(\cosh(j\beta\ell) = \cos\beta\ell\) and \(\sinh(j\beta\ell) = j\sin\beta\ell\), so \(\tanh(j\beta\ell) = j\tan\beta\ell\):</p><div class="eq">\[Z_{in} = Z_0\,\frac{Z_L + jZ_0\tan\beta\ell}{Z_0 + jZ_L\tan\beta\ell}\]</div><p>That is the lossless formula from chapter 1. In the figure the green path is back on the circle; the dotted grey spiral is the loss on the slider (the figure label gives its \(\alpha\lambda\)), for comparison. Drag the loss slider to 0 and they coincide.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, v, t, narrow} = env;
+    const L = labeler(env);
+    const al = step === 0 || step === 5 ? 0 : v.a;
+    const l = step === 3 ? 0.25 : step === 4 ? LMAX : LMAX * loop(t, LOSS_T, LOSS_HOLD);
+    const ZL = [100, 0];
+    const caps = ['lossless: Z_{in} circles forever', 'with loss: Z_{in} spirals in to Z_0', 'the echo fades as e^{−2αℓ}',
+                  'ℓ = λ/4, αℓ = ' + (0.25 * al).toFixed(2) + ':  Z_{in} = ' + zs(zinLossy(ZL, 50, 0.25, al), 1), 'long line: tanh γℓ → 1, Z_{in} → Z_0', 'α = 0: back to the circle'];
+    L.txt(ctx, caps[step], w / 2, 12, step === 4 ? C.accent : C.ink, 'center', 13, 700);
+
+    /* layout: impedance plane and R_in(l) plot */
+    let pb, rb;
+    if (narrow) { const s = Math.min((w - 60) / 120, (h * 0.5 - 50) / 120); pb = {x: 44, y: 36, w: 120 * s, h: 120 * s}; rb = {x: 44, y: pb.y + pb.h + 56, w: w - 88, h: h - (pb.y + pb.h + 56) - 34}; }
+    else { const s = Math.min((w * 0.44 - 50) / 120, (h - 70) / 120); pb = {x: 46, y: 36, w: 120 * s, h: 120 * s}; rb = {x: pb.x + pb.w + 64, y: 36, w: w - (pb.x + pb.w + 64) - 46, h: pb.h}; }
+
+    /* impedance plane */
+    const F = plotFrame(ctx, pb, {xmin: 0, xmax: 120, ymin: -60, ymax: 60, xticks: [0, 25, 50, 75, 100], yticks: [-50, 0, 50], xlabel: 'R (Ω)',
+                                  xfmt: q => q === 50 ? 'Z_0 = 50' : String(q),
+                                  yfmt: q => q === 0 ? '0' : (q > 0 ? 'j' : '−j') + Math.abs(q)});
+    L.reserve(pb.x - 34, pb.y, 32, pb.h + 18); L.reserve(pb.x, pb.y + pb.h + 6, pb.w + 10, 16);
+    L.txt(ctx, 'X (Ω)', pb.x + 8, pb.y + 4, C.muted, 'left', 12, 600);
+    line(ctx, F.X(50), F.Y(0) - 5, F.X(50), F.Y(0) + 5, C.ink, 2);
+    const trace = (a, l1, col, lw2, dash) => { const n = 500, pts = []; for (let i = 0; i <= n; i++) { const z = zinLossy(ZL, 50, l1 * i / n, a); pts.push([F.X(z[0]), F.Y(z[1])]); } path(ctx, pts, col, lw2, {dashed: dash}); };
+    trace(0, 0.5, al > 0 ? C.muted : C.rule, 1.6, [5, 4]);
+    if (al > 0) { trace(al, LMAX, C.rule, 1.4, false); }
+    if (step === 5 && v.a > 0) {
+      trace(v.a, LMAX, C.muted, 1.6, [3, 3]);
+      boxTxt(L, ctx, C, 'dotted: with loss αλ = ' + v.a.toFixed(2), F.X(62.5), F.Y(-47), C.muted, 'center', 11.5, 600);   /* boxed: it sits on the −j50 grid line */
+    }
+    trace(al, l, C.accent, 3, false);
+    ring(ctx, F.X(100), F.Y(0), C.ink, 5, 2.2);
+    boxTxt(L, ctx, C, 'Z_L', F.X(100) + 9, F.Y(0) - 13, C.ink, 'left', 12, 700);
+    if (al > 0 && step !== 3) L.txt(ctx, 'lossless circle', F.X(62.5), F.Y(-37.5) + 14, C.muted, 'center', 11.5, 600);
+    const Zc = zinLossy(ZL, 50, l, al);
+    if (step === 3) {
+      ring(ctx, F.X(25), F.Y(0), C.muted, 5, 2);
+      /* boxed: both sit where the dashed lossless circle and the faint spiral run */
+      const lw25 = D.measure(ctx, 'lossless 25 Ω', 11.5, 700);   /* centred over its ring, but never over the X axis on a phone */
+      boxTxt(L, ctx, C, 'lossless 25 Ω', Math.max(F.X(25), pb.x + 8 + lw25 / 2), F.Y(0) - 30, C.muted, 'center', 11.5, 700);
+      boxTxt(L, ctx, C, 'lossy ' + fmt(Zc[0]) + ' Ω', F.X(Zc[0]) + 10, F.Y(0) + 30, C.accent, 'left', 12, 700);
+    }
+    dot(ctx, F.X(Zc[0]), F.Y(Zc[1]), C.accent, 6);
+
+    /* R_in against l */
+    const G = plotFrame(ctx, rb, {xmin: 0, xmax: LMAX, ymin: 0, ymax: 110, xticks: [0, 0.5, 1, 1.5, 2], yticks: [0, 25, 50, 75, 100],
+                                  xlabel: 'ℓ / λ', xfmt: q => String(q)});
+    L.reserve(rb.x - 34, rb.y, 32, rb.h + 8); L.reserve(rb.x, rb.y + rb.h + 6, rb.w + 10, 16);
+    L.txt(ctx, 'R_{in} (Ω)', rb.x + 8, rb.y + 4, C.muted, 'left', 12, 600);
+    const rC = (a, col, lw2, dash, l1) => curve(ctx, x => G.Y(zinLossy(ZL, 50, (x - rb.x) / rb.w * LMAX, a)[0]), rb.x, rb.x + rb.w * (l1 / LMAX), col, lw2, {steps: 500, dashed: dash});
+    if (al > 0) rC(0, C.muted, 1.4, [5, 4], LMAX);
+    if (step === 5 && v.a > 0) rC(v.a, C.muted, 1.4, [3, 3], LMAX);
+    if (step === 2 && al > 0) {
+      const g0 = 1 / 3;
+      [1, -1].forEach(sg => curve(ctx, x => { const q = (x - rb.x) / rb.w * LMAX, m = g0 * Math.exp(-2 * al * q); return G.Y(50 * (1 + sg * m) / (1 - sg * m)); }, rb.x, rb.x + rb.w, C.h, 1.6, {dashed: [3, 3]}));
+      /* centred at 1.75λ, between two peaks of the dashed lossless curve and above the upper envelope, so it sits on no curve */
+      const envU = 50 * (1 + g0 * Math.exp(-2 * al * 1.75)) / (1 - g0 * Math.exp(-2 * al * 1.75));
+      boxTxt(L, ctx, C, 'envelopes', G.X(1.75), G.Y(Math.min(Math.max(88, envU + 12), 104)), C.h, 'center', 11.5, 700);
+    }
+    rC(al, C.accent, 2.6, false, Math.max(l, 0.001));
+    dashed(ctx, rb.x, G.Y(50), rb.x + rb.w, G.Y(50), C.ink, 1, [2, 4]);
+    L.txt(ctx, 'Z_0', rb.x + rb.w + 10, G.Y(50), C.ink, 'left', 12, 700);
+    const px = G.X(l), py = G.Y(Zc[0]);
+    dot(ctx, px, py, C.accent, 5.5);
+    L.txt(ctx, 'ℓ = ' + l.toFixed(2) + 'λ', px, rb.y + rb.h - 12, C.muted, px > rb.x + rb.w * 0.8 ? 'right' : 'center', 11.5, 600);
+    if (narrow) L.txt(ctx, 'Z_{in} = ' + zs(Zc), w / 2, pb.y + pb.h + 34, C.accent, 'center', 12.5, 700);
+    else L.txt(ctx, 'Z_{in} = ' + zs(Zc), pb.x + pb.w / 2, pb.y + pb.h + 36, C.accent, 'center', 12.5, 700);
+  }
+});
+
+})();
+</script>
+</body>
+</html>

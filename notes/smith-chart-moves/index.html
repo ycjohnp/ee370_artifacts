@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Smith Chart Moves</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column; lesson stage (chart + readout) then a transfer quiz, drafting-table blues */
+:root{
+  --bg:#F4F6F8; --panel:#FFFFFF; --fg:#16212C; --muted:#5B6875; --line:#D5DCE3; --grid:#B9C3CD;
+  --teal:#17876F; --purple:#6A5FD3; --amber:#B4741A; --coral:#C9502F; --accent:#2D5F8A; --accent-soft:#E3ECF4;
+  --good:#1F7A4D; --bad:#B23A2B;
+  --display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E151C; --panel:#151E27; --fg:#E2E8EE; --muted:#93A1AE; --line:#2A3743; --grid:#3A4A58;
+  --teal:#3DBE9C; --purple:#9C93F0; --amber:#E0A04A; --coral:#EE7A58; --accent:#7FB2DE; --accent-soft:#1D2C3A;
+  --good:#4CC488; --bad:#F07A6A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E151C; --panel:#151E27; --fg:#E2E8EE; --muted:#93A1AE; --line:#2A3743; --grid:#3A4A58;
+  --teal:#3DBE9C; --purple:#9C93F0; --amber:#E0A04A; --coral:#EE7A58; --accent:#7FB2DE; --accent-soft:#1D2C3A;
+  --good:#4CC488; --bad:#F07A6A; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:flex;flex-direction:column;gap:28px}
+header h1{font-family:var(--display);font-size:2.1rem;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+h2{font-family:var(--display);font-size:1.45rem;margin:0 0 4px;text-wrap:balance}
+h3{font-family:var(--display);font-size:1.2rem;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 16px}
+svg text{font-family:var(--body)}
+.ts{font-size:12px;fill:var(--muted)}
+.th{font-size:14px;font-weight:600;fill:var(--fg)}
+.t{font-family:var(--mono);font-size:13.5px;fill:var(--fg)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 16px}
+button{font:500 14px var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--accent)}
+.step-n{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+#txt p,#txt li{max-width:66ch}
+#txt p{margin:0 0 12px}
+#txt ul{margin:0 0 12px;padding-left:20px}
+.eq{margin:6px 0 4px;font-size:1.15rem;text-align:center;overflow-x:auto}
+.sb{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.sb button{font-size:13px;padding:6px 10px}
+.q{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.q:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.q .prompt{font-weight:600;margin:0 0 10px;max-width:66ch}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;font-weight:400}
+.opts button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.fb{margin:10px 0 0;max-width:66ch}
+.fb b.ok{color:var(--good)} .fb b.no{color:var(--bad)}
+.hint{font-size:13px;color:var(--accent);background:none;border:0;padding:4px 0;margin-top:6px}
+.hint:hover:not(:disabled){background:none;text-decoration:underline}
+.score{font-family:var(--mono);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">EE 370 · Smith chart</div>
+  <h1>Smith Chart Moves</h1>
+  <p>Why points move the way they do, so you can handle a problem you've never seen. Seven short steps, a sandbox, then a transfer quiz.</p>
+</header>
+
+<section class="panel" aria-labelledby="lesson-h">
+  <h2 id="lesson-h">Rotate, flip, slide</h2>
+  <p class="sub">Every Smith chart answer is a target plus some mix of these three moves.</p>
+  <svg id="fig" width="100%" viewBox="0 0 680 400" role="img" aria-label="Smith chart with reflection coefficient arrow and live readout"></svg>
+  <div id="sb" class="sb" hidden>
+    <button id="op-rp" data-op="rp">↻ Rotate 0.05λ toward gen</button>
+    <button id="op-rm" data-op="rm">↺ Rotate 0.05λ toward load</button>
+    <button id="op-sR" data-op="sR">Series +0.5 r</button>
+    <button id="op-sXp" data-op="sXp">Series +j0.5</button>
+    <button id="op-sXm" data-op="sXm">Series −j0.5</button>
+    <button id="op-pG" data-op="pG">Shunt +0.5 g</button>
+    <button id="op-pBp" data-op="pBp">Shunt +j0.5</button>
+    <button id="op-pBm" data-op="pBm">Shunt −j0.5</button>
+    <button id="op-reset" data-op="reset">Reset</button>
+  </div>
+  <div class="bar">
+    <button id="back">← Back</button>
+    <button id="play">▶ Play</button>
+    <button id="next">Next →</button>
+    <button id="replay">↺ Replay</button>
+    <span id="dots" class="dots"></span>
+  </div>
+  <div id="txt"></div>
+</section>
+
+<section class="panel" aria-labelledby="quiz-h">
+  <h2 id="quiz-h">Transfer test</h2>
+  <p class="sub">Variations you haven't done. Don't calculate. Decide the target and the moves. <span id="score" class="score"></span></p>
+  <div id="quiz"></div>
+</section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+const cx=230,cy=200,R=165;
+const C=(re,im)=>({re,im});
+const add=(a,b)=>C(a.re+b.re,a.im+b.im);
+const mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);
+const sc=(a,k)=>C(a.re*k,a.im*k);
+const div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return C((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d);};
+const gam=z=>div(C(z.re-1,z.im),C(z.re+1,z.im));
+const zg=G=>div(C(1+G.re,G.im),C(1-G.re,-G.im));
+const inv=z=>div(C(1,0),z);
+const mag=a=>Math.hypot(a.re,a.im);
+const ex=t=>C(Math.cos(t),Math.sin(t));
+const xy=G=>[cx+R*G.re,cy-R*G.im];
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fmt(z){if(mag(z)>99)return '≈ ∞';const b=z.im;return `${z.re.toFixed(2)} ${b<0?'−':'+'} j${Math.abs(b).toFixed(2)}`;}
+let st,raf=null,tmr=null;
+function fresh(){return {z:C(2,1),trail:[],marks:[],ghostR:null,showY:false,showZ:true,d:null,targets:false,busy:false};}
+function grid(){let s=`<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><clipPath id="uc"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs>
+<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--muted)" stroke-width="1"/>
+<line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="var(--grid)" stroke-width=".8"/><g clip-path="url(#uc)" fill="none" stroke="var(--grid)" stroke-width=".6" opacity=".8">`;
+[0.2,0.5,1,2,5].forEach(r=>{s+=`<circle cx="${cx+R*r/(1+r)}" cy="${cy}" r="${R/(1+r)}"/>`;});
+[0.2,0.5,1,2,5].forEach(x=>{s+=`<circle cx="${cx+R}" cy="${cy-R/x}" r="${R/x}"/><circle cx="${cx+R}" cy="${cy+R/x}" r="${R/x}"/>`;});
+s+=`</g><text class="ts" x="${cx-R-6}" y="${cy+4}" text-anchor="end">short</text><text class="ts" x="${cx+R+6}" y="${cy+4}">open</text><text class="ts" x="${cx}" y="${cy-R-12}" text-anchor="middle">↻ clockwise = toward generator</text>`;return s;}
+function targets(){return `<line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="var(--amber)" stroke-width="3"/>
+<circle cx="${cx+R/2}" cy="${cy}" r="${R/2}" fill="none" stroke="var(--teal)" stroke-width="3"/>
+<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--purple)" stroke-width="3"/>
+<circle cx="${cx}" cy="${cy}" r="7" fill="var(--coral)"/>`;}
+function legend(){const L=[['--coral','Center: matched'],['--amber','Real axis: purely real'],['--teal','r = 1 / g = 1: one slide from match'],['--purple','Rim: pure reactance (stubs)']];
+return `<text class="th" x="440" y="70">Targets</text>`+L.map((l,k)=>`<rect x="440" y="${92+k*30}" width="14" height="14" rx="3" fill="var(${l[0]})"/><text class="ts" x="462" y="${104+k*30}">${l[1]}</text>`).join('');}
+function readout(){const z=st.z,G=gam(z),m=mag(G);let w=0.25-Math.atan2(G.im,G.re)*180/Math.PI/720;w=((w%0.5)+0.5)%0.5;
+const rows=[[`z = ${fmt(z)}`,'--teal'],[`y = ${fmt(inv(z))}`,'--purple'],[`|Γ| = ${m.toFixed(3)}`,null],[`SWR = ${m>0.999?'∞':((1+m)/(1-m)).toFixed(2)}`,null],[`WTG = ${m<0.002?'n/a':w.toFixed(3)+'λ'}`,null]];
+if(st.d!=null)rows.push([`walked = ${st.d.toFixed(3)}λ`,'--amber']);
+return `<text class="th" x="440" y="70">Live readout</text>`+rows.map((r,k)=>`<text class="t" x="440" y="${100+k*26}" ${r[1]?`style="fill:var(${r[1]})"`:''}>${r[0]}</text>`).join('');}
+function render(){let s=grid();
+if(st.targets)s+=targets();
+if(st.ghostR!=null)s+=`<circle cx="${cx}" cy="${cy}" r="${st.ghostR*R}" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>`;
+if(st.showZ){const G=gam(st.z),m=mag(G),[px,py]=xy(G);
+s+=`<circle cx="${cx}" cy="${cy}" r="${m*R}" fill="none" stroke="var(--teal)" stroke-width="1" stroke-dasharray="5 4" opacity=".75"/>`;
+if(st.trail.length>1)s+=`<polyline points="${st.trail.map(g=>xy(g).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--amber)" stroke-width="2.5" opacity=".9"/>`;
+st.marks.forEach(k=>{const[a,b]=xy(k.G);s+=`<circle cx="${a}" cy="${b}" r="5" fill="var(--panel)" stroke="var(${k.c||'--muted'})" stroke-width="1.5"/><text class="ts" x="${a+k.dx}" y="${b+k.dy}">${k.lab}</text>`;});
+if(st.showY){const[qx,qy]=xy(sc(G,-1));s+=`<line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" stroke="var(--purple)" stroke-width="1" stroke-dasharray="2 4"/><circle cx="${qx}" cy="${qy}" r="6" fill="var(--purple)"/><text class="ts" x="${qx+9}" y="${qy+16}">y</text>`;}
+if(m>0.02){const k=(m*R-8)/(m*R);s+=`<line x1="${cx}" y1="${cy}" x2="${cx+(px-cx)*k}" y2="${cy+(py-cy)*k}" stroke="var(--fg)" stroke-width="1.6" marker-end="url(#arrow)"/>`;}
+s+=`<circle cx="${px}" cy="${py}" r="6" fill="var(--teal)"/><text class="ts" x="${px+9}" y="${py-9}">z</text>`;
+s+=readout();}else s+=legend();
+document.getElementById('fig').innerHTML=s;}
+function tween(f,dur,step,done){st.busy=true;setBtns();if(reduce)dur=1;const t0=performance.now();
+const fr=now=>{const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;st.z=f(e);step&&step(e);st.trail.push(gam(st.z));render();
+if(t<1)raf=requestAnimationFrame(fr);else{raf=null;st.busy=false;setBtns();done&&done();}};raf=requestAnimationFrame(fr);}
+function rotate(dd,dur,done){const G0=gam(st.z),d0=st.d||0;if(!st.trail.length)st.trail=[G0];tween(e=>zg(mul(G0,ex(-4*Math.PI*dd*e))),dur,e=>{if(st.d!=null)st.d=d0+dd*e;},done);}
+function later(fn,ms){tmr=setTimeout(fn,ms);}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=null;if(tmr)clearTimeout(tmr);tmr=null;}
+const S=[
+{t:'A point is an arrow',b:`<p>Every point on the Smith chart is really the reflection coefficient Γ, drawn as an arrow from the center. Its length |Γ| is how much of the wave bounces back. Its angle is the phase of that bounce. The r and x circles are just labels painted on top so you can read z without doing the conversion.</p><p>At the center |Γ| = 0: nothing reflects, which is a match. On the rim |Γ| = 1: everything reflects, which only happens for pure reactance like shorts, opens, and stubs.</p>`,e:'\\Gamma = \\dfrac{z-1}{z+1}',run(){st.z=C(2,1);render();}},
+{t:'Walking down the line spins the arrow',b:`<p>At a distance d from the load, Γ is the load's Γ with extra phase. The line is lossless, so the reflected wave is just as strong everywhere and |Γ| never changes. Only the angle does. That's the entire reason moving along a line means rotating on a circle around the center.</p><p>The minus sign makes the angle decrease as you walk toward the generator, which is clockwise. Walking toward the load undoes it, counterclockwise.</p>`,e:'\\Gamma(d) = \\Gamma_L\\, e^{-j2\\beta d}',run(){st.z=C(2,1);st.d=0;render();later(()=>rotate(0.125,2400),400);}},
+{t:'Why one lap is λ/2, not λ',b:`<p>The 2 in 2βd is the key. The reflected wave has to travel from your spot to the load and back, a round trip of 2d. So walking just λ/2 piles up a full 2π of phase, and the arrow comes back to where it started.</p><p>That's why you can always drop multiples of 0.5λ, and why the WTG ring only runs from 0 to 0.5.</p>`,e:'2\\beta d = 2\\pi\\,\\dfrac{2d}{\\lambda} = 2\\pi \\;\\text{ when }\\; d = \\dfrac{\\lambda}{2}',run(){st.z=C(2,1);st.d=0;st.marks=[{G:gam(C(2,1)),lab:'start',dx:10,dy:-10}];render();later(()=>rotate(0.5,5000),400);}},
+{t:'Why flipping gives you admittance',b:`<p>Walk a quarter wave and 2βd = π, so Γ becomes −Γ: the arrow points the opposite way. Plug −Γ into the formula for z and you get exactly 1/z. So the flip isn't a trick. It's literally what λ/4 of line does, and it happens to hand you y.</p><p>The arrow's length doesn't change, which is why y always lives on the same SWR circle as z.</p>`,e:'\\dfrac{1+(-\\Gamma)}{1-(-\\Gamma)} = \\dfrac{1-\\Gamma}{1+\\Gamma} = \\dfrac{1}{z}',run(){st.z=C(2,1);st.d=0;st.marks=[{G:gam(C(2,1)),lab:'start z',dx:10,dy:-10}];render();later(()=>rotate(0.25,2800,()=>{st.marks.push({G:gam(st.z),lab:'= 1/z',dx:-46,dy:20,c:'--purple'});render();}),400);}},
+{t:'Adding something changes the circle',b:`<p>Rotation only changes the angle because the line doesn't change what's at its end. Adding an element does change the impedance at that point, so the arrow's length changes and you land on a new SWR circle (gray dashed is where you started).</p><p>The path is forced by what you added. A series resistor only changes r, so x stays fixed and you ride the constant x curve. Watch |Γ| shrink, then grow, as you cross other circles.</p>`,e:"z' = z + r_{\\text{added}}",run(){const z0=C(0.3,0.6);st.z=z0;st.ghostR=mag(gam(z0));st.marks=[{G:gam(z0),lab:'start',dx:-40,dy:-8}];render();later(()=>tween(e=>C(0.3+2*e,0.6),3000),400);}},
+{t:'Every problem is: target, then moves',b:`<p>Before touching the chart, ask where you need to end up. These four places cover almost every exam question:</p><ul><li>Center: matched, no reflection.</li><li>Real axis: z is purely real. Right side is V max (r = SWR), left side is V min (r = 1/SWR).</li><li>r = 1 or g = 1 circle: one slide away from the center.</li><li>Rim: pure reactance. Every stub's input lives here.</li></ul><p>Rotation reaches anything on your current circle. A slide only moves along one grid curve. So if the slide can only reach the target from a certain curve, rotate onto that curve first. That sentence is the whole stub method, derived from nothing.</p>`,run(){st.showZ=false;st.targets=true;render();}},
+{t:'Sandbox: push it around yourself',b:`<p>Teal is z, purple is y, always directly opposite. Rotate and both spin together. A series add slides z along a z-grid curve. A shunt add slides y along the same grid read as g and b, and z follows on the other side.</p><p>Challenge: from the starting point, reach the center using only rotations and one shunt reactance (press it more than once if needed). If you pull it off, you've just done a stub match without a recipe.</p>`,run(){st.z=C(2,1);st.showY=true;st.d=0;render();}}
+];
+let i=0,auto=null;
+function tex(t){const sp=document.createElement('span');try{katex.render(t,sp,{throwOnError:false,output:'mathml',displayMode:true});}catch(e){sp.textContent=t;}return sp;}
+function setBtns(){document.querySelectorAll('#sb button').forEach(b=>b.disabled=st.busy&&b.dataset.op!=='reset');}
+function draw(){stop();st=fresh();const s=S[i];
+document.getElementById('sb').hidden=i!==S.length-1;
+const tx=document.getElementById('txt');tx.innerHTML=`<div class="step-n">Step ${i+1} of ${S.length}</div><h3>${s.t}</h3>${s.b}`;
+if(s.e){const d=document.createElement('div');d.className='eq';d.appendChild(tex(s.e));tx.appendChild(d);}
+document.getElementById('dots').innerHTML=S.map((_,j)=>`<span class="dot${j===i?' on':''}"></span>`).join('');
+s.run();setBtns();}
+function go(n){i=(n+S.length)%S.length;draw();}
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('back').onclick=()=>go(i-1);
+document.getElementById('replay').onclick=()=>draw();
+const pb=document.getElementById('play');
+const setPlay=on=>{pb.textContent=on?'❚❚ Pause':'▶ Play';};
+pb.onclick=()=>{if(auto){clearInterval(auto);auto=null;setPlay(false);}else{auto=setInterval(()=>{if(i>=S.length-1){clearInterval(auto);auto=null;setPlay(false);}else go(i+1);},12000);setPlay(true);}};
+document.querySelectorAll('#sb button').forEach(b=>b.onclick=()=>{const op=b.dataset.op;if(op==='reset'){draw();return;}if(st.busy)return;
+if(!st.trail.length)st.trail=[gam(st.z)];
+if(op==='rp')rotate(0.05,600);
+else if(op==='rm')rotate(-0.05,600);
+else if(op[0]==='s'){const dz=op==='sR'?C(0.5,0):op==='sXp'?C(0,0.5):C(0,-0.5);const z0=st.z;tween(e=>add(z0,sc(dz,e)),700);}
+else{const dy=op==='pG'?C(0.5,0):op==='pBp'?C(0,0.5):C(0,-0.5);const y0=inv(st.z);tween(e=>inv(add(y0,sc(dy,e))),700);}});
+draw();
+
+const Q=[
+{p:'A stub is connected in SERIES with the line (inside one wire) instead of across it. To find d, you rotate the load point until it hits:',o:['The g = 1 circle, in admittance','The r = 1 circle, in impedance','The real axis','The outer rim'],a:1,h:'Series elements add in which domain? And a stub only adds the imaginary part.',x:'A series element adds to z, and a stub is pure reactance, so it can only slide you along a constant r circle. The only r circle through the center is r = 1. Same logic as the shunt stub, just in the other domain, so no flip.'},
+{p:'Shunt stub matching again, but the stub is OPEN-circuited. Reading the chart as admittance, where does the stub rotation start?',o:['Right edge, WTG 0.25λ','Left edge, WTG 0','The center','At the point y_d'],a:1,h:'What is y for an open circuit?',x:'An open has z = ∞, so y = 0. On the chart read as admittance, y = 0 is the left edge, WTG 0. A short is the opposite (y = ∞, right edge). The rest of the stub rotation is identical.'},
+{p:"You're given Z_in at the generator end of a 0.2λ line and asked to find Z_L. After normalizing and plotting z_in, you:",o:['Rotate clockwise 0.2λ','Rotate counterclockwise 0.2λ','Flip, then rotate clockwise 0.2λ','Rotate counterclockwise 0.3λ'],a:1,h:"Which direction is the load from where you're standing?",x:"You're moving from the generator toward the load, which is counterclockwise. Read the inner WTL ring, or subtract 0.2λ on the WTG ring. Nothing is being added, so no flip."},
+{p:'z_L sits at WTG 0.1λ. How far from the load is the first voltage MAXIMUM?',o:['0.1λ','0.15λ','0.35λ','0.4λ'],a:1,h:'Where on the chart is the impedance real and as large as it gets?',x:'The voltage max is where z is real and largest (r = SWR), which is the right real axis at WTG 0.25λ. Rotate from 0.1λ to 0.25λ: d_max = 0.15λ. The voltage min is on the left real axis (WTG 0.5λ), so d_min = 0.4λ.'},
+{p:'SWR = 3, and the first voltage minimum is 0.1λ from the load. To find z_L, you start at ___ and rotate ___.',o:['r = 3 on the right axis, clockwise 0.1λ','r = 1/3 on the left axis, counterclockwise 0.1λ','r = 3 on the right axis, counterclockwise 0.1λ','r = 1/3 on the left axis, clockwise 0.1λ'],a:1,h:'Where on the chart is a voltage minimum? Then which way is the load from there?',x:"A voltage min is on the left real axis, where r = 1/SWR. You know the impedance at that spot, and the load is 0.1λ away toward the load, so rotate counterclockwise. This is the classic 'find Z_L from measurements' problem."},
+{p:"A shunt capacitor is placed directly across the load, and then a line runs to the generator. What's your first move after plotting z_L?",o:['Slide up along the constant r circle','Flip to y, slide up along the constant g circle','Rotate toward the generator first','Flip to y, slide along the constant b curve'],a:1,h:'Shunt means which domain? A capacitor changes which part?',x:"Shunt means admittance. A capacitor adds +jb, so b changes and g stays fixed: slide along the constant g circle, upward. It's at the load, so this happens before any rotation."},
+{p:'You want to insert a quarter-wave transformer at a point where the line looks purely real. Where on the chart are you rotating to?',o:['The real axis, either side','The center','The outer rim','The r = 1 circle'],a:0,h:'Purely real means which part of z is zero?',x:'Purely real means x = 0, which is the horizontal axis. Your SWR circle crosses it twice per lap: r = SWR on the right, r = 1/SWR on the left. The one you reach first gives the shortest distance.'},
+{p:"Shorted shunt stub problem, but y_L already lands exactly on the g = 1 circle. What's d?",o:['0, attach the stub at the load','0.25λ',"You can't stub-match this load",'Rotate to the second crossing'],a:0,h:'Why do you rotate in a stub problem in the first place?',x:"The only reason to rotate is to reach g = 1. You're already there, so d = 0 and the stub cancels b right at the load. Understanding why the recipe works lets you skip steps it doesn't need."}
+];
+let right=0,done=0;
+const qz=document.getElementById('quiz'),sc_=document.getElementById('score');
+function updScore(){sc_.textContent=done?`${right} / ${done} right`:'';}
+Q.forEach((q,qi)=>{const el=document.createElement('div');el.className='q';
+el.innerHTML=`<p class="prompt">${qi+1}. ${q.p}</p><div class="opts">${q.o.map((o,oi)=>`<button id="q${qi}o${oi}">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div><button class="hint" id="q${qi}h">Show hint</button><p class="fb" hidden></p>`;
+const fb=el.querySelector('.fb'),hb=el.querySelector('.hint');
+hb.onclick=()=>{fb.hidden=false;fb.innerHTML=`<i>Hint:</i> ${q.h}`;hb.hidden=true;};
+el.querySelectorAll('.opts button').forEach((b,oi)=>b.onclick=()=>{
+el.querySelectorAll('.opts button').forEach((x,xi)=>{x.disabled=true;if(xi===q.a)x.classList.add('right');});
+const ok=oi===q.a;if(!ok)b.classList.add('wrong');done++;if(ok)right++;updScore();hb.hidden=true;
+fb.hidden=false;fb.innerHTML=`<b class="${ok?'ok':'no'}">${ok?'Right.':'Not quite.'}</b> ${q.x}`;});
+qz.appendChild(el);});
+</script>
+
+</body></html>

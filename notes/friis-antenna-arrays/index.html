@@ -1,0 +1,639 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Friis and Antenna Arrays</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: graph-paper lesson column; each chapter is one idea card plus a Next/Back/Play walkthrough with its figure on top. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+header.top .wrap{padding-block:28px 16px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 6px;max-width:58ch}
+a{color:var(--accent)}
+nav.chapters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.chapters .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.chapters .wrap::-webkit-scrollbar{display:none}
+.prog{height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip .n{font-family:var(--f-mono);margin-right:5px;opacity:.75}
+.chip.done{color:var(--ink)}
+.chip[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .wrap{padding-block:24px 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(27px,6vw,35px);line-height:1.12;margin:4px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:65ch}
+.muted{color:var(--muted)}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 16px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.35em 0 !important}
+.idea{background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:4px 0 20px}
+.idea .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.idea p{margin:0;font-size:18px;line-height:1.45;font-weight:500}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ch.enter{animation:fadeUp .4s ease-out both}
+.callout{border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout.bad{background:var(--bad-soft)}
+.callout.bad .label{color:var(--bad)}
+.callout ul{margin:0;padding-left:20px}
+.callout li{margin-bottom:5px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:20px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctrl input[type=number]{grid-column:1/-1;width:100%;font:500 16px/1.2 var(--f-mono);padding:7px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.btnrow .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* walkthrough */
+.walk{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;margin:18px 0}
+.walk .wstep{min-height:120px}
+.walk .wnum{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.walk .wtitle{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0 0 8px;line-height:1.25}
+.walk .wbody p{font-size:16px;margin-bottom:10px}
+.walk .wbody p:last-child{margin-bottom:0}
+.wnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.wnav .cnt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule);display:block}
+.dots i.on{background:var(--accent)}
+.dots i.cur{background:var(--ink)}
+.road{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.road button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;font:400 15.5px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.road .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:20px}
+.road .t{color:var(--muted);font-size:14px}
+.checks{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:15px}
+.checks input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin-top:3px}
+.checks li.on{opacity:.55;text-decoration:line-through}
+.tblwrap{overflow-x:auto;margin:12px 0 18px}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.pager .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:22px 44px;border-top:1px solid var(--rule)}
+.pager .btn{max-width:48%}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+.diagram{display:block;width:100%;max-width:520px;margin:12px auto}
+.diagram text{font-family:var(--f-body)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<style>
+/* Part Six additions: walkthrough figures, problem tabs, reveal answers */
+.walk canvas.wfig{display:block;width:100%;border-radius:8px;margin:0 0 12px}
+.walk .ctrls{margin:0 0 12px}
+.walk .wbody .eq{margin:4px 0 10px}
+.walk .wstep{min-height:150px}
+.given{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin:0 0 4px;max-width:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .btn{flex:none;white-space:nowrap}
+details.q{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:8px 0}
+details.q summary{cursor:pointer;font-weight:500}
+details.q p{margin:10px 0 0}
+details.q .eq{margin:10px 0 0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.pair .card b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:4px}
+.pair .card p{margin:0;font-size:15px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Mon Nov 30 lecture</div>
+  <h1>Friis, Then Arrays</h1>
+  <p class="lede">Two ideas today. First, the one formula that says how much power gets from one antenna to another. Second, what happens when you line up several antennas and let their waves add.</p>
+  <p class="lede" style="font-size:14px">Before this: <a href="../dipoles-effective-aperture/">Real Dipoles, and Catching a Wave</a> (Nov 23, where effective aperture came from)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>Received power is transmitted power times both gains times \((\lambda/4\pi R)^2\), and an array's pattern is one antenna's pattern multiplied by an "array factor."</p></div>
+  <div class="callout insight"><span class="label">What he said about the exam</span>
+    <ul>
+      <li><b>Friis.</b> "Will it be on the exam? Yes. Will you have a problem with this? Yeah." Expect a numbers problem.</li>
+      <li><b>Which antennas he can hand you:</b> Hertzian dipole, small dipole, half-wave dipole, quarter-wave monopole.</li>
+      <li><b>Monopole rule:</b> take the matching dipole, halve the impedance and double the gain.</li>
+      <li><b>Effective area</b> goes by three names (effective aperture, effective area, receiving cross-section). Same thing: \(A_e = \lambda^2 D_{max}/4\pi\), for any antenna.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>The Friis formula<br><span class="t">Built in seven steps, then a calculator with a graph</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Two antennas<br><span class="t">Add two Hertzian dipoles and find the array factor</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Pattern × pattern<br><span class="t">A lab that redraws his three sketches for any spacing</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>N antennas<br><span class="t">The sin over sin formula, pencil beams and steering</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Wrap up<br><span class="t">Fixes for your notes and four practice questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Friis" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>The Friis formula</h2>
+  <div class="idea"><span class="label">The idea</span><p>Spread the transmitted power over a sphere, boost it by the transmitter's gain, then catch a piece of it with the receiver's effective area.</p></div>
+  <div class="walk" id="w-friis" data-fig="friis" data-ratio="0.6" data-label="A transmitting antenna, waves spreading out over distance R, and a receiving antenna catching part of them"></div>
+
+  <h3>Try a link</h3>
+  <div class="lab" id="flab">
+    <div class="lab-head"><span class="kicker">Lab · Friis calculator</span></div>
+    <div class="btnrow">
+      <button class="btn small" data-fp="fm">Two half-wave dipoles, 1 km</button>
+      <button class="btn small" data-fp="wifi">Wi-Fi across a room</button>
+      <button class="btn small" data-fp="tower">Cell tower to phone</button>
+    </div>
+    <canvas id="fr-cv" role="img" aria-label="Received power in dBm against distance on a logarithmic axis"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Distance R</span> <output id="fr-r-o"></output><input type="range" id="fr-r" min="0" max="5" step="0.01" value="3"></label>
+      <label class="ctrl"><span>Frequency</span> <output id="fr-f-o"></output><input type="range" id="fr-f" min="1" max="4.5" step="0.01" value="2"></label>
+      <label class="ctrl"><span>Transmit power P<sub>T</sub></span> <output id="fr-p-o"></output><input type="range" id="fr-p" min="-3" max="3" step="0.01" value="0"></label>
+      <label class="ctrl"><span>Transmit gain G<sub>T</sub></span> <output id="fr-gt-o"></output><input type="range" id="fr-gt" min="-5" max="30" step="0.05" value="2.15"></label>
+      <label class="ctrl"><span>Receive gain G<sub>R</sub></span> <output id="fr-gr-o"></output><input type="range" id="fr-gr" min="-10" max="30" step="0.05" value="2.15"></label>
+    </div>
+    <div class="readout">
+      <div><b>Wavelength</b><span id="fr-lam"></span></div>
+      <div><b style="text-transform:none">(λ / 4πR)²</b><span id="fr-path"></span></div>
+      <div><b style="text-transform:none">P_R / P_T</b><span id="fr-ratio"></span></div>
+      <div><b>Received power</b><span id="fr-pr"></span></div>
+    </div>
+    <p class="muted" id="fr-say" style="font-size:14.5px;margin:12px 0 0"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">The three presets and the −100 dBm line are my own reference points to give the numbers some scale. Gains here are plain numbers in the formula; the sliders show them in dBi and convert.</p>
+
+  <h3>What you can and can't change</h3>
+  <p>He walked through the formula as a designer would. The distance is given to you: "you need to communicate from here to there." The wavelength is usually given too, because the FCC assigns the band. So the only things left to play with are the two gains.</p>
+  <svg class="diagram" viewBox="0 0 360 170" role="img" aria-label="A cell tower antenna whose beam is tilted down toward a phone user on the ground, not straight out at the horizon">
+    <style>.sl{fill:var(--muted);font-size:12.5px}.sb{fill:var(--ink);font-size:13px;font-weight:600}</style>
+    <line x1="10" y1="150" x2="350" y2="150" stroke="var(--ink)" stroke-width="2.5"/>
+    <line x1="46" y1="150" x2="46" y2="30" stroke="var(--ink)" stroke-width="4"/>
+    <rect x="50" y="26" width="9" height="34" fill="var(--card)" stroke="var(--e)" stroke-width="2.5"/>
+    <path d="M60 43 L300 118 L300 148 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="62" y1="40" x2="330" y2="40" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <circle cx="312" cy="116" r="6" fill="none" stroke="var(--ink)" stroke-width="2.5"/><line x1="312" y1="122" x2="312" y2="140" stroke="var(--ink)" stroke-width="2.5"/><line x1="312" y1="140" x2="306" y2="150" stroke="var(--ink)" stroke-width="2.5"/><line x1="312" y1="140" x2="318" y2="150" stroke="var(--ink)" stroke-width="2.5"/><line x1="312" y1="128" x2="322" y2="122" stroke="var(--ink)" stroke-width="2.5"/>
+    <text x="262" y="32" text-anchor="middle" class="sl">no users out here</text>
+    <text x="150" y="128" text-anchor="middle" class="sb" style="fill:var(--accent)">beam tilted down</text>
+    <text x="64" y="20" class="sl">dipole + reflector</text>
+    <text x="330" y="106" text-anchor="middle" class="sl">you</text>
+  </svg>
+  <p>That is the sketch on your page 2. A cell tower uses dipoles with a corner reflector behind them, shaped so the beam goes outward and <b>down</b> toward where the users are, not at the horizon. The phone's own gain is poor, especially with a hand wrapped around it, so the tower's gain carries the link.</p>
+  <div class="callout"><span class="label">Why the transmitter is drawn as a horn</span><p>Old books draw every transmit antenna as a horn, a metal waveguide that flares open. After the Second World War, buried metal waveguides were expected to carry long-distance communication, because one mode in a circular waveguide has almost no loss. Then fiber optics arrived: light, flexible, and not bothered by the ground shifting. That ended waveguides for long range. They survive where power is very high, such as radar.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Two" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Two antennas</h2>
+  <div class="idea"><span class="label">The idea</span><p>Fields add. Put two identical antennas a little apart and their waves reach you slightly out of step, by an amount that depends on direction. That is what reshapes the pattern.</p></div>
+  <p>This is the same trick as the long dipole, where a wire was a sum of Hertzian dipoles. The difference is that now there are only two pieces, so it is a sum of two terms and not an integral.</p>
+  <div class="walk" id="w-two" data-fig="two" data-ratio="0.8" data-label="Two short antennas on the z axis with rays to a far point, and the two contributions adding as arrows">
+    <div class="ctrls">
+      <label class="ctrl"><span>Look direction θ</span> <output id="tw-th-o"></output><input type="range" id="tw-th" min="10" max="170" step="1" value="55"></label>
+      <label class="ctrl"><span>Spacing s / λ</span> <output id="tw-s-o"></output><input type="range" id="tw-s" min="0.1" max="1.5" step="0.01" value="0.5"></label>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Multiply" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Pattern × pattern</h2>
+  <div class="idea"><span class="label">The idea</span><p>The array's pattern is the single antenna's pattern multiplied, direction by direction, by the array factor. Wherever either one is zero, the result is zero.</p></div>
+  <div class="eq">\[\underbrace{E_s\frac{e^{-jkR}}{R}\sin\theta}_{\text{one Hertzian dipole}}\;\times\;\underbrace{2\cos\!\left(\frac{ks}{2}\cos\theta\right)}_{\text{array factor}}\]</div>
+  <p>These are the three sketches on your page 4, redrawn by formula. Change the spacing and all three update.</p>
+
+  <div class="lab" id="mlab">
+    <div class="lab-head"><span class="kicker">Lab · multiply the patterns</span><span class="muted" style="font-size:13px">field strength, antennas stacked along z</span></div>
+    <div class="btnrow">
+      <button class="btn small" data-ms="0.5">s = λ/2</button>
+      <button class="btn small" data-ms="1">s = λ</button>
+      <button class="btn small" data-ms="0.25">s = λ/4</button>
+    </div>
+    <canvas id="ml-cv" role="img" aria-label="Three polar plots: the single antenna pattern, the array factor, and their product"></canvas>
+    <div class="ctrls"><label class="ctrl"><span>Spacing s / λ</span> <output id="ml-s-o"></output><input type="range" id="ml-s" min="0.1" max="2" step="0.01" value="0.5"></label></div>
+    <div class="readout">
+      <div><b>Array factor</b><span id="ml-af"></span></div>
+      <div><b>Array factor is zero at</b><span id="ml-nl"></span></div>
+      <div><b>Array factor along z</b><span id="ml-ax"></span></div>
+    </div>
+    <p class="muted" id="ml-say" style="font-size:14.5px;margin:12px 0 0"></p>
+  </div>
+
+  <h3>His two cases</h3>
+  <ul>
+    <li><b>\(s = \lambda/2\).</b> Then \(\frac{ks}{2} = \frac{2\pi}{\lambda}\cdot\frac{\lambda}{4} = \frac{\pi}{2}\), so \(AF = 2\cos\!\left(\frac{\pi}{2}\cos\theta\right)\). Biggest sideways, zero along z. Multiplying two sideways lobes gives a sharper sideways lobe.</li>
+    <li><b>\(s = \lambda\).</b> Then \(\frac{ks}{2} = \pi\), so \(AF = 2\cos(\pi\cos\theta)\). Now the array factor is also at full strength straight up and down, with nulls in between at 60° and 120°. That is the four-leaf shape in your page 5 photo.</li>
+  </ul>
+  <div class="callout"><span class="label">One careful point about "up and down"</span><p>He said that with \(s = \lambda\) you can get signal up and down, which you couldn't before. That is true of the <b>array factor</b>. With these particular antennas (Hertzian dipoles pointing along z) the single-antenna pattern is still zero up and down, so the product is too, as the lab shows. The lobes become real when the individual antennas radiate in that direction. The takeaway he was after: the spacing gives you control over where the array listens.</p></div>
+  <p class="muted" style="font-size:14.5px">He also noted that people often drop the 2 in front, because only the shape matters. And that some systems switch elements in and out with tiny mechanical switches to change the spacing, and so the pattern, on the fly.</p>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="N" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>N antennas</h2>
+  <div class="idea"><span class="label">The idea</span><p>With N antennas in a row, each one's contribution is the previous one turned by the same small angle ψ. Add N arrows head to tail: when they line up you get a strong beam, when they curl into a closed loop you get a null.</p></div>
+  <div class="walk" id="w-n" data-fig="poly" data-ratio="0.7" data-label="N arrows added head to tail on the left, and the resulting array pattern on the right">
+    <div class="ctrls">
+      <label class="ctrl"><span>Number of antennas N</span> <output id="pn-n-o"></output><input type="range" id="pn-n" min="2" max="16" step="1" value="6"></label>
+      <label class="ctrl"><span>Spacing d / λ</span> <output id="pn-d-o"></output><input type="range" id="pn-d" min="0.1" max="1" step="0.01" value="0.5"></label>
+      <label class="ctrl"><span>Look direction θ</span> <output id="pn-th-o"></output><input type="range" id="pn-th" min="0" max="180" step="0.5" value="90"></label>
+      <label class="ctrl"><span>Phase step β (0 = his derivation)</span> <output id="pn-b-o"></output><input type="range" id="pn-b" min="-180" max="180" step="1" value="0"></label>
+    </div>
+  </div>
+  <div class="btnrow"><span class="lbl">Try:</span>
+    <button class="btn small" data-pn="broad">Broadside</button>
+    <button class="btn small" data-pn="many">16 antennas</button>
+    <button class="btn small" data-pn="tilt">Tilt the beam</button>
+    <button class="btn small" data-pn="end">End-fire</button>
+  </div>
+  <div class="callout"><span class="label">The trade-off he ended on</span><p>A long array gives enormous gain, but only in one thin direction. Radar wants exactly that, because it has to know where something is. A phone link does not: if the other person isn't inside the pencil beam, "you're doomed." Phased arrays soften this by sweeping the beam electronically. On a warship the antenna you see turning does the horizontal sweep mechanically, since steady rotation is easy on the hardware, and the up-and-down sweep is done with phase.</p></div>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>Friis: P<sub>R</sub>/P<sub>T</sub> = G<sub>T</sub>G<sub>R</sub>(λ/4πR)². Two antennas: AF = 2cos((ks/2)cos θ). N antennas: |AF| = |sin(Nψ/2) / sin(ψ/2)| with ψ = kd cos θ.</p></div>
+
+  <h3>Fixes for your notes</h3>
+  <div class="callout bad"><span class="label">Copying slips</span>
+    <ul>
+      <li><b>Page 2, the Friis line.</b> This is the one that matters. The bottom is \((4\pi R)^2\), with the whole \(4\pi R\) squared, the same as the line above it. Your boxed line has \(4\pi R^2\), which would be off by a factor of \(4\pi\).</li>
+      <li><b>Page 4.</b> The right-hand sketch labeled "dipole" is the array factor. The left one is the single Hertzian dipole, and the bottom one is their product.</li>
+      <li><b>Page 6, the sum.</b> The term is written with \(\frac{d}{N-1}\) in it, and he did say it that way. But \(d\) is the spacing between neighbors (your sketch and \(\psi = kd\cos\theta\) both use it that way), so the term is \(e^{\,jm\,kd\cos\theta}\) with no \(N-1\).</li>
+      <li><b>Page 6.</b> The phase factor is \(e^{\,j(N-1)\psi/2}\) (the 2 divides ψ). And \(\theta_N = \dfrac{2\lambda}{Nd}\) is in <b>radians</b>, measured between the two nulls on either side of the main beam.</li>
+    </ul>
+  </div>
+
+  <h3>Four practice questions</h3>
+  <details class="q"><summary>Two half-wave dipoles, 100% efficient, face each other 1 km apart at 300 MHz. The transmitter sends 10 W. What is received?</summary><p>\(\lambda = 1\) m and \(G_T = G_R = 1.64\).</p><div class="eq">\[P_R = 10\times1.64\times1.64\times\left(\frac{1}{4\pi\times1000}\right)^{2}\]\[= 1.7\times10^{-7}\ \text{W}\]</div><p>About 0.17 µW. The bracket alone is \(6.3\times10^{-9}\): spreading over a kilometer is what costs you.</p></details>
+  <details class="q"><summary>Same link, but the receiver is replaced by a quarter-wave monopole that is 90% efficient. What changes?</summary><p>Only \(G_R\). A monopole has double the half-wave dipole's directivity, 3.28, and gain is efficiency times directivity: \(G_R = 0.9\times3.28 = 2.95\). The received power scales by \(2.95/1.64 = 1.8\), to about 0.31 µW.</p></details>
+  <details class="q"><summary>Two Hertzian dipoles are spaced one wavelength apart. In which directions is the array factor zero?</summary><p>\(AF = 2\cos(\pi\cos\theta)\) is zero when \(\pi\cos\theta = \pm\frac{\pi}{2}\), so \(\cos\theta = \pm\frac12\): \(\theta = 60°\) and \(120°\).</p></details>
+  <details class="q"><summary>Ten antennas spaced half a wavelength apart, all fed the same. Where does the beam point and about how wide is it?</summary><p>Same amplitude and phase means broadside: \(\theta = 90°\). Width between nulls is \(\theta_N = \dfrac{2\lambda}{Nd} = \dfrac{2\lambda}{10\times0.5\lambda} = 0.4\) rad, about 23°.</p></details>
+
+  <h3>From the recording's to-do list</h3>
+  <ul>
+    <li>Practice Friis problems. He confirmed it is an exam question.</li>
+    <li>He suggested trying the N-antenna formula with a big N yourself (he said 100) to see how sharp the peak gets. The chapter 4 picture does this up to 16.</li>
+  </ul>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Nov 30 notes and the lecture recording.</div></footer>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=String.raw;
+const STORE_KEY='ant4-ch';
+const RAD=Math.PI/180;
+
+const C={};
+function readColors(){const cs=getComputedStyle(document.documentElement);['ink','muted','rule','e','h','accent','card','paper'].forEach(k=>C[k]=cs.getPropertyValue('--'+k).trim());kick();}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);}catch(e){}
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- drawing helpers ---------- */
+const FONT='"Spline Sans", system-ui, sans-serif';
+function runs(s){const out=[];let i=0,buf='';while(i<s.length){const c=s[i];if((c==='_'||c==='^')&&i+1<s.length){if(buf){out.push([buf,0]);buf='';}if(s[i+1]==='{'){const e=s.indexOf('}',i);out.push([s.slice(i+2,e),c==='_'?1:2]);i=e+1;}else{out.push([s[i+1],c==='_'?1:2]);i+=2;}}else{buf+=c;i++;}}if(buf)out.push([buf,0]);return out;}
+function txt(ctx,s,x,y,col,align,size,weight){align=align||'left';size=size||13;weight=weight||500;
+  const rs=runs(s);const f=m=>weight+' '+(m?size*0.72:size)+'px '+FONT;
+  let tw=0;rs.forEach(q=>{ctx.font=f(q[1]);q[2]=ctx.measureText(q[0]).width;tw+=q[2];});
+  let cx=align==='center'?x-tw/2:align==='right'?x-tw:x;
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';
+  rs.forEach(q=>{ctx.font=f(q[1]);const yy=y+(q[1]===1?size*0.3:q[1]===2?-size*0.36:0);ctx.strokeStyle=C.card;ctx.lineWidth=4;ctx.strokeText(q[0],cx,yy);ctx.fillStyle=col;ctx.fillText(q[0],cx,yy);cx+=q[2];});}
+function arrow(ctx,x1,y1,x2,y2,col,lw,head){lw=lw||2.5;head=head||9;const a=Math.atan2(y2-y1,x2-x1);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*head*0.7,y2-Math.sin(a)*head*0.7);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-0.42)*head,y2-Math.sin(a-0.42)*head);ctx.lineTo(x2-Math.cos(a+0.42)*head,y2-Math.sin(a+0.42)*head);ctx.closePath();ctx.fill();}
+function line(ctx,x1,y1,x2,y2,col,lw,dashed){ctx.save();if(dashed)ctx.setLineDash([5,4]);ctx.strokeStyle=col;ctx.lineWidth=lw||1.5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();}
+function dot(ctx,x,y,col,rad){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,rad||5,0,Math.PI*2);ctx.fill();}
+function dotOut(ctx,x,y,col){ctx.fillStyle=C.card;ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();ctx.stroke();dot(ctx,x,y,col,3);}
+function crossIn(ctx,x,y,col){ctx.fillStyle=C.card;ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();ctx.stroke();line(ctx,x-5,y-5,x+5,y+5,col,2);line(ctx,x-5,y+5,x+5,y-5,col,2);}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const loop=(t,period,hold)=>clamp((t%period)/(period-(hold||0)),0,1);
+
+/* ---------- figure registry and frame loop ---------- */
+const FIG={};const figs=[];
+function fit(f){const cv=f.cv;const w=cv.clientWidth;if(!w)return null;const h=Math.round(clamp(w*f.ratio,f.minH||230,f.maxH||380));const d=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';}
+  const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);return [w,h,ctx];}
+function drawAll(ts){figs.forEach(f=>{if(f.cv.offsetParent===null)return;const s=fit(f);if(!s)return;const [w,h,ctx]=s;ctx.clearRect(0,0,w,h);ctx.setLineDash([]);ctx.globalAlpha=1;try{FIG[f.name](ctx,w,h,f.step(),reduce?1e6:ts/1000);}catch(e){}});}
+function tick(ts){drawAll(ts);requestAnimationFrame(tick);}
+function kick(){if(reduce)requestAnimationFrame(()=>drawAll(0));}
+window.addEventListener('resize',kick);
+
+/* ---------- chapters ---------- */
+const chapters=$$('.ch'); const chipsEl=$('#chips'); let cur=0; const prog=$('#prog');
+const chips=chapters.map((c,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<span class="n">'+i+'</span>'+c.dataset.short;b.addEventListener('click',()=>go(i));chipsEl.appendChild(b);return b;});
+const prev=$('#prev'), next=$('#next');
+function typeset(el){if(typeof MathJax!=='undefined'&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});}
+function go(i,scroll){
+  if(scroll===undefined)scroll=true;
+  const from=cur;cur=clamp(i,0,chapters.length-1);
+  chapters.forEach((c,k)=>{c.hidden=k!==cur;});
+  if(scroll&&from!==cur){const c=chapters[cur];c.classList.add('enter');c.addEventListener('animationend',()=>c.classList.remove('enter'),{once:true});}
+  chips.forEach((b,k)=>{b.setAttribute('aria-current',k===cur?'step':'false');b.classList.toggle('done',k<cur);});
+  prog.style.width=((cur+1)/chapters.length*100)+'%';
+  prev.disabled=cur===0;next.disabled=cur===chapters.length-1;
+  next.textContent=cur===chapters.length-1?'Done':'Next: '+chapters[cur+1].dataset.short+' →';
+  const ch=chips[cur]; chipsEl.scrollLeft=ch.offsetLeft-chipsEl.clientWidth/2+ch.offsetWidth/2;
+  try{localStorage.setItem(STORE_KEY,String(cur));}catch(e){}
+  if(scroll){const navH=$('nav.chapters').offsetHeight;window.scrollTo({top:Math.max(0,$('#main').offsetTop-navH-4),behavior:'auto'});}
+  typeset(chapters[cur]);kick();
+}
+prev.addEventListener('click',()=>go(cur-1)); next.addEventListener('click',()=>go(cur+1));
+$$('#road button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+
+/* ---------- walkthrough text ---------- */
+const WALKS={
+ 'w-friis':[
+  ['The link',r`<p>A transmitter is fed a power \(P_T\). A distance \(R\) away, a receiver hands a power \(P_R\) to whatever is connected to it. The question is the ratio \(P_R/P_T\).</p><p>Everything needed is already in your notes: gain (from the transmitting lectures) and effective area (from last Monday). Friis is just those two chained together.</p>`],
+  ['Start with no antenna at all',r`<p>Pretend the transmitter is the imaginary isotropic radiator. Its power spreads evenly over a sphere, and by the time it reaches the receiver that sphere has radius \(R\) and area \(4\pi R^2\).</p><p>So the power density arriving would be \(\dfrac{P_T}{4\pi R^2}\) watts per square meter. This is why distance hurts so much: twice as far means four times the area to spread over.</p>`],
+  ['Now use the real transmitter',r`<p>Gain is defined as the real antenna's power density divided by the isotropic one. So just multiply:</p><div class="eq">\[S_{receiver} = G_T\,\frac{P_T}{4\pi R^{2}} = e_T D_T\,\frac{P_T}{4\pi R^{2}}\]</div><p>\(G_T\) is the transmitter's gain in the direction of the receiver, which is its efficiency \(e_T\) times its directivity \(D_T\). In the picture the waves are now bunched toward the receiver.</p>`],
+  ['Catch it',r`<p>The receiver is a net of area \(A_R\) sitting in that power density. Power caught is density times area, and last Monday's result gives the area: \(A_R = \dfrac{\lambda^2}{4\pi}D_R\).</p><div class="eq">\[P_{int} = S_{receiver}\,A_R = e_TD_T\,\frac{P_T}{4\pi R^{2}}\cdot\frac{\lambda^{2}}{4\pi}\,D_R\]</div><p>He stressed it is an effective area, not the physical size of the antenna.</p>`],
+  ['Lose a little in the receiver',r`<p>Not all the intercepted power comes out of the receiving antenna's terminals. Multiply by its efficiency \(e_R\). That turns \(D_R\) into the receiver's gain, \(G_R = e_RD_R\):</p><div class="eq">\[P_R = e_Te_R\,D_TD_R\,\frac{\lambda^{2}}{(4\pi R)^{2}}\,P_T\]</div><p>The two \(4\pi\)s and the \(R^2\) have merged into \((4\pi R)^2\). Watch that grouping. It is the easiest thing to copy wrong.</p>`],
+  ['The Friis transmission formula',r`<div class="eq">\[\frac{P_R}{P_T} = G_T(\theta,\phi)\;G_R(\theta,\phi)\left(\frac{\lambda}{4\pi R}\right)^{2}\]</div><p>The \((\theta,\phi)\) is a reminder that each gain is the value in the direction of the other antenna. They don't have to be pointing their best direction at each other, and if they aren't, you use the smaller value of the pattern at that angle.</p><p>Units check, as he did: a power over a power is a pure number, and on the right meters squared over meters squared cancels. No units left.</p>`],
+  ['Using it',r`<p>He called it remarkably accurate for something this simple. It ignores reflections off walls and the ground (multipath), but it tells you right away whether a link is even possible before you design anything.</p><p>For a problem: find \(\lambda = c/f\), get each gain as a plain number (not dB) including any efficiency he gives you, and multiply. If a gain is given in dBi, convert with \(G = 10^{\text{dBi}/10}\) first.</p>`]
+ ],
+ 'w-two':[
+  ['The setup',r`<p>Two identical Hertzian dipoles sit on the z axis, one at \(+\frac{s}{2}\) and one at \(-\frac{s}{2}\), so they are a distance \(s\) apart. Both carry the same current. You stand at a point P and ask for the total field.</p><p>The principle is superposition: the field from several sources is the sum of the fields from each.</p>`],
+  ['One of them alone',r`<p>The far field of one Hertzian dipole, from two weeks ago:</p><div class="eq">\[E_\theta = \frac{jk\eta I_0\,dl}{4\pi}\,\sin\theta\,\frac{e^{-jkR}}{R} = E_s\,\sin\theta\,\frac{e^{-jkR}}{R}\]</div><p>\(E_s\) is only a nickname for the pile of constants in front, so they stop getting in the way. Both dipoles have the same \(E_s\) because they have the same current.</p>`],
+  ['Add the two',r`<p>Each dipole has its own distance to P and its own angle:</p><div class="eq">\[E_{T\theta} = E_s\sin\theta_1\frac{e^{-jkR_1}}{R_1} + E_s\sin\theta_2\frac{e^{-jkR_2}}{R_2}\]</div><p>Exact, but messy. The picture shows P close by so you can see that \(R_1\), \(R_2\) and the two angles really are different. The next two steps move P far away.</p>`],
+  ['Far away, the sizes match',r`<p>You are many wavelengths away, and the antennas are maybe half a wavelength apart. From out there the two rays are practically parallel.</p><p>So for the <b>size</b> of each term, treat them as the same: \(R_1 \approx R_2 \approx R\) in the denominators, and \(\theta_1 \approx \theta_2 \approx \theta\). Here \(R\) and \(\theta\) are measured from the middle.</p>`],
+  ['But the phases don\'t',r`<p>Phase repeats every wavelength, so a small difference in path can't be ignored. Use the first-order correction (the orange segments in the picture):</p><div class="eq">\[R_1 \approx R - \frac{s}{2}\cos\theta\qquad R_2 \approx R + \frac{s}{2}\cos\theta\]</div><p>The top antenna is a little closer to you, the bottom one a little farther, by the same amount. Slide θ to 90° and the difference disappears.</p>`],
+  ['Factor, then Euler',r`<p>Put those into the exponents and pull out everything the two terms share:</p><div class="eq">\[E_{T\theta} = \frac{E_s}{R}\sin\theta\,e^{-jkR}\left[e^{\,jk\frac{s}{2}\cos\theta} + e^{-jk\frac{s}{2}\cos\theta}\right]\]</div><p>The bracket is two arrows of length 1, one turned forward and one turned back by the same angle. Their sum lies flat and has length \(2\cos\) of that angle. That is Euler's formula, and it is the little arrow diagram in the corner of the picture.</p>`],
+  ['Antenna times array factor',r`<div class="eq">\[E_{T\theta} = \underbrace{E_s\frac{e^{-jkR}}{R}\sin\theta}_{\text{one antenna}}\cdot\underbrace{2\cos\!\left(k\frac{s}{2}\cos\theta\right)}_{AF}\]</div><p>The first piece is exactly one Hertzian dipole sitting at the origin. The second is the <b>array factor</b>. It knows nothing about what kind of antenna is used, only where the antennas are.</p><p>He said this structure holds for any array, however many elements: the pattern of one antenna, multiplied by an array factor.</p>`]
+ ],
+ 'w-n':[
+  ['N in a row',r`<p>Now put N identical antennas along the z axis, each a distance \(d\) from the next, all fed with the same current. From a far point in direction θ, each antenna is closer than the one below it by \(d\cos\theta\).</p><p>A path difference of \(d\cos\theta\) is a phase difference of \(\psi = kd\cos\theta\). So each antenna's contribution is the previous one's, turned by ψ.</p>`],
+  ['Add the arrows',r`<p>Take the first antenna as the reference, an arrow of length 1. The array factor is the sum</p><div class="eq">\[AF = 1 + e^{j\psi} + e^{j2\psi} + \dots + e^{j(N-1)\psi}\]</div><p>On the left of the picture these are drawn head to tail, each turned by ψ from the last. The thick green arrow from start to finish is the array factor. Slide θ and watch the chain curl.</p>`],
+  ['The subtraction trick',r`<p>Multiply the whole sum by \(e^{j\psi}\). Every term shifts one place: \(e^{j\psi}AF = e^{j\psi} + e^{j2\psi} + \dots + e^{jN\psi}\).</p><p>Subtract this from the original. Everything in the middle cancels and only the first and last terms survive:</p><div class="eq">\[AF\left(1 - e^{j\psi}\right) = 1 - e^{jN\psi}\quad\Rightarrow\quad AF = \frac{1 - e^{jN\psi}}{1 - e^{j\psi}}\]</div>`],
+  ['Turn it into sines',r`<p>Pull \(e^{jN\psi/2}\) out of the top and \(e^{j\psi/2}\) out of the bottom. What is left on each is a difference of two opposite exponentials, which is a sine:</p><div class="eq">\[AF = e^{\,j(N-1)\psi/2}\;\frac{\sin\!\left(N\frac{\psi}{2}\right)}{\sin\!\left(\frac{\psi}{2}\right)}\]</div><p>The exponential in front only turns the whole thing. It doesn't change its size, so he dropped it. What you keep is \(|AF| = \left|\dfrac{\sin(N\psi/2)}{\sin(\psi/2)}\right|\) with \(\psi = kd\cos\theta\). He said the steps matter less than this result.</p>`],
+  ['Broadside',r`<p>Look straight out from the side of the array, \(\theta = 90°\). Then \(\cos\theta = 0\), so \(\psi = 0\): nobody is closer than anybody else, every arrow points the same way, and the chain is a straight line of length N. That is the maximum.</p><p>It happens at 90° no matter how many antennas there are or how they are spaced. An array with equal amplitude and phase is called a <b>broadside</b> array for that reason.</p>`],
+  ['Nulls and beam width',r`<p>Move θ away from 90° and the chain curls. When it curls into a closed loop the arrows cancel completely: a null. The first one comes when \(N\psi/2 = \pi\), which is \(\cos\theta = \dfrac{\lambda}{Nd}\).</p><p>The main beam lives between the first null on each side. For a long array its width is about</p><div class="eq">\[\theta_N \approx \frac{2\lambda}{Nd}\ \text{(radians)}\]</div><p>More antennas or wider spacing means a thinner beam. A student asked what this width is, and he confirmed it is from zero to zero.</p>`],
+  ['More antennas',r`<p>Press "16 antennas." The main beam turns into a pencil, and a row of small side lobes appears. He said that with more elements you get more side lobes but smaller ones, and that with enough antennas you have a super sharp beam and only ripples elsewhere.</p><p>One precision from the formula: the far-out lobes do keep shrinking, but the first one next to the main beam settles at about 22% of the peak field (about 5% of the peak power) however large N gets.</p>`],
+  ['Steering: the phased array',r`<p>He described this without writing it. Feed each antenna with a little extra phase compared with its neighbor, β per step. That adds straight into ψ: \(\psi = kd\cos\theta + \beta\).</p><p>The beam is still wherever \(\psi = 0\), but that is no longer at 90°. Move the β slider and the whole beam tilts, with nothing mechanical moving. That is a <b>phased array</b>, and it is how radar scans so fast. Push β far enough and the beam points along the line of antennas, which is called <b>end-fire</b>.</p>`]
+ ]
+};
+
+/* ---------- build walkthroughs ---------- */
+$$('.walk').forEach(w=>{
+  const steps=WALKS[w.id];let n=0,timer=null;
+  const kids=[...w.children];
+  let cv=null;
+  if(w.dataset.fig){cv=document.createElement('canvas');cv.className='wfig';cv.setAttribute('role','img');cv.setAttribute('aria-label',w.dataset.label||'');w.insertBefore(cv,w.firstChild);}
+  const st=document.createElement('div');st.className='wstep';st.innerHTML='<div class="wnum"></div><div class="wtitle"></div><div class="wbody"></div>';w.appendChild(st);
+  const nav=document.createElement('div');nav.className='wnav';nav.innerHTML='<button class="btn w-prev">← Back</button><button class="btn primary w-next">Next →</button><button class="btn w-play" aria-pressed="false">▶ Play</button><div class="dots"></div>';w.appendChild(nav);
+  const num=$('.wnum',w),ttl=$('.wtitle',w),body=$('.wbody',w),pv=$('.w-prev',w),nx=$('.w-next',w),pl=$('.w-play',w),dots=$('.dots',w);
+  dots.innerHTML=steps.map(()=>'<i></i>').join('');
+  function stop(){if(timer){clearInterval(timer);timer=null;}pl.setAttribute('aria-pressed','false');pl.textContent='▶ Play';}
+  function render(){num.textContent='Step '+(n+1)+' of '+steps.length;ttl.textContent=steps[n][0];body.innerHTML=steps[n][1];pv.disabled=n===0;nx.disabled=n===steps.length-1;
+    $$('i',dots).forEach((d,i)=>{d.classList.toggle('on',i<n);d.classList.toggle('cur',i===n);});typeset(body);kick();}
+  pv.addEventListener('click',()=>{stop();if(n>0){n--;render();}});
+  nx.addEventListener('click',()=>{stop();if(n<steps.length-1){n++;render();}});
+  pl.addEventListener('click',()=>{if(timer){stop();return;}if(n===steps.length-1){n=0;render();}pl.setAttribute('aria-pressed','true');pl.textContent='❚❚ Pause';
+    timer=setInterval(()=>{if(w.offsetParent===null||n>=steps.length-1){stop();return;}n++;render();if(n===steps.length-1)stop();},7000);});
+  if(cv)figs.push({cv,name:w.dataset.fig,ratio:parseFloat(w.dataset.ratio)||0.66,step:()=>n});
+  render();
+});
+
+/* sliders that feed figures */
+function bindOut(id,fmt){const el=$('#'+id),o=$('#'+id+'-o');const u=()=>{o.textContent=fmt(+el.value);kick();};el.addEventListener('input',u);u();return el;}
+
+
+const twTh=bindOut('tw-th',v=>v+'°'), twS=bindOut('tw-s',v=>v.toFixed(2));
+const pnN=bindOut('pn-n',v=>String(v)), pnD=bindOut('pn-d',v=>v.toFixed(2)), pnTh=bindOut('pn-th',v=>v.toFixed(1)+'°'), pnB=bindOut('pn-b',v=>v+'°');
+$$('[data-pn]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.pn;
+  if(p==='broad'){pnN.value=6;pnD.value=0.5;pnB.value=0;pnTh.value=90;}
+  else if(p==='many'){pnN.value=16;pnD.value=0.5;pnB.value=0;pnTh.value=90;}
+  else if(p==='tilt'){pnN.value=8;pnD.value=0.5;pnB.value=-60;pnTh.value=70.5;}
+  else{pnN.value=8;pnD.value=0.4;pnB.value=-144;pnTh.value=0;}
+  [pnN,pnD,pnB,pnTh].forEach(e=>e.dispatchEvent(new Event('input')));}));
+const afN=(psi,N)=>{const s=Math.sin(psi/2);return Math.abs(s)<1e-9?N:Math.abs(Math.sin(N*psi/2)/s);};
+
+function horn(ctx,x,y,dir,col){/* small horn symbol, mouth facing dir (+1 right, -1 left) */
+  line(ctx,x-dir*22,y-4,x-dir*6,y-4,col,2.5);line(ctx,x-dir*22,y+4,x-dir*6,y+4,col,2.5);line(ctx,x-dir*6,y-4,x+dir*8,y-15,col,2.5);line(ctx,x-dir*6,y+4,x+dir*8,y+15,col,2.5);}
+
+/* ---------- FIG: Friis ---------- */
+FIG.friis=(ctx,w,h,step,t)=>{const tx=44,rx=w-52,cy=h*0.52,R=rx-tx;
+  ctx.save();ctx.beginPath();ctx.rect(0,22,w,h-44);ctx.clip();
+  if(step>=1){const N=7,sp=R/5,ph=reduce?0.4:(t*0.35)%1;for(let i=0;i<N;i++){const r_=(i+ph)*sp;if(r_<14)continue;const a=clamp(1.3-r_/(R*1.25),0.08,0.9);
+      if(step>=2){ctx.globalAlpha=a*0.28;ctx.strokeStyle=C.accent;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(tx,cy,r_,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=a;ctx.lineWidth=3;ctx.beginPath();ctx.arc(tx,cy,r_,-0.42,0.42);ctx.stroke();}
+      else{ctx.globalAlpha=a*0.7;ctx.strokeStyle=C.accent;ctx.lineWidth=2;ctx.beginPath();ctx.arc(tx,cy,r_,0,Math.PI*2);ctx.stroke();}}
+    ctx.globalAlpha=1;}
+  if(step===1){ctx.setLineDash([6,5]);ctx.strokeStyle=C.muted;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(tx,cy,R,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}
+  ctx.restore();
+  if(step>=3){const rw=24,rh=h*0.36;ctx.globalAlpha=0.2;ctx.fillStyle=C.e;ctx.fillRect(rx-rw,cy-rh/2,rw,rh);ctx.globalAlpha=1;ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle=C.e;ctx.lineWidth=2;ctx.strokeRect(rx-rw,cy-rh/2,rw,rh);ctx.restore();txt(ctx,'A_R',rx-rw/2,cy-rh/2-11,C.e,'center',13.5,700);}
+  horn(ctx,tx,cy,1,C.ink);horn(ctx,rx+8,cy,-1,C.ink);
+  arrow(ctx,4,cy,tx-24,cy,C.e,2.4,8);txt(ctx,'P_T',6,cy-14,C.e,'left',13.5,700);
+  if(step===0||step>=4){arrow(ctx,rx+32,cy,w-4,cy,C.h,2.4,8);txt(ctx,'P_R',w-6,cy-14,C.h,'right',13.5,700);}
+  const by=h-14;arrow(ctx,(tx+rx)/2,by,rx,by,C.muted,1.6,7);arrow(ctx,(tx+rx)/2,by,tx,by,C.muted,1.6,7);txt(ctx,'R',(tx+rx)/2,by-10,C.ink,'center',13.5,700);
+  const top=['transmit','isotropic: P_T spread over 4πR²','with gain: S = G_T P_T / 4πR²','caught: P_{int} = S × A_R','out of the receiver: P_R = e_R P_{int}','P_R / P_T = G_T G_R (λ / 4πR)²','P_R / P_T = G_T G_R (λ / 4πR)²'][step];
+  if(step===0){txt(ctx,'transmitter',tx-22,cy+30,C.muted,'left',12);txt(ctx,'receiver',rx+32,cy+30,C.muted,'right',12);}
+  else txt(ctx,top,w/2,11,step>=5?C.accent:C.ink,'center',13,700);
+};
+
+/* ---------- lab: Friis calculator ---------- */
+(function(){const Rs=$('#fr-r'),Fs=$('#fr-f'),Ps=$('#fr-p'),Gt=$('#fr-gt'),Gr=$('#fr-gr');
+  const eng=(v,u)=>{const a=Math.abs(v);if(a===0)return '0 '+u;const p=[[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p'],[1e-15,'f']];for(const q of p){if(a>=q[0])return (v/q[0]).toPrecision(3)+' '+q[1]+u;}return v.toExponential(2)+' '+u;};
+  const vals=()=>{const R=Math.pow(10,+Rs.value),f=Math.pow(10,+Fs.value),P=Math.pow(10,+Ps.value),gt=+Gt.value,gr=+Gr.value,lam=300/f;return {R,f,P,gt,gr,lam};};
+  const prdBm=(v,R)=>10*Math.log10(v.P*1000)+v.gt+v.gr+20*Math.log10(v.lam/(4*Math.PI*R));
+  window.__friis=vals;
+  function upd(){const v=vals(),path=Math.pow(v.lam/(4*Math.PI*v.R),2),ratio=path*Math.pow(10,(v.gt+v.gr)/10),pr=v.P*ratio;
+    $('#fr-r-o').textContent=v.R>=1000?(v.R/1000).toPrecision(3)+' km':v.R.toPrecision(3)+' m';
+    $('#fr-f-o').textContent=v.f>=1000?(v.f/1000).toPrecision(3)+' GHz':v.f.toPrecision(3)+' MHz';
+    $('#fr-p-o').textContent=eng(v.P,'W');
+    $('#fr-gt-o').textContent=v.gt.toFixed(2)+' dBi = '+Math.pow(10,v.gt/10).toFixed(2);$('#fr-gr-o').textContent=v.gr.toFixed(2)+' dBi = '+Math.pow(10,v.gr/10).toFixed(2);
+    $('#fr-lam').textContent=v.lam>=1?v.lam.toPrecision(3)+' m':(v.lam*100).toPrecision(3)+' cm';
+    $('#fr-path').textContent=path.toExponential(2)+'  ('+(10*Math.log10(path)).toFixed(1)+' dB)';
+    $('#fr-ratio').textContent=ratio.toExponential(2);
+    $('#fr-pr').textContent=eng(pr,'W')+'  ('+(10*Math.log10(pr*1000)).toFixed(1)+' dBm)';
+    $('#fr-say').textContent=v.R<2*v.lam?'Careful: this distance is not far compared with the wavelength, so the far-field formula is being stretched.':'Every time the distance goes up ten times, the received power drops by a factor of 100 (20 dB). That is the straight line in the graph.';kick();}
+  [Rs,Fs,Ps,Gt,Gr].forEach(i=>i.addEventListener('input',upd));
+  $$('#flab [data-fp]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.fp;
+    if(p==='fm'){Rs.value=3;Fs.value=2;Ps.value=0;Gt.value=2.15;Gr.value=2.15;}
+    else if(p==='wifi'){Rs.value=Math.log10(8).toFixed(2);Fs.value=Math.log10(2400).toFixed(2);Ps.value=-1;Gt.value=2.15;Gr.value=0;}
+    else{Rs.value=Math.log10(2000).toFixed(2);Fs.value=Math.log10(1900).toFixed(2);Ps.value=1.3;Gt.value=17;Gr.value=-3;}upd();}));
+  FIG.fplot=(ctx,w,h)=>{const v=vals(),ml=46,mr=14,mt=24,mb=32;const y0=-160,y1=60;
+    const X=l=>ml+(w-ml-mr)*l/5,Y=d=>h-mb-(h-mt-mb)*(d-y0)/(y1-y0);
+    [-150,-100,-50,0,50].forEach(d=>{line(ctx,X(0),Y(d),X(5),Y(d),C.rule,1);txt(ctx,String(d),ml-6,Y(d),C.muted,'right',11);});
+    [['1 m',0],['10 m',1],['100 m',2],['1 km',3],['10 km',4],[w>460?'100 km':'',5]].forEach(q=>{line(ctx,X(q[1]),Y(y0),X(q[1]),Y(y0)+4,C.muted,1);if(q[0])txt(ctx,q[0],X(q[1]),h-mb+14,C.muted,q[1]===5?'right':q[1]===0?'left':'center',11);});
+    txt(ctx,'received power (dBm) vs. distance',X(0),9,C.muted,'left',11.5);
+    line(ctx,X(0),Y(-100),X(5),Y(-100),C.e,1.3,true);txt(ctx,'about −100 dBm: a typical receiver limit',X(5)-2,Y(-100)+12,C.e,'right',11,600);
+    ctx.save();ctx.beginPath();ctx.rect(X(0),Y(y1),X(5)-X(0),Y(y0)-Y(y1));ctx.clip();
+    ctx.strokeStyle=C.accent;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(0),Y(prdBm(v,1)));ctx.lineTo(X(5),Y(prdBm(v,1e5)));ctx.stroke();ctx.restore();
+    const l=+Rs.value,d=prdBm(v,v.R);line(ctx,X(l),Y(y0),X(l),Y(clamp(d,y0,y1)),C.ink,1.2,true);dot(ctx,X(l),Y(clamp(d,y0,y1)),C.ink,6.5);
+    txt(ctx,d.toFixed(1)+' dBm',X(l)+(l>3.8?-10:10),Y(clamp(d,y0,y1))-13,C.ink,l>3.8?'right':'left',12.5,700);};
+  figs.push({cv:$('#fr-cv'),name:'fplot',ratio:0.56,minH:210,maxH:290,step:()=>0});
+  upd();})();
+
+/* ---------- FIG: two elements ---------- */
+FIG.two=(ctx,w,h,step,t)=>{const deg=+twTh.value,th=deg*RAD,sl=+twS.value;
+  const xw=w*0.26,cy=h*0.56,sp=clamp(sl*h*0.3,14,h*0.36)/2;
+  const dx=Math.sin(th),dy=-Math.cos(th);
+  arrow(ctx,xw,h-14,xw,16,C.rule,1.5,7);txt(ctx,'z',xw+9,18,C.muted,'left',12.5,600);line(ctx,xw-26,cy,w*0.62,cy,C.rule,1.2);
+  const E1=[xw,cy-sp],E2=[xw,cy+sp];
+  const rayLen=(x,y)=>{let m=1e9;if(dx>1e-6)m=Math.min(m,(w-14-x)/dx);if(dy<-1e-6)m=Math.min(m,(14-y)/dy);if(dy>1e-6)m=Math.min(m,(h-14-y)/dy);return Math.max(20,m);};
+  if(step===2){/* near P: rays converge */
+    const L=Math.min(w*0.55,rayLen(xw,cy)*0.92),P=[xw+dx*L,cy+dy*L];
+    line(ctx,E1[0],E1[1],P[0],P[1],C.e,2.2);line(ctx,E2[0],E2[1],P[0],P[1],C.e,2.2);line(ctx,xw,cy,P[0],P[1],C.h,2.2);
+    dot(ctx,P[0],P[1],C.ink,6);txt(ctx,'P',P[0]+10,P[1]-8,C.ink,'left',14,700);
+    txt(ctx,'R_1',(E1[0]+P[0])/2+dy*13,(E1[1]+P[1])/2-dx*13-2,C.e,'center',13,700);txt(ctx,'R_2',(E2[0]+P[0])/2-dy*14,(E2[1]+P[1])/2+dx*14,C.e,'center',13,700);txt(ctx,'R',xw+dx*L*0.72-dy*2,cy+dy*L*0.72+11,C.h,'center',13,700);
+  }else if(step>=3){const L0=rayLen(xw,cy),L1=rayLen(E1[0],E1[1]),L2=rayLen(E2[0],E2[1]);
+    arrow(ctx,E1[0],E1[1],E1[0]+dx*L1,E1[1]+dy*L1,C.ink,2,8);arrow(ctx,E2[0],E2[1],E2[0]+dx*L2,E2[1]+dy*L2,C.ink,2,8);arrow(ctx,xw,cy,xw+dx*L0,cy+dy*L0,C.h,2,8);
+    if(step>=4){const f=sp*Math.cos(th);const F1=[xw+dx*f,cy+dy*f],F2=[xw-dx*f,cy-dy*f];
+      line(ctx,E1[0],E1[1],F1[0],F1[1],C.muted,1.4,true);line(ctx,E2[0],E2[1],F2[0],F2[1],C.muted,1.4,true);line(ctx,F2[0],F2[1],F1[0],F1[1],C.e,5);
+      txt(ctx,'each: (s/2) cos θ = '+(sl/2*Math.cos(th)).toFixed(2)+' λ',w-10,h-13,C.e,'right',12.5,700);}
+    else txt(ctx,'parallel rays: same size, R_1 ≈ R_2 ≈ R',w-10,h-13,C.ink,'right',12.5,700);
+    ctx.strokeStyle=C.ink;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(xw,cy,20,-Math.PI/2,-Math.PI/2+th,false);ctx.stroke();txt(ctx,'θ',xw+30*Math.sin(th/2)+2,cy-30*Math.cos(th/2),C.ink,'center',13,700);}
+  /* elements */
+  line(ctx,E1[0],E1[1]-7,E1[0],E1[1]+7,C.ink,6);line(ctx,E2[0],E2[1]-7,E2[0],E2[1]+7,C.ink,6);
+  txt(ctx,'+s/2',xw-12,E1[1],C.accent,'right',12.5,700);txt(ctx,'−s/2',xw-12,E2[1],C.accent,'right',12.5,700);
+  if(step===0){txt(ctx,'antenna 1',xw+14,E1[1],C.ink,'left',12.5,600);txt(ctx,'antenna 2',xw+14,E2[1],C.ink,'left',12.5,600);txt(ctx,'s = '+sl.toFixed(2)+' λ apart',w*0.5,cy-sp-52,C.accent,'left',12.5,700);txt(ctx,'same current in both',w*0.5,cy-sp-33,C.muted,'left',12);}
+  if(step===1){ctx.globalAlpha=0.9;const R0=h*0.2;[1,-1].forEach(sg=>{ctx.strokeStyle=C.accent;ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<=180;i++){const a=i*RAD,r_=R0*Math.sin(a);const x=E1[0]+sg*r_*Math.sin(a),y=E1[1]-r_*Math.cos(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();});ctx.globalAlpha=1;txt(ctx,'one dipole: sin θ donut',w*0.5,E1[1]-R0*0.5-16,C.accent,'left',12.5,700);}
+  /* phasor inset */
+  if(step>=5){const px=w*0.8,py=h*0.74,u=Math.min(34,w*0.1),del=Math.PI*sl*Math.cos(th);
+    ctx.strokeStyle=C.rule;ctx.lineWidth=1;ctx.beginPath();ctx.arc(px-u,py,u,0,Math.PI*2);ctx.stroke();line(ctx,px-u-u-6,py,px+u+8,py,C.rule,1);
+    const o=[px-u,py],a1=[o[0]+u*Math.cos(del),o[1]-u*Math.sin(del)],a2=[a1[0]+u*Math.cos(del),a1[1]+u*Math.sin(del)];
+    arrow(ctx,o[0],o[1],a1[0],a1[1],C.e,2.4,8);arrow(ctx,a1[0],a1[1],a2[0],a2[1],C.h,2.4,8);
+    if(Math.abs(a2[0]-o[0])>6)arrow(ctx,o[0],o[1]+ (Math.abs(del)<0.25?9:0),a2[0],a2[1]+(Math.abs(del)<0.25?9:0),C.accent,3.4,9);else dot(ctx,o[0],o[1],C.accent,5);
+    txt(ctx,'sum = 2cos('+(del/RAD).toFixed(0)+'°) = '+(2*Math.cos(del)).toFixed(2),w-10,py-u-22,C.accent,'right',12.5,700);
+    if(step===6)txt(ctx,'this is the array factor',w-10,py-u-41,C.ink,'right',12,600);}
+};
+
+/* ---------- lab: pattern multiplication ---------- */
+(function(){const Ss=$('#ml-s');
+  function upd(){const sl=+Ss.value;$('#ml-s-o').textContent=sl.toFixed(2);
+    $('#ml-af').textContent='2 cos('+(180*sl).toFixed(0)+'° × cos θ)';
+    const nl=[];for(let m=0;m<6;m++){const c=(2*m+1)/(2*sl);if(c<=1){nl.push(Math.acos(c)/RAD);nl.push(180-Math.acos(c)/RAD);}}nl.sort((a,b)=>a-b);
+    $('#ml-nl').textContent=nl.length?nl.map(v=>'θ = '+v.toFixed(0)+'°').filter((v,i,a)=>a.indexOf(v)===i).join(', '):'nowhere';
+    const ax=Math.abs(2*Math.cos(Math.PI*sl));$('#ml-ax').textContent=ax.toFixed(2)+' of a maximum 2';
+    let say;if(Math.abs(sl-0.5)<0.02)say='Half a wavelength apart: along z the two waves arrive exactly opposite and cancel, so the array factor is zero there. Sideways they arrive together. The pair is sharper than one dipole.';
+    else if(Math.abs(sl-1)<0.02)say='One wavelength apart: along z the two are a full wavelength out of step, which is back in step, so the array factor is at full strength there. The single dipole is zero in that direction, so the product still is.';
+    else if(sl<0.3)say='Close together the two act almost like one antenna. The array factor is nearly the same in every direction and the pattern barely changes.';
+    else if(sl>1.05)say='More than a wavelength apart: extra nulls and extra lobes appear in the array factor, and the product gets side lobes.';
+    else say='As the spacing grows, the array factor squeezes the sideways lobe and starts to bring back strength along z.';
+    $('#ml-say').textContent=say;kick();}
+  Ss.addEventListener('input',upd);$$('#mlab [data-ms]').forEach(b=>b.addEventListener('click',()=>{Ss.value=b.dataset.ms;upd();}));
+  function polar(ctx,cx,cy,r,fn,col,title,sub){let mx=1e-9;for(let i=0;i<=360;i++){const v=Math.abs(fn(i*RAD/2));if(v>mx)mx=v;}
+    ctx.strokeStyle=C.rule;ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();line(ctx,cx-r-5,cy,cx+r+5,cy,C.rule,1);line(ctx,cx,cy-r-5,cx,cy+r+5,C.rule,1);
+    [1,-1].forEach(sg=>{ctx.beginPath();for(let i=0;i<=720;i++){const a=i*RAD/4,q=r*Math.abs(fn(a))/mx;const x=cx+sg*q*Math.sin(a),y=cy-q*Math.cos(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.globalAlpha=0.15;ctx.fillStyle=col;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=col;ctx.lineWidth=2.6;ctx.lineJoin='round';ctx.stroke();});
+    txt(ctx,title,cx,cy-r-22,col,'center',12.5,700);if(sub)txt(ctx,sub,cx,cy+r+17,C.muted,'center',11.5);}
+  FIG.mul=(ctx,w,h)=>{const sl=+Ss.value;const el=a=>Math.sin(a),af=a=>Math.cos(Math.PI*sl*Math.cos(a)),tot=a=>el(a)*af(a);
+    if(w>=520){const r=Math.min((w-120)/6,h*0.34),cy=h*0.52,xs=[w/6+6,w/2,w*5/6-6];
+      polar(ctx,xs[0],cy,r,el,C.h,'one dipole','sin θ');polar(ctx,xs[1],cy,r,af,C.e,'array factor','cos(π s/λ · cos θ)');polar(ctx,xs[2],cy,r,tot,C.accent,'the pair','product');
+      txt(ctx,'×',(xs[0]+xs[1])/2,cy,C.ink,'center',22,700);txt(ctx,'=',(xs[1]+xs[2])/2,cy,C.ink,'center',22,700);}
+    else{const r=Math.min(w*0.19,h*0.15),y1=h*0.24,r2=Math.min(w*0.27,h*0.21),y2=h*0.73;
+      polar(ctx,w*0.25,y1,r,el,C.h,'one dipole','sin θ');polar(ctx,w*0.75,y1,r,af,C.e,'array factor','');txt(ctx,'×',w*0.5,y1,C.ink,'center',22,700);
+      polar(ctx,w*0.5,y2,r2,tot,C.accent,'= the pair','');txt(ctx,'z ↑',12,14,C.muted,'left',11.5);}};
+  figs.push({cv:$('#ml-cv'),name:'mul',ratio:1.05,minH:300,maxH:400,step:()=>0});
+  /* wide screens get a flatter canvas */
+  const f=figs[figs.length-1];const fix=()=>{const wide=f.cv.clientWidth>=520;f.ratio=wide?0.42:1.05;f.minH=wide?220:300;f.maxH=wide?300:400;};fix();window.addEventListener('resize',fix);
+  upd();})();
+
+/* ---------- FIG: N elements, phasor chain + pattern ---------- */
+FIG.poly=(ctx,w,h,step,t)=>{const N=+pnN.value,dl=+pnD.value,deg=+pnTh.value,th=deg*RAD,beta=+pnB.value*RAD;
+  const psiOf=a=>2*Math.PI*dl*Math.cos(a)+beta,psi=psiOf(th),A=afN(psi,N);
+  /* left: phasor chain */
+  const bx=12,bw=w*0.44,by=34,bh=h-34-40,u=(bw-10)/N,ox=bx+4,oy=by+bh*0.5;
+  ctx.strokeStyle=C.rule;ctx.lineWidth=1;ctx.strokeRect(bx,by,bw,bh);
+  ctx.save();ctx.beginPath();ctx.rect(bx,by,bw,bh);ctx.clip();
+  let x=ox,y=oy;const pts=[[x,y]];for(let k=0;k<N;k++){x+=u*Math.cos(k*psi);y-=u*Math.sin(k*psi);pts.push([x,y]);}
+  /* keep the chain inside the box by centering vertically */
+  let mn=1e9,mxv=-1e9;pts.forEach(p=>{mn=Math.min(mn,p[1]);mxv=Math.max(mxv,p[1]);});const sh=by+bh/2-(mn+mxv)/2;
+  let mnx=1e9;pts.forEach(p=>{mnx=Math.min(mnx,p[0]);});const shx=mnx<bx+4?bx+4-mnx:0;
+  for(let k=0;k<N;k++){const a=pts[k],b=pts[k+1];arrow(ctx,a[0]+shx,a[1]+sh,b[0]+shx,b[1]+sh,k%2?C.h:C.e,u<14?1.6:2.2,Math.min(8,u*0.5));}
+  const s0=pts[0],sN=pts[N];if(Math.hypot(sN[0]-s0[0],sN[1]-s0[1])>5)arrow(ctx,s0[0]+shx,s0[1]+sh,sN[0]+shx,sN[1]+sh,C.accent,3.6,10);else{ctx.strokeStyle=C.accent;ctx.lineWidth=3;ctx.beginPath();ctx.arc(s0[0]+shx,s0[1]+sh,6,0,Math.PI*2);ctx.stroke();}
+  ctx.restore();
+  txt(ctx,'ψ = '+(((psi/RAD)%360+540)%360-180).toFixed(0)+'° per step',bx,by-13,C.ink,'left',12.5,700);
+  txt(ctx,'|AF| = '+A.toFixed(2)+' of '+N,bx+6,by+bh-12,C.accent,'left',13,700);
+  /* right: polar pattern */
+  const cx=w*0.74,cy=by+bh*0.5,Rm=Math.min(w*0.235,bh*0.5);
+  ctx.strokeStyle=C.rule;ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,Rm,0,Math.PI*2);ctx.stroke();line(ctx,cx-Rm-5,cy,cx+Rm+5,cy,C.rule,1);arrow(ctx,cx,cy+Rm+5,cx,cy-Rm-9,C.muted,1.3,6);txt(ctx,'z',cx+8,cy-Rm-4,C.muted,'left',12,600);
+  [1,-1].forEach(sg=>{ctx.beginPath();for(let i=0;i<=1440;i++){const a=i*RAD/8,q=Rm*afN(psiOf(a),N)/N;const px=cx+sg*q*Math.sin(a),py=cy-q*Math.cos(a);i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.globalAlpha=0.14;ctx.fillStyle=C.accent;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=C.accent;ctx.lineWidth=2.4;ctx.lineJoin='round';ctx.stroke();});
+  /* the row of antennas, and the probe */
+  const al=Math.min(Rm*0.5,6+N*2);for(let k=0;k<N;k++){dot(ctx,cx,cy-al+2*al*k/(N-1),C.ink,1.8);}
+  const q=Rm*A/N;line(ctx,cx,cy,cx+Rm*1.04*Math.sin(th),cy-Rm*1.04*Math.cos(th),C.muted,1.2,true);dot(ctx,cx+q*Math.sin(th),cy-q*Math.cos(th),C.ink,5);
+  txt(ctx,'pattern, looking at θ = '+deg.toFixed(0)+'°',w-10,by-13,C.ink,'right',12,600);
+  let foot;if(Math.abs(beta)<1e-6){const xx=1/(N*dl);foot=xx<=1?'null to null: 2λ/Nd = '+(2*xx).toFixed(2)+' rad ≈ '+(2*xx/RAD).toFixed(0)+'°':'beam fills the whole space';}
+  else{const c0=-beta/(2*Math.PI*dl);foot=Math.abs(c0)<=1?'beam now points at θ = '+(Math.acos(c0)/RAD).toFixed(0)+'°':'ψ never reaches 0: no full beam';}
+  txt(ctx,foot,w/2,by+bh+16,Math.abs(beta)<1e-6?C.ink:C.e,'center',12.5,600);
+};
+
+/* ---------- start ---------- */
+readColors();
+let start=0;
+const hm=/^#ch(\d+)$/.exec(location.hash||''); if(hm) start=+hm[1];
+else { try{const s=localStorage.getItem(STORE_KEY); if(s!==null&&+s<chapters.length) start=+s;}catch(e){} }
+go(start,false);
+if(reduce)kick();else requestAnimationFrame(tick);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
+})();
+</script>
+
+</body></html>

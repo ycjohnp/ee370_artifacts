@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vector Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script src="../../assets/lesson.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Vector analysis review</div>
+  <h1>Vectors, Dot, Cross, Del</h1>
+  <p class="lede">The maths the whole course is written in. First the arrows themselves, then the two ways to multiply them, then the three coordinate systems, and last the del operator, which turns fields into gradients, divergences and curls.</p>
+  <p class="lede links">Before this: <a href="../fields-and-notation/">The Language of Fields</a> (what a field is) · After this: <a href="../phasors/">Phasors from Scratch</a></p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>A vector is a size and a direction; the dot product measures how much two of them line up, the cross product builds a third one at right angles to both, and del (∇) turns a field into its slope, its spreading and its swirling.</p></div>
+  <p>Your notes are five pages of definitions in Ulaby's chapter 3 order: vector algebra on pages 1 to 3, coordinate systems on pages 3 and 4, and del on pages 4 and 5. This lesson follows the same order and draws every one of them.</p>
+  <div class="callout"><span class="label">Where this lesson comes from</span>
+    <ul>
+      <li><b>Only your pages.</b> The notes have no date and there is no recording for this one, so nothing here is attributed to the lecture beyond what is written on the pages.</li>
+      <li><b>Every number is mine.</b> Your pages have formulas but no worked examples. Each formula here gets one worked number, and I say so.</li>
+      <li><b>Gaps filled.</b> The pictures, the coordinate conversions, and what gradient, divergence and curl actually mean are my additions. They are flagged as I go.</li>
+      <li><b>Notation.</b> Your notes underline vectors (\(\underline{A}\)). Here, as in Ulaby, a vector is bold: \(\mathbf{A}\). Its size is the plain letter \(A = |\mathbf{A}|\).</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>Arrows and their parts<br><span class="t">Built in seven steps on a grid, ending with an arrow that flips</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Two ways to multiply<br><span class="t">Slide the angle to move the dot product's shadow, then watch the cross product's arrow flip</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Three coordinate systems<br><span class="t">One point described three ways, with unit vectors that turn as it moves</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Del and the gradient<br><span class="t">Arrows climbing a hill, and how steep any other direction is</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Divergence, curl, Laplacian<br><span class="t">Flowing fields with a flux box and a paddle wheel; switch between eight fields</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Wrap up<br><span class="t">Fixes for your notes and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Arrows" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Arrows and their parts</h2>
+  <div class="idea"><span class="label">The idea</span><p>A vector is a size times a direction. Write it as three components, along x, y and z. Then adding, subtracting and scaling are done one component at a time.</p></div>
+  <p>This is your page 1, top to bottom. To keep the picture flat, the examples live in the xy-plane (their z component is zero). Every formula works the same with a z term added.</p>
+  <div class="walk" id="w-vec" data-label="A grid with the vector A equals 3 x-hat plus 4 y-hat drawn as an arrow, then its components, its unit vector, a second vector B added head to tail, the difference A minus B, a distance vector between two points, and A multiplied by a changing number k"></div>
+  <h3>The same thing in three dimensions</h3>
+  <p>Example (mine): \(P_1 = (1, 2, 3)\) and \(P_2 = (3, 5, 9)\) in meters. Then</p>
+  <div class="eq">\[\mathbf{R}_{12} = \xh(3-1) + \yh(5-2)\]\[+ \zh(9-3)\]\[= 2\xh + 3\yh + 6\zh\ \text{m}\]</div>
+  <p>and the distance is \(d = \sqrt{2^2 + 3^2 + 6^2} = \sqrt{49} = 7\ \text{m}\). Check: it is longer than any one of the three steps (6 m is the biggest), and shorter than their sum (11 m), as a straight line should be.</p>
+  <div class="lab" id="r12lab">
+    <div class="lab-head"><span class="kicker">Picture · the 2-3-6 box</span><span class="muted" style="font-size:13px">2 along x, 3 along y, 6 up</span></div>
+    <canvas id="r12-cv" role="img" aria-label="Three-dimensional axes with the points P1 at (1, 2, 3) and P2 at (3, 5, 9), a dashed path that steps 2 along x, 3 along y and 6 along z, and the green distance vector R12 from P1 to P2 labelled d equals 7 meters"></canvas>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Dot, cross" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Two ways to multiply</h2>
+  <div class="idea"><span class="label">The idea</span><p>The dot product gives a number: how much of one vector lies along the other. The cross product gives a vector at right angles to both, whose length is the area of the parallelogram they span.</p></div>
+  <div class="walk" id="w-dot" data-label="Two vectors A and B drawn tail to tail with the angle theta between them, the shadow of B on A, and a number line showing the dot product changing sign as theta passes 90 degrees">
+    <div class="ctrls">
+      <label class="ctrl"><span>Angle θ<sub>AB</sub></span> <output id="dot-th-o"></output><input type="range" id="dot-th" min="0" max="180" step="0.1" value="50"></label>
+      <label class="ctrl"><span>Length |B|</span> <output id="dot-b-o"></output><input type="range" id="dot-b" min="0.5" max="4" step="0.1" value="3"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="dot-try"><span class="lbl">Try:</span>
+    <button class="btn small" data-preset="a0">θ = 0°</button>
+    <button class="btn small" data-preset="a60">60°</button>
+    <button class="btn small" data-preset="a90">90°</button>
+    <button class="btn small" data-preset="a120">120°</button>
+    <button class="btn small" data-preset="a180">180°</button>
+  </div>
+
+  <h3>The cross product</h3>
+  <p>Your page 2, second half, and the top of page 3. The picture is in 3D: \(\mathbf{A}\) and \(\mathbf{B}\) lie flat on the floor, and their cross product stands up out of it.</p>
+  <div class="walk" id="w-cross" data-label="Vectors A and B lying in a horizontal plane with the parallelogram they span shaded, and the cross product drawn as an arrow standing straight up from the plane, whose length is the parallelogram's area and whose direction flips when the order is swapped">
+    <div class="ctrls">
+      <label class="ctrl"><span>Angle θ<sub>AB</sub></span> <output id="cr-th-o"></output><input type="range" id="cr-th" min="0" max="180" step="1" value="60"></label>
+    </div>
+  </div>
+  <div class="btnrow" id="cr-try"><span class="lbl">Order:</span>
+    <button class="btn small" id="cr-ab" type="button" aria-pressed="true">A × B</button>
+    <button class="btn small" id="cr-ba" type="button" aria-pressed="false">B × A</button>
+  </div>
+  <div class="pair">
+    <div class="card"><b>Dot product</b><p>A number. Commutative: \(\mathbf{A}\cdot\mathbf{B} = \mathbf{B}\cdot\mathbf{A}\). Zero when the vectors are perpendicular.</p><div class="eq">\[\mathbf{A}\cdot\mathbf{B} = AB\cos\theta_{AB}\]</div></div>
+    <div class="card"><b>Cross product</b><p>A vector. Anti-commutative: \(\mathbf{A}\times\mathbf{B} = -\mathbf{B}\times\mathbf{A}\). Zero when the vectors are parallel.</p><div class="eq">\[\mathbf{A}\times\mathbf{B} = \hat{\mathbf{n}}\,AB\sin\theta_{AB}\]</div></div>
+  </div>
+  <p>Both are distributive, as your page 2 says: \(\mathbf{A}\cdot(\mathbf{B}+\mathbf{C}) = \mathbf{A}\cdot\mathbf{B} + \mathbf{A}\cdot\mathbf{C}\), and the same with \(\times\). Just under the determinant on your page 3, above the divider, is the other warning: the cross product is not associative. A quick check with unit vectors (mine):</p>
+  <div class="eq">\[\xh\times(\xh\times\yh) = \xh\times\zh = -\yh\]\[(\xh\times\xh)\times\yh = \mathbf{0}\times\yh = \mathbf{0}\]</div>
+  <p class="muted" style="font-size:14.5px">So the brackets matter. Not in your notes, but useful later: \(\mathbf{A}\times(\mathbf{B}\times\mathbf{C}) = \mathbf{B}(\mathbf{A}\cdot\mathbf{C}) - \mathbf{C}(\mathbf{A}\cdot\mathbf{B})\), the "BAC minus CAB" rule. Plane waves use the cross product to get H from E in one line: see <a href="../plane-waves-2/">Plane Waves, Part Two</a>.</p>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Coordinates" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Three coordinate systems</h2>
+  <div class="idea"><span class="label">The idea</span><p>One point, three addresses: (x, y, z), (r, φ, z) and (R, θ, φ). Cartesian unit vectors point the same way everywhere; the round ones turn as you move.</p></div>
+  <p>Your page 3 writes \(\mathbf{A}\) in spherical and cylindrical form and pastes two reference tables; page 4 starts with the spherical differential lengths. The walkthrough draws all of it around one point, \(P\).</p>
+  <div class="walk" id="w-coord" data-label="Three-dimensional axes with a point P, showing its Cartesian coordinates, then its cylindrical coordinates r, phi and z with unit vectors r-hat, phi-hat and z-hat, then its spherical coordinates R, theta and phi with unit vectors, then the point circling the z axis while its unit vectors turn, and finally a small box at P whose edges are the spherical differential lengths"></div>
+  <div class="pair">
+    <div class="card"><b>Cylindrical (r, φ, z)</b><p>\(r \ge 0\) is the distance from the z axis, \(0 \le \phi < 2\pi\) the angle from the x axis. Your pasted table calls \(r\) by the letter \(\rho\); same thing.</p><div class="eq">\[\mathbf{A} = A_r\hat{\mathbf{r}} + A_\phi\ph + A_z\zh\]</div><p>Cycle: \(\hat{\mathbf{r}}\times\ph = \zh\). Lengths: \(dr,\ r\,d\phi,\ dz\).</p></div>
+    <div class="card"><b>Spherical (R, θ, φ)</b><p>\(R \ge 0\) is the distance from the origin, \(0 \le \theta \le \pi\) the angle down from \(+z\), and \(\phi\) the same as in cylindrical.</p><div class="eq">\[\mathbf{A} = A_R\Rh + A_\theta\th + A_\phi\ph\]</div><p>Cycle: \(\Rh\times\th = \ph\). Lengths: \(dR,\ R\,d\theta,\ R\sin\theta\,d\phi\).</p></div>
+  </div>
+  <div class="callout"><span class="label">One careful point about the round unit vectors</span><p>\(\hat{\mathbf{r}}\), \(\ph\), \(\Rh\) and \(\th\) depend on where you are. So you can add two cylindrical vectors component by component only if they sit at the same point. When in doubt, convert to x, y, z first. This is not in your notes; it is the most common trap with these systems.</p></div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Gradient" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Del and the gradient</h2>
+  <div class="idea"><span class="label">The idea</span><p>Del is a vector made of derivatives. Applied to a scalar field it gives the gradient: an arrow that points straight uphill, with a length equal to how steep the hill is there.</p></div>
+  <p>Your page 4 defines \(\nabla\) and labels \(\nabla T\) "Gradient" with a bracket underneath. It doesn't say what the arrow means, so that is the job of this picture. The hill is my example: a temperature \(T(x, y) = 9 - x^2 - 2y^2\) in °C, with \(x\) and \(y\) in meters.</p>
+  <div class="walk" id="w-grad" data-label="Contour map of a temperature hill with its peak at the origin, a point P on the 6 degree contour, the two partial derivatives drawn as arrows at P, the gradient arrow pointing uphill across the contours, a field of gradient arrows everywhere, and a probe direction turning around P with its rate of change"></div>
+  <p class="muted" style="font-size:14.5px">The gradient carries units: °C per meter here, volts per meter for a potential. That is why, later, \(\mathbf{E} = -\nabla V\) comes out in V/m.</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Div, curl" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Divergence, curl, Laplacian</h2>
+  <div class="idea"><span class="label">The idea</span><p>Divergence asks whether a field spreads out from a point (a source or a sink). Curl asks whether it swirls there. Each has a theorem that trades a boundary for the inside.</p></div>
+  <p>Pages 4 and 5. Think of each field as water flowing: the moving dots ride along with it. A small dashed box measures what flows out (divergence), and a paddle wheel spins if the flow swirls (curl). The buttons under the figure switch between fields at any step.</p>
+  <div class="walk" id="w-field" data-label="A vector field drawn as a grid of arrows with tracer dots flowing along it, a small box showing the flow in and out through each side, and a paddle wheel that turns at a rate set by the curl"></div>
+  <div class="btnrow" id="fld-try"><span class="lbl">Field:</span>
+    <button class="btn small" type="button" data-fld="source">Source</button>
+    <button class="btn small" type="button" data-fld="sink">Sink</button>
+    <button class="btn small" type="button" data-fld="rot">Rotation</button>
+    <button class="btn small" type="button" data-fld="shear">Shear</button>
+    <button class="btn small" type="button" data-fld="spiral">Spiral</button>
+    <button class="btn small" type="button" data-fld="wire">Wire</button>
+    <button class="btn small" type="button" data-fld="unif">Uniform</button>
+    <button class="btn small" type="button" data-fld="hill">Hill's gradient</button>
+  </div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Operator</th><th>Takes</th><th>Gives</th><th>Measures</th></tr></thead>
+    <tbody>
+      <tr><td>\(\nabla T\)</td><td>scalar</td><td>vector</td><td>steepest slope, pointing uphill</td></tr>
+      <tr><td>\(\nabla\cdot\mathbf{E}\)</td><td>vector</td><td>scalar</td><td>net outflow per unit volume</td></tr>
+      <tr><td>\(\nabla\times\mathbf{B}\)</td><td>vector</td><td>vector</td><td>circulation per unit area, axis by the right-hand rule</td></tr>
+      <tr><td>\(\nabla^2 V\)</td><td>scalar</td><td>scalar</td><td>divergence of the gradient</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="font-size:14.5px">These four operators are how Maxwell's equations are written. See them at work in <a href="../maxwell-to-plane-waves/">Maxwell to Plane Waves</a>.</p>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p><b>A</b>·<b>B</b> = AB cos θ = A<sub>x</sub>B<sub>x</sub> + A<sub>y</sub>B<sub>y</sub> + A<sub>z</sub>B<sub>z</sub>. |<b>A</b> × <b>B</b>| = AB sin θ, at right angles to both by the right-hand rule, and <b>A</b> × <b>B</b> = −<b>B</b> × <b>A</b>. The unit vectors cross around the cycle x → y → z → x: x × y gives z, y × z gives x, z × x gives y, and going backwards costs a minus sign. Spherical lengths: dR, R dθ, R sin θ dφ. ∇T points uphill. ∇·<b>E</b> is outflow per volume. ∇ × <b>B</b> is swirl per area. ∇²V = ∇·(∇V).</p></div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Word</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Scalar field</td><td>A number at every point, like temperature \(T(x,y,z)\)</td></tr>
+      <tr><td>Vector field</td><td>An arrow at every point, like \(\mathbf{E}(x,y,z)\)</td></tr>
+      <tr><td>Flux</td><td>How much of a field passes through a surface: \(\int \mathbf{E}\cdot d\mathbf{s}\)</td></tr>
+      <tr><td>Circulation</td><td>How much a field pushes you along a closed loop: \(\oint \mathbf{B}\cdot d\boldsymbol{\ell}\)</td></tr>
+      <tr><td>Divergence theorem</td><td>Total outflow through a closed surface = the divergence added up over the volume inside</td></tr>
+      <tr><td>Stokes's theorem</td><td>Circulation around a loop = the curl's flux through any surface the loop bounds</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Fixes for your notes</h3>
+  <div class="callout bad"><span class="label">Copying slips</span>
+    <ul>
+      <li><b>Page 5, the curl determinant.</b> The middle row ends in \(\partial/\partial x\); it should be \(\partial/\partial z\). The top right entry is \(z\); it should be the unit vector \(\zh\). Correct:<div class="eq">\[\nabla\times\mathbf{B} = \begin{vmatrix}\xh&\yh&\zh\\ \partial/\partial x&\partial/\partial y&\partial/\partial z\\ B_x&B_y&B_z\end{vmatrix}\]</div>This is the one that matters: with two \(\partial/\partial x\) the \(\xh\) and \(\yh\) terms come out wrong. Your long expansion just above it (written out in chapter 5) is right, so you can check the determinant against it.</li>
+      <li><b>Page 2, the vector product line.</b> It reads \(\hat{A}\times\hat{B} = \hat{n}\,AB\sin\theta_{AB}\). Drop the hats: \(\mathbf{A}\times\mathbf{B} = \hat{\mathbf{n}}\,AB\sin\theta_{AB}\). Two unit vectors would give just \(\hat{\mathbf{n}}\sin\theta_{AB}\), with no \(AB\).</li>
+      <li><b>Page 2, bottom of the blue brace.</b> \(\zh\times\xh = y\) is missing its hat: it is \(\zh\times\xh = \yh\).</li>
+      <li><b>Page 2, the red A × A line above the brace.</b> If the slashed zero is meant as \(\emptyset\), read it as the zero vector \(\mathbf{0}\): a cross product is always a vector. It is probably just a handwritten 0.</li>
+      <li><b>Page 1, the magnitude line.</b> The left side is underlined, as if it were a vector. The square root is a number: \(A = |\mathbf{A}| = \sqrt{A_x^2 + A_y^2 + A_z^2}\). In the \(\hat{A}\) line the numerator should be the vector (underlined) \(\mathbf{A}\), so \(\hat{\mathbf{a}} = \mathbf{A}/|\mathbf{A}|\); the final expression with components is right.</li>
+      <li><b>Page 3, the cylindrical line.</b> The middle term \(A_\phi\,\phi\) needs a hat: \(A_\phi\ph\). Without it, it reads as a number times an angle.</li>
+      <li><b>Page 5, Stokes and Laplacian.</b> In Stokes's theorem \(d\hat{s}\) should be the vector \(d\mathbf{s} = \hat{\mathbf{n}}\,ds\), not a unit vector. In the Laplacian the first term reads \(\partial^2 U/\partial x^2\); it is \(\partial^2 V/\partial x^2\).</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>\(\mathbf{A} = 2\xh\) and \(\mathbf{B} = 3\xh + 4\yh\). Find \(\mathbf{A}\cdot\mathbf{B}\), \(\mathbf{A}\times\mathbf{B}\) and the angle between them.</summary><p>\(\mathbf{A}\cdot\mathbf{B} = (2)(3) + 0 + 0 = 6\). \(\mathbf{A}\times\mathbf{B} = \zh\,(A_xB_y - A_yB_x)\) \(= \zh\,(2\cdot4 - 0) = 8\zh\). With \(A = 2\) and \(B = 5\): \(\cos\theta = 6/10 = 0.6\), so \(\theta = 53.1°\). Check: \(AB\sin\theta = 10 \times 0.8 = 8\), the same 8. Both vectors lie in the xy-plane, so their cross product has to point along \(\zh\).</p></details>
+  <details class="q"><summary>Two nonzero vectors have \(\mathbf{A}\cdot\mathbf{B} = 0\). Can \(\mathbf{A}\times\mathbf{B}\) also be zero?</summary><p>No. A zero dot product means \(\cos\theta = 0\), so \(\theta = 90°\). Then \(|\mathbf{A}\times\mathbf{B}| = AB\sin 90° = AB\), which is not zero. Perpendicular and parallel at once is only possible if one of the vectors is \(\mathbf{0}\).</p></details>
+  <details class="q"><summary>On the chapter 4 hill, \(T = 9 - x^2 - 2y^2\), you stand at \(P = (1, 1)\) and walk along \(\hat{\mathbf{a}} = (2\xh - \yh)/\sqrt5\). How fast does T change, and why?</summary><p>\(\nabla T = -2\xh - 4\yh\), so \(dT/d\ell = \nabla T\cdot\hat{\mathbf{a}}\) \(= (-4 + 4)/\sqrt5 = 0\ \text{°C/m}\). That direction is perpendicular to the gradient, so it runs along the contour line through \(P\): you are walking around the hill at constant height.</p></details>
+  <details class="q"><summary>In the chapter 5 figure the "Shear" field \(\mathbf{F} = y\,\xh\) has every arrow pointing the same way. Why is its curl not zero?</summary><p>\(\nabla\times\mathbf{F}\) \(= \zh\left(\dfrac{\partial F_y}{\partial x} - \dfrac{\partial F_x}{\partial y}\right)\) \(= \zh(0 - 1) = -\zh\). The flow is faster above the paddle wheel than below it, so the top blade is pushed harder and the wheel turns clockwise. Curl is about how the field changes across a point, not whether the arrows look round.</p></details>
+
+  <h3>Next</h3>
+  <p>The next lesson in this set is <a href="../phasors/">Phasors from Scratch</a>. The del operators come back in earnest in <a href="../maxwell-to-plane-waves/">Maxwell to Plane Waves</a>, where Maxwell's equations are written with exactly these divergences and curls.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your vector analysis handwritten notes.</div></footer>
+
+<script>
+(function(){
+const r = String.raw;
+const D = Lesson.draw;
+const {txt, line, dashed, arrow, dot, ring, path, curve, labeler, angleArc, dim, fmt, clamp, RAD} = D;
+
+/* ---------- small shared helpers ---------- */
+const HX = 'x̂', HY = 'ŷ', HZ = 'ẑ';
+const MINUS = '−';
+function num(v, d) {                       /* 3 -> "3", 0.6 -> "0.6", -2.25 -> "−2.25" */
+  d = d == null ? 2 : d;
+  let s = (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d);
+  if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  if (/^-0$/.test(s)) s = '0';
+  return s.replace('-', MINUS);
+}
+function vstr(cs, us, d) {                 /* [3,4] -> "3x̂ + 4ŷ" */
+  us = us || [HX, HY, HZ]; let out = '';
+  cs.forEach((c, i) => {
+    if (Math.abs(c) < 1e-9) return;
+    const a = Math.abs(c), m = (Math.abs(a - 1) < 1e-9 ? '' : num(a, d)) + us[i];
+    out += out ? (c < 0 ? ' − ' : ' + ') + m : (c < 0 ? MINUS : '') + m;
+  });
+  return out || '0';
+}
+/* The label font has no combining circumflex, so "x̂", "r̂", "φ̂", "θ̂", "R̂" would put the hat beside the letter.
+   lab(env) is the engine's labeler with one change: it draws those hats itself. (ŷ and ẑ are single precomposed characters and render fine.) */
+function lab(env) {
+  const L = labeler(env), orig = L.txt.bind(L);
+  L.txt = (ctx, s, x, y, col, align, size, weight, opts) => {
+    s = String(s); size = size || 13; weight = weight || 500;
+    if (s.indexOf('\u0302') < 0) return orig(ctx, s, x, y, col, align, size, weight, opts);
+    const plain = s.replace(/\u0302/g, ''), at = [];
+    for (let i = 0, j = 0; i < s.length; i++) { if (s[i + 1] === '\u0302') { at.push([j, s[i]]); i++; } j++; }
+    const b = orig(ctx, plain, x, y, col, align, size, weight, opts);
+    const cy = b.y + size * 0.65;
+    at.forEach(([j, ch]) => {
+      const wx = D.measure(ctx, ch, size, weight), hx = b.x + D.measure(ctx, plain.slice(0, j), size, weight) + wx / 2;
+      const up = /[A-Zθφ]/.test(ch) ? size * 0.22 : 0;
+      path(ctx, [[hx - size * 0.2, cy - size * 0.4 - up], [hx, cy - size * 0.58 - up], [hx + size * 0.2, cy - size * 0.4 - up]], col || Lesson.C.ink, Math.max(1.1, size / 11));
+    });
+    return b;
+  };
+  return L;
+}
+/* lines of text in a side panel: [text, colour, size, weight] */
+function panel(ctx, L, x, y, lines, gap) {
+  gap = gap || 22;
+  lines.forEach((ln, i) => { if (ln && ln[0]) L.txt(ctx, ln[0], x, y + i * gap, ln[1], ln[4] || 'left', ln[2] || 13, ln[3] || 600); });
+}
+/* 3D: camera at azimuth az, elevation el (degrees); returns p -> [right, up] */
+function cam(az, el) {
+  const ca = Math.cos(az * RAD), sa = Math.sin(az * RAD), ce = Math.cos(el * RAD), se = Math.sin(el * RAD);
+  return (p) => [-p[0] * sa + p[1] * ca, -p[0] * se * ca - p[1] * se * sa + p[2] * ce];
+}
+/* fit a fixed set of 3D points into a pixel box; returns p -> [px, py] and the scale */
+function fitter(proj, pts, box) {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  pts.forEach((p) => { const q = proj(p); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
+  const s = Math.min(box.w / (x1 - x0), box.h / (y1 - y0));
+  const ox = box.x + (box.w - s * (x1 - x0)) / 2 - s * x0, oy = box.y + (box.h - s * (y1 - y0)) / 2 + s * y1;
+  const P = (p) => { const q = proj(p); return [ox + s * q[0], oy - s * q[1]]; };
+  P.s = s; return P;
+}
+const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const mul3 = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+function arrow3(ctx, P, a, b, col, lw, head) { const p = P(a), q = P(b); arrow(ctx, p[0], p[1], q[0], q[1], col, lw || 2.6, head || 9); }
+function line3(ctx, P, a, b, col, lw, dash) { const p = P(a), q = P(b); line(ctx, p[0], p[1], q[0], q[1], col, lw || 1.5, dash); }
+function poly3(ctx, P, pts, col, lw, o) { path(ctx, pts.map(P), col, lw, o); }
+
+/* ======================= Chapter 1: arrows on a grid ======================= */
+const kOf = (t) => Math.round((0.25 + 1.25 * Math.sin(2 * Math.PI * t / 7)) * 100) / 100;
+Lesson.walk('w-vec', {
+  ratio: (w) => w < 520 ? 1.62 : 0.56, minH: 300, maxH: 600, freezeT: 4.53,
+  steps: [
+    {title: 'A size times a direction', html: r`<p>Your page 1 opens with \(\mathbf{A} = A\,\hat{\mathbf{a}}\) (you wrote \(\underline{A} = A\hat{\underline{A}}\)). The size \(A\) is a plain positive number. The unit vector \(\hat{\mathbf{a}}\) carries the direction and has length exactly 1.</p><p>The orange arrow is the example for this whole chapter (mine): \(\mathbf{A} = 3\xh + 4\yh\). On paper the underline or the bold face is the only thing that tells a vector from a number, so it matters.</p>`},
+    {title: 'Components', html: r`<p>Any vector can be written as steps along the three axes:</p><div class="eq">\[\mathbf{A} = A_x\xh + A_y\yh + A_z\zh\]</div><p>The numbers \(A_x, A_y, A_z\) are the <b>components</b>, the three orange arrows on your page 1. In the picture, walk 3 along \(\xh\), then 4 along \(\yh\), and you land on the tip of \(\mathbf{A}\). Here \(A_z = 0\).</p>`},
+    {title: 'Its length, and its unit vector', html: r`<p>The length comes from Pythagoras, and dividing by it leaves the direction:</p><div class="eq">\[A = |\mathbf{A}| = \sqrt{A_x^2 + A_y^2 + A_z^2}\]\[= \sqrt{9 + 16} = 5\]</div><div class="eq">\[\hat{\mathbf{a}} = \frac{\mathbf{A}}{A} = 0.6\,\xh + 0.8\,\yh\]</div><p>Check: \(0.6^2 + 0.8^2 = 1\). The green arrow ends exactly on the dashed circle of radius 1.</p>`},
+    {title: 'Adding: head to tail', html: r`<p>Add component by component. With \(\mathbf{B} = \xh - 2\yh\) (blue):</p><div class="eq">\[\mathbf{C} = \mathbf{A} + \mathbf{B}\]\[= \xh(3+1) + \yh(4-2)\]\[= 4\xh + 2\yh\]</div><p>In the picture, put \(\mathbf{B}\)'s tail on \(\mathbf{A}\)'s tip, or \(\mathbf{A}\)'s tail on \(\mathbf{B}\)'s tip. Both routes reach the same corner of the parallelogram, which is why \(\mathbf{A} + \mathbf{B} = \mathbf{B} + \mathbf{A}\), as your page says.</p>`},
+    {title: 'Subtracting', html: r`<p>\(\mathbf{D} = \mathbf{A} - \mathbf{B}\) is \(\mathbf{A} + (-\mathbf{B})\): flip \(\mathbf{B}\) (dashed blue) and add it.</p><div class="eq">\[\mathbf{D} = \xh(3-1) + \yh(4-(-2))\]\[= 2\xh + 6\yh\]</div><p>The same arrow also runs from the tip of \(\mathbf{B}\) to the tip of \(\mathbf{A}\) (dashed green). Remember that picture: it is the distance vector of the next step.</p>`},
+    {title: 'Position and distance vectors', html: r`<p>A point's <b>position vector</b> runs from the origin to it. Your notes use \(\mathbf{R}_1\) and \(\mathbf{R}_2\) without saying so: they are the position vectors of \(P_1\) and \(P_2\) (The Language of Fields wrote them lower case, \(\mathbf{r}_1\) and \(\mathbf{r}_2\); same thing). The arrow from \(P_1\) to \(P_2\) is their difference:</p><div class="eq">\[\mathbf{R}_{12} = \mathbf{R}_2 - \mathbf{R}_1,\qquad d = |\mathbf{R}_{12}|\]</div><p>Example: \(P_1 = (-2, 1)\), \(P_2 = (2, 4)\). Then \(\mathbf{R}_{12} = 4\xh + 3\yh\) and \(d = \sqrt{16 + 9} = 5\). The order matters: \(\mathbf{R}_{12}\) points from 1 to 2.</p>`},
+    {title: 'Scaling: the simple product', html: r`<p>Your red line: \(k\mathbf{A} = \xh(kA_x) + \yh(kA_y) + \zh(kA_z)\) (your page calls the result \(\mathbf{B}\); it is a new vector, not the blue one). Every component is multiplied by the same \(k\).</p><p>In the picture \(k\) sweeps between −1 and 1.5. The arrow stays on the same line and its length becomes \(|k|\,A\). When \(k\) passes through zero the arrow shrinks to a point and comes back facing the other way. The flip and \(|k\mathbf{A}| = |k|A\) are not on your page.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t} = env;
+    const L = lab(env);
+    const xmin = -3.5, xmax = 5.5, ymin = -4.5, ymax = 6.5;
+    let u, ox, oy, px, py;
+    if (narrow) {
+      u = Math.min((w - 24) / (xmax - xmin), (h - 150) / (ymax - ymin));
+      ox = (w - u * (xmax - xmin)) / 2 - xmin * u; oy = 30 + ymax * u;
+      px = 14; py = 30 + (ymax - ymin) * u + 26;
+    } else {
+      u = Math.min((h - 44) / (ymax - ymin), w * 0.5 / (xmax - xmin));
+      ox = 18 - xmin * u; oy = 30 + ymax * u;
+      px = 18 + (xmax - xmin) * u + 34; py = 62;
+    }
+    const X = (x) => ox + x * u, Y = (y) => oy - y * u;
+    /* grid and axes */
+    for (let i = Math.ceil(xmin); i <= Math.floor(xmax); i++) line(ctx, X(i), Y(ymin), X(i), Y(ymax), C.rule, 1);
+    for (let j = Math.ceil(ymin); j <= Math.floor(ymax); j++) line(ctx, X(xmin), Y(j), X(xmax), Y(j), C.rule, 1);
+    D.axis(ctx, X(xmin), Y(0), X(xmax) + 4, Y(0), null, {});
+    D.axis(ctx, X(0), Y(ymin), X(0), Y(ymax) - 2, null, {});
+    L.txt(ctx, 'x', X(xmax) - 2, Y(0) + 13, C.muted, 'right', 12, 600);
+    L.txt(ctx, 'y', X(0) + 9, Y(ymax) + 6, C.muted, 'left', 12, 600);
+    (step === 3 ? [-2, 4] : [-2, 2, 4]).forEach((i) => L.txt(ctx, num(i), X(i), Y(0) + 12, C.muted, 'center', 11, 500));
+    (step === 5 ? [-4, -2, 4, 6] : [-4, -2, 2, 4, 6]).forEach((j) => L.txt(ctx, num(j), X(0) - 6, Y(j), C.muted, 'right', 11, 500));
+    const caps = ['A = A â: a size and a direction', 'components: 3 along x̂, then 4 along ŷ', 'length 5, unit vector â', 'A + B = B + A', 'A − B = A + (−B)', 'R_{12} = R_2 − R_1', 'kA: same line, length |k|A'];
+    L.txt(ctx, caps[step], narrow ? w / 2 : px, 14, step === 2 || step === 6 ? C.accent : C.ink, narrow ? 'center' : 'left', 13, 700);
+
+    const A = [3, 4], B = [1, -2];
+    const arr = (a, b, col, lw, hd) => arrow(ctx, X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), col, lw || 3, hd || 10);
+    const dsh = (a, b, col, lw) => line(ctx, X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), col, lw || 1.4, [5, 4]);
+    const reserveSeg = (a, b) => { const n = 6; for (let i = 1; i < n; i++) { const x = X(a[0] + (b[0] - a[0]) * i / n), y = Y(a[1] + (b[1] - a[1]) * i / n); L.reserve(x - 4, y - 4, 8, 8); } };
+    let lines = [];
+    if (step <= 2) {
+      if (step === 1) {
+        dsh([3, 4], [3, 0], C.muted); dsh([3, 4], [0, 4], C.muted);
+        arr([0, 0], [3, 0], C.e, 2.4, 9); arr([3, 0], [3, 4], C.e, 2.4, 9);
+        L.txt(ctx, 'A_x x̂ = 3x̂', X(1.5), Y(0) + 28, C.e, 'center', 13, 700);
+        L.txt(ctx, 'A_y ŷ = 4ŷ', X(3) + 8, Y(2), C.e, 'left', 13, 700);
+      }
+      if (step === 2) {
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(X(0), Y(0), u, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+      }
+      arr([0, 0], A, C.e, 3.2, 11); reserveSeg([0, 0], A);
+      L.txt(ctx, step === 2 ? '|A| = 5' : 'A', X(1.5) - 9, Y(2) - 4, C.e, 'right', 14, 700);
+      if (step === 2) {
+        arr([0, 0], [0.6, 0.8], C.accent, 3.4, 9);
+        L.txt(ctx, 'â (length 1)', X(0.6) + 10, Y(0.8) + 2, C.accent, 'left', 13, 700);
+      }
+      lines = [
+        ['A = 3x̂ + 4ŷ', C.e],
+        step >= 1 ? ['A_x = 3,  A_y = 4,  A_z = 0', C.ink] : ['your notes: A underlined', C.muted, 12.5, 500],
+        step >= 2 ? ['|A| = √(3² + 4²) = 5', C.ink] : null,
+        step >= 2 ? ['â = A / |A| = 0.6x̂ + 0.8ŷ', C.accent] : null
+      ];
+    } else if (step <= 4) {
+      if (step === 3) {
+        dsh([3, 4], [4, 2], C.h, 2); dsh([1, -2], [4, 2], C.e, 2);
+        arr([0, 0], A, C.e, 3); arr([0, 0], B, C.h, 3); arr([0, 0], [4, 2], C.accent, 3.4, 11);
+        reserveSeg([0, 0], A); reserveSeg([0, 0], B); reserveSeg([0, 0], [4, 2]);
+        L.txt(ctx, 'A', X(1.5) - 9, Y(2) - 4, C.e, 'right', 14, 700);
+        L.txt(ctx, 'B', X(0.5) - 8, Y(-1), C.h, 'right', 14, 700);
+        L.txt(ctx, 'C = A + B', X(4) + 8, Y(2), C.accent, 'left', 14, 700);
+        L.txt(ctx, 'B (moved)', X(3.5) + 10, Y(3.2), C.h, 'left', 12, 600);
+        L.txt(ctx, 'A (moved)', X(2.6) + 10, Y(0) + 10, C.e, 'left', 12, 600);
+        lines = [['A = 3x̂ + 4ŷ', C.e], ['B = x̂ − 2ŷ', C.h], ['C = (3+1)x̂ + (4−2)ŷ', C.ink], ['   = 4x̂ + 2ŷ', C.accent]];
+      } else {
+        dsh([1, -2], [3, 4], C.accent, 2); dsh([3, 4], [2, 6], C.h, 2.2);
+        arr([0, 0], A, C.e, 3); arr([0, 0], B, C.h, 3); arr([0, 0], [2, 6], C.accent, 3.4, 11);
+        arrow(ctx, X(2.6), Y(4.8), X(2), Y(6), C.h, 2.2, 8);
+        reserveSeg([0, 0], A); reserveSeg([0, 0], B); reserveSeg([0, 0], [2, 6]);
+        L.txt(ctx, 'A', X(2.2) + 10, Y(2.6), C.e, 'left', 14, 700);
+        L.txt(ctx, 'B', X(0.5) - 8, Y(-1), C.h, 'right', 14, 700);
+        L.txt(ctx, 'D = A − B', X(2) - 10, Y(6), C.accent, 'right', 14, 700);
+        L.txt(ctx, '−B', X(2.5) + 10, Y(5.1), C.h, 'left', 13, 700);
+        L.txt(ctx, 'tip of B to tip of A', X(2) + 12, Y(1), C.accent, 'left', 12, 600);
+        lines = [['A = 3x̂ + 4ŷ', C.e], ['B = x̂ − 2ŷ', C.h], ['D = (3−1)x̂ + (4+2)ŷ', C.ink], ['   = 2x̂ + 6ŷ', C.accent]];
+      }
+    } else if (step === 5) {
+      const P1 = [-2, 1], P2 = [2, 4];
+      arr([0, 0], P1, C.muted, 2.4, 9); arr([0, 0], P2, C.muted, 2.4, 9);
+      arr(P1, P2, C.accent, 3.4, 11);
+      reserveSeg([0, 0], P1); reserveSeg([0, 0], P2); reserveSeg(P1, P2);
+      dot(ctx, X(P1[0]), Y(P1[1]), C.ink, 5); dot(ctx, X(P2[0]), Y(P2[1]), C.ink, 5);
+      L.txt(ctx, 'P_1 (−2, 1)', X(-2) - (narrow ? 14 : 8), Y(1) - (narrow ? 20 : 14), C.ink, 'center', 13, 700);
+      L.txt(ctx, 'P_2 (2, 4)', X(2) + 10, Y(4) - 10, C.ink, 'left', 13, 700);
+      L.txt(ctx, 'R_1', X(-0.9), Y(0.45) - 15, C.muted, 'center', 13, 700);
+      L.txt(ctx, 'R_2', X(1.2) + 10, Y(2.2), C.muted, 'left', 13, 700);
+      L.txt(ctx, 'R_{12}, d = 5', X(0) - 14, Y(2.5) - 22, C.accent, 'right', 13, 700);
+      lines = [['R_1 = −2x̂ + ŷ', C.muted], ['R_2 = 2x̂ + 4ŷ', C.muted], ['R_{12} = R_2 − R_1 = 4x̂ + 3ŷ', C.accent], ['d = √(4² + 3²) = 5', C.ink]];
+    } else {
+      const k = kOf(t), kA = [k * 3, k * 4];
+      dsh([0, 0], A, C.e, 1.6);
+      L.txt(ctx, 'A', X(3) + 8, Y(4), C.e, 'left', 13, 700);
+      if (Math.abs(k) > 0.04) arr([0, 0], kA, C.accent, 3.6, 11); else dot(ctx, X(0), Y(0), C.accent, 5);
+      const tip = [kA[0], kA[1]];
+      L.txt(ctx, 'kA', X(tip[0]) + (k >= 0 ? -10 : 10), Y(tip[1]) + (k >= 0 ? -6 : 8), C.accent, k >= 0 ? 'right' : 'left', 14, 700);
+      lines = [['k = ' + num(k), C.ink], ['kA = ' + vstr(kA, [HX, HY]), C.accent], ['|kA| = |k| × 5 = ' + num(Math.abs(k) * 5), C.ink], [Math.abs(k) <= 0.04 ? 'k near 0: shrunk to a point' : k < 0 ? 'k < 0: flipped' : 'k > 0: same direction', C.muted, 12.5, 500]];
+    }
+    panel(ctx, L, px, py, lines.filter(Boolean), narrow ? 21 : 24);
+  }
+});
+
+/* ---- Chapter 1, the 3-D example: P1 = (1, 2, 3) to P2 = (3, 5, 9), the 2-3-6 box path and R12 ---- */
+Lesson.fig('r12-cv', {
+  animate: false, ratio: (w) => w < 520 ? 1.45 : 0.6, minH: 300, maxH: 480,
+  draw(ctx, env) {
+    const {w, h, C, narrow} = env;
+    const L = lab(env);
+    const P1 = [1, 2, 3], P2 = [3, 5, 9], c1 = [3, 2, 3], c2 = [3, 5, 3];
+    const box = narrow ? {x: 12, y: 16, w: w - 24, h: h - 150} : {x: 12, y: 16, w: w * 0.58, h: h - 32};
+    const px = narrow ? 14 : w * 0.58 + 36, py = narrow ? h - 104 : 44;   /* narrow: the panel starts below the x-axis label */
+    const ax = [[4.2, 0, 0], [0, 6.2, 0], [0, 0, 10]];
+    const P = fitter(cam(-25, 22), ax.concat([[0, 0, 0], P2, [3, 5, 0], [-0.6, 0, 0]]), box);
+    const O = [0, 0, 0];
+    ax.forEach((q, i) => { arrow3(ctx, P, O, q, C.muted, 1.4, 8); const tp = P(mul3(q, 1.06)); L.txt(ctx, 'xyz'[i], tp[0], tp[1], C.muted, 'center', 12.5, 600); });
+    /* drop lines to the floor so the points read as 3-D */
+    [P1, P2].forEach((q) => { line3(ctx, P, q, [q[0], q[1], 0], C.rule, 1.2, [3, 4]); });
+    /* the box path: 2 along x, 3 along y, 6 along z */
+    const seg = [[P1, c1, '2 (x)'], [c1, c2, '3 (y)'], [c2, P2, '6 (z)']];
+    seg.forEach((sg) => line3(ctx, P, sg[0], sg[1], C.e, 2, [6, 4]));
+    arrow3(ctx, P, P1, P2, C.accent, 3.4, 12);
+    const p1 = P(P1), p2 = P(P2);
+    dot(ctx, p1[0], p1[1], C.ink, 5); dot(ctx, p2[0], p2[1], C.ink, 5);
+    L.reserve(p1[0] - 6, p1[1] - 6, 12, 12); L.reserve(p2[0] - 6, p2[1] - 6, 12, 12);
+    L.txt(ctx, 'P_1 (1, 2, 3)', p1[0] - 10, p1[1] - 10, C.ink, 'right', 13, 700);
+    L.txt(ctx, 'P_2 (3, 5, 9)', p2[0] - 10, p2[1] - 4, C.ink, 'right', 13, 700);
+    seg.forEach((sg, i) => { const m = P(mul3(add3(sg[0], sg[1]), 0.5)); L.txt(ctx, sg[2], m[0] + (i === 2 ? 10 : 0), m[1] + (i === 2 ? 0 : 14), C.e, i === 2 ? 'left' : 'center', 12.5, 700); });
+    const mm = P(mul3(add3(P1, P2), 0.5)); L.txt(ctx, 'R_{12}', mm[0] - 12, mm[1], C.accent, 'right', 14, 700);
+    panel(ctx, L, px, py, [
+      ['R_{12} = 2x̂ + 3ŷ + 6ẑ  m', C.accent],
+      ['d = √(4 + 9 + 36) = √49', C.ink],
+      ['d = 7 m', C.accent, 15, 700],
+      ['dashed: the three steps, 11 m', C.e, 12, 500]
+    ], narrow ? 23 : 26);
+  }
+});
+
+/* ======================= Chapter 2a: the dot product as a shadow ======================= */
+const setS = (id, v) => { Lesson.slider(id).value = v; };
+Lesson.walk('w-dot', {
+  animate: false,
+  ratio: (w) => w < 520 ? 1.3 : 0.46, minH: 300, maxH: 470,
+  sliders: {th: {id: 'dot-th', fmt: (v) => v.toFixed(1) + '°'}, b: {id: 'dot-b', fmt: (v) => v.toFixed(1)}},
+  onStep(n) {
+    if (n === 2) setS('dot-th', 90);
+    if (n === 4) { setS('dot-th', 0); setS('dot-b', 3); }
+    if (n === 5) { setS('dot-th', 63.6); setS('dot-b', 3); }
+  },
+  steps: [
+    {title: 'Tails together, then the angle', html: r`<p>Your page 2 starts here:</p><div class="eq">\[\mathbf{A}\cdot\mathbf{B} = AB\cos\theta_{AB}\]</div><p>Slide the two arrows until their tails touch. \(\theta_{AB}\) is the angle between them, always the smaller one, from 0° to 180° (your page doesn't say which angle is meant). Here \(A = 3\); the sliders set \(\theta_{AB}\) and \(B\). The answer is a plain number, not a vector.</p>`},
+    {title: 'It is a shadow', html: r`<p>Drop a line from the tip of \(\mathbf{B}\) straight down onto the line of \(\mathbf{A}\). The green piece, \(B\cos\theta_{AB}\), is the shadow of \(\mathbf{B}\) on \(\mathbf{A}\). So</p><div class="eq">\[\mathbf{A}\cdot\mathbf{B} = A\times(\text{shadow of }\mathbf{B}\text{ on }\mathbf{A})\]</div><p>It measures how much of \(\mathbf{B}\) points along \(\mathbf{A}\). Move the angle and watch the shadow shrink. This picture is my addition; it is the usual way to see the formula.</p>`},
+    {title: 'The sign tells you the angle', html: r`<p>The figure is now at 90°. The shadow has no length, so \(\mathbf{A}\cdot\mathbf{B} = 0\): <b>perpendicular vectors have zero dot product</b>. That is the fastest test for a right angle.</p><p>Push past 90° and the shadow falls behind the tail of \(\mathbf{A}\), so the product turns negative. The bar tracks the value: positive below 90°, zero at 90°, negative above.</p>`},
+    {title: 'Either order', html: r`<p>Now also drop a line from the tip of \(\mathbf{A}\) onto \(\mathbf{B}\). That shadow (orange) is \(A\cos\theta_{AB}\), and \(B\) times it is the same \(AB\cos\theta_{AB}\). So \(\mathbf{A}\cdot\mathbf{B} = \mathbf{B}\cdot\mathbf{A}\).</p><p>That is the orange note on your page 2, "b/c this is scalar, commutative": the right side is a product of three ordinary numbers, and those can go in any order. It is also distributive: \(\mathbf{A}\cdot(\mathbf{B}+\mathbf{C}) = \mathbf{A}\cdot\mathbf{B} + \mathbf{A}\cdot\mathbf{C}\).</p>`},
+    {title: 'A vector with itself', html: r`<p>The figure is set to \(\theta = 0\) and \(B = 3\), so \(\mathbf{B}\) sits right on top of \(\mathbf{A}\). Then \(\mathbf{A}\cdot\mathbf{A} = A\,A\cos 0 = A^2 = 9\), the line on your page.</p><p>For unit vectors the same rule gives the two facts behind the next step (not on your page): \(\xh\cdot\xh = 1\) (same direction, length 1) and \(\xh\cdot\yh = 0\) (perpendicular). The same holds for every pair of axes.</p>`},
+    {title: 'In components', html: r`<p>Multiply out</p><div class="eq">\[(A_x\xh + A_y\yh + A_z\zh)\;\cdot\]\[(B_x\xh + B_y\yh + B_z\zh)\]</div><p>Of the nine terms only the three matching pairs survive:</p><div class="eq">\[\mathbf{A}\cdot\mathbf{B} = A_xB_x + A_yB_y + A_zB_z\]</div><p>Example (mine): \(\mathbf{A} = \xh + 2\yh + 2\zh\) and \(\mathbf{B} = 2\xh - \yh + 2\zh\), both of length 3. Then \(\mathbf{A}\cdot\mathbf{B} = 2 - 2 + 4 = 4\) and \(\cos\theta_{AB} = 4/(3\cdot3)\), so \(\theta_{AB} = 63.6°\). The figure is set to that angle and reads \(9\cos 63.6° = 4.00\): any two vectors lie in one plane, and this is that plane.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, v} = env;
+    const L = lab(env);
+    const th = v.th * RAD, b = v.b, A = 3, val = A * b * Math.cos(th);
+    let u, Ox, Oy, px, py, barY, barX0, barX1, fx1;
+    if (narrow) {
+      u = Math.min((w - 30) / 8.2, 40); Ox = 15 + 4.1 * u; Oy = 30 + 4.15 * u; fx1 = w - 8;
+      px = 14; py = Oy + 46; barX0 = 30; barX1 = w - 30;   /* barY is set under the panel, once its length is known */
+    } else {
+      const fw = w * 0.64; u = Math.min((fw - 36) / 8.2, (h - 90) / 4.4);
+      Ox = 18 + 4.1 * u; Oy = Math.max(36 + 4.15 * u, h / 2 + 1.9 * u); fx1 = fw;
+      px = fw + 26; py = 58; barX0 = px + 14; barX1 = w - 26; barY = h - 54;
+    }
+    const tipB = [Ox + b * u * Math.cos(th), Oy - b * u * Math.sin(th)], tipA = [Ox + A * u, Oy];
+    L.txt(ctx, ['tails together, angle θ between', 'the shadow of B on A', 'the sign tells the angle', 'B·A = A·B', 'A·A = A²', 'one plane holds both vectors'][step], narrow ? w / 2 : px, 14, step === 5 ? C.accent : C.ink, narrow ? 'center' : 'left', 13, 700);
+    /* the line of A */
+    dashed(ctx, 10, Oy, fx1, Oy, C.rule, 1.3);
+    if (step === 3) {                               /* line of B and the shadow of A on B */
+      const ux = Math.cos(th), uy = -Math.sin(th), ext = 4.3 * u;
+      dashed(ctx, Ox - ux * ext * 0.6, Oy - uy * ext * 0.6, Ox + ux * ext, Oy + uy * ext, C.rule, 1.3);
+      const g = A * Math.cos(th), G = [Ox + g * u * ux, Oy + g * u * uy];
+      dashed(ctx, tipA[0], tipA[1], G[0], G[1], C.muted, 1.3);
+      const nx = -Math.sin(th) * 6, ny = -Math.cos(th) * 6; line(ctx, Ox + nx, Oy + ny, G[0] + nx, G[1] + ny, C.e, 6);
+      const lo = narrow ? 20 : 12; L.txt(ctx, '|A| cos θ', (Ox + G[0]) / 2 - lo * Math.sin(th), (Oy + G[1]) / 2 - lo * Math.cos(th), C.e, 'right', 12.5, 700);
+    }
+    if (step >= 1 && step !== 4) {                  /* shadow of B on A */
+      const F = [Ox + b * u * Math.cos(th), Oy];
+      dashed(ctx, tipB[0], tipB[1], F[0], F[1], C.muted, 1.3);
+      if (Math.abs(Math.sin(th)) > 0.08) { const s = 7, dx = Math.cos(th) >= 0 ? -s : s; path(ctx, [[F[0] + dx, Oy], [F[0] + dx, Oy - s], [F[0], Oy - s]], C.muted, 1.2); }
+      line(ctx, Ox, Oy + 4, F[0], Oy + 4, C.accent, 6);
+      L.txt(ctx, '|B| cos θ = ' + num(b * Math.cos(th)), (Ox + F[0]) / 2, Oy + 22, C.accent, 'center', 12.5, 700);
+    }
+    const same = v.th < 1 && Math.abs(b - A) < 0.05;   /* B on top of A: draw A wide and B thin inside it, so both colours show */
+    arrow(ctx, Ox, Oy, tipA[0], tipA[1], C.e, same ? 7 : 3.2, same ? 15 : 11);
+    arrow(ctx, Ox, Oy, tipB[0], tipB[1], C.h, same ? 2.2 : 3.2, same ? 8 : 11);
+    dot(ctx, Ox, Oy, C.ink, 3.5);
+    if (v.th > 2) angleArc(ctx, Ox, Oy, Math.min(30, b * u * 0.5), 0, th, C.ink, 'θ', {labelR: Math.min(30, b * u * 0.5) + 12});
+    L.reserve(Ox - 6, Oy - 6, 12, 12);
+    L.txt(ctx, 'A', tipA[0] + 8, Oy - 12, C.e, 'left', 14, 700);
+    L.txt(ctx, step === 4 && v.th < 1 && Math.abs(b - 3) < 0.05 ? 'B = A' : 'B', tipB[0] + 10 * Math.cos(th), tipB[1] - 10 * Math.sin(th) - 6, C.h, Math.cos(th) > 0.3 ? 'left' : Math.cos(th) < -0.3 ? 'right' : 'center', 14, 700);
+    /* panel */
+    const lines = [
+      ['A·B = |A||B| cos θ', C.ink],
+      ['= 3 × ' + b.toFixed(1) + ' × cos ' + v.th.toFixed(1) + '°', C.ink],
+      ['= ' + val.toFixed(2).replace('-', MINUS), C.accent, 15, 700]
+    ];
+    const extra = [
+      ['θ runs from 0° to 180°', C.muted],
+      ['shadow = |B| cos θ = ' + num(b * Math.cos(th)), C.accent],
+      [Math.abs(val) < 0.005 ? 'perpendicular: zero' : val > 0 ? 'under 90°: positive' : 'over 90°: negative', C.ink],
+      ['|B| × (|A| cos θ) = ' + num(val) + ', same', C.e],
+      [v.th < 0.05 && Math.abs(b - 3) < 0.05 ? 'A·A = 3² = 9' : 'set θ = 0, |B| = 3 for A·A', C.ink],
+      ['A = x̂ + 2ŷ + 2ẑ', C.e]
+    ][step];
+    lines.push(extra);
+    if (step === 4) lines.push(['x̂·x̂ = 1,   x̂·ŷ = 0', C.muted]);
+    if (step === 5) { lines.push(['B = 2x̂ − ŷ + 2ẑ', C.h]); lines.push(['A·B = 2 − 2 + 4 = 4', C.ink]); }
+    panel(ctx, L, px, py, lines, narrow ? 21 : 25);
+    if (narrow) barY = py + (lines.length - 1) * 21 + 38;   /* the bar sits just below the last panel line */
+    /* the number line, from step 3 on */
+    if (step >= 2) {
+      const vmax = 12, Xv = (q) => barX0 + (q + vmax) / (2 * vmax) * (barX1 - barX0);
+      line(ctx, barX0, barY, barX1, barY, C.rule, 6);
+      line(ctx, Xv(0), barY, Xv(val), barY, C.accent, 6);
+      [-12, -6, 0, 6, 12].forEach((q) => { line(ctx, Xv(q), barY + 5, Xv(q), barY + 9, C.muted, 1); L.txt(ctx, num(q), Xv(q), barY + 19, C.muted, 'center', 11, 500); });
+      dot(ctx, Xv(val), barY, C.ink, 5.5);
+      L.txt(ctx, 'negative', barX0, barY - 15, C.muted, 'left', 11.5, 600);
+      L.txt(ctx, 'positive', barX1, barY - 15, C.muted, 'right', 11.5, 600);
+      L.txt(ctx, 'A·B', Xv(0), barY - 15, C.ink, 'center', 11.5, 700);
+    }
+  }
+});
+Lesson.presets('#dot-try', {a0: {'dot-th': 0}, a60: {'dot-th': 60}, a90: {'dot-th': 90}, a120: {'dot-th': 120}, a180: {'dot-th': 180}});
+
+/* ======================= Chapter 2b: the cross product in 3D ======================= */
+const crossState = {swap: false};
+function setSwap(on) {
+  crossState.swap = on;
+  const ab = document.getElementById('cr-ab'), ba = document.getElementById('cr-ba');
+  if (ab) { ab.setAttribute('aria-pressed', String(!on)); ba.setAttribute('aria-pressed', String(on)); }
+  Lesson.redraw();
+}
+document.getElementById('cr-ab').addEventListener('click', () => setSwap(false));
+document.getElementById('cr-ba').addEventListener('click', () => setSwap(true));
+const CR_A = 3, CR_B = 2.5, CR_K = 0.4;      /* the up-arrow is drawn 0.4 units long per unit of area */
+Lesson.walk('w-cross', {
+  ratio: (w) => w < 520 ? 1.3 : 0.58, minH: 300, maxH: 500, freezeT: 2.2,
+  state: crossState,
+  sliders: {th: {id: 'cr-th', fmt: (v) => v + '°'}},
+  onStep(n) {
+    const th = Lesson.slider('cr-th');
+    if (n <= 3 && th.value < 5) th.value = 60;
+    if (n === 4) th.value = 0;
+    if (n === 3) setSwap(true); else if (n <= 2 || n === 4) setSwap(false);   /* only step 4 shows B × A by default */
+    const hideCtl = n >= 5;   /* the cycle and the worked example use neither the angle nor the order */
+    const ctl = document.querySelector('#w-cross .ctrls'); if (ctl) ctl.hidden = hideCtl;
+    const tr = document.getElementById('cr-try'); if (tr) tr.hidden = hideCtl;
+  },
+  steps: [
+    {title: 'A third vector, standing up', html: r`<p>Your page 2:</p><div class="eq">\[\mathbf{A}\times\mathbf{B} = \hat{\mathbf{n}}\,AB\sin\theta_{AB}\]</div><p>Your red note says \(\hat{\mathbf{n}}\) is the "unit vector that gives direction." That direction is perpendicular to both \(\mathbf{A}\) and \(\mathbf{B}\): straight out of the plane they lie in (the green arrow). Here \(A = 3\) and \(B = 2.5\). Drag the angle: the arrow grows and shrinks but never tilts.</p>`},
+    {title: 'Its length is an area', html: r`<p>\(B\sin\theta_{AB}\) is the height of the parallelogram that \(\mathbf{A}\) and \(\mathbf{B}\) span (the dashed line), and \(A\) is its base. So \(|\mathbf{A}\times\mathbf{B}| = AB\sin\theta_{AB}\) is the shaded area. At 60°: \(3\times2.5\times\sin 60° = 6.50\).</p><p>It is biggest at 90° and zero at 0° and 180°, the opposite of the dot product. (The area picture is not on your page.)</p>`},
+    {title: 'Which way: the right-hand rule', html: r`<p>Point the fingers of your right hand along \(\mathbf{A}\) and curl them toward \(\mathbf{B}\) through the smaller angle (the moving arc). Your thumb points along \(\hat{\mathbf{n}}\).</p><p>Seen from above, the curl here is counterclockwise, so the thumb points up. Every plane has two perpendicular directions; this rule, which is not on your page, picks one.</p>`},
+    {title: 'Swap the order and it flips', html: r`<p>Curl from \(\mathbf{B}\) to \(\mathbf{A}\) instead and the thumb points down. Same size, opposite direction (blue; the dashed arrow is where \(\mathbf{A}\times\mathbf{B}\) was):</p><div class="eq">\[\mathbf{A}\times\mathbf{B} = -\,\mathbf{B}\times\mathbf{A}\]</div><p>That is your red line, "no more commutative, but anti-commutative." The Order buttons under the figure flip it back and forth in steps 1 to 5.</p>`},
+    {title: 'Parallel vectors give zero', html: r`<p>The figure is at \(\theta = 0\). The parallelogram is squashed flat and has no area, so the cross product is the zero vector, \(\mathbf{0}\). The same happens at 180°.</p><p>A vector is always parallel to itself, so \(\mathbf{A}\times\mathbf{A} = \mathbf{0}\): the slashed zero on your page 2. Slide θ away from 0 and the arrow grows back.</p>`},
+    {title: 'The unit-vector cycle', html: r`<p>Apply the rule to the axes, the blue brace on your page 2:</p><div class="eq">\[\xh\times\yh = \zh,\quad \yh\times\zh = \xh,\]\[\zh\times\xh = \yh\]</div><p>Read them around the circle x → y → z → x. Going backwards costs a minus sign, \(\yh\times\xh = -\zh\), and any unit vector crossed with itself is \(\mathbf{0}\) (both mine).</p>`},
+    {title: 'Components and the determinant', html: r`<p>Multiply out the two component forms with the cycle: three terms vanish and the rest pair up. The top of your page 3 multiplies it out:</p><div class="eq">\[\mathbf{A}\times\mathbf{B} = \xh(A_yB_z - A_zB_y)\]\[+\ \yh(A_zB_x - A_xB_z)\]\[+\ \zh(A_xB_y - A_yB_x)\]</div><p>The determinant just under it packs the same thing:</p><div class="eq">\[\mathbf{A}\times\mathbf{B} = \begin{vmatrix}\xh&\yh&\zh\\A_x&A_y&A_z\\B_x&B_y&B_z\end{vmatrix}\]</div><p>Example (mine), the pair from the dot product, \(\mathbf{A} = \xh + 2\yh + 2\zh\) and \(\mathbf{B} = 2\xh - \yh + 2\zh\):</p><div class="eq">\[\mathbf{A}\times\mathbf{B} = \xh(4+2) + \yh(4-2)\]\[+ \zh(-1-4)\]\[= 6\xh + 2\yh - 5\zh\]</div><p>Checks: \(|\mathbf{A}\times\mathbf{B}| = \sqrt{65}\) \(= 8.06 = 9\sin 63.6°\), and \(\mathbf{A}\cdot(\mathbf{A}\times\mathbf{B}) = 6 + 4 - 10 = 0\), so it is perpendicular to \(\mathbf{A}\).</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, v, state, t} = env;
+    const L = lab(env);
+    const th = v.th * RAD, sw = state.swap;
+    const box = narrow ? {x: 12, y: 28, w: w - 24, h: h - 160} : {x: 10, y: 26, w: w * 0.62, h: h - 40};
+    const px = narrow ? 14 : w * 0.62 + 30, py = narrow ? h - 118 : 58;
+    const P = fitter(cam(-62, 30), [[-2.7, -1.0, 0], [3.6, -1.0, 0], [3.6, 2.9, 0], [-2.7, 2.9, 0], [0, 0, 3.1], [0, 0, -3.1]], box);
+    L.txt(ctx, ['A × B is perpendicular to A and B', '|A × B| = area of the parallelogram', 'right-hand rule: curl A into B', 'B × A = −A × B', 'parallel: A × B = 0', 'x̂ × ŷ = ẑ, and around the cycle', 'A × B = 6x̂ + 2ŷ − 5ẑ'][step],
+      narrow ? w / 2 : px, 14, step === 6 ? C.accent : C.ink, narrow ? 'center' : 'left', 13, 700);
+    const O = [0, 0, 0], O2 = P(O);
+    let lines = [];
+    if (step <= 4) {
+      const Av = [CR_A, 0, 0], Bv = [CR_B * Math.cos(th), CR_B * Math.sin(th), 0], area = CR_A * CR_B * Math.sin(th);
+      /* the plane */
+      poly3(ctx, P, [[-2.7, -0.9, 0], [3.6, -0.9, 0], [3.6, 2.9, 0], [-2.7, 2.9, 0]], C.rule, 1.2, {close: true});
+      L.txt(ctx, 'plane of A and B', P([3.5, -0.9, 0])[0], P([3.5, -0.9, 0])[1] + 14, C.muted, 'right', 11.5, 600);
+      /* parallelogram */
+      if (step >= 1 && area > 0.01) poly3(ctx, P, [O, Av, add3(Av, Bv), Bv], C.accent, 1.4, {close: true, fill: C.accent, alpha: 0.16, dashed: [4, 3]});
+      if (step === 1 && area > 0.01) {
+        const F = [Bv[0], 0, 0]; line3(ctx, P, Bv, F, C.muted, 1.3, [4, 4]);
+        const q = P([Bv[0] * 0.5 + 0.7, Bv[1] * 0.5, 0]);
+        L.txt(ctx, 'area = ' + area.toFixed(2), P(add3(mul3(add3(Av, Bv), 0.5), [0, 0, 0]))[0], P(mul3(add3(Av, Bv), 0.5))[1] + 2, C.accent, 'center', 12.5, 700);
+        if (narrow) { const fo = P(F); L.txt(ctx, '|B| sin θ', fo[0], fo[1] + 14, C.muted, 'center', 12, 600); }   /* narrow: at the foot of the dashed height, off the parallelogram */
+        else { const m = P([Bv[0], Bv[1] * 0.5, 0]); L.txt(ctx, '|B| sin θ', m[0] + 8, m[1] - 4, C.muted, 'left', 12, 600); }
+      }
+      /* the result arrow */
+      const up = (sw ? -1 : 1) * area * CR_K;
+      if (step === 3) { line3(ctx, P, O, [0, 0, area * CR_K], C.muted, 1.6, [5, 4]); }
+      arrow3(ctx, P, O, Av, C.e, 3.2, 11); arrow3(ctx, P, O, Bv, C.h, 3.2, 11);
+      if (area > 0.01) {
+        arrow3(ctx, P, O, [0, 0, up], sw ? C.h : C.accent, 3.6, 12);
+        const tp = P([0, 0, up]);
+        L.txt(ctx, (sw ? 'B × A' : 'A × B'), tp[0] + 10, tp[1] + (sw ? 6 : -4), sw ? C.h : C.accent, 'left', 14, 700);
+        if (step === 3) { const g = P([0, 0, area * CR_K]); L.txt(ctx, 'A × B', g[0] + 10, g[1], C.muted, 'left', 12.5, 600); }
+      } else { dot(ctx, O2[0], O2[1], C.accent, 5); L.txt(ctx, (sw ? 'B × A' : 'A × B') + ' = 0', O2[0] - 10, O2[1] - 18, C.accent, 'right', 14, 700); }
+      const ta = P(Av), tb = P(Bv);
+      L.txt(ctx, 'A', ta[0] + 8, ta[1] + 10, C.e, 'left', 14, 700);
+      if (v.th > 3) L.txt(ctx, 'B', tb[0] + (Math.cos(th) > 0 ? 8 : -8), tb[1] - 10, C.h, Math.cos(th) > 0 ? 'left' : 'right', 14, 700);
+      /* angle in the plane */
+      if (v.th > 3) {
+        const rr = 0.75, pts = []; for (let i = 0; i <= 24; i++) { const a = th * i / 24; pts.push([rr * Math.cos(a), rr * Math.sin(a), 0]); }
+        poly3(ctx, P, pts, C.ink, 1.3);
+        const lp = P([1.05 * Math.cos(th / 2), 1.05 * Math.sin(th / 2), 0]); L.txt(ctx, 'θ', lp[0], lp[1], C.ink, 'center', 13, 700);
+      }
+      /* right-hand rule: a sweeping arc from the first vector to the second, and a curl around the result */
+      if ((step === 2 || step === 3) && area > 0.01) {
+        const p = D.loop(t, 3, 0.8), rr = 1.6, pts = [];
+        for (let i = 0; i <= 30; i++) { const a = sw ? th * (1 - p * i / 30) : th * p * i / 30; pts.push([rr * Math.cos(a), rr * Math.sin(a), 0]); }
+        poly3(ctx, P, pts, sw ? C.h : C.accent, 2.4);
+        if (p > 0.05) { const a1 = P(pts[pts.length - 2]), a2 = P(pts[pts.length - 1]); const dx = a2[0] - a1[0], dy = a2[1] - a1[1], n = Math.hypot(dx, dy) || 1; arrow(ctx, a2[0] - dx / n * 6, a2[1] - dy / n * 6, a2[0] + dx / n * 4, a2[1] + dy / n * 4, sw ? C.h : C.accent, 2.4, 10); }
+        /* the curl ring around the result arrow */
+        const zc = up * 0.55, ring3 = []; for (let i = 0; i <= 40; i++) { const a = (sw ? -1 : 1) * (0.3 + 1.7 * Math.PI * i / 40); ring3.push([0.42 * Math.cos(a), 0.42 * Math.sin(a), zc]); }
+        poly3(ctx, P, ring3, C.ink, 1.6);
+        const r1 = P(ring3[38]), r2 = P(ring3[40]); arrow(ctx, r1[0], r1[1], r2[0], r2[1], C.ink, 1.6, 8);
+        const ql = P([0.5, 0, zc]); L.txt(ctx, 'fingers', ql[0] + 30, ql[1], C.ink, 'left', 12, 600);
+        L.txt(ctx, 'thumb', P([0, 0, up])[0] - 12, P([0, 0, up * 0.85])[1], sw ? C.h : C.accent, 'right', 12, 600);
+      }
+      const nl = ['|A × B| = |A||B| sin θ', '= 3 × 2.5 × sin ' + v.th + '°', '= ' + (area > 0.005 ? area.toFixed(2) : '0')];
+      lines = [[nl[0], C.ink], [nl[1], C.ink], [nl[2], C.accent, 15, 700]];
+      lines.push([['perpendicular to A and to B', C.muted], ['base 3, height 2.5 sin θ', C.muted], [sw ? 'curl B into A: thumb down' : 'curl A into B: thumb up', C.muted], [sw ? 'B × A points down' : 'A × B points up', sw ? C.h : C.accent], [area < 0.01 ? 'flat parallelogram: zero' : 'set θ = 0 to see zero', C.muted]][step]);
+      if (step === 4) lines.push(['A × A = 0 too: A is parallel to A', C.muted]);
+    } else if (step === 5) {
+      [[[2.2, 0, 0], 'x̂', C.e], [[0, 2.2, 0], 'ŷ', C.h], [[0, 0, 2.2], 'ẑ', C.accent]].forEach((q) => {
+        arrow3(ctx, P, O, q[0], q[2], 3.2, 11); const tp = P(mul3(q[0], 1.12)); L.txt(ctx, q[1], tp[0], tp[1], q[2], 'center', 15, 700);
+      });
+      /* the cycle wheel */
+      const cx = narrow ? w - 70 : px + 70, cy = narrow ? box.y + 60 : py + 170, R = narrow ? 34 : 40;
+      const ang = [90, -30, 210], nm = ['x', 'y', 'z'];
+      ang.forEach((a, i) => {
+        const a0 = (a - 20) * RAD, a1 = (a - 100) * RAD;
+        ctx.save(); ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R, -a0, -a1, false); ctx.stroke(); ctx.restore();
+        const q0 = a1 + 10 * RAD;
+        arrow(ctx, cx + R * Math.cos(q0), cy - R * Math.sin(q0), cx + R * Math.cos(a1), cy - R * Math.sin(a1), C.accent, 2, 9);
+        L.txt(ctx, nm[i], cx + R * Math.cos(a * RAD), cy - R * Math.sin(a * RAD), C.ink, 'center', 14, 700);
+      });
+      L.reserve(cx - R - 8, cy - R - 10, 2 * R + 16, 2 * R + 20);
+      if (!narrow) L.txt(ctx, 'clockwise: +   backwards: −', cx, cy + R + 22, C.muted, 'center', 12, 600);
+      lines = [['x̂ × ŷ = ẑ', C.accent], ['ŷ × ẑ = x̂', C.accent], ['ẑ × x̂ = ŷ', C.accent], ['ŷ × x̂ = −ẑ,  x̂ × x̂ = 0', C.muted]];
+      if (narrow) lines.push(['wheel: clockwise +, backwards −', C.muted, 12, 500]);
+    } else {
+      const Av = [1, 2, 2], Bv = [2, -1, 2], Cv = [6, 2, -5], half = mul3(Cv, 0.5);
+      [[[3.4, 0, 0], 'x'], [[0, 3, 0], 'y'], [[0, 0, 3], 'z']].forEach((q) => {
+        arrow3(ctx, P, O, q[0], C.muted, 1.4, 7);
+        /* x: under its tip (the green dashed drop line runs just past it); y: above and right of its tip, clear of B */
+        const tp = P(mul3(q[0], 1.07)), tip = P(q[0]);
+        if (q[1] === 'x') L.txt(ctx, 'x', tip[0] - 4, tip[1] + 14, C.muted, 'right', 12, 600);
+        else if (q[1] === 'y') L.txt(ctx, 'y', tip[0] + 5, tip[1] - 9, C.muted, 'left', 12, 600);
+        else L.txt(ctx, q[1], tp[0], tp[1], C.muted, 'center', 12, 600);
+      });
+      line3(ctx, P, [-0.4, 0, 0], O, C.muted, 1.2); line3(ctx, P, [0, -1.2, 0], O, C.muted, 1.2); line3(ctx, P, [0, 0, -2.6], O, C.muted, 1.2);
+      [[Av, C.e, 'A'], [Bv, C.h, 'B'], [half, C.accent, '½ (A × B)']].forEach((q) => {
+        const fl = [q[0][0], q[0][1], 0]; line3(ctx, P, q[0], fl, q[1], 1.1, [3, 4]); line3(ctx, P, O, fl, q[1], 1.1, [3, 4]);
+        arrow3(ctx, P, O, q[0], q[1], 3.2, 11);
+      });
+      [[Av, C.e, 'A'], [Bv, C.h, 'B'], [half, C.accent, '½ (A × B)']].forEach((q) => { const tp = P(q[0]); L.txt(ctx, q[2], tp[0] + 10, tp[1], q[1], 'left', 13.5, 700); });
+      lines = [['A = x̂ + 2ŷ + 2ẑ', C.e], ['B = 2x̂ − ŷ + 2ẑ', C.h], ['A × B = 6x̂ + 2ŷ − 5ẑ', C.accent], ['|A × B| = √65 = 8.06', C.ink], ['drawn at half length', C.muted, 12, 500]];
+    }
+    panel(ctx, L, px, py, lines, narrow ? 21 : 25);
+  }
+});
+
+/* ======================= Chapter 3: one point, three coordinate systems ======================= */
+const CP = {r: 2, phi: 60, z: 2};           /* P = (1, 1.732, 2); R = 2.828, θ = 45° */
+const sph = (R, th, ph) => [R * Math.sin(th) * Math.cos(ph), R * Math.sin(th) * Math.sin(ph), R * Math.cos(th)];
+const cyl = (r, ph, z) => [r * Math.cos(ph), r * Math.sin(ph), z];
+Lesson.walk('w-coord', {
+  ratio: (w) => w < 520 ? 1.45 : 0.62, minH: 320, maxH: 560, freezeT: 8.44,
+  steps: [
+    {title: 'Cartesian: three distances', html: r`<p>Start with the familiar one. The example point (mine) is \(P = (1,\ 1.73,\ 2)\): go 1 along x, 1.73 along y and 2 up, the dashed path in the picture.</p><p>The unit vectors \(\xh, \yh, \zh\) point the same way at every point in space. That is what makes adding component by component, as in chapter 1, always legal.</p>`},
+    {title: 'Cylindrical: around the z axis', html: r`<p>Your page 3, right side. Describe \(P\) by \(r\), its distance from the z axis, \(\phi\), the angle around from the x axis, and its height \(z\). Here \((r, \phi, z) = (2,\ 60°,\ 2)\).</p><div class="eq">\[\mathbf{A} = A_r\hat{\mathbf{r}} + A_\phi\ph + A_z\zh\]</div><p>At \(P\), \(\hat{\mathbf{r}}\) points straight away from the z axis, \(\ph\) points around it (the way φ grows), and \(\zh\) points up. Your pasted table writes \(\rho\) where Ulaby writes \(r\).</p>`},
+    {title: 'Spherical: out from the origin', html: r`<p>Your page 3, left side. Now use \(R\), the straight distance from the origin, \(\theta\), the angle down from the +z axis, and the same \(\phi\): \((R, \theta, \phi) = (2.83,\ 45°,\ 60°)\).</p><div class="eq">\[\mathbf{A} = A_R\Rh + A_\theta\th + A_\phi\ph\]</div><p>\(\Rh\) points straight out from the origin. \(\th\) points along the dashed meridian toward bigger θ: down, and away from the z axis. \(\ph\) is the same as in cylindrical. In Ulaby, capital \(R\) is spherical and small \(r\) is cylindrical.</p>`},
+    {title: 'The round unit vectors turn', html: r`<p>Let \(P\) travel around the z axis. \(\hat{\mathbf{r}}\) and \(\ph\) turn with it; the faint copies show them at four other places. \(\zh\) never changes, and neither do \(\xh\) and \(\yh\).</p><div class="eq">\[\hat{\mathbf{r}} = \xh\cos\phi + \yh\sin\phi\]\[\ph = -\xh\sin\phi + \yh\cos\phi\]</div><p>So \(\hat{\mathbf{r}}\) at one point and \(\hat{\mathbf{r}}\) at another are different vectors. This is not in your notes; it is the reason for the warning under the figure.</p>`},
+    {title: 'Converting between them', html: r`<p>The triangle \(O\), \(F\), \(P\) holds all of it. (Your notes have no conversions; these are mine.)</p><div class="eq">\[x = r\cos\phi,\qquad y = r\sin\phi\]\[r = R\sin\theta,\qquad z = R\cos\theta\]</div><p>Check with \(P\): \(2\cos 60° = 1\), \(2\sin 60° = 1.73\), \(2.83\sin 45° = 2\), \(2.83\cos 45° = 2\). Going the other way,</p><div class="eq">\[R = \sqrt{x^2 + y^2 + z^2}\]\[= \sqrt{1 + 3 + 4} = \sqrt8 = 2.83\]</div>`},
+    {title: 'Tiny steps: the differential lengths', html: r`<p>The top of your page 4:</p><div class="eq">\[d\ell_R = dR\]\[d\ell_\theta = R\,d\theta\]\[d\ell_\phi = R\sin\theta\,d\phi\]</div><p>Nudge one coordinate and see how far \(P\) moves. A change \(dR\) moves it \(dR\). A change \(d\theta\) swings it along a circle of radius \(R\) (the meridian), so the arc is \(R\,d\theta\). A change \(d\phi\) swings it around the z axis on a circle of radius \(R\sin\theta\), which is \(r\), so the arc is \(R\sin\theta\,d\phi\).</p><p>At \(P\), \(R\sin\theta = 2.83\times0.707 = 2\): a 0.01 rad step in φ moves \(P\) by 0.02. The three edges make the small box drawn at \(P\), of volume \(dV = R^2\sin\theta\,dR\,d\theta\,d\phi\) (mine). The angles in the picture are exaggerated so the box is visible.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t} = env;
+    const L = lab(env);
+    const box = narrow ? {x: 10, y: 26, w: w - 20, h: h - 170} : {x: 10, y: 26, w: w * 0.58, h: h - 40};
+    const px = narrow ? 14 : w * 0.58 + 30, py = narrow ? h - 128 : 58;
+    const fitPts = [[3.1, 0, 0], [0, 3.1, 0], [0, 0, 3.3], [-0.6, 0, 0], [0, -0.6, 0]];
+    for (let a = 0; a < 360; a += 30) { fitPts.push(cyl(2.25, a * RAD, 0)); fitPts.push(cyl(2.25, a * RAD, 2)); }
+    const P = fitter(step === 5 ? cam(15, 15) : cam(35, 28), fitPts, box);   /* the box step looks from the side so the dR edge is not end-on */
+    L.txt(ctx, ['Cartesian (x, y, z)', 'cylindrical (r, φ, z)', 'spherical (R, θ, φ)', 'r̂ and φ̂ depend on where you are', 'converting: one right triangle', 'dR,  R dθ,  R sin θ dφ'][step], narrow ? w / 2 : px, 14, step === 5 ? C.accent : C.ink, narrow ? 'center' : 'left', 13, 700);
+    const O = [0, 0, 0];
+    /* axes */
+    [[[3.1, 0, 0], 'x'], [[0, 3.1, 0], 'y'], [[0, 0, 3.3], 'z']].forEach((q) => {
+      line3(ctx, P, mul3(q[0], -0.18), O, C.muted, 1.2);
+      arrow3(ctx, P, O, q[0], C.muted, 1.5, 8);
+      const tp = P(mul3(q[0], 1.07)); L.txt(ctx, q[1], tp[0], tp[1], C.muted, 'center', 13, 600);
+    });
+    const phi = (step === 3 ? CP.phi + 45 * t : CP.phi) * RAD, th = 45 * RAD, Rs = Math.hypot(CP.r, CP.z);
+    const Pt = cyl(CP.r, phi, CP.z), F = [Pt[0], Pt[1], 0];
+    const circ = (rr, zz, col, lw, dash, a0, a1) => { const pts = []; a0 = a0 || 0; a1 = a1 == null ? 2 * Math.PI : a1; for (let i = 0; i <= 72; i++) pts.push(cyl(rr, a0 + (a1 - a0) * i / 72, zz)); poly3(ctx, P, pts, col, lw, {dashed: dash}); };
+    const uvec = (base, dir, col, label, len, lw) => { len = len || 0.85; const tip = add3(base, mul3(dir, len)); arrow3(ctx, P, base, tip, col, lw || 2.8, 9); const tp = P(add3(base, mul3(dir, len + 0.22))); L.txt(ctx, label, tp[0], tp[1], col, 'center', 13.5, 700); };
+    const rh = [Math.cos(phi), Math.sin(phi), 0], phh = [-Math.sin(phi), Math.cos(phi), 0], zhv = [0, 0, 1];
+    const Rh3 = sph(1, th, phi), thh = [Math.cos(th) * Math.cos(phi), Math.cos(th) * Math.sin(phi), -Math.sin(th)];
+    const phiArc = (rad, col) => { circ(rad, 0, col, 1.4, false, 0, phi); const lp = P(cyl(rad + 0.22, phi / 2, 0)); L.txt(ctx, 'φ', lp[0], lp[1], col, 'center', 13, 700); };
+    let lines = [];
+    if (step === 0) {
+      poly3(ctx, P, [[Pt[0], 0, 0], F, [0, Pt[1], 0]], C.muted, 1.3, {dashed: [4, 4]});
+      line3(ctx, P, F, Pt, C.muted, 1.3, [4, 4]);
+      const a = P([Pt[0] / 2, 0, 0]), b = P([Pt[0], Pt[1] / 2, 0]), c = P([Pt[0], Pt[1], 1]);
+      L.txt(ctx, 'x = 1', a[0] - 4, a[1] + 14, C.muted, 'center', 12, 600);
+      L.txt(ctx, 'y = 1.73', b[0] + 6, b[1] + 12, C.muted, 'left', 12, 600);
+      L.txt(ctx, 'z = 2', c[0] - 8, c[1], C.muted, 'right', 12, 600);
+      uvec(Pt, [1, 0, 0], C.e, 'x̂'); uvec(Pt, [0, 1, 0], C.h, 'ŷ'); uvec(Pt, zhv, C.accent, 'ẑ');
+      lines = [['P = (x, y, z) = (1, 1.73, 2)', C.ink], ['x̂, ŷ, ẑ: the same everywhere', C.muted, 12.5, 500]];
+    } else if (step === 1 || step === 2) {
+      if (step === 1) {
+        circ(CP.r, 0, C.rule, 1.4, [4, 4]); circ(CP.r, CP.z, C.rule, 1.4, [4, 4]);
+        line3(ctx, P, O, F, C.e, 2); line3(ctx, P, [0, 0, CP.z], Pt, C.e, 2); line3(ctx, P, F, Pt, C.muted, 1.3, [4, 4]);
+        phiArc(0.8, C.ink);
+        const m = P(mul3(F, 0.55)), m2 = P([Pt[0] * 0.5, Pt[1] * 0.5, CP.z]);
+        L.txt(ctx, 'r = 2', m[0] + 4, m[1] + 13, C.e, 'center', 12.5, 700);
+        L.txt(ctx, 'r', m2[0], m2[1] - 12, C.e, 'center', 12.5, 700);
+        const zz = P([Pt[0], Pt[1], 1]); L.txt(ctx, 'z = 2', zz[0] + 8, zz[1], C.muted, 'left', 12, 600);
+        uvec(Pt, rh, C.e, 'r̂'); uvec(Pt, phh, C.h, 'φ̂'); uvec(Pt, zhv, C.accent, 'ẑ');
+        lines = [['(r, φ, z) = (2, 60°, 2)', C.ink], ['A = A_r r̂ + A_φ φ̂ + A_z ẑ', C.ink], ['r̂: away from the z axis', C.e, 12.5], ['φ̂: around it', C.h, 12.5], ['ẑ: up', C.accent, 12.5]];
+      } else {
+        const mer = []; for (let i = 0; i <= 40; i++) mer.push(sph(Rs, (Math.PI / 2) * i / 40, phi)); poly3(ctx, P, mer, C.rule, 1.4, {dashed: [4, 4]});
+        line3(ctx, P, O, Pt, C.e, 2); line3(ctx, P, O, F, C.muted, 1.2, [4, 4]); line3(ctx, P, F, Pt, C.muted, 1.2, [4, 4]);
+        phiArc(0.8, C.ink);
+        const tha = []; for (let i = 0; i <= 20; i++) tha.push(sph(1.0, th * i / 20, phi)); poly3(ctx, P, tha, C.ink, 1.4);
+        const tl = P(sph(1.25, th / 2, phi)); L.txt(ctx, 'θ', tl[0], tl[1], C.ink, 'center', 13, 700);
+        const m = P(mul3(Pt, 0.6)); L.txt(ctx, 'R', m[0] - 8, m[1] - 4, C.e, 'right', 13.5, 700);   /* its value, 2.83, is in the panel */
+        uvec(Pt, Rh3, C.e, 'R̂'); uvec(Pt, thh, C.ink, 'θ̂'); uvec(Pt, phh, C.h, 'φ̂');
+        lines = [['(R, θ, φ) = (2.83, 45°, 60°)', C.ink], ['A = A_R R̂ + A_θ θ̂ + A_φ φ̂', C.ink], ['R̂: out from the origin', C.e, 12.5], ['θ̂: toward bigger θ (down)', C.ink, 12.5], ['φ̂: around the z axis', C.h, 12.5]];
+      }
+    } else if (step === 3) {
+      circ(CP.r, CP.z, C.rule, 1.4, [4, 4]); circ(CP.r, 0, C.rule, 1.2, [4, 4]);
+      [0, 90, 180, 270].forEach((a) => {
+        const q = cyl(CP.r, a * RAD, CP.z), rr = [Math.cos(a * RAD), Math.sin(a * RAD), 0], pp = [-Math.sin(a * RAD), Math.cos(a * RAD), 0];
+        ctx.save(); ctx.globalAlpha = 0.32; arrow3(ctx, P, q, add3(q, mul3(rr, 0.7)), C.e, 2.2, 8); arrow3(ctx, P, q, add3(q, mul3(pp, 0.7)), C.h, 2.2, 8); ctx.restore();
+        const d = P(q); dot(ctx, d[0], d[1], C.muted, 2.5);
+      });
+      line3(ctx, P, [0, 0, CP.z], Pt, C.muted, 1.2, [4, 4]);
+      const d = P(Pt); dot(ctx, d[0], d[1], C.ink, 5);
+      uvec(Pt, rh, C.e, 'r̂'); uvec(Pt, phh, C.h, 'φ̂'); uvec(Pt, zhv, C.accent, 'ẑ');
+      const pd = ((phi / RAD) % 360 + 360) % 360;
+      lines = [['φ = ' + pd.toFixed(0) + '°', C.ink], ['r̂ = ' + num(Math.cos(phi)) + ' x̂ + ' + num(Math.sin(phi)) + ' ŷ', C.e, 12.5], ['φ̂ = ' + num(-Math.sin(phi)) + ' x̂ + ' + num(Math.cos(phi)) + ' ŷ', C.h, 12.5], ['ẑ never changes', C.accent, 12.5]];
+      lines.forEach((ln) => { ln[0] = ln[0].replace(/\+ −/g, '− '); });
+    } else if (step === 4) {
+      poly3(ctx, P, [[Pt[0], 0, 0], F, [0, Pt[1], 0]], C.muted, 1.2, {dashed: [4, 4]});
+      poly3(ctx, P, [O, F, Pt, O], null, 0, {close: true, fill: C.accent, alpha: 0.12});
+      line3(ctx, P, O, F, C.e, 2.6); line3(ctx, P, F, Pt, C.accent, 2.6); line3(ctx, P, O, Pt, C.ink, 2.6);
+      phiArc(0.8, C.ink);
+      const tha = []; for (let i = 0; i <= 20; i++) tha.push(sph(0.9, th * i / 20, phi)); poly3(ctx, P, tha, C.ink, 1.4);
+      const tl = P(sph(1.15, th / 2, phi)); L.txt(ctx, 'θ', tl[0], tl[1], C.ink, 'center', 13, 700);
+      const a = P(mul3(F, 0.6)), b = P([F[0], F[1], 1]), c = P(mul3(Pt, 0.6));
+      L.txt(ctx, 'r', a[0], a[1] + 13, C.e, 'center', 13.5, 700);
+      L.txt(ctx, 'z', b[0] + 9, b[1], C.accent, 'left', 13.5, 700);
+      L.txt(ctx, 'R', c[0] - 9, c[1] - 6, C.ink, 'right', 13.5, 700);
+      const fl = P(F); L.txt(ctx, 'F', fl[0] + 6, fl[1] + 12, C.muted, 'left', 12.5, 700);
+      const pl = P(Pt); dot(ctx, pl[0], pl[1], C.ink, 4.5); L.txt(ctx, 'P', pl[0] + 9, pl[1] - 8, C.ink, 'left', 13.5, 700);
+      const ol = P(O); L.txt(ctx, 'O', ol[0] - 8, ol[1] + 10, C.muted, 'right', 12.5, 700);
+      lines = [['x = r cos φ = 2 cos 60° = 1', C.ink, 12.5], ['y = r sin φ = 2 sin 60° = 1.73', C.ink, 12.5], ['r = R sin θ = 2.83 sin 45° = 2', C.e, 12.5], ['z = R cos θ = 2.83 cos 45° = 2', C.accent, 12.5], ['R = √(1 + 3 + 4) = 2.83', C.ink, 12.5]];
+    } else {
+      const dR = 0.9, dth = 14 * RAD, dph = 22 * RAD;
+      const mer = []; for (let i = 0; i <= 40; i++) mer.push(sph(Rs, (Math.PI / 2) * i / 40, phi)); poly3(ctx, P, mer, C.rule, 1.4, {dashed: [4, 4]});
+      circ(CP.r, CP.z, C.rule, 1.4, [4, 4]);
+      line3(ctx, P, O, Pt, C.muted, 1.2, [4, 4]); line3(ctx, P, [0, 0, CP.z], Pt, C.muted, 1.2, [4, 4]);
+      const S = (a, b, c) => sph(Rs + a * dR, th + b * dth, phi + c * dph);
+      const edge = (f, col, lw) => { const pts = []; for (let i = 0; i <= 12; i++) pts.push(f(i / 12)); poly3(ctx, P, pts, col, lw); };
+      /* the 9 back edges thin, then the 3 edges that start at P thick */
+      const thin = (a, b, c, ax) => edge((s) => ax === 0 ? S(s, b, c) : ax === 1 ? S(a, s, c) : S(a, b, s), C.accent, 1.1);
+      [[0, 1, 0, 0], [0, 0, 1, 0], [0, 1, 1, 0], [1, 0, 0, 1], [0, 0, 1, 1], [1, 0, 1, 1], [1, 0, 0, 2], [0, 1, 0, 2], [1, 1, 0, 2]].forEach((q) => thin(q[0], q[1], q[2], q[3]));
+      poly3(ctx, P, [S(0, 0, 0), S(1, 0, 0), S(1, 1, 0), S(0, 1, 0)], null, 0, {close: true, fill: C.accent, alpha: 0.14});
+      poly3(ctx, P, [S(0, 0, 0), S(0, 0, 1), S(0, 1, 1), S(0, 1, 0)], null, 0, {close: true, fill: C.accent, alpha: 0.10});
+      edge((s) => S(s, 0, 0), C.e, 3.2); edge((s) => S(0, s, 0), C.ink, 3.2); edge((s) => S(0, 0, s), C.h, 3.2);
+      const pl = P(Pt); dot(ctx, pl[0], pl[1], C.ink, 4.5);
+      const a = P(S(0.5, 0, 0)), b = P(S(0, 0.5, 0)), c = P(S(0, 0, 0.5));
+      L.reserve(pl[0] - 5, pl[1] - 5, 10, 10);
+      const a2 = P(S(1.3, 0, 0)); L.txt(ctx, 'dR', a2[0], a2[1], C.e, 'center', 13.5, 700);
+      /* R dθ under the far end of its edge, clear of the dashed line to O */
+      const e2 = P(S(0, 1, 0)); L.txt(ctx, 'R dθ', e2[0] - 6, e2[1] + 9, C.ink, 'right', 13.5, 700);
+      L.txt(ctx, 'R sin θ dφ', pl[0] + 13, Math.max(c[1], pl[1]) + 12, C.h, 'left', 12.5, 700);   /* just under its edge, inside the front face, clear of the dR edge */
+      const cl = P(cyl(CP.r, phi + 100 * RAD, CP.z)); L.txt(ctx, 'radius R sin θ = r', cl[0], cl[1] - 12, C.muted, 'center', 11.5, 600);
+      const ml = P(sph(Rs, 18 * RAD, phi)); L.txt(ctx, 'radius R', ml[0] + 8, ml[1], C.muted, 'left', 11.5, 600);
+      lines = [['dl_R = dR', C.e], ['dl_θ = R dθ', C.ink], ['dl_φ = R sin θ dφ', C.h], ['at P: R sin θ = 2.83 × 0.707 = 2', C.muted, 12.5, 500], ['dV = R² sin θ dR dθ dφ', C.accent, 12.5]];
+    }
+    panel(ctx, L, px, py, lines, narrow ? 20 : 24);
+  }
+});
+
+/* ======================= Chapter 4: the gradient on a hill ======================= */
+const hillT = (x, y) => 9 - x * x - 2 * y * y;           /* °C, x and y in m */
+const hillG = (x, y) => [-2 * x, -4 * y];                /* ∇T in °C/m */
+Lesson.walk('w-grad', {
+  ratio: (w) => w < 520 ? 1.28 : 0.56, minH: 300, maxH: 500, freezeT: 0,
+  steps: [
+    {title: 'A scalar field is a map of numbers', html: r`<p>A <b>scalar field</b> gives one number at every point, here a temperature. The rings are contour lines, every 2 °C, and the peak, 9 °C, is at the origin.</p><p>The point \(P = (1, 1)\) sits on the 6 °C ring: \(9 - 1 - 2 = 6\). The question for this chapter: standing at \(P\), which way is uphill, and how steep is it?</p>`},
+    {title: 'Del: a vector made of derivatives', html: r`<p>Your page 4 defines</p><div class="eq">\[\nabla \equiv \xh\frac{\partial}{\partial x} + \yh\frac{\partial}{\partial y} + \zh\frac{\partial}{\partial z}\]</div><p>On its own it does nothing; it waits for something to act on. Each piece is a slope in one direction. At \(P\): \(\partial T/\partial x = -2x = -2\) °C/m (orange) and \(\partial T/\partial y = -4y = -4\) °C/m (blue). Both are negative, so as arrows they point toward −x and −y.</p>`},
+    {title: 'Put them together: the gradient', html: r`<div class="eq">\[\nabla T = \xh\frac{\partial T}{\partial x} + \yh\frac{\partial T}{\partial y} + \zh\frac{\partial T}{\partial z}\]\[= -2\xh - 4\yh\ \ \text{°C/m}\]</div><p>Add the two slopes as vectors and you get the green arrow: the <b>gradient</b>, your bracketed label on page 4. Its size is \(|\nabla T| = \sqrt{4 + 16} = 4.47\) °C/m, the steepest climb available at \(P\). (\(T\) has no z dependence, so the \(\zh\) term is 0.)</p>`},
+    {title: 'Uphill, straight across the contours', html: r`<p>Draw the gradient everywhere and the pattern shows: every arrow points straight uphill, at right angles to the contour through it, and the arrows are longest where the contours crowd together. None of this is on your page; it is what the gradient means.</p><p>At \(P\) it does not point at the peak (the dashed line). The hill is steeper in y than in x, so the fastest way up leans toward the y direction.</p>`},
+    {title: 'The slope in any other direction', html: r`<p>To get the slope along any unit direction \(\hat{\mathbf{a}}\), dot it with the gradient (mine; not on your page):</p><div class="eq">\[\frac{dT}{d\ell} = \nabla T\cdot\hat{\mathbf{a}}\]</div><p>The grey arrow turns around \(P\), and the coloured piece on the line of \(\hat{\mathbf{a}}\) is the slope it sees: green when it points along \(\hat{\mathbf{a}}\) (uphill), orange when it points back against \(\hat{\mathbf{a}}\) (downhill). Along \(\xh\): \(\nabla T\cdot\xh = -2\) °C/m. Along the gradient: +4.47, the most possible. Along the contour: 0. The dashed circle is where the green piece ends for every direction at once.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t} = env;
+    const L = lab(env);
+    const xr = 3.2, yr = 2.3;
+    let u, ox, oy, px, py;
+    if (narrow) { u = (w - 20) / (2 * xr); ox = w / 2; oy = 30 + yr * u; px = 14; py = 30 + 2 * yr * u + 24; }
+    else { u = Math.min(w * 0.6 / (2 * xr), (h - 46) / (2 * yr)); ox = 12 + xr * u; oy = 30 + yr * u; px = 12 + 2 * xr * u + 26; py = 58; }
+    const X = (x) => ox + x * u, Y = (y) => oy - y * u;
+    L.txt(ctx, ['T(x, y): a temperature map', 'two slopes at P', 'add the slopes: the gradient', 'the gradient points uphill', 'dT/dl = ∇T · â'][step], narrow ? w / 2 : px, 14, step === 2 ? C.accent : C.ink, narrow ? 'center' : 'left', 13, 700);
+    /* filled rings and contours */
+    const ell = (c) => { const a = Math.sqrt(9 - c), b = Math.sqrt((9 - c) / 2); ctx.beginPath(); ctx.ellipse(X(0), Y(0), a * u, b * u, 0, 0, 2 * Math.PI); };
+    ctx.save(); ctx.beginPath(); ctx.rect(X(-xr), Y(yr), 2 * xr * u, 2 * yr * u); ctx.clip();
+    [0, 2, 4, 6, 8].forEach((c) => { ctx.save(); ell(c); ctx.globalAlpha = 0.07; ctx.fillStyle = C.accent; ctx.fill(); ctx.restore(); });
+    [0, 2, 4, 6, 8].forEach((c) => { ctx.save(); ell(c); ctx.strokeStyle = C.muted; ctx.lineWidth = c === 6 && step <= 3 ? 2 : 1.1; ctx.stroke(); ctx.restore(); });
+    ctx.restore();
+    ctx.save(); ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.strokeRect(X(-xr), Y(yr), 2 * xr * u, 2 * yr * u); ctx.restore();
+    D.axis(ctx, X(-xr), Y(0), X(xr) + 4, Y(0), null, {col: C.rule});
+    D.axis(ctx, X(0), Y(-yr), X(0), Y(yr) - 2, null, {col: C.rule});
+    L.txt(ctx, 'x (m)', X(xr) - 4, Y(0) + 12, C.muted, 'right', 11.5, 600);
+    L.txt(ctx, 'y (m)', X(0) + 6, Y(yr) + 9, C.muted, 'left', 11.5, 600);
+    [8, 6, 4, 2, 0].forEach((c) => { const a = Math.sqrt(9 - c), b = Math.sqrt((9 - c) / 2), q = Math.SQRT1_2; L.txt(ctx, c + '°', X(-a * q), Y(-b * q), C.muted, 'center', 11, 600); });   /* along the 225° ray, where the rings are far apart */
+    dot(ctx, X(0), Y(0), C.ink, 3.5);
+    L.txt(ctx, 'peak 9 °C', X(0) - 6, Y(0) + 12, C.ink, 'right', 11.5, 700);
+    const Px = 1, Py = 1, g = hillG(Px, Py), sg = 0.25;
+    if (step === 3) {
+      const sf = 0.07;
+      /* the two labels of this step get clear boxes: field arrows that would run under them are left out */
+      const tu0 = [2 / Math.sqrt(5), -1 / Math.sqrt(5)], wN = D.measure(ctx, 'not toward the peak', 11.5, 600), wC = D.measure(ctx, 'contour', 11.5, 600);
+      const clear = [[X(0.5) - 6 - wN, Y(0.5) - 12 - 8, X(0.5) - 6, Y(0.5) - 12 + 8], [X(Px + tu0[0] * 0.7) + 4, Y(Py + tu0[1] * 0.7), X(Px + tu0[0] * 0.7) + 4 + wC, Y(Py + tu0[1] * 0.7) + 16]];
+      for (let i = -3; i <= 3; i++) for (let j = -2; j <= 2; j++) {
+        const x = i * 0.8, y = j * 0.8; if (Math.abs(x) < 0.01 && Math.abs(y) < 0.01) continue;
+        const q = hillG(x, y), ax0 = Math.min(X(x), X(x + q[0] * sf)) - 3, ax1 = Math.max(X(x), X(x + q[0] * sf)) + 3, ay0 = Math.min(Y(y), Y(y + q[1] * sf)) - 3, ay1 = Math.max(Y(y), Y(y + q[1] * sf)) + 3;
+        if (clear.some((c) => ax0 < c[2] && ax1 > c[0] && ay0 < c[3] && ay1 > c[1])) continue;
+        ctx.save(); ctx.globalAlpha = 0.75; arrow(ctx, X(x), Y(y), X(x + q[0] * sf), Y(y + q[1] * sf), C.accent, 1.7, 6); ctx.restore();
+      }
+      dashed(ctx, X(Px), Y(Py), X(0), Y(0), C.ink, 1.3);
+      L.txt(ctx, 'not toward the peak', X(0.5) - 6, Y(0.5) - 12, C.ink, 'right', 11.5, 600);
+      /* right angle between the gradient and the contour tangent (2, −1)/√5 */
+      const gu = [g[0] / Math.hypot(g[0], g[1]), g[1] / Math.hypot(g[0], g[1])], tu = [2 / Math.sqrt(5), -1 / Math.sqrt(5)], s = 0.12;
+      path(ctx, [[X(Px + gu[0] * s), Y(Py + gu[1] * s)], [X(Px + gu[0] * s + tu[0] * s), Y(Py + gu[1] * s + tu[1] * s)], [X(Px + tu[0] * s), Y(Py + tu[1] * s)]], C.ink, 1.2);
+      line(ctx, X(Px - tu[0] * 0.7), Y(Py - tu[1] * 0.7), X(Px + tu[0] * 0.7), Y(Py + tu[1] * 0.7), C.ink, 1.4);
+      L.txt(ctx, 'contour', X(Px + tu[0] * 0.7) + 4, Y(Py + tu[1] * 0.7) + 8, C.ink, 'left', 11.5, 600);
+    }
+    if (step === 1 || step === 2) {
+      const al = step === 2 ? 0.45 : 1;
+      ctx.save(); ctx.globalAlpha = al;
+      arrow(ctx, X(Px), Y(Py), X(Px + g[0] * sg), Y(Py), C.e, 3, 10);
+      arrow(ctx, X(Px), Y(Py), X(Px), Y(Py + g[1] * sg), C.h, 3, 10);
+      ctx.restore();
+      if (step === 2) { dashed(ctx, X(Px + g[0] * sg), Y(Py), X(Px + g[0] * sg), Y(Py + g[1] * sg), C.muted, 1.1); dashed(ctx, X(Px), Y(Py + g[1] * sg), X(Px + g[0] * sg), Y(Py + g[1] * sg), C.muted, 1.1); }
+      L.txt(ctx, '∂T/∂x = −2', X(Px + g[0] * sg) - 6, Y(Py) - 12, C.e, 'right', 12.5, 700);
+      L.txt(ctx, '∂T/∂y = −4', X(Px) + 8, Y(Py + g[1] * sg * 0.55), C.h, 'left', 12.5, 700);
+    }
+    if (step >= 2 && step <= 4) {
+      arrow(ctx, X(Px), Y(Py), X(Px + g[0] * sg), Y(Py + g[1] * sg), C.accent, 3.6, 12);
+      if (step === 2) L.txt(ctx, '∇T', X(Px + g[0] * sg * 0.5) - 10, Y(Py + g[1] * sg * 0.5), C.accent, 'right', 14, 700);   /* left of the arrow: the ∂T/∂y label sits to its right */
+      else if (step !== 4) L.txt(ctx, '∇T', X(Px + g[0] * sg * 0.5) + 10, Y(Py + g[1] * sg * 0.5), C.accent, 'left', 14, 700);
+    }
+    if (step === 4) {
+      const a = 2 * Math.PI * t / 10, au = [Math.cos(a), Math.sin(a)], rate = g[0] * au[0] + g[1] * au[1];
+      const gl = Math.hypot(g[0], g[1]) * sg;
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = C.accent; ctx.lineWidth = 1.3; ctx.beginPath();
+      ctx.arc(X(Px + g[0] * sg / 2), Y(Py + g[1] * sg / 2), gl / 2 * u, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+      arrow(ctx, X(Px), Y(Py), X(Px + au[0] * 0.9), Y(Py + au[1] * 0.9), C.muted, 2.4, 9);
+      const foot = [Px + au[0] * rate * sg, Py + au[1] * rate * sg];
+      dashed(ctx, X(Px + g[0] * sg), Y(Py + g[1] * sg), X(foot[0]), Y(foot[1]), C.muted, 1.1);
+      line(ctx, X(Px), Y(Py), X(foot[0]), Y(foot[1]), rate >= 0 ? C.accent : C.e, 6);
+      L.txt(ctx, 'â', X(Px + au[0] * 1.08), Y(Py + au[1] * 1.08), C.muted, 'center', 14, 700);
+      L.txt(ctx, '∇T', X(Px + g[0] * sg * 0.5) + 10, Y(Py + g[1] * sg * 0.5), C.accent, 'left', 14, 700);
+      const deg = ((a / RAD) % 360 + 360) % 360;
+      L.txt(ctx, 'α = ' + deg.toFixed(0) + '° from x̂', narrow ? px : px, narrow ? py : py, C.ink, 'left', 13, 600);
+      L.txt(ctx, 'dT/dl = ' + rate.toFixed(2).replace('-', MINUS) + ' °C/m', px, py + 24, rate >= 0 ? C.accent : C.e, 'left', 14, 700);
+    }
+    const Pp = [X(Px), Y(Py)]; dot(ctx, Pp[0], Pp[1], C.ink, 5); L.reserve(Pp[0] - 6, Pp[1] - 6, 12, 12);
+    L.txt(ctx, 'P', Pp[0] + 9, Pp[1] - 9, C.ink, 'left', 14, 700);
+    const lines = [
+      [['T(x, y) = 9 − x² − 2y²  (°C)', C.ink], ['contours every 2 °C', C.muted, 12.5, 500], ['P = (1, 1):  T = 6 °C', C.ink]],
+      [['∇ = x̂ ∂/∂x + ŷ ∂/∂y + ẑ ∂/∂z', C.ink], ['∂T/∂x = −2x = −2 °C/m', C.e], ['∂T/∂y = −4y = −4 °C/m', C.h]],
+      [['∇T = −2x̂ − 4ŷ  °C/m', C.accent], ['|∇T| = √(4 + 16) = 4.47 °C/m', C.ink], ['arrow: 0.25 m per °C/m', C.muted, 12, 500]],
+      [['uphill, at right angles to the contour', C.ink, 12.5], ['longest where contours crowd', C.ink, 12.5], ['arrows here: 0.07 m per °C/m', C.muted, 12, 500]],
+      [null, null, ['max +4.47 along ∇T', C.accent, 12.5], ['0 along the contour', C.muted, 12.5], ['−4.47 straight downhill', C.e, 12.5]]
+    ][step];
+    panel(ctx, L, px, py, lines.map((q) => q || ['']), narrow ? 21 : 24);
+  }
+});
+
+/* ======================= Chapter 5: divergence, curl, Laplacian ======================= */
+/* Each field: F(x, y) -> [Fx, Fy]; div and curl (z component) are the exact constants for these fields
+   (the wire's are zero everywhere except on the axis). */
+const FIELDS = {
+  source: {F: (x, y) => [x, y], div: 2, curl: 0, f: 'F = x x̂ + y ŷ', d: '∇·F = 1 + 1 = 2', c: '∇×F = 0'},
+  sink:   {F: (x, y) => [-x, -y], div: -2, curl: 0, f: 'F = −x x̂ − y ŷ', d: '∇·F = −1 − 1 = −2', c: '∇×F = 0'},
+  rot:    {F: (x, y) => [-y, x], div: 0, curl: 2, f: 'F = −y x̂ + x ŷ', d: '∇·F = 0 + 0 = 0', c: '∇×F = ẑ(1 − (−1)) = 2ẑ'},
+  shear:  {F: (x, y) => [y, 0], div: 0, curl: -1, f: 'F = y x̂', d: '∇·F = 0', c: '∇×F = ẑ(0 − 1) = −ẑ'},
+  spiral: {F: (x, y) => [x - y, x + y], div: 2, curl: 2, f: 'F = (x − y) x̂ + (x + y) ŷ', d: '∇·F = 1 + 1 = 2', c: '∇×F = ẑ(1 − (−1)) = 2ẑ'},
+  wire:   {F: (x, y) => { const q = x * x + y * y || 1e-9; return [-y / q, x / q]; }, div: 0, curl: 0, f: 'F = φ̂ / r', d: '∇·F = 0', c: '∇×F = 0 (off the axis)'},
+  unif:   {F: () => [1, 0], div: 0, curl: 0, f: 'F = x̂', d: '∇·F = 0', c: '∇×F = 0'},
+  hill:   {F: (x, y) => [-2 * x, -4 * y], div: -6, curl: 0, f: 'F = ∇T = −2x x̂ − 4y ŷ', d: '∇·F = −2 − 4 = −6', c: '∇×F = 0'}
+};
+const fieldState = {field: 'source'};
+function setField(name) {
+  fieldState.field = name;
+  document.querySelectorAll('#fld-try [data-fld]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fld === name)));
+  Lesson.redraw();
+}
+document.querySelectorAll('#fld-try [data-fld]').forEach((b) => b.addEventListener('click', () => setField(b.dataset.fld)));
+const FLOW_SP = 0.45;   /* the picture runs every flow at 0.45× real speed: the dots and the paddle wheel alike */
+const STEP_FIELD = ['source', 'source', 'rot', 'rot', 'shear', 'wire', 'hill'];
+const hash01 = (i, c) => { const s = Math.sin(i * 127.1 + c * 311.7) * 43758.5453; return s - Math.floor(s); };
+Lesson.walk('w-field', {
+  ratio: (w) => w < 520 ? (w + 178) / w : 0.6, minH: 320, maxH: 700, freezeT: 2.2,
+  state: fieldState,
+  onStep(n) { setField(STEP_FIELD[n]); },
+  steps: [
+    {title: 'Divergence: does it spread out?', html: r`<p>Your page 4:</p><div class="eq">\[\nabla\cdot\mathbf{E} = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z}\]</div><p>Del dotted with a vector field, so the answer is a number at each point. Here \(\mathbf{F} = x\xh + y\yh\) flows straight out from the origin, and \(\nabla\cdot\mathbf{F} = 1 + 1 = 2\). Positive means a <b>source</b>. Watch the dashed box: flow enters on two sides (orange) and leaves on the other two (green), and more leaves than enters. Press "Sink" and it is the other way round: −2. In words (mine): divergence is the net outflow per unit volume.</p>`},
+    {title: 'The divergence theorem', html: r`<div class="eq">\[\int_V \nabla\cdot\mathbf{E}\;dV = \oint_S \mathbf{E}\cdot d\mathbf{s}\]</div><p>The braced line on your page 4 has no name; it is the <b>divergence theorem</b>. Add up the divergence over a volume \(V\) and you get the total flow out through the closed surface \(S\) that wraps it.</p><p>Example (mine): \(\mathbf{F} = x\xh + y\yh + z\zh\) on the unit cube from 0 to 1. Inside, \(\nabla\cdot\mathbf{F} = 3\) times a volume of 1 gives 3. Outside, the face at \(x = 1\) has \(F_x = 1\) over an area of 1, a flux of 1, and the face at \(x = 0\) has \(F_x = 0\). The same for y and z: total 3. The picture is the flat version: the square's right and top edges each carry 1 out, the others 0, and \(2\times1 = 2\).</p>`},
+    {title: 'Curl: does it swirl?', html: r`<p>The long line at the top of your page 5:</p><div class="eq">\[\nabla\times\mathbf{B} = \xh\left(\frac{\partial B_z}{\partial y}-\frac{\partial B_y}{\partial z}\right)\]\[+\ \yh\left(\frac{\partial B_x}{\partial z}-\frac{\partial B_z}{\partial x}\right)\]\[+\ \zh\left(\frac{\partial B_y}{\partial x}-\frac{\partial B_x}{\partial y}\right)\]</div><p>The compact way to remember it is the determinant under it, here written correctly (see the fixes at the end):</p><div class="eq">\[\nabla\times\mathbf{B} = \begin{vmatrix}\xh&\yh&\zh\\ \dfrac{\partial}{\partial x}&\dfrac{\partial}{\partial y}&\dfrac{\partial}{\partial z}\\ B_x&B_y&B_z\end{vmatrix}\]</div><p>For \(\mathbf{F} = -y\xh + x\yh\) only the \(\zh\) term survives: \(\nabla\times\mathbf{F}\) \(= \zh\left(\frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y}\right)\) \(= \zh(1 + 1) = 2\zh\). A paddle wheel in this flow turns counterclockwise, which by the right-hand rule is \(+\zh\), out of the screen. It spins at half the curl, 1 rad/s (mine). The picture runs the whole flow at 0.45× speed, so the wheel turns once for every turn of the dots around it. The divergence is 0.</p>`},
+    {title: 'Stokes\'s theorem', html: r`<div class="eq">\[\int_S (\nabla\times\mathbf{B})\cdot d\mathbf{s} = \oint_C \mathbf{B}\cdot d\boldsymbol{\ell}\]</div><p>Your page 5. \(C\) is a closed loop and \(S\) any surface whose edge is \(C\). Curl your right-hand fingers along \(C\) and your thumb gives the direction of \(d\mathbf{s}\) (not on your page). The swirl inside equals the push along the edge.</p><p>Example (mine): the rotation field and a circle of radius 1 m. On the circle \(\mathbf{F}\) is tangent with size 1, so \(\oint\mathbf{F}\cdot d\boldsymbol{\ell} = 1\times2\pi = 6.28\). Inside, the curl is 2 over an area of \(\pi\): \(2\pi = 6.28\). The same number.</p>`},
+    {title: 'Straight arrows can still curl', html: r`<p>The shear field \(\mathbf{F} = y\,\xh\) has every arrow pointing the same way, faster the higher you go. Yet \(\nabla\times\mathbf{F} = \zh(0 - 1) = -\zh\).</p><p>The paddle wheel shows why. The flow over its top is faster than under its bottom, so the top blade is pushed harder and the wheel turns clockwise: \(-\zh\). Curl measures how the field changes across a point, not whether the arrows look round. The divergence is still 0.</p>`},
+    {title: 'Swirling with no curl', html: r`<p>The "Wire" field, \(\mathbf{F} = \ph/r\), goes round and round, yet away from the centre its curl is exactly 0, and the paddle wheel does not turn. The flow is faster on the inside, but the path also bends the other way, and the two effects cancel.</p><p>This is the shape of the magnetic field around a long straight current. All of its curl sits in the wire at the centre. Go back two steps, to Stokes's theorem, and press "Wire": the loop around the wire still gives 6.28, because it encloses the wire.</p>`},
+    {title: 'The Laplacian: divergence of the gradient', html: r`<div class="eq">\[\nabla\cdot(\nabla V) = \nabla^2 V\]\[= \frac{\partial^2 V}{\partial x^2} + \frac{\partial^2 V}{\partial y^2} + \frac{\partial^2 V}{\partial z^2}\]</div><p>The last lines of your page 5. Take the gradient (chapter 4), then its divergence. The field shown is the hill's gradient, \(\nabla T = -2x\xh - 4y\yh\), so \(\nabla^2 T = -2 - 4 = -6\) °C/m². Negative, because the uphill arrows all converge on the peak, like a sink.</p><p>The very last line of your page 5 takes the Laplacian of a vector, one component at a time:</p><div class="eq">\[\nabla^2\mathbf{E}\]\[= \xh\nabla^2E_x + \yh\nabla^2E_y + \zh\nabla^2E_z\]</div><p>Example (mine): \(\mathbf{E} = x^2y\,\xh + z^2\,\zh\) gives \(\nabla^2\mathbf{E} = 2y\,\xh + 2\,\zh\).</p><p>Facts (mine): a gradient never curls, \(\nabla\times(\nabla T) = \mathbf{0}\), and a curl never diverges, \(\nabla\cdot(\nabla\times\mathbf{A}) = 0\). The component-by-component \(\nabla^2\mathbf{E}\) works only in Cartesian coordinates. In general</p><div class="eq">\[\nabla^2\mathbf{E} = \nabla(\nabla\cdot\mathbf{E}) - \nabla\times(\nabla\times\mathbf{E})\]</div><p>the form used later to get the wave equation. (Check with the example: \(\nabla(2xy + 2z) - 2x\,\yh = 2y\,\xh + 2\,\zh\), the same.)</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow, t, state} = env;
+    const L = lab(env);
+    const fd = FIELDS[state.field] || FIELDS.source, F = fd.F;
+    const R0 = 2.45;
+    let S, x0, y0, px, py;
+    if (narrow) { S = w - 20; x0 = 10; y0 = 30; px = 14; py = y0 + S + 22; }
+    else { S = Math.min(h - 42, w * 0.56); x0 = 12; y0 = 30; px = x0 + S + 26; py = 58; }
+    const u = S / (2 * R0), X = (x) => x0 + S / 2 + x * u, Y = (y) => y0 + S / 2 - y * u;
+    L.txt(ctx, ['divergence: outflow from a point', 'divergence theorem', 'curl: swirl at a point', 'Stokes: loop = curl inside', 'shear: straight arrows, still curl', 'wire: swirls, no curl', 'Laplacian = ∇·(∇T)'][step], narrow ? w / 2 : px, 14, C.ink, narrow ? 'center' : 'left', 13, 700);
+    ctx.save(); ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.strokeRect(x0, y0, S, S); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, S, S); ctx.clip();
+    line(ctx, X(-R0), Y(0), X(R0), Y(0), C.rule, 1); line(ctx, X(0), Y(-R0), X(0), Y(R0), C.rule, 1);
+    /* where the paddle wheel sits: the centre of loop C in the Stokes step (outside it for the wire), else Q */
+    const Q = [0.9, 0.7], WQ = step === 3 ? (state.field === 'wire' ? [1.7, 1.5] : [0, 0]) : Q;
+    /* grid arrows are left out where the wheel or the flux labels go */
+    const keep = [];
+    if (step >= 2 && step <= 5) keep.push([WQ[0], WQ[1], 0.45]);
+    if (step === 1) [[1.5, 0.5], [0.5, 1.42], [-0.5, 0.5], [0.5, -0.42]].forEach((q) => keep.push([q[0], q[1], 0.3]));
+    /* the wheel's "turns" label also gets a clear box: arrows that would cross it are left out */
+    const WL = fd.curl > 0 ? 'turns ↺' : fd.curl < 0 ? 'turns ↻' : 'does not turn';
+    let wlBox = null;
+    if (step >= 2 && step <= 5) { const ww = D.measure(ctx, WL, 12, 700) / 2 + 6; wlBox = [X(WQ[0]) - ww, Y(WQ[1]) - 0.3 * u - 25, X(WQ[0]) + ww, Y(WQ[1]) - 0.3 * u - 4]; }
+    /* arrow grid */
+    for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) {
+      const x = i * 0.5, y = j * 0.5, f = F(x, y), m = Math.hypot(f[0], f[1]);
+      if (m < 1e-6 || (state.field === 'wire' && Math.hypot(x, y) < 0.3)) continue;
+      if (keep.some((k) => Math.hypot(x - k[0], y - k[1]) < k[2])) continue;
+      const len = Math.min(m * 0.2, 0.38);
+      if (wlBox) { const ax0 = Math.min(X(x), X(x + f[0] / m * len)) - 4, ax1 = Math.max(X(x), X(x + f[0] / m * len)) + 4, ay0 = Math.min(Y(y), Y(y + f[1] / m * len)) - 4, ay1 = Math.max(Y(y), Y(y + f[1] / m * len)) + 4;
+        if (ax0 < wlBox[2] && ax1 > wlBox[0] && ay0 < wlBox[3] && ay1 > wlBox[1]) continue; }
+      arrow(ctx, X(x), Y(y), X(x + f[0] / m * len), Y(y + f[1] / m * len), C.muted, 1.6, 7);
+    }
+    /* tracers riding the flow */
+    const N = 80, conv = fd.div < 0, LF = conv ? 2.5 : 4, dt = 0.05, sp = FLOW_SP;   /* converging fields: shorter-lived dots, so they fade before they pile up */
+    const vel = (x, y) => { const f = F(x, y), m = Math.hypot(f[0], f[1]), k = m * sp > 2.5 ? 2.5 / m : sp; return [f[0] * k, f[1] * k]; };
+    for (let i = 0; i < N; i++) {
+      const ph = i / N * LF, tt = t + ph, cyc = Math.floor(tt / LF), age = tt - cyc * LF;
+      let x = (hash01(i, cyc) * 2 - 1) * R0, y = (hash01(i + 911, cyc) * 2 - 1) * R0;
+      const nst = Math.floor(age / dt);
+      for (let k = 0; k < nst; k++) { const v1 = vel(x, y), v2 = vel(x + v1[0] * dt / 2, y + v1[1] * dt / 2); x += v2[0] * dt; y += v2[1] * dt; if (Math.abs(x) > 3 || Math.abs(y) > 3) break; }
+      if (Math.abs(x) > R0 || Math.abs(y) > R0) continue;
+      if (conv && (Math.hypot(x, y) < 0.45 || (state.field === 'hill' && Math.abs(y) < 0.14))) continue;   /* drop dots that reach the attractor instead of piling them up */
+      ctx.save(); ctx.globalAlpha = 0.35 + 0.6 * Math.sin(Math.PI * age / LF); dot(ctx, X(x), Y(y), C.h, 2.8); ctx.restore();
+    }
+    ctx.restore();
+    if (state.field === 'wire') { D.dotOut(ctx, X(0), Y(0), C.e, 8); L.reserve(X(0) - 9, Y(0) - 9, 18, 18); L.txt(ctx, 'current, out of the page', X(0), Y(0) + 20, C.e, 'center', 11.5, 700); }
+    const extra = [];
+    if (step === 0 || step === 6) {
+      const s = 0.7, cx = Q[0], cy = Q[1];
+      path(ctx, [[X(cx - s / 2), Y(cy - s / 2)], [X(cx + s / 2), Y(cy - s / 2)], [X(cx + s / 2), Y(cy + s / 2)], [X(cx - s / 2), Y(cy + s / 2)]], C.ink, 1.4, {close: true, dashed: [5, 4]});
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach((n) => {
+        [-0.2, 0.2].forEach((o) => {
+          const mx = cx + n[0] * s / 2 + (n[1] ? o : 0), my = cy + n[1] * s / 2 + (n[0] ? o : 0);
+          const f = F(mx, my), fn = f[0] * n[0] + f[1] * n[1], len = clamp(Math.abs(fn) * 0.3, 0, 0.45);
+          if (len < 0.02) return;
+          if (fn > 0) arrow(ctx, X(mx), Y(my), X(mx + n[0] * len), Y(my + n[1] * len), C.accent, 2.4, 8);
+          else arrow(ctx, X(mx + n[0] * len), Y(my + n[1] * len), X(mx), Y(my), C.e, 2.4, 8);
+        });
+      });
+      L.reserve(X(cx - s / 2) - 4, Y(cy + s / 2) - 4, s * u + 8, s * u + 8);
+      L.txt(ctx, 'box', X(cx - s / 2) - 4, Y(cy + s / 2) - 2, C.ink, 'right', 12, 700);
+      extra.push([fd.div > 0 ? 'net flow out: a source' : fd.div < 0 ? 'net flow in: a sink' : 'what goes in comes out', fd.div ? C.accent : C.muted, 12.5]);
+    }
+    if (step >= 2 && step <= 5) {
+      const ang = FLOW_SP * (fd.curl / 2) * t, rr = 0.3, cx = X(WQ[0]), cy = Y(WQ[1]);   /* same 0.45× time scale as the dots */
+      ring(ctx, cx, cy, C.ink, rr * u + 1, 1.2);
+      for (let k = 0; k < 4; k++) { const a = ang + k * Math.PI / 2; line(ctx, cx, cy, cx + rr * u * Math.cos(a), cy - rr * u * Math.sin(a), C.ink, 3); }
+      dot(ctx, cx, cy, C.ink, 3.5);
+      L.reserve(cx - rr * u - 3, cy - rr * u - 3, 2 * rr * u + 6, 2 * rr * u + 6);
+      L.txt(ctx, WL, cx, cy - rr * u - 15, C.ink, 'center', 12, 700);
+      extra.push([fd.curl > 0 ? 'wheel: counterclockwise, ω = curl/2 = ' + num(fd.curl / 2) + ' rad/s' : fd.curl < 0 ? 'wheel: clockwise, ω = |curl|/2 = ' + num(-fd.curl / 2) + ' rad/s' : 'wheel: still', C.ink, 12.5]);
+      if (fd.curl) extra.push(['(flow and wheel shown at 0.45× speed)', C.muted, 12, 500]);
+    }
+    if (step === 1) {
+      /* the unit square [0,1] x [0,1]: flux out of each edge, computed */
+      path(ctx, [[X(0), Y(0)], [X(1), Y(0)], [X(1), Y(1)], [X(0), Y(1)]], C.ink, 1.8, {close: true});
+      const n = 200, edges = [
+        {nm: 'right', p: (s) => [1, s], n: [1, 0]}, {nm: 'top', p: (s) => [s, 1], n: [0, 1]},
+        {nm: 'left', p: (s) => [0, s], n: [-1, 0]}, {nm: 'bottom', p: (s) => [s, 0], n: [0, -1]}];
+      let tot = 0; const sing = state.field === 'wire';
+      edges.forEach((e) => {
+        let sum = 0; for (let k = 0; k < n; k++) { const q = e.p((k + 0.5) / n), f = F(q[0], q[1]); sum += (f[0] * e.n[0] + f[1] * e.n[1]) / n; }
+        e.flux = sum; tot += sum;
+        [0.25, 0.75].forEach((sv) => {
+          const q = e.p(sv), f = F(q[0], q[1]), fn = f[0] * e.n[0] + f[1] * e.n[1], len = clamp(Math.abs(fn) * 0.18, 0, 0.32);
+          if (len < 0.02 || sing) return;
+          if (fn > 0) arrow(ctx, X(q[0]), Y(q[1]), X(q[0] + e.n[0] * len), Y(q[1] + e.n[1] * len), C.accent, 2.4, 8);
+          else arrow(ctx, X(q[0] + e.n[0] * len), Y(q[1] + e.n[1] * len), X(q[0]), Y(q[1]), C.e, 2.4, 8);
+        });
+        const lp = e.p(0.5), lx = X(lp[0] + e.n[0] * 0.5), ly = Y(lp[1] + e.n[1] * 0.42);
+        if (!sing) L.txt(ctx, (e.flux > 0.005 ? '+' : '') + num(e.flux), lx, ly, Math.abs(e.flux) < 0.005 ? C.muted : e.flux > 0 ? C.accent : C.e, 'center', 13, 700);
+      });
+      if (sing) extra.push(['the wire sits on a corner: undefined', C.muted, 12.5]);
+      else { extra.push(['flow out of the square = ' + num(tot), C.ink, 12.5]); extra.push(['(∇·F) × area = ' + num(fd.div) + ' × 1 = ' + num(fd.div), C.accent, 12.5]); }
+    }
+    if (step === 3) {
+      const n = 720; let circ = 0;
+      for (let k = 0; k < n; k++) { const a = 2 * Math.PI * (k + 0.5) / n, f = F(Math.cos(a), Math.sin(a)); circ += (-f[0] * Math.sin(a) + f[1] * Math.cos(a)) * 2 * Math.PI / n; }
+      ctx.save(); ctx.strokeStyle = C.accent; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(X(0), Y(0), u, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+      [45, 165, 285].forEach((dg) => { const a = dg * RAD, b = a + 0.12; arrow(ctx, X(Math.cos(a)), Y(Math.sin(a)), X(Math.cos(b)), Y(Math.sin(b)), C.accent, 2.2, 10); });
+      L.txt(ctx, 'loop C, radius 1', X(-0.72), Y(-0.72) + 12, C.accent, 'right', 12, 700);
+      extra.push(['∮F·dl around C = ' + circ.toFixed(2).replace('-', MINUS), C.accent, 12.5]);
+      extra.push(state.field === 'wire' ? ['curl here is 0: it is all in the wire', C.muted, 12.5] : ['(∇×F)·ẑ × π = ' + (fd.curl * Math.PI).toFixed(2).replace('-', MINUS), C.accent, 12.5]);
+    }
+    if (step === 6 && state.field === 'hill') extra.push(['∇²T = −6 °C/m²', C.accent, 12.5]);
+    const lines = [[fd.f, C.ink], [fd.d, fd.div ? C.accent : C.muted], [fd.c, fd.curl ? C.accent : C.muted]].concat(extra);
+    panel(ctx, L, px, py, lines, narrow ? 20 : 24);
+  }
+});
+
+})();
+</script>
+</body>
+</html>

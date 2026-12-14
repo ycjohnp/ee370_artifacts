@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en" data-deeplinks="copy chains box-a box-b box-c box-d box-e box-f box-g box-h box-i box-j">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EE 370 Final Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+/* page-specific layout only: a reference sheet on one scrolling page */
+html{scroll-behavior:smooth}
+nav.chapters a.chip{text-decoration:none}
+.asof{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin:0 0 10px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px 20px 6px;margin:0 0 22px;scroll-margin-top:62px}
+.box > .kicker{margin-bottom:2px}
+.box h3{font-size:19px;margin:22px 0 6px;padding-top:12px;border-top:1px solid var(--rule)}
+.box h4{font-family:var(--f-display);font-weight:600;font-size:17px;margin:18px 0 4px;color:var(--accent)}
+.box p.subhead{margin:22px 0 8px;padding:10px 12px;border-radius:8px;background:var(--warn-soft);font-size:15px}
+.box ul,.box ol{margin:0 0 14px;padding-left:22px}
+.box li{margin-bottom:5px}
+.box li::marker{color:var(--muted)}
+ol.steps li::marker{font-family:var(--f-mono);font-size:.9em}
+.box .eq{background:var(--paper);border-radius:8px;padding:2px 10px;margin:6px 0 10px}
+.eq.eqs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:34px;row-gap:2px;padding:8px 10px}
+.eq.eqs > span{flex:none;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.box table.sum td{font-size:14.5px}
+.box table.sum mjx-container{font-size:105%}
+/* tables too wide for the screen (checked after typesetting) become stacked rows */
+.tblwrap.stack table.sum thead{display:none}
+.tblwrap.stack table.sum tr{display:block;border-bottom:1px solid var(--rule);padding:8px 0}
+.tblwrap.stack table.sum td{display:block;border:0;padding:2px 4px}
+.tblwrap.stack table.sum td:first-child{font-weight:600}
+.tblwrap.stack table.sum td:not(:first-child)::before{content:attr(data-label);display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+@media (max-width:520px){
+  .box{padding:14px 12px 4px;border-radius:10px}
+  .box .eq{padding:2px 6px}
+  .eq.eqs{column-gap:20px;justify-content:flex-start}
+}
+@media print{
+  html{scroll-behavior:auto}
+  body{font-size:9.5pt;line-height:1.4;background:#fff}
+  header.top .wrap{padding-block:0 6px}
+  h1{font-size:22pt;margin:2px 0 4px}
+  .lede.links{display:none}
+  .wrap{max-width:none}
+  main .wrap{padding-block:0}
+  .box{border:1px solid #bbb;border-radius:6px;padding:8px 10px 2px;margin:0 0 8px;background:#fff}
+  .box h2{font-size:15pt;margin:0 0 6px;break-after:avoid}
+  .box h3,.box h4{break-after:avoid;margin-top:10px}
+  .box .eq{background:none;padding:0;margin:2px 0 4px;overflow:visible}
+  .eq,tr,li,.tblwrap{break-inside:avoid}
+  .tblwrap{overflow:visible}
+  .box p.subhead{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  footer{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Final exam · equation sheet</div>
+  <h1>EE 370 Final Cheat Sheet</h1>
+  <p class="asof">Dec 8, 2026</p>
+  <p class="lede">Every formula for your two-sided final sheet, Box A to Box J, with the step chains and worked lines from the layout page and the common traps from past exams.</p>
+  <p class="lede links">Copy it from: <a href="../final-sheet-layout/">EE 370 Final Sheet Layout</a> (true-size layout of both sides) · Study plan: <a href="../final-playbook/">Final Playbook</a> · Earlier: <a href="../midterm-2-playbook/">Midterm 2 Playbook</a>, <a href="../smith-chart-basics/">Smith Chart Basics</a>, <a href="../stub-matching/">Stub Matching</a>, <a href="../bounce-diagrams/">Bounce Diagrams</a>, <a href="../friis-antenna-arrays/">Friis, Then Arrays</a></p>
+</div></header>
+
+<nav class="chapters" aria-label="Sections of the sheet"><div class="wrap" id="chips">
+<a class="chip" href="#copy" title="Before you copy">Copy</a>
+<a class="chip" href="#chains" title="Layout page notes">Chains</a>
+<a class="chip" href="#box-a" title="Side 1 · Box A"><span class="n">A</span>Math</a>
+<a class="chip" href="#box-b" title="Side 1 · Box B"><span class="n">B</span>Lines</a>
+<a class="chip" href="#box-c" title="Side 1 · Box C"><span class="n">C</span>Smith</a>
+<a class="chip" href="#box-d" title="Side 1 · Box D"><span class="n">D</span>Bounce</a>
+<a class="chip" href="#box-e" title="Side 2 · Box E"><span class="n">E</span>Waves</a>
+<a class="chip" href="#box-f" title="Side 2 · Box F"><span class="n">F</span>Normal</a>
+<a class="chip" href="#box-g" title="Side 2 · Box G"><span class="n">G</span>Oblique</a>
+<a class="chip" href="#box-h" title="Side 2 · Box H"><span class="n">H</span>Antennas</a>
+<a class="chip" href="#box-i" title="Side 1 · Box I"><span class="n">I</span>Friis</a>
+<a class="chip" href="#box-j" title="Side 1 · Box J"><span class="n">J</span>Traps</a>
+</div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+<section class="box" id="copy" data-short="Copy">
+<div class="kicker">Before you copy</div>
+<h2>How to copy this</h2>
+<p>Both sides are laid out at true size, three columns each, in <a href="../final-sheet-layout/">EE 370 Final Sheet Layout</a>. Boxes A, B, C, D, I and J go on side 1. Boxes E to H go on side 2. Copy down column one, then two, then three. The shares below are measured from that layout (side 1 at 6.3 pt, side 2 at 6.2 pt).</p>
+<div class="tblwrap"><table class="sum">
+<thead><tr><th>Side</th><th>Box</th><th>Topic</th><th>Share of the side</th></tr></thead>
+<tbody>
+<tr><td data-label="Side">1</td><td data-label="Box">A</td><td data-label="Topic">Constants and math</td><td data-label="Share of the side">15%</td></tr>
+<tr><td data-label="Side">1</td><td data-label="Box">B</td><td data-label="Topic">Transmission lines (exam 1)</td><td data-label="Share of the side">26%</td></tr>
+<tr><td data-label="Side">1</td><td data-label="Box">C</td><td data-label="Topic">Smith chart and matching</td><td data-label="Share of the side">17%</td></tr>
+<tr><td data-label="Side">1</td><td data-label="Box">D</td><td data-label="Topic">Bounce diagrams</td><td data-label="Share of the side">13%</td></tr>
+<tr><td data-label="Side">1</td><td data-label="Box">I</td><td data-label="Topic">Friis, noise, arrays</td><td data-label="Share of the side">11%</td></tr>
+<tr><td data-label="Side">1</td><td data-label="Box">J</td><td data-label="Topic">Common traps</td><td data-label="Share of the side">14%, including a blank area for what the mock turns up</td></tr>
+<tr><td data-label="Side">1</td><td data-label="Box"></td><td data-label="Topic">Left empty</td><td data-label="Share of the side">4%</td></tr>
+<tr><td data-label="Side">2</td><td data-label="Box">E</td><td data-label="Topic">Plane waves and polarization</td><td data-label="Share of the side">24%</td></tr>
+<tr><td data-label="Side">2</td><td data-label="Box">F</td><td data-label="Topic">Normal incidence</td><td data-label="Share of the side">15%</td></tr>
+<tr><td data-label="Side">2</td><td data-label="Box">G</td><td data-label="Topic">Oblique incidence</td><td data-label="Share of the side">20%</td></tr>
+<tr><td data-label="Side">2</td><td data-label="Box">H</td><td data-label="Topic">Antennas, with the 5-step power chain</td><td data-label="Share of the side">40%</td></tr>
+<tr><td data-label="Side">2</td><td data-label="Box"></td><td data-label="Topic">Left empty</td><td data-label="Share of the side">1%</td></tr>
+</tbody></table></div>
+</section>
+<section class="box" id="chains" data-short="Chains">
+<div class="kicker">Layout page notes</div>
+<h2>Step chains on the layout page (Dec 9)</h2>
+<p>The layout page groups each problem type into numbered steps and carries one worked line (marked ex) per problem type, with numbers from past exams and homework. The formulas are the same ones listed in the boxes below; only their order and headings differ. The share table above was measured before this change. Current shares: side 1 is 97.3% full (If you blank 2.5, A 8.0, B 28.1, C 20.1, D 15.6, I 12.4, J 9.6) and side 2 is 99.4% full (E 23.3, F 15.9, G 21.3, H 38.5).</p>
+<p>Box B is organized by what the question gives, taken from HW2, HW3 and exam 1: plain-word meanings of Z0, Zin, Γ, S, α and β; given R, L, G, C and f (HW 2.8), with the coax line (HW 2.18) and the Δz circuit result (exam 1 P3); given v(z,t) (exam 1 P2); given Z0 and ZL, steps 1 to 4; special lines and branches (exam 1 P4).</p>
+<div class="tblwrap"><table class="sum">
+<thead><tr><th>Box</th><th>Chain on the layout page</th></tr></thead>
+<tbody>
+<tr><td data-label="Box">If you blank (new, top of side 1)</td><td data-label="Chain on the layout page">1 write the givens with units and what is asked. 2 find the box: sine source on a line B, chart or matching C, step or pulse on a line D, one wave in one medium E, wave meets a boundary head-on F or at an angle G, one antenna H, two antennas I. 3 do that box's step 1; stuck for 3 minutes, leave space, do the next part, come back.</td></tr>
+<tr><td data-label="Box">B</td><td data-label="Chain on the layout page">Sine source on a line: 1 Γ and S at the load. 2 Zin at the input end. 3 divider at the input, then V0+. 4 V and I anywhere, power.</td></tr>
+<tr><td data-label="Box">C</td><td data-label="Chain on the layout page">Reading the chart numbered 1 to 4 (normalize, SWR circle, Γ, Zin at l). Quarter-wave match for a complex load numbered 1 to 3.</td></tr>
+<tr><td data-label="Box">D</td><td data-label="Chain on the layout page">Any bounce problem: 1 the four numbers. 2 draw the zigzag with a weight on every leg. 3 V vs time, vertical line. 4 V vs position, horizontal line. 5 current with every Γ replaced by −Γ. 6 check against the steady state.</td></tr>
+<tr><td data-label="Box">E</td><td data-label="Chain on the layout page">Any plane-wave problem: 1 travel direction from the exponent, then k and η. 2 the other field by a cross product with the travel direction. 3 power.</td></tr>
+<tr><td data-label="Box">F</td><td data-label="Chain on the layout page">Normal incidence: 1 η and k of each medium, then Γ and τ. 2 write the three waves, E then H. 3 standing wave and power.</td></tr>
+<tr><td data-label="Box">G</td><td data-label="Chain on the layout page">Any oblique problem: 1 perpendicular or parallel, by which field is along y. 2 θi from the exponent, θt from Snell. 3 η1 and η2, then Γ and τ. 4 exponents. 5 fields as direction × amplitude × exponent. 6 what is asked: time form, power, special angle.</td></tr>
+<tr><td data-label="Box">I</td><td data-label="Chain on the layout page">Friis link: 1 wavelength, R in meters. 2 both gains as plain numbers. 3 received power. 4 noise and SNR.</td></tr>
+</tbody></table></div>
+<p>Added on the layout page, Box C. A no-chart check for the shunt stub, with θ′ = θr − 2βd at the stub. It reproduces midterm 2 P3 (d = 0.137λ, y = 1 + j0.745). It is a derivation, not from the lecture notes.</p>
+<div class="eq eqs"><span>\(\displaystyle \cos\theta' = -|\Gamma|\)</span><span>\(\displaystyle \frac{d}{\lambda} = \frac{\theta_r - \theta'}{720^\circ}\)</span><span>\(\displaystyle b = \frac{-2|\Gamma|\sin\theta'}{1-|\Gamma|^2}\)</span></div>
+<p>Quarter-wave match for a complex load, as written on the layout page: plot zL and stay in z; go clockwise to the real axis (right crossing R = S·Z0 at d = 0.25 − WTG(zL), plus 0.5 if negative; left crossing R = Z0/S at d = 0.5 − WTG(zL)); put the λ/4 section there.</p>
+<div class="eq eqs"><span>\(\displaystyle Z_1 = \sqrt{Z_0R}\)</span><span>\(\displaystyle (R\ \text{real, at the crossing})\)</span></div>
+<p>The no-chart check has two answers, θ′ = ±cos⁻¹(−|Γ|): plus gives b &lt; 0, minus gives b &gt; 0. Add 0.5 to a negative d/λ. The smaller d is the first crossing.</p>
+<p>Worked lines on the layout page, each recomputed:</p>
+<div class="tblwrap"><table class="sum">
+<thead><tr><th>Box</th><th>Source</th><th>Numbers</th></tr></thead>
+<tbody>
+<tr><td data-label="Box">B</td><td data-label="Source">Exam 1 P1</td><td data-label="Numbers">\(Z_0 = 50\), \(Z_L = 75 - j75\), \(\lambda = 3\ \text{m}\), \(V_0^+ = 10\ \text{V}\): \(\Gamma = 0.542\angle{-40.6^\circ}\), \(S = 3.37\), \(V_{max} = 15.4\ \text{V}\) at 1.33 m (\(n = 1\)), \(I_{max} = 0.308\ \text{A}\) at the V min 0.58 m, \(\Gamma(5\ \text{m}) = 0.542\angle{-160.6^\circ}\)</td></tr>
+<tr><td data-label="Box">B</td><td data-label="Source">Exam 1 P4</td><td data-label="Numbers">two 75 Ω loads, each on \(0.2\lambda\) of 50 Ω: \(35.2 - j8.6\) each, \(17.6 - j4.3\) in parallel, \(107.6 - j56.7\ \Omega\) after \(0.3\lambda\) of feed</td></tr>
+<tr><td data-label="Box">D</td><td data-label="Source">Midterm 2 P1</td><td data-label="Numbers">\(V_g = 50\), \(R_g = 5\), \(Z_0 = 50\), \(R_L = 200\), \(l = 400\ \text{m}\), \(u_p = 10^{8}\): \(\Gamma_L = 0.6\), \(\Gamma_g = -0.82\), \(V_1^+ = 45.45\ \text{V}\), \(T = 4\ \mu\text{s}\); at \(z = 100\ \text{m}\) 45.45 V at 1 µs, 72.73 at 7 µs, 50.41 at 9 µs; steady state 48.78 V. The four given values are inferred from the professor's answers, not read from the exam paper.</td></tr>
+<tr><td data-label="Box">E</td><td data-label="Source">HW 7.3</td><td data-label="Numbers">\(\mathbf{E} = \yh\,10\,e^{+j0.2z}\): travels toward \(-z\), \(k = 0.2\), \(\lambda = 31.4\ \text{m}\), H along \(+\xh\) with amplitude \(10/\eta\)</td></tr>
+<tr><td data-label="Box">F</td><td data-label="Source">HW 8.2</td><td data-label="Numbers">\(\varepsilon_r\) 2.25 into 4: \(\eta_1 = 80\pi\), \(\eta_2 = 60\pi\), \(\Gamma = -1/7\), \(\tau = 6/7\), 2% reflected; reflected H along \(+\zh\)</td></tr>
+<tr><td data-label="Box">G</td><td data-label="Source">made up</td><td data-label="Numbers">air into \(\varepsilon_r = 4\) at 30°: \(\theta_t = 14.5^\circ\), \(\cos\theta_t = 0.968\), \(\Gamma_\perp = -0.38\), \(\tau_\perp = 0.62\), \(\Gamma_\parallel = -0.28\), \(\tau_\parallel = 0.64\)</td></tr>
+</tbody></table></div>
+<p>Box C also carries two worked lines from midterm 2 P3 (zL = 2 − j0.33, Z0 = 75 inferred from his answers). Shunt stub: zL at WTG 0.267, yL = 0.49 + j0.08 at 0.017, y<sub>d</sub> = 1 + j0.75 at WTG 0.153 so d = 0.136λ, y<sub>s</sub> = −j0.75 at WTG 0.398, shorted stub l = 0.148λ. Quarter-wave (S = 2.07): right crossing R = 155 Ω at d = 0.483λ with Z1 = 108 Ω, or left crossing R = 36 Ω at d = 0.233λ with Z1 = 52 Ω. These two lines took the place of the no-chart check on the layout page.</p>
+<p>Also on the layout page: a units line in Box A (Γ, τ, S, D, G have none; Z and η in Ω; E in V/m; H in A/m; S<sub>av</sub> in W/m²; α in Np/m; β and k in rad/m) and the antenna D values repeated at Friis step 2 (Hertzian 1.5, half-wave dipole 1.64, quarter-wave monopole 3.28). Side 1 is 99.2% full and side 2 is 99.4% full.</p>
+<p>Box A on the layout page ends with a phasor-to-time recipe (added Dec 10): 1 write each coefficient as size∠angle (j = 1∠90°, −j = 1∠−90°, −1 = 1∠180°); 2 A∠φ·e^(∓jkz) becomes A cos(ωt ∓ kz + φ), with k read as β on a line, e^(−αz) left in front, and vectors done one component at a time; 3 going back, turn sines into cosines with sin x = cos(x − 90°), then drop ωt. Worked line: \(\tilde{\mathbf{E}} = (\xh 3 + \yh j4)e^{-jkz}\) gives \(\mathbf{E} = \xh 3\cos(\omega t - kz) + \yh 4\cos(\omega t - kz + 90^\circ)\), and \(\cos(x + 90^\circ) = -\sin x\). The one-line phasor pairs, the unit-vector and dot-product lines, and three short notes came off the layout page to make room. Side 1 is 98.5% full.</p>
+<p>Not on the layout page: the vector analysis block and the cos(x ± y), sin(x ± y) identities (Box A); the telegrapher's equations as displayed derivatives, the second-order and time-domain forms, the current solution Ĩ(z), the lossy tanh input impedance, Z0 = √(Zsc·Zoc) and its tan βl partner (Box B; the Δz result is kept as one inline line); the pulse equation that repeated its own note (Box D); the Maxwell curl equations and the polarization-ellipse angles γ, χ and axial ratio (Box E; no homework problem used them; the εc and ε″/ε′ definitions sit in the lossy block); the textbook lines for directivity from beamwidths and the phased-array phase step; the first-nulls line and one beam note for arrays (Box I); three repeated equations and one repeated note in Box H; six traps in Box J that repeat a line now sitting inside a step chain; the blank area in Box J (side 1 ends with about 8% of its last column empty instead).</p>
+<ul>
+<li>Copy the formulas exactly. Shorten the word notes however you like.</li>
+<li>Midterm 1 came with a printed page of transmission-line formulas (reflection coefficient, SWR, Zin, max and min locations). Nothing says the final will, so Box B carries them all. It is the box to write smallest.</li>
+<li>Lines marked "textbook" come from the book and were not in the lecture notes I have. They are short, and they are the first to drop if you run out of room.</li>
+</ul>
+</section>
+<section class="box" id="box-a" data-short="A">
+<div class="kicker">Side 1 · Box A</div>
+<h2>Side 1, Box A: constants and math</h2>
+<p>These are the numbers and identities every other box assumes.</p>
+<div class="eq eqs"><span>\(\displaystyle c = 3\times10^{8}\ \text{m/s}\)</span><span>\(\displaystyle \varepsilon_0 = 8.854\times10^{-12}\ \text{F/m}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \mu_0 = 4\pi\times10^{-7}\ \text{H/m}\)</span><span>\(\displaystyle \eta_0 = 120\pi \approx 377\ \Omega\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle u_p = \frac{c}{\sqrt{\mu_r\varepsilon_r}}\)</span><span>\(\displaystyle \lambda = \frac{u_p}{f}\)</span><span>\(\displaystyle \beta = k = \frac{2\pi}{\lambda} = \frac{\omega}{u_p}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \eta = \eta_0\sqrt{\frac{\mu_r}{\varepsilon_r}}\)</span><span>\(\displaystyle n = \sqrt{\mu_r\varepsilon_r}\)</span></div>
+<div class="eq">\[a + jb = \sqrt{a^2+b^2}\ \angle \tan^{-1}\frac{b}{a}\]</div>
+<div class="eq eqs"><span>\(\displaystyle e^{j\theta} = \cos\theta + j\sin\theta\)</span><span>\(\displaystyle \frac{1}{j} = -j\)</span><span>\(\displaystyle \sqrt{j} = \frac{1+j}{\sqrt2}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle A\cos(\omega t + \phi) \leftrightarrow A e^{j\phi}\)</span><span>\(\displaystyle A\sin(\omega t + \phi) \leftrightarrow -jA e^{j\phi}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \frac{d}{dt} \leftrightarrow j\omega\)</span><span>\(\displaystyle v(t) = \text{Re}\left[\tilde{V} e^{j\omega t}\right]\)</span></div>
+<div class="eq">\[\cos(x \pm y) = \cos x\cos y \mp \sin x\sin y\]</div>
+<div class="eq eqs"><span>\(\displaystyle \sin(x \pm y) = \sin x\cos y \pm \cos x\sin y\)</span><span>\(\displaystyle \sin x = \cos(x - 90^\circ)\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \hat{\mathbf{x}}\times\hat{\mathbf{y}} = \hat{\mathbf{z}}\)</span><span>\(\displaystyle \hat{\mathbf{y}}\times\hat{\mathbf{z}} = \hat{\mathbf{x}}\)</span><span>\(\displaystyle \hat{\mathbf{z}}\times\hat{\mathbf{x}} = \hat{\mathbf{y}}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \hat{\mathbf{a}} = \frac{\mathbf{A}}{|\mathbf{A}|}\)</span><span>\(\displaystyle \mathbf{A}\cdot\mathbf{B} = A_xB_x + A_yB_y + A_zB_z\)</span></div>
+<ul>
+<li>Angle of a + jb: if a is negative, add 180° to what the calculator gives.</li>
+<li>Multiply complex numbers: magnitudes multiply, angles add. Divide: magnitudes divide, angles subtract.</li>
+<li>dB: 10 log for power, 20 log for V, I, E, H. 3 dB is ×2, 10 dB is ×10. 1 Np = 8.686 dB.</li>
+<li>Prefixes: p 10⁻¹², n 10⁻⁹, µ 10⁻⁶, m 10⁻³, k 10³, M 10⁶, G 10⁹.</li>
+<li>βl is in radians. In degrees it is 360° × l/λ, and 2βl is 720° × l/λ.</li>
+<li>Swap the order of a cross product and the sign flips.</li>
+</ul>
+<p class="subhead"><b>Vector analysis (HW5). Low priority: it is not on his list of final topics, so copy it last and only if Box A has room.</b></p>
+<div class="eq eqs"><span>\(\displaystyle \mathbf{A}\cdot\mathbf{B} = AB\cos\theta_{AB}\)</span><span>\(\displaystyle |\mathbf{A}\times\mathbf{B}| = AB\sin\theta_{AB}\)</span></div>
+<div class="eq">\[\mathbf{A}\times\mathbf{B} = \hat{\mathbf{x}}(A_yB_z - A_zB_y) + \hat{\mathbf{y}}(A_zB_x - A_xB_z) + \hat{\mathbf{z}}(A_xB_y - A_yB_x)\]</div>
+<div class="eq eqs"><span>\(\displaystyle \nabla T = \hat{\mathbf{x}}\frac{\partial T}{\partial x} + \hat{\mathbf{y}}\frac{\partial T}{\partial y} + \hat{\mathbf{z}}\frac{\partial T}{\partial z}\)</span><span>\(\displaystyle \frac{dT}{dl} = \nabla T\cdot\hat{\mathbf{a}}_l\)</span></div>
+<div class="eq">\[\nabla\cdot\mathbf{E} = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z}\]</div>
+<div class="eq">\[\nabla\times\mathbf{B} = \hat{\mathbf{x}}\left(\frac{\partial B_z}{\partial y} - \frac{\partial B_y}{\partial z}\right) + \hat{\mathbf{y}}\left(\frac{\partial B_x}{\partial z} - \frac{\partial B_z}{\partial x}\right) + \hat{\mathbf{z}}\left(\frac{\partial B_y}{\partial x} - \frac{\partial B_x}{\partial y}\right)\]</div>
+<div class="eq eqs"><span>\(\displaystyle \int_v\nabla\cdot\mathbf{E}\,dv = \oint_S\mathbf{E}\cdot d\mathbf{s}\)</span><span>\(\displaystyle \int_S(\nabla\times\mathbf{B})\cdot d\mathbf{s} = \oint_C\mathbf{B}\cdot d\mathbf{l}\)</span></div>
+<ul>
+<li>Cylindrical: x = r cos φ, y = r sin φ, dv = r dr dφ dz.</li>
+<li>Spherical: x = R sin θ cos φ, y = R sin θ sin φ, z = R cos θ, dv = R² sin θ dR dθ dφ.</li>
+</ul>
+</section>
+<section class="box" id="box-b" data-short="B">
+<div class="kicker">Side 1 · Box B</div>
+<h2>Side 1, Box B: transmission lines (exam 1)</h2>
+<p>Everything here is measured with d or l as the distance from the load back toward the generator.</p>
+<h3>Line equations</h3>
+<div class="eq eqs"><span>\(\displaystyle -\frac{d\tilde V}{dz} = (R + j\omega L)\tilde I\)</span><span>\(\displaystyle -\frac{d\tilde I}{dz} = (G + j\omega C)\tilde V\)</span><span>\(\displaystyle \frac{d^2\tilde V}{dz^2} = \gamma^2\tilde V\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle -\frac{\partial v}{\partial z} = Ri + L\frac{\partial i}{\partial t}\)</span><span>\(\displaystyle -\frac{\partial i}{\partial z} = Gv + C\frac{\partial v}{\partial t}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \gamma = \alpha + j\beta = \sqrt{(R + j\omega L)(G + j\omega C)}\)</span><span>\(\displaystyle Z_0 = \sqrt{\frac{R + j\omega L}{G + j\omega C}}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \text{lossless:}\quad \alpha = 0\)</span><span>\(\displaystyle \beta = \omega\sqrt{LC}\)</span><span>\(\displaystyle Z_0 = \sqrt{\frac{L}{C}}\)</span></div>
+<div class="eq">\[u_p = \frac{1}{\sqrt{LC}} = \frac{c}{\sqrt{\varepsilon_r}} = \frac{\omega}{\beta}\]</div>
+<ul>
+<li>Deriving these from a Δz circuit (exam 1 P3): KVL around the loop gives V(z) − V(z+Δz) = (R + jωL)Δz · I. KCL at the node gives I(z) − I(z+Δz) = (G + jωC)Δz · V. Divide by Δz and let Δz go to 0.</li>
+<li>Lossy version of the circuit: R in series with each L, G in parallel with each C.</li>
+</ul>
+<h3>Waves on the line</h3>
+<div class="eq eqs"><span>\(\displaystyle \tilde V(z) = V_0^+e^{-\gamma z} + V_0^-e^{\gamma z}\)</span><span>\(\displaystyle \tilde I(z) = \frac{V_0^+}{Z_0}e^{-\gamma z} - \frac{V_0^-}{Z_0}e^{\gamma z}\)</span></div>
+<div class="eq">\[v(z,t) = |V_0^+|e^{-\alpha z}\cos(\omega t - \beta z + \phi^+) + |V_0^-|e^{\alpha z}\cos(\omega t + \beta z + \phi^-)\]</div>
+<ul>
+<li>Reading a wave (exam 1 P2): ωt − βz travels toward +z, ωt + βz travels toward −z.</li>
+<li>A lossy wave shrinks in the direction it travels. A −z wave carries e^(+αz). No exponential in front means lossless.</li>
+<li>f = ω/2π, u<sub>p</sub> = ω/β, λ = 2π/β. α is in Np/m.</li>
+<li>To get the phasor of a sine, turn it into a cosine first: sin x = cos(x − 90°).</li>
+</ul>
+<h3>At the load</h3>
+<div class="eq eqs"><span>\(\displaystyle \Gamma = \frac{Z_L - Z_0}{Z_L + Z_0} = |\Gamma|e^{j\theta_r}\)</span><span>\(\displaystyle S = \frac{1+|\Gamma|}{1-|\Gamma|}\)</span><span>\(\displaystyle |\Gamma| = \frac{S-1}{S+1}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle |\tilde V|_{max} = |V_0^+|(1+|\Gamma|)\)</span><span>\(\displaystyle |\tilde V|_{min} = |V_0^+|(1-|\Gamma|)\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle |\tilde I|_{max} = \frac{|\tilde V|_{max}}{Z_0}\)</span><span>\(\displaystyle |\tilde I|_{min} = \frac{|\tilde V|_{min}}{Z_0}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle d_{max} = \frac{\theta_r\lambda}{4\pi} + \frac{n\lambda}{2}\)</span><span>\(\displaystyle d_{min} = d_{max} \pm \frac{\lambda}{4}\)</span></div>
+<ul>
+<li>Short: Γ = −1. Open: Γ = +1. Matched: Γ = 0, S = 1.</li>
+<li>θr in radians. n = 0, 1, 2 if θr ≥ 0. n = 1, 2 if θr &lt; 0, so the first maximum is never negative.</li>
+<li>d<sub>min</sub> = d<sub>max</sub> + λ/4 if d<sub>max</sub> &lt; λ/4, otherwise d<sub>max</sub> − λ/4.</li>
+<li>Current max sits at the voltage min. Current min sits at the voltage max. Each repeats every λ/2.</li>
+</ul>
+<h3>Moving along the line</h3>
+<div class="eq eqs"><span>\(\displaystyle \Gamma(d) = \Gamma e^{-j2\beta d}\)</span><span>\(\displaystyle Z_{in}(d) = Z_0\frac{1+\Gamma(d)}{1-\Gamma(d)} = Z_0\frac{Z_L + jZ_0\tan\beta d}{Z_0 + jZ_L\tan\beta d}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \tilde V(d) = V_0^+\left(e^{j\beta d} + \Gamma e^{-j\beta d}\right)\)</span><span>\(\displaystyle \tilde I(d) = \frac{V_0^+}{Z_0}\left(e^{j\beta d} - \Gamma e^{-j\beta d}\right)\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \text{lossy:}\quad Z_{in} = Z_0\frac{Z_L + Z_0\tanh\gamma l}{Z_0 + Z_L\tanh\gamma l}\)</span><span>\(\displaystyle \Gamma(d) = \Gamma e^{-2\gamma d}\)</span></div>
+<h3>Special lines</h3>
+<div class="eq eqs"><span>\(\displaystyle Z_{in}^{sc} = jZ_0\tan\beta l\)</span><span>\(\displaystyle Z_{in}^{oc} = -jZ_0\cot\beta l\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle Z_0 = \sqrt{Z_{in}^{sc}Z_{in}^{oc}}\)</span><span>\(\displaystyle \tan\beta l = \sqrt{\frac{-Z_{in}^{sc}}{Z_{in}^{oc}}}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle l = \frac{n\lambda}{2}:\ Z_{in} = Z_L\)</span><span>\(\displaystyle l = \frac{\lambda}{4} + \frac{n\lambda}{2}:\ Z_{in} = \frac{Z_0^2}{Z_L}\)</span></div>
+<div class="eq">\[\text{quarter-wave match:}\ Z_{02} = \sqrt{Z_{01}Z_L}\]</div>
+<ul>
+<li>Lines meeting in parallel (exam 1 P4): find Zin of each branch at the junction, combine them as Z1·Z2/(Z1 + Z2), then use that as the load of the feed line.</li>
+</ul>
+<h3>Generator end and power</h3>
+<div class="eq eqs"><span>\(\displaystyle \tilde V_i = \tilde V_g\frac{Z_{in}}{Z_g + Z_{in}}\)</span><span>\(\displaystyle \tilde I_i = \frac{\tilde V_g}{Z_g + Z_{in}}\)</span><span>\(\displaystyle V_0^+ = \frac{\tilde V_i}{e^{j\beta l} + \Gamma e^{-j\beta l}}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle P_{av}^i = \frac{|V_0^+|^2}{2Z_0}\)</span><span>\(\displaystyle P_{av}^r = -|\Gamma|^2P_{av}^i\)</span></div>
+<div class="eq">\[P_{av} = \frac{|V_0^+|^2}{2Z_0}\left(1-|\Gamma|^2\right) = \tfrac12\text{Re}\left[\tilde V\tilde I^*\right]\]</div>
+<ul>
+<li>Textbook: coax line Z0 = (60/√εr) ln(b/a), with a the inner radius and b the outer radius.</li>
+</ul>
+</section>
+<section class="box" id="box-c" data-short="C">
+<div class="kicker">Side 1 · Box C</div>
+<h2>Side 1, Box C: Smith chart and matching</h2>
+<p>Chart problems must be solved on the chart, with every step shown. Use the Box B formulas only to check a reading.</p>
+<h3>Reading the chart</h3>
+<ul>
+<li>Normalize first: z = Z/Z0, y = Y·Z0 = 1/z. The center is z = 1 (matched).</li>
+<li>SWR circle: compass on the center, through zL. S is the r value where the circle crosses the right real axis. The left crossing is 1/S.</li>
+<li>|Γ| = (center to point) ÷ (chart radius), by ruler or the bottom scale. Angle of Γ from the outer degree scale.</li>
+<li>Toward the generator is clockwise (WTG scale). Toward the load is counterclockwise (WTL). One full turn is 0.5λ.</li>
+<li>y is the point straight across the center from z, on the same SWR circle.</li>
+<li>Zin at distance l: add l/λ to WTG(zL), drop multiples of 0.5, read z on the SWR circle there, multiply by Z0.</li>
+<li>Distance to the first voltage max: 0.25 − WTG(zL). If that is negative, use 0.75 − WTG(zL). Distance to the first voltage min: 0.5 − WTG(zL).</li>
+<li>At a voltage max Zin = S·Z0. At a voltage min Zin = Z0/S. Both are real.</li>
+</ul>
+<div class="tblwrap"><table class="sum">
+<thead><tr><th></th><th>Impedance chart</th><th>Admittance chart</th></tr></thead>
+<tbody>
+<tr><td data-label=" ">Left end, WTG 0</td><td data-label="Impedance chart">short</td><td data-label="Admittance chart">open</td></tr>
+<tr><td data-label=" ">Right end, WTG 0.25</td><td data-label="Impedance chart">open</td><td data-label="Admittance chart">short</td></tr>
+<tr><td data-label=" ">Top half</td><td data-label="Impedance chart">\(+jx\), inductor</td><td data-label="Admittance chart">\(+jb\), capacitor</td></tr>
+<tr><td data-label=" ">Bottom half</td><td data-label="Impedance chart">\(-jx\), capacitor</td><td data-label="Admittance chart">\(-jb\), inductor</td></tr>
+<tr><td data-label=" ">Voltage max</td><td data-label="Impedance chart">right crossing</td><td data-label="Admittance chart">left crossing</td></tr>
+</tbody></table></div>
+<h3>Shunt stub match</h3>
+<ol class="steps">
+<li>Shunt means work in y. Write a big Y on the page.</li>
+<li>zL = ZL/Z0. Plot it and draw the SWR circle.</li>
+<li>yL is straight across the center. Read its WTG.</li>
+<li>Go clockwise on the SWR circle to the g = 1 circle: y<sub>d</sub> = 1 + jb. There are two crossings. Take the first unless told otherwise.</li>
+<li>d = WTG(y<sub>d</sub>) − WTG(yL). Add 0.5 if negative.</li>
+<li>The stub must supply y<sub>s</sub> = −jb. Find −jb on the outer rim and read its WTG.</li>
+<li>Stub length l = WTG(y<sub>s</sub>) − 0.25 for a shorted stub, or WTG(y<sub>s</sub>) − 0 for an open stub. Add 0.5 if negative.</li>
+<li>Give d and l in λ. Check that y<sub>d</sub> + y<sub>s</sub> = 1, so Γ = 0.</li>
+</ol>
+<ul>
+<li>Series stub or series element: same steps, but stay in z, go to the r = 1 circle (z<sub>d</sub> = 1 + jx), and supply −jx. A shorted stub starts at the left end, an open stub at the right end.</li>
+</ul>
+<div class="eq">\[\text{shorted stub:}\ \ z = j\tan\beta l,\ \ y = -j\cot\beta l\]</div>
+<div class="eq">\[\text{open stub:}\ \ z = -j\cot\beta l,\ \ y = +j\tan\beta l\]</div>
+<div class="eq">\[\text{shunt element:}\ \ Y_s = \frac{y_s}{Z_0} = jB\]</div>
+<div class="eq eqs"><span>\(\displaystyle B &lt; 0:\ L = \frac{1}{\omega|B|}\)</span><span>\(\displaystyle B &gt; 0:\ C = \frac{B}{\omega}\)</span></div>
+<div class="eq">\[\text{series element:}\ \ Z_s = z_sZ_0 = jX\]</div>
+<div class="eq eqs"><span>\(\displaystyle X &gt; 0:\ L = \frac{X}{\omega}\)</span><span>\(\displaystyle X &lt; 0:\ C = \frac{1}{\omega|X|}\)</span></div>
+<h3>Quarter-wave transformer</h3>
+<div class="eq eqs"><span>\(\displaystyle Z_{in} = \frac{Z_1^2}{Z_L}\)</span><span>\(\displaystyle Z_1 = \sqrt{Z_0Z_{in}} \quad (Z_{in}\ \text{real})\)</span></div>
+<ul>
+<li>Complex load: first walk clockwise to the real axis, where Zin is S·Z0 (right) or Z0/S (left). Put the transformer there. Either crossing is a valid answer.</li>
+<li>If a section has a different Z0: turn z back into ohms, divide by the new Z0, replot, continue.</li>
+</ul>
+</section>
+<section class="box" id="box-d" data-short="D">
+<div class="kicker">Side 1 · Box D</div>
+<h2>Side 1, Box D: bounce diagrams</h2>
+<p>Four numbers set up every bounce problem: ΓL, Γg, the first wave V1+, and the one-way time T.</p>
+<div class="eq eqs"><span>\(\displaystyle \Gamma_L = \frac{R_L - Z_0}{R_L + Z_0}\)</span><span>\(\displaystyle \Gamma_g = \frac{R_g - Z_0}{R_g + Z_0}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle V_1^+ = V_g\frac{Z_0}{R_g + Z_0}\)</span><span>\(\displaystyle I_1^+ = \frac{V_1^+}{Z_0}\)</span><span>\(\displaystyle T = \frac{l}{u_p}\)</span></div>
+<div class="eq">\[\text{leg weights:}\quad V_1^+,\ \ \Gamma_LV_1^+,\ \ \Gamma_L\Gamma_gV_1^+,\ \ \Gamma_L^2\Gamma_gV_1^+,\ \ \Gamma_L^2\Gamma_g^2V_1^+,\ \dots\]</div>
+<div class="eq eqs"><span>\(\displaystyle I^+ = +\frac{V^+}{Z_0}\)</span><span>\(\displaystyle I^- = -\frac{V^-}{Z_0}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle V_\infty = V_g\frac{R_L}{R_g + R_L} = V_1^+\frac{1+\Gamma_L}{1-\Gamma_L\Gamma_g}\)</span><span>\(\displaystyle I_\infty = \frac{V_g}{R_g + R_L}\)</span></div>
+<h3>Drawing it</h3>
+<ul>
+<li>Position z across the top, from 0 (generator) to l (load). Time runs down, marked T, 2T, 3T.</li>
+<li>Zigzag from the top left. Each time a leg hits a wall, multiply by the Γ of that wall.</li>
+<li>The first wave uses Z0 in the divider, never RL. RL only appears in ΓL and in the steady state.</li>
+</ul>
+<h3>V versus time at a point z</h3>
+<ul>
+<li>Draw a vertical line at z. Each time it crosses a leg, the voltage steps by that leg's weight. The result is a staircase.</li>
+<li>Outgoing legs cross at 2nT + z/u<sub>p</sub>. Returning legs cross at (2n+1)T + (l − z)/u<sub>p</sub>.</li>
+<li>At the load itself the incident and reflected legs arrive together: the step is V+(1 + ΓL). At the generator the step is V−(1 + Γg).</li>
+</ul>
+<h3>V versus position at a time t</h3>
+<ul>
+<li>Draw a horizontal line at t. It cuts one leg. That point is the wavefront.</li>
+<li>Front position: z = u<sub>p</sub>(t − 2nT) on an outgoing leg, z = l − u<sub>p</sub>(t − (2n+1)T) on a returning leg.</li>
+<li>The side the front has already swept has the sum of all legs so far. The other side has that sum minus the leg in flight.</li>
+</ul>
+<h3>Current</h3>
+<ul>
+<li>Same diagram, starting from I1+, with every Γ replaced by −Γ. Or add the voltage legs with a minus sign on every returning leg, then divide by Z0.</li>
+<li>Checks: V(l,t)/I(l,t) = RL at the load. V(0,t) = Vg − Rg·I(0,t) at the generator.</li>
+</ul>
+<h3>Other cases</h3>
+<ul>
+<li>Later steps can never be bigger than earlier ones, because each Γ has size at most 1.</li>
+<li>Rectangular pulse of width τ: solve the step, then subtract the same answer delayed by τ.</li>
+</ul>
+<div class="eq">\[V_{pulse}(t) = V_{step}(t) - V_{step}(t - \tau)\]</div>
+<ul>
+<li>Textbook, time-domain reflectometry: a step that comes back after Δt came from a distance d = u<sub>p</sub>·Δt/2. The load is RL = Z0(1 + ΓL)/(1 − ΓL).</li>
+</ul>
+</section>
+<section class="box" id="box-e" data-short="E">
+<div class="kicker">Side 2 · Box E</div>
+<h2>Side 2, Box E: plane waves and polarization</h2>
+<p>Write the travel direction first. E, H and the travel direction are always mutually perpendicular.</p>
+<h3>Maxwell in phasor form</h3>
+<div class="eq eqs"><span>\(\displaystyle \nabla\times\tilde{\mathbf{E}} = -j\omega\mu\tilde{\mathbf{H}}\)</span><span>\(\displaystyle \nabla^2\tilde{\mathbf{E}} - \gamma^2\tilde{\mathbf{E}} = 0\)</span></div>
+<div class="eq">\[\nabla\times\tilde{\mathbf{H}} = (\sigma + j\omega\varepsilon)\tilde{\mathbf{E}} = j\omega\varepsilon_c\tilde{\mathbf{E}}\]</div>
+<div class="eq eqs"><span>\(\displaystyle \varepsilon_c = \varepsilon - j\frac{\sigma}{\omega} = \varepsilon' - j\varepsilon''\)</span><span>\(\displaystyle \gamma^2 = -\omega^2\mu\varepsilon_c\)</span><span>\(\displaystyle \frac{\varepsilon''}{\varepsilon'} = \frac{\sigma}{\omega\varepsilon}\)</span></div>
+<h3>Lossless medium</h3>
+<div class="eq eqs"><span>\(\displaystyle k = \omega\sqrt{\mu\varepsilon} = \frac{\omega\sqrt{\varepsilon_r}}{c}\)</span><span>\(\displaystyle \eta = \sqrt{\frac{\mu}{\varepsilon}} = \frac{377}{\sqrt{\varepsilon_r}}\ \Omega\)</span><span>\(\displaystyle u_p = \frac{c}{\sqrt{\varepsilon_r}}\)</span><span>\(\displaystyle \lambda = \frac{2\pi}{k}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \tilde{\mathbf{E}} = \hat{\mathbf{x}}E_0e^{-jkz}\)</span><span>\(\displaystyle \tilde{\mathbf{H}} = \hat{\mathbf{y}}\frac{E_0}{\eta}e^{-jkz}\)</span><span>\(\displaystyle \mathbf{E}(z,t) = \hat{\mathbf{x}}|E_0|\cos(\omega t - kz + \phi_0)\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \tilde{\mathbf{H}} = \frac{1}{\eta}\hat{\mathbf{k}}\times\tilde{\mathbf{E}}\)</span><span>\(\displaystyle \tilde{\mathbf{E}} = -\eta\,\hat{\mathbf{k}}\times\tilde{\mathbf{H}}\)</span></div>
+<div class="eq">\[\text{any direction:}\ \ e^{-j(k_xx + k_yy + k_zz)},\ \ \hat{\mathbf{k}} = \frac{(k_x, k_y, k_z)}{k}\]</div>
+<ul>
+<li>Minus sign in the exponent means travel toward plus. The wave does not have to travel along z.</li>
+</ul>
+<h3>Lossy medium</h3>
+<div class="eq eqs"><span>\(\displaystyle \alpha = \omega\sqrt{\frac{\mu\varepsilon'}{2}\left[\sqrt{1+\left(\frac{\varepsilon''}{\varepsilon'}\right)^2} - 1\right]}\)</span><span>\(\displaystyle \beta = \omega\sqrt{\frac{\mu\varepsilon'}{2}\left[\sqrt{1+\left(\frac{\varepsilon''}{\varepsilon'}\right)^2} + 1\right]}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \eta_c = \sqrt{\frac{\mu}{\varepsilon'}}\left(1 - j\frac{\varepsilon''}{\varepsilon'}\right)^{-1/2} = |\eta_c|e^{j\theta_\eta}\)</span><span>\(\displaystyle \delta_s = \frac{1}{\alpha}\)</span><span>\(\displaystyle u_p = \frac{\omega}{\beta}\)</span><span>\(\displaystyle \lambda = \frac{2\pi}{\beta}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \tilde{\mathbf{E}} = \hat{\mathbf{x}}E_0e^{-\alpha z}e^{-j\beta z}\)</span><span>\(\displaystyle \tilde{\mathbf{H}} = \hat{\mathbf{y}}\frac{E_0}{\eta_c}e^{-\alpha z}e^{-j\beta z}\)</span></div>
+<div class="eq">\[\mathbf{H}(z,t) = \hat{\mathbf{y}}\frac{|E_0|}{|\eta_c|}e^{-\alpha z}\cos(\omega t - \beta z + \phi_0 - \theta_\eta)\]</div>
+<div class="tblwrap"><table class="sum">
+<thead><tr><th></th><th>Low-loss dielectric, \(\varepsilon''/\varepsilon' &lt; 0.01\)</th><th>Good conductor, \(\varepsilon''/\varepsilon' &gt; 100\)</th></tr></thead>
+<tbody>
+<tr><td data-label=" ">\(\alpha\)</td><td data-label="Low-loss dielectric, ε&#x27;&#x27;/ε&#x27; &lt; 0.01">\(\dfrac{\sigma}{2}\sqrt{\dfrac{\mu}{\varepsilon}}\)</td><td data-label="Good conductor, ε&#x27;&#x27;/ε&#x27; &gt; 100">\(\sqrt{\pi f\mu\sigma}\)</td></tr>
+<tr><td data-label=" ">\(\beta\)</td><td data-label="Low-loss dielectric, ε&#x27;&#x27;/ε&#x27; &lt; 0.01">\(\omega\sqrt{\mu\varepsilon}\)</td><td data-label="Good conductor, ε&#x27;&#x27;/ε&#x27; &gt; 100">\(\sqrt{\pi f\mu\sigma}\)</td></tr>
+<tr><td data-label=" ">\(\eta_c\)</td><td data-label="Low-loss dielectric, ε&#x27;&#x27;/ε&#x27; &lt; 0.01">\(\sqrt{\mu/\varepsilon}\)</td><td data-label="Good conductor, ε&#x27;&#x27;/ε&#x27; &gt; 100">\((1 + j)\,\alpha/\sigma\)</td></tr>
+<tr><td data-label=" ">\(u_p\)</td><td data-label="Low-loss dielectric, ε&#x27;&#x27;/ε&#x27; &lt; 0.01">\(1/\sqrt{\mu\varepsilon}\)</td><td data-label="Good conductor, ε&#x27;&#x27;/ε&#x27; &gt; 100">\(\omega/\beta\)</td></tr>
+</tbody></table></div>
+<ul>
+<li>Between 0.01 and 100, use the full formulas.</li>
+<li>In a good conductor H lags E by 45°.</li>
+</ul>
+<h3>Power</h3>
+<div class="eq eqs"><span>\(\displaystyle \mathbf{S}_{av} = \tfrac12\text{Re}\left[\tilde{\mathbf{E}}\times\tilde{\mathbf{H}}^*\right]\)</span><span>\(\displaystyle \text{lossless:}\ \ \mathbf{S}_{av} = \hat{\mathbf{k}}\frac{|E_0|^2}{2\eta}\)</span></div>
+<div class="eq">\[\text{lossy:}\ \ \mathbf{S}_{av} = \hat{\mathbf{z}}\frac{|E_0|^2}{2|\eta_c|}e^{-2\alpha z}\cos\theta_\eta\]</div>
+<ul>
+<li>Two components: |E0|² = |Ex0|² + |Ey0|².</li>
+<li>Fields fall as e^(−αz), power as e^(−2αz). Loss in dB over a distance z is 8.68·α·z either way.</li>
+<li>Power through an area A is S<sub>av</sub> times A times the cosine of the angle between the travel direction and the area's normal.</li>
+</ul>
+<h3>Polarization</h3>
+<div class="eq eqs"><span>\(\displaystyle \tilde{\mathbf{E}} = \left(\hat{\mathbf{x}}a_x + \hat{\mathbf{y}}a_ye^{j\delta}\right)e^{-jkz}\)</span><span>\(\displaystyle \delta = \text{phase of } y \text{ minus phase of } x\)</span></div>
+<ul>
+<li>Linear: δ = 0 or 180°, or only one component.</li>
+<li>Circular: a<sub>x</sub> = a<sub>y</sub> and δ = ±90°. Anything else is elliptical.</li>
+<li>Travel toward +z: δ = +90° is left-hand, \((\xh + j\yh)\). δ = −90° is right-hand, \((\xh - j\yh)\). Travel toward −z swaps the hands.</li>
+<li>Hand check: thumb along travel, fingers follow E from t = 0 to a quarter period later. The hand that works names the wave.</li>
+<li>If the fields are given in time form, turn every sine into a cosine before reading δ.</li>
+</ul>
+<div class="eq eqs"><span>\(\displaystyle \tan\psi_0 = \frac{a_y}{a_x}\)</span><span>\(\displaystyle \tan2\gamma = (\tan2\psi_0)\cos\delta\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \sin2\chi = (\sin2\psi_0)\sin\delta\)</span><span>\(\displaystyle R = \frac{1}{|\tan\chi|}\)</span></div>
+<ul>
+<li>γ is the tilt of the major axis from x. γ &gt; 0 if cos δ &gt; 0, γ &lt; 0 if cos δ &lt; 0.</li>
+<li>χ is the ellipticity angle. χ &gt; 0 is left-handed, χ &lt; 0 is right-handed. R is the axial ratio.</li>
+</ul>
+</section>
+<section class="box" id="box-f" data-short="F">
+<div class="kicker">Side 2 · Box F</div>
+<h2>Side 2, Box F: normal incidence</h2>
+<p>A boundary works like a load on a transmission line: η plays Z0, k plays β, E plays V, H plays I.</p>
+<div class="eq eqs"><span>\(\displaystyle \Gamma = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1}\)</span><span>\(\displaystyle \tau = 1 + \Gamma = \frac{2\eta_2}{\eta_2 + \eta_1}\)</span></div>
+<div class="eq">\[\text{nonmagnetic:}\ \ \Gamma = \frac{\sqrt{\varepsilon_{r1}} - \sqrt{\varepsilon_{r2}}}{\sqrt{\varepsilon_{r1}} + \sqrt{\varepsilon_{r2}}}\]</div>
+<div class="eq eqs"><span>\(\displaystyle \tilde{\mathbf{E}}^i = \hat{\mathbf{x}}E_0e^{-jk_1z}\)</span><span>\(\displaystyle \tilde{\mathbf{E}}^r = \hat{\mathbf{x}}\Gamma E_0e^{+jk_1z}\)</span><span>\(\displaystyle \tilde{\mathbf{E}}^t = \hat{\mathbf{x}}\tau E_0e^{-jk_2z}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \tilde{\mathbf{H}}^i = \hat{\mathbf{y}}\frac{E_0}{\eta_1}e^{-jk_1z}\)</span><span>\(\displaystyle \tilde{\mathbf{H}}^r = -\hat{\mathbf{y}}\frac{\Gamma E_0}{\eta_1}e^{+jk_1z}\)</span><span>\(\displaystyle \tilde{\mathbf{H}}^t = \hat{\mathbf{y}}\frac{\tau E_0}{\eta_2}e^{-jk_2z}\)</span></div>
+<ul>
+<li>Boundary at z = 0, medium 1 on the z &lt; 0 side. For any other E direction, get each H from \(\Ht = (1/\eta)\,\hat{\mathbf{k}}\times\Et\) with that wave's own \(\hat{\mathbf{k}}\) and η.</li>
+<li>Reflected wave: multiply by Γ, flip the travel direction, keep k1 and η1. Transmitted wave: multiply by τ, use k2 and η2. Only ω is shared.</li>
+<li>Medium 2 goes first in Γ. Denser medium ahead gives a negative Γ. τ &gt; 1 is fine when going into a lighter medium.</li>
+<li>Perfect conductor: Γ = −1, τ = 0.</li>
+<li>Lossy medium 2: use its complex ηc. Γ becomes complex and the transmitted wave decays as e^(−α2·z).</li>
+<li>A circular wave changes hand on reflection, because its travel direction reverses.</li>
+</ul>
+<h3>Standing wave and power in medium 1</h3>
+<div class="eq eqs"><span>\(\displaystyle S = \frac{1+|\Gamma|}{1-|\Gamma|}\)</span><span>\(\displaystyle |\tilde E_1|_{max} = |E_0|(1+|\Gamma|)\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle l_{max} = \frac{\theta_r\lambda_1}{4\pi} + \frac{n\lambda_1}{2}\)</span><span>\(\displaystyle l_{min} = l_{max} \pm \frac{\lambda_1}{4}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle S_{av}^i = \frac{|E_0|^2}{2\eta_1}\)</span><span>\(\displaystyle S_{av}^r = |\Gamma|^2S_{av}^i\)</span><span>\(\displaystyle S_{av}^t = \frac{|\tau|^2|E_0|^2}{2\eta_2} = \left(1 - |\Gamma|^2\right)S_{av}^i\)</span></div>
+<ul>
+<li>l is the distance back from the boundary into medium 1. Same n rule as Box B.</li>
+<li>Check: 1 + Γ = τ for E, and (1 − Γ)/η1 = τ/η2 for H.</li>
+</ul>
+<h3>Three layers (slab of thickness d between media 1 and 3)</h3>
+<div class="eq eqs"><span>\(\displaystyle Z_{in} = \eta_2\frac{\eta_3 + j\eta_2\tan\beta_2d}{\eta_2 + j\eta_3\tan\beta_2d}\)</span><span>\(\displaystyle \Gamma = \frac{Z_{in} - \eta_1}{Z_{in} + \eta_1}\)</span><span>\(\displaystyle \beta_2 = \frac{2\pi}{\lambda_2},\ \ \lambda_2 = \frac{c}{f\sqrt{\varepsilon_{r2}}}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle d = \frac{\lambda_2}{4}:\ \ Z_{in} = \frac{\eta_2^2}{\eta_3}\)</span><span>\(\displaystyle d = \frac{\lambda_2}{2}:\ \ Z_{in} = \eta_3\)</span></div>
+<div class="eq">\[\text{no reflection:}\ \ d = \frac{\lambda_2}{4}\ \text{and}\ \eta_2 = \sqrt{\eta_1\eta_3},\ \ \text{so}\ \varepsilon_{r2} = \sqrt{\varepsilon_{r1}\varepsilon_{r3}}\]</div>
+</section>
+<section class="box" id="box-g" data-short="G">
+<div class="kicker">Side 2 · Box G</div>
+<h2>Side 2, Box G: oblique incidence</h2>
+<p>The boundary is the plane z = 0, the plane of incidence is xz, and every angle is measured from the z axis (the normal). Decide perpendicular or parallel before writing any Γ.</p>
+<h3>Angles</h3>
+<div class="eq eqs"><span>\(\displaystyle e^{-j(k_xx + k_zz)}:\quad k_1 = \sqrt{k_x^2 + k_z^2}\)</span><span>\(\displaystyle \tan\theta_i = \frac{k_x}{k_z}\)</span><span>\(\displaystyle \omega = \frac{k_1c}{\sqrt{\varepsilon_{r1}}}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \theta_r = \theta_i\)</span><span>\(\displaystyle n_1\sin\theta_i = n_2\sin\theta_t\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle k_1\sin\theta_i = k_2\sin\theta_t\)</span><span>\(\displaystyle \cos\theta_t = \sqrt{1 - \sin^2\theta_t}\)</span></div>
+<ul>
+<li>Perpendicular (TE): E is along y, out of the plane of incidence. Parallel (TM): H is along y and E lies in the xz plane.</li>
+<li>k<sub>x</sub> is the same in all three waves. Use that as a 10 second check on θt.</li>
+</ul>
+<h3>Coefficients</h3>
+<div class="eq eqs"><span>\(\displaystyle \Gamma_\perp = \frac{\eta_2\cos\theta_i - \eta_1\cos\theta_t}{\eta_2\cos\theta_i + \eta_1\cos\theta_t}\)</span><span>\(\displaystyle \tau_\perp = \frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_i + \eta_1\cos\theta_t} = 1 + \Gamma_\perp\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \Gamma_\parallel = \frac{\eta_2\cos\theta_t - \eta_1\cos\theta_i}{\eta_2\cos\theta_t + \eta_1\cos\theta_i}\)</span><span>\(\displaystyle \tau_\parallel = \frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_t + \eta_1\cos\theta_i} = (1 + \Gamma_\parallel)\frac{\cos\theta_i}{\cos\theta_t}\)</span></div>
+<ul>
+<li>At θi = 0 both Γ reduce to (η2 − η1)/(η2 + η1). At θi = 90° both have size 1.</li>
+</ul>
+<h3>Exponents of the three waves</h3>
+<div class="eq eqs"><span>\(\displaystyle i:\ e^{-jk_1(x\sin\theta_i + z\cos\theta_i)}\)</span><span>\(\displaystyle r:\ e^{-jk_1(x\sin\theta_r - z\cos\theta_r)}\)</span><span>\(\displaystyle t:\ e^{-jk_2(x\sin\theta_t + z\cos\theta_t)}\)</span></div>
+<ul>
+<li>Only the z term changes sign in the reflected wave.</li>
+</ul>
+<h3>Perpendicular: directions and amplitudes (each times its exponent)</h3>
+<div class="eq eqs"><span>\(\displaystyle \tilde{\mathbf{E}}^i = \hat{\mathbf{y}}E_0\)</span><span>\(\displaystyle \tilde{\mathbf{E}}^r = \hat{\mathbf{y}}\,\Gamma_\perp E_0\)</span><span>\(\displaystyle \tilde{\mathbf{E}}^t = \hat{\mathbf{y}}\,\tau_\perp E_0\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \tilde{\mathbf{H}}^i = (-\hat{\mathbf{x}}\cos\theta_i + \hat{\mathbf{z}}\sin\theta_i)\frac{E_0}{\eta_1}\)</span><span>\(\displaystyle \tilde{\mathbf{H}}^r = (\hat{\mathbf{x}}\cos\theta_r + \hat{\mathbf{z}}\sin\theta_r)\frac{\Gamma_\perp E_0}{\eta_1}\)</span></div>
+<div class="eq">\[\tilde{\mathbf{H}}^t = (-\hat{\mathbf{x}}\cos\theta_t + \hat{\mathbf{z}}\sin\theta_t)\frac{\tau_\perp E_0}{\eta_2}\]</div>
+<h3>Parallel: directions and amplitudes (each times its exponent)</h3>
+<div class="eq eqs"><span>\(\displaystyle \tilde{\mathbf{E}}^i = (\hat{\mathbf{x}}\cos\theta_i - \hat{\mathbf{z}}\sin\theta_i)E_0\)</span><span>\(\displaystyle \tilde{\mathbf{E}}^r = (\hat{\mathbf{x}}\cos\theta_r + \hat{\mathbf{z}}\sin\theta_r)\Gamma_\parallel E_0\)</span></div>
+<div class="eq">\[\tilde{\mathbf{E}}^t = (\hat{\mathbf{x}}\cos\theta_t - \hat{\mathbf{z}}\sin\theta_t)\tau_\parallel E_0\]</div>
+<div class="eq eqs"><span>\(\displaystyle \tilde{\mathbf{H}}^i = \hat{\mathbf{y}}\frac{E_0}{\eta_1}\)</span><span>\(\displaystyle \tilde{\mathbf{H}}^r = -\hat{\mathbf{y}}\frac{\Gamma_\parallel E_0}{\eta_1}\)</span><span>\(\displaystyle \tilde{\mathbf{H}}^t = \hat{\mathbf{y}}\frac{\tau_\parallel E_0}{\eta_2}\)</span></div>
+<ul>
+<li>If H is given instead of E (the 2020 final did this), start from E0 = η1·H0.</li>
+<li>Time form: multiply by e^(jωt) and take the real part, so e^(−jφ) becomes cos(ωt − φ), where φ is that wave's own bracket, signs included.</li>
+</ul>
+<h3>Special angles and power</h3>
+<div class="eq">\[\tan\theta_B = \sqrt{\frac{\varepsilon_2}{\varepsilon_1}}\ \ (\text{parallel only},\ \Gamma_\parallel = 0,\ \theta_B + \theta_t = 90^\circ)\]</div>
+<div class="eq">\[\sin\theta_c = \frac{n_2}{n_1} = \sqrt{\frac{\varepsilon_{r2}}{\varepsilon_{r1}}}\ \ (n_1 &gt; n_2)\]</div>
+<div class="eq eqs"><span>\(\displaystyle R = |\Gamma|^2\)</span><span>\(\displaystyle T = |\tau|^2\frac{\eta_1\cos\theta_t}{\eta_2\cos\theta_i}\)</span><span>\(\displaystyle R + T = 1\)</span><span>\(\displaystyle S_{av} = \frac{|E_0|^2}{2\eta}\)</span></div>
+<ul>
+<li>A perpendicular wave has no Brewster angle in non-magnetic materials.</li>
+<li>Beyond the critical angle |Γ| = 1 and nothing is transmitted. The critical angle is textbook: there are no notes here from the Dec 2 lecture, so I can't confirm he covered it.</li>
+</ul>
+</section>
+<section class="box" id="box-h" data-short="H">
+<div class="kicker">Side 2 · Box H</div>
+<h2>Side 2, Box H: antennas</h2>
+<p>Check l/λ first, because it decides which row of this table applies. θ is always measured from the wire.</p>
+<div class="tblwrap"><table class="sum">
+<thead><tr><th>Antenna</th><th>Pattern F(θ)</th><th>D max</th><th>Beamwidth</th><th>R<sub>rad</sub></th></tr></thead>
+<tbody>
+<tr><td data-label="Antenna">Hertzian dipole, \(l \ll \lambda\)</td><td data-label="Pattern F(θ)">\(\sin^2\theta\)</td><td data-label="D max">1.5 (1.76 dBi)</td><td data-label="Beamwidth">90°</td><td data-label="R_rad">\(80\pi^2(l/\lambda)^2\)</td></tr>
+<tr><td data-label="Antenna">Short dipole, triangular current</td><td data-label="Pattern F(θ)">\(\sin^2\theta\)</td><td data-label="D max">1.5 (1.76 dBi)</td><td data-label="Beamwidth">90°</td><td data-label="R_rad">\(20\pi^2(l/\lambda)^2 \approx 197(l/\lambda)^2\)</td></tr>
+<tr><td data-label="Antenna">Half-wave dipole</td><td data-label="Pattern F(θ)">\(\left[\dfrac{\cos\left(\frac{\pi}{2}\cos\theta\right)}{\sin\theta}\right]^2\)</td><td data-label="D max">1.64 (2.15 dBi)</td><td data-label="Beamwidth">78°</td><td data-label="R_rad">73 Ω</td></tr>
+<tr><td data-label="Antenna">Quarter-wave monopole</td><td data-label="Pattern F(θ)">same shape, upper half only</td><td data-label="D max">3.28 (5.2 dBi)</td><td data-label="Beamwidth">39°</td><td data-label="R_rad">36.5 Ω</td></tr>
+</tbody></table></div>
+<ul>
+<li>The book's "short dipole" is the Hertzian row. Use the triangular row only when the problem says the current is triangular (Lab 6).</li>
+<li>Monopole rule: half the impedance and double the directivity of the matching dipole.</li>
+<li>One quoted number for D or G means the maximum.</li>
+</ul>
+<h3>Power density at a point: do steps 1 to 5 in order</h3>
+<h4>Step 1. Wavelength, then pick the table row</h4>
+<div class="eq eqs"><span>\(\displaystyle \lambda = \frac{c}{f}\)</span><span>\(\displaystyle \text{electrical length} = \frac{l}{\lambda}\)</span></div>
+<ul>
+<li>l/λ tiny (below about 1/10): Hertzian row. Use the triangular row only if the problem says triangular current. l = λ/2: half-wave row.</li>
+</ul>
+<h4>Step 2. Radiation resistance from that row</h4>
+<div class="eq eqs"><span>\(\displaystyle \text{Hertzian:}\ R_{rad} = 80\pi^2\left(\frac{l}{\lambda}\right)^2\)</span><span>\(\displaystyle \text{triangular:}\ R_{rad} = 20\pi^2\left(\frac{l}{\lambda}\right)^2\)</span><span>\(\displaystyle \lambda/2:\ R_{rad} = 73\ \Omega\)</span></div>
+<h4>Step 3. Radiated power (look at how the current is given)</h4>
+<div class="eq eqs"><span>\(\displaystyle \text{peak or amplitude:}\ P_{rad} = \tfrac12I_0^2R_{rad}\)</span><span>\(\displaystyle \text{rms:}\ P_{rad} = I_{rms}^2R_{rad}\)</span><span>\(\displaystyle \text{from input power:}\ P_{rad} = \xi P_t\)</span></div>
+<h4>Step 4. Directivity at the angle asked (θ from the wire)</h4>
+<div class="eq eqs"><span>\(\displaystyle D(\theta) = D_{max}F(\theta)\)</span><span>\(\displaystyle \text{Hertzian:}\ D(\theta) = 1.5\sin^2\theta\)</span><span>\(\displaystyle \lambda/2:\ D(\theta) = 1.64\left[\frac{\cos(\frac{\pi}{2}\cos\theta)}{\sin\theta}\right]^2\)</span></div>
+<h4>Step 5. Power density at distance R</h4>
+<div class="eq">\[S_{av}(R,\theta) = \frac{P_{rad}}{4\pi R^2}\,D(\theta)\quad [\text{W/m}^2]\]</div>
+<ul>
+<li>P<sub>rad</sub>/(4πR²) alone is the average over all directions (an isotropic antenna). D(θ) aims it.</li>
+</ul>
+<h3>Shortcut: S<sub>0</sub> is S at the strongest angle</h3>
+<div class="eq eqs"><span>\(\displaystyle S_0 = S_{max} = \frac{P_{rad}}{4\pi R^2}D_{max}\)</span><span>\(\displaystyle \text{Hertzian:}\ S_0 = \frac{15\pi I_0^2}{R^2}\left(\frac{l}{\lambda}\right)^2\)</span></div>
+<div class="tblwrap"><table class="sum">
+<thead><tr><th>You already have</th><th>Multiply by</th></tr></thead>
+<tbody>
+<tr><td data-label="You already have">\(P_{rad}/(4\pi R^2)\), the average over all directions</td><td data-label="Multiply by">\(D(\theta)\)</td></tr>
+<tr><td data-label="You already have">\(S_0 = S_{max}\), the value at the strongest angle</td><td data-label="Multiply by">\(F(\theta)\)</td></tr>
+</tbody></table></div>
+<ul>
+<li>S<sub>0</sub> already contains D<sub>max</sub>. S<sub>0</sub> × D(θ) counts it twice and comes out 1.5 times too big.</li>
+</ul>
+<h3>Worked example (Hertzian, all five steps)</h3>
+<div class="eq eqs"><span>\(\displaystyle f = 1\ \text{MHz},\)</span><span>\(\displaystyle l = 1\ \text{m},\)</span><span>\(\displaystyle I_0 = 12\ \text{A peak},\)</span><span>\(\displaystyle R = 5\ \text{km},\)</span><span>\(\displaystyle \theta = 45^\circ\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \lambda = 300\ \text{m},\ \ \frac{l}{\lambda} = \frac{1}{300}\)</span><span>\(\displaystyle R_{rad} = 80\pi^2\left(\frac{1}{300}\right)^2 = 0.00877\ \Omega\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle P_{rad} = \tfrac12(12)^2(0.00877) = 0.632\ \text{W}\)</span><span>\(\displaystyle D(45^\circ) = 1.5\sin^2 45^\circ = 0.75\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle S_{av} = \frac{0.632}{4\pi(5000)^2}(0.75)\)</span><span>\(\displaystyle = 1.51\times10^{-9}\ \text{W/m}^2\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \text{shortcut check:}\ \ S_0 = 3.02\times10^{-9}\)</span><span>\(\displaystyle S_0F(45^\circ) = (3.02\times10^{-9})(0.5)\)</span><span>\(\displaystyle = 1.51\times10^{-9}\ \text{W/m}^2\)</span></div>
+<h3>Other forms of the same idea</h3>
+<div class="eq eqs"><span>\(\displaystyle G(\theta) = \xi D(\theta)\)</span><span>\(\displaystyle S_{av}(R,\theta) = \frac{P_tG(\theta)}{4\pi R^2} = S_{max}F(\theta)\)</span><span>\(\displaystyle F(\theta) = \frac{S_{av}(R,\theta)}{S_{max}}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle S_{av} = \frac{|\tilde E|^2}{2\eta_0}\)</span><span>\(\displaystyle |\tilde E| = \sqrt{2\eta_0S_{av}}\)</span></div>
+<ul>
+<li>Pair P<sub>rad</sub> with D, or P<sub>t</sub> with G. Never P<sub>t</sub> with D.</li>
+<li>F(θ) peaks at 1: 90° (broadside) is the maximum, 0° (along the wire) is zero.</li>
+<li>D given in dB or dBi: turn it into D = 10^(D<sub>dB</sub>/10) first.</li>
+<li>Check: D(θ) ≤ D<sub>max</sub> and S<sub>av</sub>(θ) ≤ S<sub>max</sub>.</li>
+</ul>
+<h3>Efficiency, gain, power</h3>
+<div class="eq eqs"><span>\(\displaystyle \xi = \frac{P_{rad}}{P_t} = \frac{R_{rad}}{R_{rad} + R_{loss}}\)</span><span>\(\displaystyle G = \xi D\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle P_{rad} = \tfrac12I_0^2R_{rad}\)</span><span>\(\displaystyle P_t = \tfrac12I_0^2(R_{rad} + R_{loss})\)</span></div>
+<div class="eq">\[R_{loss} = \frac{l}{2\pi a}\sqrt{\frac{\pi f\mu_c}{\sigma_c}}\]</div>
+<div class="eq eqs"><span>\(\displaystyle P_t = \frac{P_{rad}}{\xi}\)</span><span>\(\displaystyle P_{rad} = \xi P_t\)</span></div>
+<ul>
+<li>a is the wire radius and l the wire length. P<sub>t</sub> is what the generator supplies and is always bigger than P<sub>rad</sub>.</li>
+</ul>
+<h3>Directivity and beamwidth</h3>
+<div class="eq eqs"><span>\(\displaystyle D = \frac{4\pi}{\Omega_p} = \frac{4\pi R^2S_{max}}{P_{rad}}\)</span><span>\(\displaystyle \int_0^{\pi}\sin^3\theta\,d\theta = \frac43\)</span></div>
+<div class="eq">\[\Omega_p = \int_0^{2\pi}\!\!\int_0^{\pi}F(\theta,\phi)\sin\theta\,d\theta\,d\phi\]</div>
+<ul>
+<li>For F = sin²θ the solid angle is 8π/3, so D = 1.5.</li>
+<li>Half-power beamwidth: solve F(θ) = 0.5 and take the angle between the two solutions. For sin²θ they are 45° and 135°.</li>
+<li>Textbook: D ≈ 4π/(β<sub>xz</sub>·β<sub>yz</sub>), with the two beamwidths in radians.</li>
+</ul>
+<h3>Fields</h3>
+<div class="eq eqs"><span>\(\displaystyle \text{Hertzian:}\quad \tilde E_\theta = \frac{j\eta_0kI_0l}{4\pi R}\sin\theta\,e^{-jkR}\)</span><span>\(\displaystyle \tilde H_\phi = \frac{\tilde E_\theta}{\eta_0}\)</span></div>
+<div class="eq">\[\text{Hertzian / short dipole:}\quad S(R,\theta) = S_0\sin^2\theta\]</div>
+<div class="eq">\[\text{dipole of length } l:\quad \tilde E_\theta = j60I_0\frac{e^{-jkR}}{R}\cdot\frac{\cos\left(\frac{kl}{2}\cos\theta\right) - \cos\left(\frac{kl}{2}\right)}{\sin\theta}\]</div>
+<div class="eq eqs"><span>\(\displaystyle \text{half-wave:}\quad \tilde E_\theta = j60I_0\frac{e^{-jkR}}{R}\cdot\frac{\cos\left(\frac{\pi}{2}\cos\theta\right)}{\sin\theta}\)</span><span>\(\displaystyle S_0 = \frac{15I_0^2}{\pi R^2}\)</span></div>
+<ul>
+<li>Far field means R ≫ λ. E is along θ, H along φ, power flows along R.</li>
+</ul>
+<h3>Receiving</h3>
+<div class="eq eqs"><span>\(\displaystyle \text{lossless:}\ A_e = \frac{\lambda^2D_r}{4\pi}\)</span><span>\(\displaystyle \text{lossy:}\ A_e = \frac{\lambda^2G_r}{4\pi},\ \ G_r = \xi_rD_r\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle P_{int} = S_iA_e\)</span><span>\(\displaystyle S_i = \frac{|E_i|^2}{2\eta_0} = \frac{|E_i|^2}{240\pi}\)</span></div>
+<div class="eq">\[P_L = \frac{|V_{oc}|^2}{8R_{rad}}\ \ (\text{matched load})\]</div>
+<ul>
+<li>Hertzian dipole: V<sub>oc</sub> = E<sub>i</sub>·l and A<sub>e</sub> = 3λ²/(8π).</li>
+</ul>
+<div class="eq eqs"><span>\(\displaystyle \text{physical aperture:}\ A_p = l\times d\)</span><span>\(\displaystyle \lambda/2\ \text{dipole:}\ A_p = \frac{\lambda}{2}\,d\)</span></div>
+<ul>
+<li>d is the wire diameter. Example: λ = 3 m, d = 2 cm, half-wave: A<sub>e</sub> = 1.17 m², A<sub>p</sub> = 0.03 m², so A<sub>e</sub>/A<sub>p</sub> ≈ 39. A thin wire catches far more power than its size suggests.</li>
+</ul>
+</section>
+<section class="box" id="box-i" data-short="I">
+<div class="kicker">Side 1 · Box I</div>
+<h2>Side 1, Box I: Friis, noise, arrays</h2>
+<p>Friis needs plain-number gains and everything in meters. He said this one will be on the exam.</p>
+<div class="eq eqs"><span>\(\displaystyle \frac{P_{rec}}{P_t} = G_tG_r\left(\frac{\lambda}{4\pi R}\right)^2\)</span><span>\(\displaystyle G = \xi D\)</span><span>\(\displaystyle G = 10^{G_{dB}/10}\)</span><span>\(\displaystyle \lambda = \frac{c}{f}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \text{where it comes from:}\quad S = \frac{P_tG_t}{4\pi R^2}\)</span><span>\(\displaystyle P_{rec} = S\cdot\frac{\lambda^2G_r}{4\pi}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle P_n = KT_{sys}B\)</span><span>\(\displaystyle K = 1.38\times10^{-23}\ \text{J/K}\)</span></div>
+<div class="eq eqs"><span>\(\displaystyle \text{SNR} = \frac{P_{rec}}{P_n}\)</span><span>\(\displaystyle \text{SNR}_{dB} = 10\log_{10}\text{SNR}\)</span></div>
+<ul>
+<li>The whole 4πR is squared. The sphere area 4πR² belongs only in the power density S.</li>
+<li>Each gain is taken in the direction of the other antenna. Off the peak, multiply by the pattern F(θ).</li>
+<li>dBm = 10 log(P / 1 mW). dBW = 10 log(P / 1 W).</li>
+<li>Sanity check: P<sub>rec</sub> must come out far smaller than P<sub>t</sub>.</li>
+</ul>
+<h3>Arrays</h3>
+<div class="eq">\[\text{two elements, spacing } s:\quad AF = 2\cos\left(\frac{ks}{2}\cos\theta\right)\]</div>
+<div class="eq">\[\text{first nulls at}\ \cos\theta = \pm\frac{\lambda}{2s}\]</div>
+<div class="eq">\[N \text{ elements, spacing } d:\quad |AF| = \left|\frac{\sin(N\psi/2)}{\sin(\psi/2)}\right|\]</div>
+<div class="eq eqs"><span>\(\displaystyle \psi = kd\cos\theta\)</span><span>\(\displaystyle |AF|_{max} = N\)</span></div>
+<ul>
+<li>Total field = field of one element × AF. Total power pattern = element pattern × |AF|².</li>
+<li>θ is measured from the line the elements sit on.</li>
+<li>Same amplitude and phase on every element gives a broadside array: maximum at θ = 90°, null-to-null width about 2λ/(Nd) radians.</li>
+<li>More elements give a thinner main beam and more side lobes.</li>
+<li>Textbook, phased array: a phase step δ per element makes ψ = kd·cos θ + δ and moves the maximum to cos θ0 = −δ/(kd). He described this in lecture without writing it.</li>
+</ul>
+</section>
+<section class="box" id="box-j" data-short="J">
+<div class="kicker">Side 1 · Box J</div>
+<h2>Side 1, Box J: common traps</h2>
+<p>These are slips that commonly cost points on homework and exams, so they earn sheet space over generic warnings.</p>
+<h3>Every problem</h3>
+<ul>
+<li>Finish the last part. Every part ends in a number with units. (Parts left without a final number are an easy way to lose points.)</li>
+<li>Show every step. He gives no partial credit when the grader can't see where it went wrong.</li>
+<li>Copy numbers and exponents line to line with care. (For example, τ written 0.766 and then used as 0.726, or 3×10⁹ written as 3×10⁴.)</li>
+<li>20 second check: |Γ| ≤ 1, S ≥ 1, chart distances ≤ 0.5λ, R + T = 1, P<sub>rec</sub> &lt; P<sub>t</sub>, later bounce steps smaller.</li>
+</ul>
+<h3>Lines and Smith chart</h3>
+<ul>
+<li>−j goes in the bottom half of the chart, and the Γ angle there is negative. (A very common sign slip.)</li>
+<li>Negative θr: use n = 1 for the first voltage max.</li>
+<li>Normalize by the right Z0, then check it once more. Never mix Z and Y on one chart.</li>
+<li>Shorted stub starts at the right end on the admittance chart, at the left end on the impedance chart.</li>
+</ul>
+<h3>Bounce</h3>
+<ul>
+<li>V1+ uses Z0 in the divider, not RL.</li>
+<li>Every returning wave has current −V/Z0.</li>
+<li>T = l/u<sub>p</sub> in seconds first. Then convert: 10⁻⁶ is µs, 10⁻⁹ is ns.</li>
+</ul>
+<h3>Waves and boundaries</h3>
+<ul>
+<li>H can never be along the same axis as E. (HW6 8.2.)</li>
+<li>For the reflected wave, redo \(\hat{\mathbf{k}}\times\Et\) with \(\hat{\mathbf{k}}\) reversed. Do not copy the incident H.</li>
+<li>Transmitted wave uses k2 and η2.</li>
+<li>Write sin θt and cos θt on separate labeled lines. The Γ formulas use the cosine. (HW7 8.29.)</li>
+<li>tan(βd) wants radians, or convert with 360° × d/λ.</li>
+<li>"Modulus" of a circular wave: say in one line whether you took it per component or as the full vector length a√2.</li>
+</ul>
+<h3>Antennas</h3>
+<ul>
+<li>Turn dB into plain numbers before any product. (HW8 9.10.)</li>
+<li>Friis has (4πR)², not 4πR².</li>
+<li>R<sub>loss</sub> has the wire length l in it. (HW8 9.6.)</li>
+<li>If an efficiency is given, G = ξD goes into Friis, and P<sub>t</sub> = P<sub>rad</sub>/ξ.</li>
+<li>S at an angle uses D(θ) = D<sub>max</sub>·F(θ), not D<sub>max</sub>.</li>
+<li>S<sub>0</sub> already includes D<sub>max</sub>: S<sub>0</sub> × F(θ), never S<sub>0</sub> × D(θ).</li>
+<li>Current given as peak: ½I²R. Given as rms: I²R, no ½.</li>
+<li>km, cm, MHz, GHz: convert to m and Hz before plugging in.</li>
+</ul>
+<h3>After the mock</h3>
+<ul>
+<li>Leave this part of the box blank until you have graded Thursday's mock, then write in whatever it caught.</li>
+</ul>
+</section>
+</div></main>
+
+<footer><div class="wrap">Built from your EE 370 Final Cheat Sheet document (Dec 8, 2026, with the Dec 9 and Dec 10 layout-page notes).</div></footer>
+
+<script>
+(function(){
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var secs = chips.map(function(c){ return document.getElementById(c.getAttribute('href').slice(1)); });
+  var bar = document.getElementById('prog');
+  function update(){
+    var y = window.scrollY + 90, cur = 0;
+    for (var k = 0; k < secs.length; k++) if (secs[k] && secs[k].offsetTop <= y) cur = k;
+    chips.forEach(function(c, k){
+      if (k === cur) c.setAttribute('aria-current', 'step'); else c.removeAttribute('aria-current');
+      c.classList.toggle('done', k < cur);
+    });
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, 100 * window.scrollY / max) : 0) + '%';
+    var a = chips[cur];
+    if (a && a.parentNode.scrollWidth > a.parentNode.clientWidth) {
+      var p = a.parentNode, l = a.offsetLeft - p.offsetLeft;
+      if (l < p.scrollLeft || l + a.offsetWidth > p.scrollLeft + p.clientWidth) p.scrollLeft = l - 16;
+    }
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+  var wraps = Array.prototype.slice.call(document.querySelectorAll('.tblwrap'));
+  function fit(){
+    wraps.forEach(function(w){ w.classList.remove('stack'); if (w.scrollWidth > w.clientWidth + 1) w.classList.add('stack'); });
+    update();
+  }
+  var t;
+  window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(fit, 150); });
+  function whenTypeset(){
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(fit);
+    else setTimeout(whenTypeset, 100);
+  }
+  fit(); whenTypeset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Around the Smith Chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script src="../../assets/lesson.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Sep 23 and Sep 28 notes</div>
+  <h1>Around the Smith Chart</h1>
+  <p class="lede">The same 25 − j50 Ω load again, this time matched with a series stub on the chart. First the plan: walk down the line until the resistance is 1, then cancel what is left. Then the moves that make the walk easy: the SWR circle, where the voltage dips and peaks, and the clockwise wavelength scale on the rim.</p>
+  <p class="lede links">Before this: <a href="../smith-chart-origins/">Where the Smith Chart Comes From</a> (Sep 21, how the circles are built) · After this: <a href="../transients/">Transients: The First Bounces</a> (what a line does in the first nanoseconds)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>Moving along a lossless line only turns the load's point around a circle centred on the chart, clockwise toward the generator, half a wavelength per turn, so matching is just "turn until r = 1, then cancel the reactance."</p></div>
+  <p>Your two pages fit together like one lecture. The Sep 23 page sets up the problem and stops right after normalizing the load. The Sep 28 page is a photo of his slide with that same load, \(z_L = 0.5 - j1\), carried to the point \(1 + j1.6\), with your colour labels on top. So this lesson goes in date order: the plan first, then the moves on the chart, then the finish.</p>
+  <div class="callout"><span class="label">Where this lesson comes from</span>
+    <ul>
+      <li><b>Two short pages, no recording.</b> Sep 23 is one page of handwriting. Sep 28 is a photo of the projected Smith chart, your labels on it, and a blank printed chart. Both second pages are empty.</li>
+      <li><b>Nothing invented from the lecture.</b> No quotes or exam remarks, because none are written down. Your normalization \(z_L = 0.5 - j1\) (Sep 23) and his slide arithmetic, \(l = [(0.5 - 0.365) + 0.178]\lambda\) \(= 0.313\lambda\) (Sep 28), are the only worked numbers in the notes, and both are right.</li>
+      <li><b>The finish is mine.</b> Your notes never get to the stub. Chapter 5 finishes the example (both distances, both stub lengths, and the admittance route for comparison), marked as my completion.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>The plan, then normalize<br><span class="t">Your Sep 23 sketch redrawn, the three steps added one at a time, then the load on the chart</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>The constant-SWR circle<br><span class="t">Radius |Γ|, angle = phase of Γ, and a point that circles as you walk the line</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Where the voltage dips and peaks<br><span class="t">Your red and blue dots, tied to a live standing wave drawn underneath</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Clockwise, toward the generator<br><span class="t">His 0.313λ slide in six steps, then a lab: slide the length and read z live</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Finishing the stub<br><span class="t">Two r = 1 crossings, two g = 1 crossings, and why they are "not same"</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Wrap up<br><span class="t">Fixes for your notes and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Plan" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>The plan, then normalize</h2>
+  <div class="idea"><span class="label">The idea</span><p>Single-stub matching is two moves. Walk back from the load to a spot where the real part is already 1, then cancel the leftover imaginary part with a stub. Step ① only decides whether "real part" means resistance (series stub) or conductance (shunt stub).</p></div>
+  <p>This is the numbered list at the top of your Sep 23 page, with the step it leaves out added at the end.</p>
+  <div class="walk" id="w-plan" data-label="A 50 ohm transmission line ending in the load 25 minus j50 ohms, with the matching steps added one at a time: series and shunt stub options, the distance d to the point where the real part is 1, the stub that cancels the reactance, the normalized values, and finally the load plotted on a Smith chart"></div>
+  <div class="callout"><span class="label">Why the page says "this time"</span><p>This is the third time you have seen this load. On Sep 16 you matched it by algebra with admittances and a shunt element (<a href="../matching-admittance/">Matching by Hand</a>). On Sep 21 the same admittance point went on the chart (<a href="../smith-chart-origins/">Where the Smith Chart Comes From</a>). Sep 23 switches to impedances and says "not analytically": read it off the chart instead of solving for \(\cos(2\beta l - \theta_r)\) (your \(\cos(2\beta l + 1.44)\), since \(\theta_r = -1.44\) rad).</p></div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="SWR circle" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>The constant-SWR circle</h2>
+  <div class="idea"><span class="label">The idea</span><p>On a lossless line the size of Γ never changes, only its angle. So every impedance the line can show you lies on one circle centred on the chart. Its radius is |Γ|, which fixes the SWR, and the angle around the centre is the phase of Γ.</p></div>
+  <p>"constant SWR circle" is the heading of your Sep 28 page, and two of your labels on the photo are about this circle: blue "const swr circle" and black "Phase reflect coefficient".</p>
+  <div class="walk" id="w-swr" data-label="A Smith chart with the load 0.5 minus j1 plotted, the reflection coefficient drawn as an arrow from the centre, its length and angle marked, and the point moving clockwise around a circle of radius 0.62 while its impedance is read out"></div>
+  <p class="muted" style="font-size:14.5px">The chart in these pictures prints r = 0.2, 0.5, 1, 2, 5 and x = ±0.2, ±0.5, ±1, ±2, ±5, all computed from the circle formulas of last lesson. Your printed chart has many more of the same circles.</p>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Min and max" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Where the voltage dips and peaks</h2>
+  <div class="idea"><span class="label">The idea</span><p>The SWR circle crosses the real axis twice. On the left, Γ points backwards, the reflected wave fights the forward one, and the voltage is smallest: z = 1/S there. On the right they add, the voltage is largest, and z = S.</p></div>
+  <p>These are your red "Point of minimum Voltage" and blue "point of max voltage" dots, and the green loop you labelled "Load to Min V". Underneath the chart is the line itself, with the voltage size along it.</p>
+  <div class="walk" id="w-vmm" data-label="A Smith chart with the SWR circle of the load 0.5 minus j1, a moving point and a segment from the left edge of the chart to it whose length is the voltage size, a radial ruler under the chart pairing reflection-coefficient size with SWR, and underneath a plot of the voltage along the line from the load toward the generator with the minimum at 0.135 wavelengths and the maximum at 0.385 wavelengths"></div>
+  <div class="callout insight"><span class="label">A free SWR meter</span><p>Read the resistance where the circle crosses the right half of the real axis and you have the SWR: here \(r = 4.27 = S\). That is why your printed chart's "RADIALLY SCALED PARAMETERS" ruler can print an SWR scale at all: radius and SWR are the same information. The ruler under the chart above is a short copy of it, from the centre (\(|\Gamma| = 0\), \(S = 1\)) to the rim (\(|\Gamma| = 1\), \(S = \infty\)); from step 3 on, the dashed line drops the right crossing onto it at 0.620 and 4.27.</p></div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="WTG" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Clockwise, toward the generator</h2>
+  <div class="idea"><span class="label">The idea</span><p>Moving from the load toward the generator turns the point clockwise, and one full turn is half a wavelength. The outer "wavelengths toward generator" ring reads the position directly: subtract the two readings, and add 0.5 if you pass the left end of the real axis.</p></div>
+  <p>This is the slide in your Sep 28 photo, worked one reading at a time.</p>
+  <div class="walk" id="w-wtg" data-label="A Smith chart with the wavelengths toward generator scale around the rim, the load at 0.365 wavelengths, the point 1 plus j1.58 at 0.178 wavelengths, and the clockwise path between them, first to the left end of the real axis and then on past zero"></div>
+
+  <h3>Walk the line yourself</h3>
+  <div class="lab" id="wlab">
+    <div class="lab-head"><span class="kicker">Lab · walk toward the generator</span><span class="muted" style="font-size:13px">exact z<sub>in</sub>, any load</span></div>
+    <div class="btnrow" id="wl-try">
+      <button class="btn small" data-preset="load">At the load</button>
+      <button class="btn small" data-preset="vmin">V<sub>min</sub>: 0.135λ</button>
+      <button class="btn small" data-preset="r1a">His point 1 + j1.6: 0.313λ</button>
+      <button class="btn small" data-preset="vmax">V<sub>max</sub>: 0.385λ</button>
+      <button class="btn small" data-preset="r1b">1 − j1.6: 0.457λ</button>
+      <button class="btn small" data-preset="matched">Matched load</button>
+    </div>
+    <canvas id="wl-cv" role="img" aria-label="A Smith chart with the load point, its SWR circle and the point after moving a chosen distance toward the generator, with the clockwise path drawn, the wavelengths toward generator scale, and underneath the voltage size along the line with the current position marked"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Distance from load l / λ</span> <output id="wl-l-o"></output><input type="range" id="wl-l" min="0" max="0.5" step="0.001" value="0.313"></label>
+      <label class="ctrl"><span>Load r<sub>L</sub></span> <output id="wl-r-o"></output><input type="range" id="wl-r" min="0" max="5" step="0.05" value="0.5"></label>
+      <label class="ctrl"><span>Load x<sub>L</sub></span> <output id="wl-x-o"></output><input type="range" id="wl-x" min="-4" max="4" step="0.05" value="-1"></label>
+    </div>
+    <div class="readout">
+      <div><b class="f">z<sub>in</sub></b><span id="wl-z"></span></div>
+      <div><b>WTG reading</b><span id="wl-w"></span></div>
+      <div><b class="f">Γ(l)</b><span id="wl-g"></span></div>
+      <div><b class="f">|V| / |V<sub>0</sub><sup>+</sup>|</b><span id="wl-v"></span></div>
+    </div>
+    <p class="say" id="wl-say"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">The readout \(z_{in}\) is computed exactly from \(z_{in} = \dfrac{z_L + j\tan\beta l}{1 + jz_L\tan\beta l}\), not read off the picture, so it is a check on the chart. The lab writes the distance as \(l\), like his slide; it is the same \(d\) as in the other chapters. The presets are the points from your two pages.</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Stubs" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Finishing the stub</h2>
+  <div class="idea"><span class="label">The idea</span><p>The SWR circle meets the r = 1 circle twice, at 1 ± j1.58. Stop at either one and a series stub of the opposite reactance makes z = 1. Work in admittances instead and you stop at different places, a quarter wavelength earlier: that is your red "NOT SAME."</p></div>
+  <p>Everything in this chapter is my completion of the example; your notes stop at \(z_L = 0.5 - j1\) and the 0.313λ slide.</p>
+  <div class="walk" id="w-stub" data-label="A Smith chart with the r equals 1 circle highlighted, the two places the SWR circle crosses it, the series stub moving the point along the r equals 1 circle to the centre, the stub length read on the rim, and the admittance point on the opposite side reaching the same circle a quarter wavelength sooner"></div>
+
+  <h3>All four answers</h3>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Route: point reached</th><th>Stop at d</th><th>Stub adds</th><th>Stub ℓ (short / open)</th></tr></thead>
+    <tbody>
+      <tr><td>Series, first: \(z = 1 + j1.58\)</td><td>\(0.313\lambda\)</td><td>\(-j1.58\)</td><td>\(0.340\lambda\) / \(0.090\lambda\)</td></tr>
+      <tr><td>Series, second: \(z = 1 - j1.58\)</td><td>\(0.457\lambda\)</td><td>\(+j1.58\)</td><td>\(0.160\lambda\) / \(0.410\lambda\)</td></tr>
+      <tr><td>Shunt, first: \(y = 1 + j1.58\)</td><td>\(0.063\lambda\)</td><td>\(-j1.58\)</td><td>\(0.090\lambda\) / \(0.340\lambda\)</td></tr>
+      <tr><td>Shunt, second: \(y = 1 - j1.58\)</td><td>\(0.207\lambda\)</td><td>\(+j1.58\)</td><td>\(0.410\lambda\) / \(0.160\lambda\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>In ohms, the first series answer is: 0.313λ from the load the line looks like \(Z = 50(1 + j1.58) = 50 + j79\ \Omega\), and the stub must add \(-j79\ \Omega\), the reactance of a capacitor. A shunt stub adds susceptance, so the short and open lengths swap places (a shorted stub gives \(y = -j\cot\beta\ell\), an open one \(y = j\tan\beta\ell\)).</p>
+  <svg class="diagram" viewBox="0 0 360 186" role="img" aria-label="The finished circuit: a two-wire line coming from the generator on the left, a series short-circuited stub 0.340 wavelengths long cut into the top conductor, and the load 25 minus j50 ohms 0.313 wavelengths to the right of the stub">
+    <defs>
+      <marker id="mk-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--muted)"/></marker>
+      <marker id="mk-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--accent)"/></marker>
+    </defs>
+    <path class="wire" d="M20 96 H150 M166 96 H300 V108"/>
+    <path class="wire" d="M20 146 H300 V134"/>
+    <rect x="292" y="108" width="16" height="26" style="fill:var(--card);stroke:var(--ink);stroke-width:2.5"/>
+    <path d="M150 96 V34 H166 V96" style="fill:none;stroke:var(--h);stroke-width:2.5"/>
+    <line x1="146" y1="34" x2="170" y2="34" style="stroke:var(--h);stroke-width:4"/>
+    <text x="176" y="44" class="sb th">short</text>
+    <text x="176" y="66" class="sl">stub, ℓ = 0.340λ</text>
+    <text x="176" y="82" class="sl">adds −j1.58</text>
+    <line x1="160" y1="162" x2="298" y2="162" style="stroke:var(--muted);stroke-width:1.5" marker-start="url(#mk-m)" marker-end="url(#mk-m)"/>
+    <text x="229" y="180" text-anchor="middle" class="sl">d = 0.313λ</text>
+    <text x="316" y="118" class="sb">Z<tspan dy="4" font-size="10">L</tspan></text>
+    <text x="316" y="134" class="sl">25 − j50</text>
+    <text x="228" y="125" text-anchor="middle" class="sl">Z₀ = 50 Ω</text>
+    <line x1="40" y1="80" x2="128" y2="80" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#mk-a)"/>
+    <text x="22" y="66" class="sb ta">looks like z = 1</text>
+    <text x="22" y="124" class="sl">← generator</text>
+  </svg>
+  <p>That is the circuit your Sep 23 page was heading toward. To the right of the stub the line still has standing waves; to the left of it, toward the generator, it is matched.</p>
+  <div class="callout"><span class="label">Which of the four to build</span><p>Usually the one with the shortest line and stub, which here is the shunt route (0.063λ). Your Sep 16 page says why the course leans that way: "Most of the times, we add in parallel, b/c adding in series is too hard." A shunt stub is just a second line teed across the first; a series stub means cutting a conductor. The series route is still worth knowing because it is the one you do in impedances, with no flip to admittance.</p></div>
+  <p class="muted" style="font-size:14.5px">For more practice, <a href="../stub-matching/">Stub Matching</a> runs the shunt version on an animated chart with your own loads, and the <a href="../midterm-2-playbook/">Midterm 2 Playbook</a> has the step-by-step chart procedure from the review session.</p>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>Toward the generator: Γ(d) = Γ<sub>L</sub>e<sup>−j2βd</sup>, clockwise, one turn = λ/2. Radius = |Γ|, angle = phase of Γ. V<sub>min</sub> on the left real axis at z = 1/S, V<sub>max</sub> on the right at z = S, λ/4 apart. Distance = WTG<sub>end</sub> − WTG<sub>start</sub>, plus 0.5 if you pass the left end. Series stub: walk to r = 1 and cancel x. Shunt stub: walk to g = 1 and cancel b.</p></div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>Word</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>SWR circle</td><td>Circle about the chart centre of radius \(|\Gamma|\). Every point the line can reach from this load is on it</td></tr>
+      <tr><td>WTG / WTL</td><td>The rim scales "wavelengths toward generator" (clockwise) and "toward load" (counter-clockwise), 0 to 0.5</td></tr>
+      <tr><td>\(V_{\text{min}}\) point</td><td>Left crossing of the real axis, \(\Gamma = -|\Gamma|\), \(z = 1/S\)</td></tr>
+      <tr><td>\(V_{\text{max}}\) point</td><td>Right crossing of the real axis, \(\Gamma = +|\Gamma|\), \(z = S\)</td></tr>
+      <tr><td>Series stub</td><td>A short or open line cut into one conductor; its reactance adds to \(z\)</td></tr>
+      <tr><td>Shunt stub</td><td>A short or open line across the two conductors; its susceptance adds to \(y\)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Fixes for your notes</h3>
+  <div class="callout bad"><span class="label">Copying slips</span>
+    <ul>
+      <li><b>Sep 28 page 1, the red arc "dist between load and max V".</b> The arc ends in the right place, \(V_{\text{max}}\) at the right end of the real axis, but starts in the wrong one. It starts at the top dot, where \(y_L = 0.4 + j0.8\) from Sep 21 sits (WTG 0.115), so it turns only about 97°, which is 0.135λ. The load \(z_L = 0.5 - j1\) is near the bottom (WTG 0.365). From the real load, \(V_{\text{max}}\) is \(0.385\lambda\) away (\(V_{\text{min}}\) is \(0.135\lambda\)). His 0.313λ is a different move, from the load to \(1 + j1.6\) on the r = 1 circle. Chapters 3 and 4 redraw all three paths.</li>
+      <li><b>Sep 28 page 1, the green loop "Load to Min V".</b> Right label, wrong start: it also begins at the top dot and runs about 277° around (that would be 0.385λ). From the true load near the bottom, \(V_{\text{min}}\) is a 97° turn, 0.135λ, not most of a circle.</li>
+      <li><b>Sep 28 page 1, red "never move this direction".</b> Add "when going from the load toward the generator." Counter-clockwise is not wrong, it is "toward load": you use it whenever you know the impedance somewhere on the line and want it closer to the load.</li>
+      <li><b>Sep 23 page 1, step ②.</b> The braces \(\text{Re}\{\ \}\) are empty. They hold the <b>normalized</b> input admittance \(y_{in}(d)\) or impedance \(z_{in}(d)\), so the target is \(1\), not \(50\ \Omega\). Then add step ③: a stub of reactance \(-x\) (or susceptance \(-b\)) at that spot.</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>A line has SWR S = 3. What is the normalized impedance at a voltage minimum, and at a voltage maximum?</summary><p>At \(V_{\text{min}}\), \(\Gamma = -|\Gamma|\) and \(z = \dfrac{1 - |\Gamma|}{1 + |\Gamma|} = \dfrac1S = 0.333\). At \(V_{\text{max}}\), \(z = S = 3\). Both are real: at those two spots the forward and reflected waves are exactly in step or exactly opposite, so voltage and current are in phase.</p></details>
+  <details class="q"><summary>A 100 Ω load sits on a 50 Ω line. How far toward the generator is the first point with r = 1, and what is z there?</summary><p>\(z_L = 2\), so \(\Gamma_L = \tfrac13\angle 0°\) (the right real axis, WTG 0.25). On the r = 1 circle \(|\Gamma|^2 = \dfrac{x^2}{4 + x^2} = \dfrac19\), so \(x^2 = 0.5\) and \(x = \pm0.707\). Turning clockwise from 0°, you first reach the lower one, at \(\Gamma\) angle \(-(90° - \arctan 0.354) = -70.5°\):</p><div class="eq">\[d = \frac{70.5°}{720°}\lambda = 0.098\lambda,\]\[z = 1 - j0.707\]</div><p>Check: \(\tan(35.3°) = 0.707\) in the \(z_{in}\) formula gives \(\dfrac{2 + j0.707}{1 + j1.414} = 1 - j0.707\). A series stub of \(+j0.707\) finishes it.</p></details>
+  <details class="q"><summary>Why are the shunt-stub distances (0.063λ, 0.207λ) exactly a quarter wavelength shorter than the series-stub ones (0.313λ, 0.457λ)?</summary><p>Plotting \(y = 1/z\) means using \(-\Gamma\): the same point turned half a turn. Reading admittances, the g = 1 targets are the printed r = 1 circle, so both routes aim at the same two crossings, but the y point starts half a turn ahead. Half a turn is \(\lambda/4\). That is the size of your red "NOT SAME".</p></details>
+  <details class="q"><summary>In the chapter 4 lab, press "V<sub>min</sub>", read z<sub>in</sub>, then add exactly 0.25 to the distance. What do you get, and why?</summary><p>At \(0.135\lambda\), \(z_{in} = 0.234 = 1/S\). At \(0.385\lambda\), \(z_{in} = 4.27 = S\), the \(V_{\text{max}}\) preset. A quarter wavelength is half a turn, which sends \(\Gamma \to -\Gamma\), and that turns \(z\) into \(1/z\): \(1/0.234 = 4.27\). It is the quarter-wave transformer seen on the chart.</p></details>
+
+  <h3>Next class</h3>
+  <p>Your next notes leave steady sinusoids and switch on a step instead: <a href="../transients/">Transients: The First Bounces</a>. For more Smith chart practice before the midterm, <a href="../smith-chart-basics/">Smith Chart Basics</a> and <a href="../smith-chart-moves/">Smith Chart Moves</a> drill exactly these readings.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Sep 23 and Sep 28 handwritten notes.</div></footer>
+
+<script>
+(function(){
+const r = String.raw;
+const D = Lesson.draw;
+const {txt, line, dashed, arrow, dot, ring, path, labeler, dim, angleArc, axis, tline, fmt, clamp, loop, ease, lerp, RAD} = D;
+
+/* ---------- shared maths: the example load and exact z <-> Γ maps ---------- */
+const TAU = 2 * Math.PI;
+const gOf = (zr, zi) => {                 /* Γ = (z − 1)/(z + 1) */
+  const ar = zr - 1, ai = zi, br = zr + 1, bi = zi, d = br * br + bi * bi;
+  return [(ar * br + ai * bi) / d, (ai * br - ar * bi) / d];
+};
+const zOf = (gr, gi) => {                 /* z = (1 + Γ)/(1 − Γ); returns [Infinity, 0] at Γ = 1 */
+  const ar = 1 + gr, ai = gi, br = 1 - gr, bi = -gi, d = br * br + bi * bi;
+  if (d < 1e-12) return [Infinity, 0];
+  return [(ar * br + ai * bi) / d, (ai * br - ar * bi) / d];
+};
+const mod = (a, m) => ((a % m) + m) % m;
+/* wavelengths-toward-generator reading of a Γ angle a (radians): 0 at the left end, 0.25 at the right */
+const wtgOf = a => mod((Math.PI - a) / (2 * TAU), 0.5);
+/* Γ after walking l wavelengths toward the generator: same size, angle reduced by 4πl (clockwise) */
+const turn = (g, l) => { const m = Math.hypot(g[0], g[1]), a = Math.atan2(g[1], g[0]) - 2 * TAU * l; return [m * Math.cos(a), m * Math.sin(a)]; };
+/* clockwise distance (in λ) from angle a0 to angle a1 */
+const cwDist = (a0, a1) => mod(a0 - a1, TAU) / (2 * TAU);
+
+const GL = gOf(0.5, -1);                                   /* 0.0769 − j0.6154 */
+const GM = Math.hypot(GL[0], GL[1]);                       /* 0.620 */
+const GA = Math.atan2(GL[1], GL[0]);                       /* −82.87° */
+const SWR = (1 + GM) / (1 - GM);                           /* 4.27 */
+const XC = Math.sqrt(2.5);                                 /* r = 1 crossings: 1 ± j1.581 */
+const AC = Math.atan2(gOf(1, XC)[1], gOf(1, XC)[0]);       /* +51.67° */
+const D1 = cwDist(GA, AC), D2 = cwDist(GA, -AC);           /* 0.313λ, 0.457λ */
+const DMIN = cwDist(GA, Math.PI), DMAX = cwDist(GA, 0);    /* 0.135λ, 0.385λ */
+
+/* a Γ plane: centre (cx, cy) px, unit circle radius R px */
+const plane = (cx, cy, R) => ({cx, cy, R, P: (gr, gi) => [cx + gr * R, cy - gi * R], A: (a, rho) => [cx + rho * R * Math.cos(a), cy - rho * R * Math.sin(a)]});
+function circ(ctx, x, y, rad, col, lw, dash, fill, alpha) {
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, Math.max(rad, 0.1), 0, TAU);
+  if (fill) { ctx.globalAlpha = alpha == null ? 0.12 : alpha; ctx.fillStyle = fill; ctx.fill(); ctx.globalAlpha = 1; }
+  if (col) { ctx.setLineDash(dash ? (Array.isArray(dash) ? dash : [5, 4]) : []); ctx.strokeStyle = col; ctx.lineWidth = lw || 1.5; ctx.stroke(); }
+  ctx.restore();
+}
+/* constant-r circle: centre r/(1+r), radius 1/(1+r) */
+function rCircle(ctx, pl, rr, col, lw, dash) { const c = pl.P(rr / (1 + rr), 0); circ(ctx, c[0], c[1], pl.R / (1 + rr), col, lw, dash); }
+/* constant-x arc inside the disc, traced from Γ(r + jx) for r = 0 … ∞ */
+function xPts(pl, xx) {
+  if (Math.abs(xx) < 1e-9) return [pl.P(-1, 0), pl.P(1, 0)];
+  const pts = [], n = 160;
+  for (let i = 0; i < n; i++) { const u = (Math.PI / 2) * i / n; const g = gOf(Math.tan(u), xx); pts.push(pl.P(g[0], g[1])); }
+  pts.push(pl.P(1, 0)); return pts;
+}
+function xArc(ctx, pl, xx, col, lw, dash) { path(ctx, xPts(pl, xx), col, lw, {dashed: dash}); }
+const RGRID = [0.2, 0.5, 1, 2, 5], XGRID = [0.2, 0.5, 1, 2, 5];
+/* a Smith chart grid from the formulas */
+function chartGrid(ctx, pl, C, L, o) {
+  o = o || {};
+  const col = o.col || C.rule, lw = o.lw || 1.1;
+  ctx.save(); ctx.beginPath(); ctx.arc(pl.cx, pl.cy, pl.R, 0, TAU); ctx.clip();
+  RGRID.forEach(rr => rCircle(ctx, pl, rr, col, lw));
+  XGRID.forEach(xx => { xArc(ctx, pl, xx, col, lw); xArc(ctx, pl, -xx, col, lw); });
+  ctx.restore();
+  line(ctx, pl.cx - pl.R, pl.cy, pl.cx + pl.R, pl.cy, col, lw);
+  circ(ctx, pl.cx, pl.cy, pl.R, C.ink, 1.8);
+  if (o.rlabels) [0.2, 0.5, 1, 2].forEach(rr => {
+    const g = (rr - 1) / (rr + 1), p = pl.P(g, 0);
+    L.txt(ctx, String(rr), p[0] + 2, p[1] + 8, C.muted, 'left', 10.5, 600);
+  });
+}
+/* the "wavelengths toward generator" ring just outside the chart */
+function wtgRing(ctx, pl, C, L, o) {
+  o = o || {};
+  const R = pl.R, step = o.every || 0.05;
+  for (let k = 0; k < 50; k++) {
+    const wv = k / 100, a = Math.PI - 2 * TAU * wv, big = Math.abs(wv / step - Math.round(wv / step)) < 1e-6;
+    const r0 = R + 1, r1 = R + (big ? 7 : 3.5);
+    line(ctx, pl.cx + r0 * Math.cos(a), pl.cy - r0 * Math.sin(a), pl.cx + r1 * Math.cos(a), pl.cy - r1 * Math.sin(a), big ? C.muted : C.rule, big ? 1.4 : 1);
+    if (big && o.labels !== false) {
+      const rl = R + (o.narrow ? 15 : 17), s = wv === 0 ? '0' : wv.toFixed(2).replace(/^0/, '');
+      txt(ctx, s, pl.cx + rl * Math.cos(a), pl.cy - rl * Math.sin(a), C.muted, 'center', o.narrow ? 10 : 10.5, 600);
+      const tw = 24; L.reserve(pl.cx + rl * Math.cos(a) - tw / 2, pl.cy - rl * Math.sin(a) - 7, tw, 14);
+    }
+  }
+}
+/* arc on a circle of radius rho (fraction of R) going clockwise from angle a0 to a1; optional arrowhead at a1 */
+function arcCW(ctx, pl, rho, a0, a1, col, lw, o) {
+  o = o || {};
+  while (a1 > a0) a1 -= TAU;
+  if (a0 - a1 < 1e-4) return;
+  ctx.save(); ctx.setLineDash(o.dashed ? [6, 5] : []); ctx.strokeStyle = col; ctx.lineWidth = lw || 2.5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(pl.cx, pl.cy, rho * pl.R, -a0, -a1, false); ctx.stroke(); ctx.restore();
+  if (o.head !== false && (a0 - a1) * rho * pl.R > 14) {
+    const p = pl.A(a1, rho), q = pl.A(a1 + Math.min(0.25, 12 / (rho * pl.R)), rho);
+    arrow(ctx, q[0], q[1], p[0], p[1], col, lw || 2.5, 10);
+  }
+}
+/* a straight reading line from the centre through angle a out to the ring */
+function radial(ctx, pl, a, col, ext) { const p = pl.A(a, 1 + (ext || 0.04)); dashed(ctx, pl.cx, pl.cy, p[0], p[1], col, 1.3, [4, 4]); }
+/* write a complex number like 0.5 − j1.00 */
+const cstr = (a, b, d) => {
+  d = d == null ? 2 : d;
+  if (!isFinite(a)) return '∞ (open)';
+  return fmt(a, d) + (b < -0.5 * Math.pow(10, -d) ? ' − j' : ' + j') + fmt(Math.abs(b), d);
+};
+/* small load / element box between two points on a vertical or horizontal wire */
+function boxV(ctx, x, yT, yB, col, C, bh) {
+  bh = bh || Math.min(28, (yB - yT) * 0.55); const bw = 15, ym = (yT + yB) / 2;
+  line(ctx, x, yT, x, ym - bh / 2, C.ink, 2); line(ctx, x, ym + bh / 2, x, yB, C.ink, 2);
+  ctx.save(); ctx.fillStyle = C.card; ctx.strokeStyle = col; ctx.lineWidth = 2.5;
+  ctx.fillRect(x - bw / 2, ym - bh / 2, bw, bh); ctx.strokeRect(x - bw / 2, ym - bh / 2, bw, bh); ctx.restore();
+}
+function boxH(ctx, x0, x1, y, col, C, bw) {
+  bw = bw || Math.min(30, (x1 - x0) * 0.6); const bh = 14, xm = (x0 + x1) / 2;
+  line(ctx, x0, y, xm - bw / 2, y, C.ink, 2); line(ctx, xm + bw / 2, y, x1, y, C.ink, 2);
+  ctx.save(); ctx.fillStyle = C.card; ctx.strokeStyle = col; ctx.lineWidth = 2.5;
+  ctx.fillRect(xm - bw / 2, y - bh / 2, bw, bh); ctx.strokeRect(xm - bw / 2, y - bh / 2, bw, bh); ctx.restore();
+}
+/* the standing-wave strip: |V(d)|/|V0+| = |1 + Γ e^{−j2βd}| with the load at the right, d growing to the left */
+function strip(ctx, env, L, box, o) {
+  const {C} = env, g = o.g, dmax = o.dmax || 0.5, vmax = o.vmax || 2;
+  const X = d => box.x + box.w - d / dmax * box.w;
+  const two = !!o.wave;
+  const Y = v => two ? box.y + box.h / 2 - v / vmax * box.h / 2 : box.y + box.h - v / vmax * box.h;
+  const mag = d => { const q = turn(g, d); return Math.hypot(1 + q[0], q[1]); };
+  /* axes */
+  line(ctx, box.x, Y(0), box.x + box.w, Y(0), C.rule, 1);
+  for (let k = 0; k <= dmax * 10 + 1e-9; k++) {
+    const d = k / 10, x = X(d);
+    line(ctx, x, Y(0) - 3, x, Y(0) + 3, C.muted, 1);
+    L.txt(ctx, k === 0 ? '0' : d.toFixed(1) + 'λ', x, box.y + box.h + 10, C.muted, 'center', 10.5, 600);
+  }
+  line(ctx, box.x + box.w, box.y, box.x + box.w, box.y + box.h, C.ink, 2);
+  L.txt(ctx, 'load', box.x + box.w - 2, box.y - 6, C.ink, 'right', 11.5, 700);
+  L.txt(ctx, '← toward generator', box.x, box.y - 6, C.muted, 'left', 11.5, 600);
+  /* the wave at this instant, inside its envelope */
+  if (o.wave) {
+    const wt = TAU * env.t / 3;
+    const v = d => { /* Re{(e^{jβd} + Γ e^{−jβd}) e^{jωt}} */
+      const b = TAU * d, c1 = Math.cos(b + wt), c2 = Math.hypot(g[0], g[1]) * Math.cos(-b + Math.atan2(g[1], g[0]) + wt);
+      return c1 + c2;
+    };
+    D.curve(ctx, x => Y(-mag((box.x + box.w - x) / box.w * dmax)), box.x, box.x + box.w, C.e, 2.6);
+    D.curve(ctx, x => Y(v((box.x + box.w - x) / box.w * dmax)), box.x, box.x + box.w, C.accent, 1.6);
+  }
+  D.curve(ctx, x => Y(mag((box.x + box.w - x) / box.w * dmax)), box.x, box.x + box.w, C.e, 2.6);
+  L.reserve(box.x - 2, box.y - 14, 130, 16); L.reserve(box.x + box.w - 34, box.y - 14, 36, 16);
+  return {X, Y, mag};
+}
+
+/* ---------- Chapter 1: the plan, on the Sep 23 sketch ---------- */
+Lesson.walk('w-plan', {
+  animate: false,
+  ratio: w => w < 520 ? 1.3 : 0.36,
+  maxH: 440, minH: 260,
+  steps: [
+    {title: 'Your sketch: a line and a load', html: r`<p>This is the drawing on your Sep 23 page. A 50 Ω line ends in \(Z_L = 25 - j50\ \Omega\); the generator is off to the left. The line is not matched, because \(Z_L \ne Z_0\), so part of every wave that arrives bounces back.</p><p>The goal is to add one piece somewhere on the line so that, looking from the generator side of it, the line looks like exactly 50 Ω.</p>`},
+    {title: 'Step ①: impedances or admittances', html: r`<p>The fix is a <b>stub</b>: a short piece of line, shorted or open at its far end, which behaves like a pure reactance. You can cut it into one conductor (a <b>series stub</b>) or tee it across both (a <b>shunt stub</b>).</p><p>Series parts add as impedances, parallel parts add as admittances. So step ① is really "which stub?". Sep 16 used admittances. Today's page says "This time do it with impedance instead of admittances": a series stub.</p>`},
+    {title: 'Step ②: walk until the real part is 1', html: r`<p>Move back from the load a distance \(d\) (Ulaby's letter; your Sep 16 pages, <a href="../matching-admittance/">Matching by Hand</a> and his Sep 28 slide call the same distance \(l\)) until the line looks like the right resistance with some reactance left over:</p><div class="eq">\[\text{series: } z_{in}(d) = 1 + jx\]\[\text{shunt: } y_{in}(d) = 1 + jb\]</div><p>Those are the empty braces on your page, \(\text{Re}\{z_{in}\} = 1\) or \(\text{Re}\{y_{in}\} = 1\). Your red "(NOT SAME)" is right: the two conditions are met at different \(d\). Chapter 5 shows how different.</p>`},
+    {title: 'Step ③: cancel what is left (not on your page)', html: r`<p>Your list stops at step ②. The last step: at that spot, put a stub whose reactance is the opposite of the leftover one. Series impedances add, so</p><div class="eq">\[(1 + jx) + (-jx) = 1\]</div><p>From the stub back to the generator the line now sees exactly \(Z_0\): no reflection there. Between the stub and the load the standing waves are still there, and that is fine.</p>`},
+    {title: 'Normalize everything', html: r`<p>The chart works in units of \(Z_0\), so divide first. Lowercase letters mean "divided by \(Z_0\)", with no units left:</p><div class="eq">\[z_L = \frac{Z_L}{Z_0} = \frac{25}{50} - j\frac{50}{50} = 0.5 - j1\]</div><p>That is the last line on your Sep 23 page (your \(z_\ell\) is this \(z_L\)). The target "real part 1" means 50 Ω, because \(1 \times Z_0 = 50\ \Omega\).</p>`},
+    {title: 'One point on the chart', html: r`<p>Find the \(r = 0.5\) circle and the \(x = -1\) arc (both in blue); the load sits where they cross, in the lower, capacitive half. That is the "\(z_L = 0.5 - j1\)" written at the top left of the slide on your Sep 28 page.</p><p>Steps ② and ③ now become moves on this picture. The next three chapters are those moves.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const cap = ['Z_0 = 50 Ω line, load Z_L = 25 − j50 Ω', '① series stub or shunt stub?', '② walk back to Re = 1', '③ cancel the leftover reactance', 'normalize: divide by Z_0', 'z_L = 0.5 − j1 on the chart'][step];
+    L.txt(ctx, cap, w / 2, 13, step === 5 ? C.accent : C.ink, 'center', 13, 700);
+
+    /* the main line, as in your sketch */
+    const xG = narrow ? 12 : 20, xLd = narrow ? w - 58 : w * 0.47, yT = narrow ? 64 : 84, yB = narrow ? 110 : 140, xBox = xLd + 22;
+    tline(ctx, xG, xLd, yT, yB, {});
+    line(ctx, xLd, yT, xBox, yT, C.ink, 2); line(ctx, xLd, yB, xBox, yB, C.ink, 2);
+    boxV(ctx, xBox, yT, yB, C.ink, C);
+    L.reserve(xBox - 10, yT, 20, yB - yT);
+    const norm = step >= 4;
+    /* step 2: keep the label right of the dashed line at d */
+    const xZ0 = step === 2 ? (xLd - (xLd - xG) * 0.313 / 0.5 + xLd) / 2 : (xG + xLd) / 2;
+    L.txt(ctx, norm ? 'z_0 = 1' : 'Z_0 = 50 Ω', xZ0, (yT + yB) / 2, norm ? C.accent : C.ink, 'center', 13, 700);
+    L.txt(ctx, norm ? 'z_L = 0.5 − j1' : 'Z_L = 25 − j50 Ω', xBox + 6, yT - 20, norm ? C.accent : C.ink, 'right', 13, 700);
+    if (step === 0) L.txt(ctx, '← generator', xG, yT - 20, C.muted, 'left', 12, 600);
+
+    /* the spot d from the load (drawn at d = 0.313λ on a line 0.5λ long) */
+    const xs = xLd - (xLd - xG) * 0.313 / 0.5;
+    if (step >= 2 && step <= 4) {
+      dim(ctx, xs, yB + 24, xBox, yB + 24, 'd', {col: C.muted, size: 13});
+      L.reserve(xs, yB + 14, xBox - xs, 20);
+    }
+    if (step === 2) {
+      dashed(ctx, xs, yT - 12, xs, yB + 12, C.muted, 1.3);
+      arrow(ctx, xs - 40, yT - 30, xs - 2, yT - 30, C.accent, 2.2, 8);
+      L.txt(ctx, 'z_{in}(d) = 1 + jx', xs - 44, yT - 30, C.accent, 'right', 13, 700);
+    }
+    if (step >= 3 && step <= 4) {
+      /* a series stub cut into the top conductor */
+      ctx.save(); ctx.fillStyle = C.card; ctx.fillRect(xs - 10, yT - 6, 20, 12); ctx.restore();
+      boxH(ctx, xs - 16, xs + 16, yT, C.h, C, 18);
+      L.txt(ctx, 'stub: −jx', xs, yT - 22, C.h, 'center', 13, 700);
+      const ym = (yT + yB) / 2;
+      arrow(ctx, xG + 8, ym - 8, xs - 20, ym - 8, C.accent, 2.2, 8);
+      L.reserve(xG + 8, ym - 13, xs - 28 - xG, 10);
+      L.txt(ctx, 'sees z = 1', (xG + xs - 12) / 2, ym + 9, C.accent, 'center', 12, 700);
+    }
+
+    /* right-hand (or lower) panel */
+    const px = narrow ? 14 : w * 0.6, py = narrow ? yB + 62 : 56, pw = narrow ? w - 28 : w * 0.38, ph = h - py - 10;
+    if (step === 0) {
+      /* why anything needs fixing: part of the wave comes back */
+      const x0 = px + (narrow ? 0 : 6), x1 = px + pw - 10, yI = py + 34, yR = py + 74;
+      L.txt(ctx, 'Z_L ≠ Z_0, so Γ ≠ 0:', x0, py + 8, C.ink, 'left', 13, 700);
+      D.sine(ctx, x0, yI, x1 - x0 - 12, 9, 46, 0, C.e, 2);
+      arrow(ctx, x1 - 14, yI, x1, yI, C.e, 2.2, 8);
+      L.reserve(x0, yI - 12, x1 - x0, 24);
+      L.txt(ctx, 'incident → load', x0, yI + 20, C.e, 'left', 12, 600);
+      D.sine(ctx, x0 + 12, yR + 20, x1 - x0 - 12, 5, 46, 0, C.h, 2);
+      arrow(ctx, x0 + 14, yR + 20, x0, yR + 20, C.h, 2.2, 8);
+      L.reserve(x0, yR + 12, x1 - x0, 18);
+      L.txt(ctx, '← part reflects back', x0, yR + 40, C.h, 'left', 12, 600);
+    }
+    if (step === 1) {
+      const rows = [['impedances → series stub', 'series'], ['admittances → shunt stub', 'shunt']];
+      rows.forEach((rw, i) => {
+        const y0 = py + i * (narrow ? ph / 2 : 112) + 20, x0 = px + 4, x1 = px + pw - 34, t = y0 + 18, b = y0 + 50, xb = x1 + 18;
+        L.txt(ctx, rw[0], x0, y0, C.ink, 'left', 13, 700);
+        line(ctx, x0, b, x1, b, C.ink, 2); line(ctx, x1, b, xb, b, C.ink, 2);
+        const xm = (x0 + x1) / 2;
+        if (rw[1] === 'series') { line(ctx, x0, t, xm - 16, t, C.ink, 2); boxH(ctx, xm - 16, xm + 16, t, C.h, C, 18); line(ctx, xm + 16, t, x1, t, C.ink, 2); }
+        else { line(ctx, x0, t, x1, t, C.ink, 2); boxV(ctx, xm, t, b, C.h, C, 18); D.node(ctx, xm, t); D.node(ctx, xm, b); }
+        line(ctx, x1, t, xb, t, C.ink, 2); boxV(ctx, xb, t, b, C.ink, C, 18);
+        L.reserve(x0, t - 8, xb - x0 + 10, b - t + 16);
+        L.txt(ctx, rw[1] === 'series' ? 'adds jx_s to z' : 'adds jb_s to y', xm, b + 18, C.h, 'center', 12, 600);
+      });
+    }
+    if (step === 2) {
+      const x0 = px + (narrow ? 0 : 6);
+      L.txt(ctx, 'series stub: find Re{z_{in}} = 1', x0, py + 24, C.ink, 'left', 13, 700);
+      L.txt(ctx, 'shunt stub: find Re{y_{in}} = 1', x0, py + 50, C.ink, 'left', 13, 700);
+      L.txt(ctx, '(NOT SAME)', x0, py + 80, C.bad, 'left', 14, 700);
+      L.txt(ctx, 'different d for each', x0, py + 100, C.muted, 'left', 12, 600);
+    }
+    if (step === 3) {
+      const x0 = px + (narrow ? 0 : 6);
+      L.txt(ctx, 'at d:  z_{in} = 1 + jx', x0, py + 24, C.ink, 'left', 13, 700);
+      L.txt(ctx, 'stub:  − jx', x0, py + 48, C.h, 'left', 13, 700);
+      line(ctx, x0, py + 62, x0 + 150, py + 62, C.muted, 1.2);
+      L.txt(ctx, 'total:  1', x0, py + 78, C.accent, 'left', 14, 700);
+    }
+    if (step === 4) {
+      const x0 = px + (narrow ? 0 : 6);
+      L.txt(ctx, 'z_L = Z_L / Z_0', x0, py + 24, C.ink, 'left', 13.5, 700);
+      L.txt(ctx, '= 25/50 − j 50/50', x0 + 24, py + 50, C.ink, 'left', 13.5, 600);
+      L.txt(ctx, '= 0.5 − j1', x0 + 24, py + 76, C.accent, 'left', 14, 700);
+      L.txt(ctx, 'no units left', x0, py + 104, C.muted, 'left', 12, 600);
+    }
+    if (step === 5) {
+      const R = narrow ? Math.min(w * 0.4, ph / 2 - 16) : Math.min(pw / 2 - 6, (h - 40) / 2 - 8);
+      const pl = plane(px + pw / 2, narrow ? py + ph / 2 : (h + 30) / 2, R);
+      chartGrid(ctx, pl, C, L, {rlabels: true});
+      ctx.save(); ctx.beginPath(); ctx.arc(pl.cx, pl.cy, pl.R, 0, TAU); ctx.clip();
+      rCircle(ctx, pl, 0.5, C.h, 2.4); xArc(ctx, pl, -1, C.h, 2.4);
+      ctx.restore();
+      const p = pl.P(GL[0], GL[1]);
+      dot(ctx, p[0], p[1], C.e, 6);
+      L.reserve(p[0] - 6, p[1] - 6, 12, 12);
+      L.txt(ctx, 'z_L', p[0] - 10, p[1] - 2, C.e, 'right', 13, 700);
+      const a = pl.P(-0.36, 0.3);
+      L.txt(ctx, 'r = 0.5', a[0], a[1], C.h, 'right', 12, 700);
+      const b = gOf(2, -1), bp = pl.P(b[0], b[1]), bq = pl.P(0, -1);
+      /* narrow: the small chart has no room under the arc, so name it where it meets the rim */
+      if (narrow) L.txt(ctx, 'x = −1', bq[0] + 8, bq[1] + 2, C.h, 'left', 12, 700);
+      else L.txt(ctx, 'x = −1', bp[0] + 6, bp[1] + 14, C.h, 'left', 12, 700);
+    }
+  }
+});
+
+/* ---------- Chapter 2: the constant-SWR circle ---------- */
+const SPIN = 8;                                  /* seconds for half a wavelength (one turn) on screen */
+const walkL = t => 0.5 * mod(t, SPIN) / SPIN;
+Lesson.walk('w-swr', {
+  ratio: w => w < 520 ? 1.6 : 0.58,
+  maxH: 540, minH: 300,
+  freezeT: 3.2,
+  steps: [
+    {title: 'Put the load on the chart', html: r`<p>The chart is the plane of \(\Gamma\) with the r circles and x arcs printed on it. So the point \(z_L = 0.5 - j1\) is also the tip of an arrow from the centre, the reflection coefficient:</p><div class="eq">\[\Gamma_L = \frac{z_L - 1}{z_L + 1}\]\[= \frac{-0.5 - j1}{1.5 - j1} = 0.077 - j0.615\]</div><p>Just right of straight down from the centre, and well below the middle: that is where the load sits in the photo on your Sep 28 page.</p>`},
+    {title: 'Its length is |Γ|', html: r`<p>The distance from the centre is the size of \(\Gamma\):</p><div class="eq">\[|\Gamma_L| = \sqrt{0.077^2 + 0.615^2} = 0.620\]</div><p>Size alone sets the SWR: \(S = \dfrac{1 + 0.620}{1 - 0.620} = 4.27\). The centre is a perfect match (\(\Gamma = 0\), \(S = 1\)); the rim is total reflection (\(S = \infty\)).</p>`},
+    {title: 'Its angle is the phase of Γ', html: r`<p>The angle of the arrow, measured from the right-hand real axis (counter-clockwise positive), is the phase \(\theta_r\):</p><div class="eq">\[\theta_r = \arctan\frac{-0.615}{0.077} = -82.9°\]\[\Gamma_L = 0.620\,e^{-j82.9°}\]</div><p>That is your black "Phase reflect coefficient" label, and the "Phase of reflection" heading over the blank chart: the ring labelled ANGLE OF REFLECTION COEFFICIENT reads this angle straight off the rim. Continue the arrow out to that ring (drawn here every 30°) and it lands at \(-82.9°\).</p>`},
+    {title: 'Walk along the line: the arrow turns', html: r`<p>A distance \(d\) back from the load, toward the generator:</p><div class="eq">\[\Gamma(d) = \Gamma_L\,e^{-j2\beta d}\]</div><p>On a lossless line \(|e^{-j2\beta d}| = 1\), so the length stays 0.620. Only the angle changes, falling by \(2\beta d = 720°\cdot d/\lambda\). A falling angle is clockwise. Half a wavelength is 360°, one full turn, which is why the impedance repeats every \(\lambda/2\).</p>`},
+    {title: 'The constant-SWR circle', html: r`<p>So every impedance this load can show you, anywhere on the line, sits on the green circle of radius 0.620. Watch the readout: \(r\) and \(x\) change all the time, \(|\Gamma|\) and \(S\) never do.</p><p>That is your blue "const swr circle". In the photo, the magenta arc through \(1 + j1.6\) in the upper right is most likely his SWR circle (it runs close to the \(r = 1\) circle there, so it is hard to be sure). \(1 + j1.6\) is the point he walks to in chapter 4.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const R = narrow ? Math.min(w * 0.36, h * 0.26) : Math.min(h * 0.34, w * 0.24);
+    const pl = narrow ? plane(w / 2, 34 + R + 42, R) : plane(w * 0.3, h * 0.53, R);
+    const cap = ['z_L = 0.5 − j1 is the tip of Γ_L', 'length = |Γ| = 0.620', 'angle = phase of Γ = −82.9°', 'walking the line turns Γ clockwise', 'every point on it: S = 4.27'][step];
+    L.txt(ctx, cap, narrow ? w / 2 : pl.cx, 13, step === 4 ? C.accent : C.ink, 'center', 13, 700);
+    chartGrid(ctx, pl, C, L, {});
+    const l = step >= 3 ? walkL(env.t) : 0;
+    const g = turn(GL, l), p = pl.P(g[0], g[1]), pL = pl.P(GL[0], GL[1]);
+    if (step >= 4) circ(ctx, pl.cx, pl.cy, GM * R, C.accent, 3);
+    else if (step === 3) circ(ctx, pl.cx, pl.cy, GM * R, C.muted, 1.2, [4, 4]);
+    if (step >= 3 && l > 0.002) arcCW(ctx, pl, GM, GA, GA - 2 * TAU * l, C.e, 2, {head: false});
+    /* the Γ arrow */
+    arrow(ctx, pl.cx, pl.cy, p[0], p[1], C.e, step >= 3 ? 2.4 : 3, 10);
+    dot(ctx, pl.cx, pl.cy, C.ink, 3);
+    if (step >= 3) { ring(ctx, pL[0], pL[1], C.ink, 4.5, 2); L.reserve(pL[0] - 5, pL[1] - 5, 10, 10); L.txt(ctx, 'load', pL[0] - 8, pL[1] + 8, C.ink, 'right', 12, 600); }
+    dot(ctx, p[0], p[1], C.e, 6);
+    L.reserve(p[0] - 6, p[1] - 6, 12, 12);
+    if (step === 1) {
+      const ux = (p[0] - pl.cx) / (GM * R), uy = (p[1] - pl.cy) / (GM * R);
+      dim(ctx, pl.cx + uy * 14, pl.cy - ux * 14, p[0] + uy * 14, p[1] - ux * 14, null, {col: C.ink, ext: 0});
+      L.txt(ctx, '|Γ| = 0.620', (pl.cx + p[0]) / 2 + 22, (pl.cy + p[1]) / 2 + 4, C.ink, 'left', 13, 700);
+    }
+    if (step === 2) {
+      line(ctx, pl.cx, pl.cy, pl.cx + R * 0.55, pl.cy, C.ink, 1.6);
+      angleArc(ctx, pl.cx, pl.cy, R * 0.3, 0, GA, C.ink, null, {lw: 2});
+      L.txt(ctx, 'θ_r = −82.9°', pl.cx + R * 0.3 + 6, pl.cy + R * 0.2, C.ink, 'left', 13, 700);
+      /* the printed "angle of reflection coefficient" ring: degrees, 0° on the right, counter-clockwise positive */
+      for (let k = -5; k <= 6; k++) {
+        const a = k * Math.PI / 6, q0 = pl.A(a, 1 + 2 / R), q1 = pl.A(a, 1 + 9 / R);
+        line(ctx, q0[0], q0[1], q1[0], q1[1], C.muted, 1.4);
+      }
+      [[0, '0°', 'left', 6, 0], [Math.PI / 2, '90°', 'center', 0, -4], [Math.PI, '±180°', 'right', -6, 0], [-Math.PI / 2, '−90°', 'center', 0, 4]].forEach(m => {
+        const q = pl.A(m[0], 1 + 16 / R);
+        L.txt(ctx, m[1], q[0] + m[3], q[1] + m[4], C.muted, m[2], 11, 600);
+      });
+      dashed(ctx, p[0], p[1], pl.A(GA, 1 + 9 / R)[0], pl.A(GA, 1 + 9 / R)[1], C.e, 1.6, [4, 3]);
+      const qr = pl.A(GA, 1 + 9 / R); dot(ctx, qr[0], qr[1], C.e, 4);
+      L.reserve(qr[0] - 5, qr[1] - 5, 10, 10);
+      L.txt(ctx, '−82.9° on the ring', qr[0] + 8, qr[1] + 12, C.e, 'left', 12, 700);
+    }
+    if (step >= 3) {
+      const a = Math.atan2(g[1], g[0]), q = pl.A(a, GM + 0.13);
+      L.txt(ctx, 'Γ(d)', q[0], q[1], C.e, 'center', 13, 700);
+      /* clockwise hint just outside the rim */
+      arcCW(ctx, pl, 1.1, 2.2, 1.2, C.muted, 1.6, {});
+      const hq = pl.A(1.75, 1.27); L.txt(ctx, 'toward generator', hq[0], hq[1] - (narrow ? 12 : 4), C.muted, 'center', 11.5, 600);
+    } else {
+      L.txt(ctx, step === 0 ? 'Γ_L' : 'z_L', p[0] + 10, p[1] + 2, C.e, 'left', 13, 700);
+    }
+    /* outside the green circle, where the turning Γ arrow never reaches */
+    if (step >= 4) { const q = pl.A(-Math.PI / 2, GM + 0.21); L.txt(ctx, 'const SWR circle', q[0], q[1], C.accent, 'center', 12, 700); }
+
+    /* the readout panel */
+    const z = zOf(g[0], g[1]);
+    const rows = [];
+    rows.push(['Γ_L = 0.077 − j0.615', C.ink]);
+    if (step >= 1) rows.push(['|Γ| = 0.620,  S = 4.27', C.ink]);
+    if (step >= 2) rows.push(['θ_r = −82.9°', C.ink]);
+    if (step >= 3) {
+      rows.push(['d = ' + l.toFixed(3) + 'λ toward generator', C.muted]);
+      rows.push(['angle = ' + fmt(mod(Math.atan2(g[1], g[0]) / RAD + 180, 360) - 180, 1) + '°', C.e]);
+      rows.push(['z = ' + cstr(z[0], z[1]), C.e]);
+      rows.push([step >= 4 ? '|Γ| = 0.620 still, S = 4.27' : '|Γ| = 0.620', step >= 4 ? C.accent : C.ink]);
+    }
+    const x0 = narrow ? 16 : w * 0.6, y0 = narrow ? pl.cy + R + 36 : h * 0.18, dy = 23;
+    rows.forEach((rw, i) => L.txt(ctx, rw[0], x0, y0 + i * dy, rw[1], 'left', 13, 700));
+  }
+});
+
+/* ---------- Chapter 3: V_min and V_max, tied to the standing wave ---------- */
+Lesson.walk('w-vmm', {
+  ratio: w => w < 520 ? 1.95 : 0.9,
+  maxH: 680, minH: 340,
+  freezeT: 2.4,
+  steps: [
+    {title: 'Voltage size, read on the chart', html: r`<p>On the line, \(\tilde V(d) = V_0^+\left(e^{j\beta d} + \Gamma_L e^{-j\beta d}\right)\), so its size is</p><div class="eq">\[|\tilde V(d)| = |V_0^+|\,\bigl|1 + \Gamma(d)\bigr|\]</div><p>On the chart, \(1 + \Gamma\) is the arrow from the left end of the real axis (\(\Gamma = -1\)) to the point. So the orange segment's length <b>is</b> the voltage size. As the point circles, the segment grows and shrinks, and the strip underneath plots it along the line.</p>`},
+    {title: 'Minimum: the left crossing', html: r`<p>The segment is shortest when the point is on the left half of the real axis, \(\Gamma = -0.620\): the reflected wave is exactly opposite the forward one.</p><div class="eq">\[|1 + \Gamma| = 1 - 0.620 = 0.380,\]\[z = \frac{1 - 0.620}{1 + 0.620} = \frac1S = 0.234\]</div><p>That is your red dot, "Point of minimum Voltage". The impedance there is real and small.</p>`},
+    {title: 'Maximum: the right crossing', html: r`<p>The segment is longest on the right half of the real axis, \(\Gamma = +0.620\), where the two waves add:</p><div class="eq">\[|1 + \Gamma| = 1.620,\]\[z = \frac{1 + 0.620}{1 - 0.620} = S = 4.27\]</div><p>Your blue dot, "point of max voltage". The ratio of the two sizes is \(1.620/0.380 = 4.27\), the SWR, which is what "standing wave ratio" means.</p>`},
+    {title: 'Load to the minimum', html: r`<p>Start at the load (\(\theta_r = -82.9°\)) and turn clockwise to the left crossing (\(-180°\)). That is \(97.1°\) of turning:</p><div class="eq">\[d_{\text{min}} = \frac{97.1°}{720°}\lambda = 0.135\lambda\]</div><p>That is what your green "Load to Min V" means, and in the strip the first dip sits 0.135λ from the load. Your green loop has the right label but starts at the top dot, like the red arc, and runs about 277° around. Start it at the load near the bottom and it is only this short 97° arc.</p>`},
+    {title: 'Then the maximum, a quarter wave later', html: r`<p>Keep turning another half circle, \(180° = \lambda/4\), and you reach the right crossing:</p><div class="eq">\[d_{\text{max}} = 0.135\lambda + 0.25\lambda = 0.385\lambda\]</div><p>Same answer from the formula \(d_{\text{max}} = \dfrac{\theta_r\lambda}{4\pi} + \dfrac{n\lambda}{2}\) \(= -0.115\lambda + 0.5\lambda\). Maxima and minima alternate every \(\lambda/4\), and each repeats every \(\lambda/2\).</p>`},
+    {title: 'The standing wave itself', html: r`<p>The thin green curve, \(v(d, t)\), is the actual voltage along the line at one instant, \(\text{Re}\{\tilde V(d)e^{j\omega t}\}\). It sloshes up and down but never leaves the envelope \(\pm|\tilde V(d)|\), the two thick orange curves.</p><p>At the dips it barely moves; at the peaks it swings 4.27 times as far. The circling point on the chart and the moving marker in the strip are the same spot on the line.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const sb = narrow ? {x: 34, y: h - 150, w: w - 50, h: 118} : {x: 48, y: h - 186, w: w - 72, h: 150};
+    const R = narrow ? Math.min(w * 0.36, (sb.y - 199) / 2) : Math.min(w * 0.22, (sb.y - 120) / 2);
+    const pl = narrow ? plane(w / 2, 32 + R + 4, R) : plane(w * 0.27, 30 + R + 4, R);
+    const cap = ['|V| = |1 + Γ| on the chart', 'V_{min}: Γ = −0.620, z = 1/S', 'V_{max}: Γ = +0.620, z = S', 'load to V_{min}: 0.135λ', 'load to V_{max}: 0.385λ', 'the standing wave, live'][step];
+    L.txt(ctx, cap, w / 2, 13, step === 5 ? C.accent : C.ink, 'center', 13, 700);
+    chartGrid(ctx, pl, C, L, {});
+    circ(ctx, pl.cx, pl.cy, GM * R, C.accent, 2.2);
+    const pM = pl.P(-1, 0);
+    ring(ctx, pM[0], pM[1], C.ink, 4, 2); L.reserve(pM[0] - 5, pM[1] - 5, 10, 10);
+    L.txt(ctx, 'Γ = −1', pM[0] + 6, pM[1] + 15, C.muted, 'left', 11.5, 600);
+    const pL = pl.P(GL[0], GL[1]);
+    ring(ctx, pL[0], pL[1], C.ink, 4.5, 2); L.reserve(pL[0] - 5, pL[1] - 5, 10, 10);
+    L.txt(ctx, 'load', pL[0] + 8, pL[1] + 10, C.ink, 'left', 12, 600);
+    /* where is the point this step? */
+    const anim = step === 0 || step === 5;
+    const l = anim ? walkL(env.t) : step === 1 || step === 3 ? DMIN : step === 2 || step === 4 ? DMAX : 0;
+    const g = turn(GL, l), p = pl.P(g[0], g[1]);
+    if (step === 3) arcCW(ctx, pl, GM, GA, Math.PI, C.accent, 4, {});
+    if (step === 4) { arcCW(ctx, pl, GM, GA, Math.PI, C.accent, 4, {head: false}); arcCW(ctx, pl, GM, Math.PI, 0, C.accent, 4, {}); }
+    /* the 1 + Γ segment */
+    line(ctx, pM[0], pM[1], p[0], p[1], C.e, 3.4);
+    const mag = Math.hypot(1 + g[0], g[1]);
+    if (step >= 1) {
+      const a = pl.P(-GM, 0), b = pl.P(GM, 0);
+      dot(ctx, a[0], a[1], C.e, 6); L.reserve(a[0] - 6, a[1] - 6, 12, 12);
+      L.txt(ctx, 'V_{min}', a[0] + 2, a[1] + 16, C.e, 'center', 12.5, 700);
+      if (step >= 2) {
+        dot(ctx, b[0], b[1], C.h, 6); L.reserve(b[0] - 6, b[1] - 6, 12, 12);
+        L.txt(ctx, 'V_{max}', b[0] + 8, b[1] + 16, C.h, 'left', 12.5, 700);
+      }
+    }
+    if (anim) dot(ctx, p[0], p[1], C.ink, 5);
+    else circ(ctx, p[0], p[1], 9, C.ink, 1.8);              /* the point sits on a coloured dot: ring it */
+    L.reserve(p[0] - 9, p[1] - 9, 18, 18);
+
+    /* the "radially scaled parameters" ruler: |Γ| and SWR on one scale, centre to rim */
+    const yr = pl.cy + R + 26, Xr = m => pl.cx + m * R;
+    line(ctx, Xr(0), yr, Xr(1), yr, C.ink, 1.6);
+    [[0, '1'], [0.2, '1.5'], [0.4, '2.3'], [0.6, '4'], [0.8, '9'], [1, '∞']].forEach(m => {
+      line(ctx, Xr(m[0]), yr - 4, Xr(m[0]), yr + 4, C.ink, 1.3);
+      txt(ctx, m[0] === 0 ? '0' : m[0] === 1 ? '1' : m[0].toFixed(1), Xr(m[0]), yr - 11, C.muted, 'center', 10.5, 600);
+      txt(ctx, m[1], Xr(m[0]), yr + 12, C.muted, 'center', 10.5, 600);
+    });
+    L.reserve(Xr(0) - 10, yr - 18, R + 20, 38);
+    L.txt(ctx, '|Γ|', Xr(0) - 14, yr - 11, C.ink, 'right', 11.5, 700);
+    L.txt(ctx, 'SWR', Xr(0) - 14, yr + 12, C.ink, 'right', 11.5, 700);
+    if (step >= 2) {
+      const xg = Xr(GM);
+      dashed(ctx, xg, pl.cy + 7, xg, yr - 19, C.accent, 1.4, [4, 3]);
+      line(ctx, xg, yr - 5, xg, yr + 5, C.accent, 2.6);
+      L.txt(ctx, '|Γ| = 0.620 ↔ S = 4.27', xg, yr + 30, C.accent, 'center', 12, 700);
+    } else L.txt(ctx, 'centre → rim, as on your printed chart', Xr(0.5), yr + 30, C.muted, 'center', 11, 600);
+    if (anim) { const mid = [(pM[0] + p[0]) / 2, (pM[1] + p[1]) / 2]; L.txt(ctx, '|1 + Γ|', mid[0], mid[1] - 12, C.e, 'center', 12.5, 700); }
+
+    /* readout panel */
+    const z = zOf(g[0], g[1]);
+    const rows = [];
+    if (anim) { rows.push(['d = ' + l.toFixed(3) + 'λ', C.muted]); rows.push(['|1 + Γ| = ' + mag.toFixed(2), C.e]); rows.push(['z = ' + cstr(z[0], z[1]), C.ink]); }
+    if (step === 5) rows.push(['strip: thin green = v(d, t)', C.accent]);
+    if (step === 1) { rows.push(['|1 + Γ| = 1 − 0.620 = 0.380', C.e]); rows.push(['z = 1/S = 0.234', C.ink]); }
+    if (step === 2) { rows.push(['|1 + Γ| = 1 + 0.620 = 1.620', C.e]); rows.push(['z = S = 4.27', C.ink]); }
+    if (step === 3) { rows.push(['turn 97.1° clockwise', C.accent]); rows.push(['97.1° / 720° = 0.135λ', C.accent]); rows.push(['z = 0.234 there', C.ink]); }
+    if (step === 4) { rows.push(['turn 277.1° clockwise', C.accent]); rows.push(['277.1° / 720° = 0.385λ', C.accent]); rows.push(['z = 4.27 there', C.ink]); }
+    const x0 = narrow ? 16 : w * 0.56, y0 = narrow ? yr + 56 : 70;
+    rows.forEach((rw, i) => L.txt(ctx, rw[0], x0, y0 + i * 23, rw[1], 'left', 13, 700));
+
+    /* the strip */
+    /* narrow: a taller scale leaves room for the V_max label between the strip's header row and the peak */
+    const S = strip(ctx, env, L, sb, {g: GL, dmax: 0.5, vmax: narrow ? 2.2 : 1.8, wave: step === 5});
+    if (step === 5) {
+      const ml = S.mag(0);
+      L.txt(ctx, '+|V(d)|', sb.x + sb.w - 30, S.Y(ml) - 17, C.e, 'right', 12, 700);
+      L.txt(ctx, '−|V(d)|', sb.x + sb.w - 30, S.Y(-ml) + 17, C.e, 'right', 12, 700);
+    } else {
+      const y1 = S.Y(1); dashed(ctx, sb.x, y1, sb.x + sb.w, y1, C.rule, 1, [3, 4]);
+      L.txt(ctx, '1', sb.x - 6, y1, C.muted, 'right', 10.5, 600);
+      L.txt(ctx, '|V|', sb.x - 6, S.Y(1.62), C.e, 'right', 12, 700);
+    }
+    if (step >= 1) {
+      const xm = S.X(DMIN); dashed(ctx, xm, sb.y + 4, xm, sb.y + sb.h, C.e, 1.2, [3, 3]);
+      /* above the curve at the label's right end too: the curve climbs steeply out of the dip on a narrow strip */
+      const yv = Math.min(S.Y(0.38), S.Y(S.mag(Math.max(0, DMIN - 44 / sb.w * 0.5))));
+      L.txt(ctx, 'V_{min}', xm + 8, yv + (step === 5 ? -14 : -12), C.e, 'left', 11.5, 700);
+    }
+    if (step >= 2) {
+      const xx = S.X(DMAX); dashed(ctx, xx, sb.y + 4, xx, sb.y + sb.h, C.h, 1.2, [3, 3]);
+      /* narrow live wave: no room above the peak under the header row, so just inside the envelope */
+      L.txt(ctx, 'V_{max}', xx + 8, S.Y(1.62) + (narrow && step === 5 ? 14 : -14), C.h, 'left', 11.5, 700);
+    }
+    if (step === 3) dim(ctx, S.X(DMIN), S.Y(0) - 16, S.X(0), S.Y(0) - 16, '0.135λ', {col: C.accent, labelCol: C.accent, size: 12, labelDy: -10});
+    if (step === 4) dim(ctx, S.X(DMAX), S.Y(0) - 16, S.X(0), S.Y(0) - 16, '0.385λ', {col: C.accent, labelCol: C.accent, size: 12, labelDy: -10});
+    const xc = S.X(l), yc = S.Y(S.mag(l));
+    dashed(ctx, xc, sb.y + 2, xc, sb.y + sb.h, C.ink, 1, [2, 3]);
+    dot(ctx, xc, yc, C.ink, 5);
+  }
+});
+
+/* ---------- Chapter 4: his slide, reading the WTG ring ---------- */
+Lesson.walk('w-wtg', {
+  animate: false,
+  ratio: w => w < 520 ? 1.25 : 0.7,
+  maxH: 500, minH: 320,
+  steps: [
+    {title: 'The ring on the rim', html: r`<p>A full turn of the chart is half a wavelength of line, so the outer ring is marked from 0 to 0.5. "Wavelengths toward generator" starts at the left end of the real axis and increases <b>clockwise</b>: 0.125 at the top, 0.25 at the right end, 0.5 back at the left.</p><p>A point whose \(\Gamma\) has angle \(\theta\) reads</p><div class="eq">\[\text{WTG} = \frac{180° - \theta}{720°}\ \lambda\]</div>`},
+    {title: 'Read the load: 0.365λ', html: r`<p>Draw a straight line from the centre through the load out to the ring. With \(\theta_r = -82.9°\):</p><div class="eq">\[\text{WTG}_{load} = \frac{180° + 82.9°}{720°}\lambda\]\[= 0.365\lambda\]</div><p>That is the 0.365 on his slide, read along the light-green line in your photo.</p>`},
+    {title: 'Read the target: 1 + j1.6 at 0.178λ', html: r`<p>The target is where the SWR circle meets the \(r = 1\) circle (blue). On that circle \(z = 1 + jx\), so \(|\Gamma|^2 = \dfrac{x^2}{4 + x^2}\). Setting this to \(0.620^2 = 5/13\) gives \(x^2 = 2.5\), \(x = 1.58\): his "\(1 + j1.6\)", rounded.</p><div class="eq">\[\theta = 90° - \arctan\frac{1.58}{2} = 51.7°\]\[\text{WTG} = \frac{180° - 51.7°}{720°}\lambda\]\[= 0.178\lambda\]</div>`},
+    {title: 'Clockwise to the end of the scale', html: r`<p>From the load, turn clockwise. The reading climbs from 0.365 and hits the end of the scale, 0.5, at the left end of the real axis. That part is</p><div class="eq">\[0.5 - 0.365 = 0.135\lambda\]</div><p>It is the lower light-blue arc in your photo, and the same 0.135λ as "Load to Min V" in chapter 3.</p>`},
+    {title: 'Past 0.5 the scale starts over', html: r`<p>Keep turning: the ring restarts at 0 and climbs over the top to 0.178. That is another 0.178λ, the upper light-blue arc. Add the two pieces:</p><div class="eq">\[l = \bigl[(0.5 - 0.365) + 0.178\bigr]\lambda\]\[= 0.313\lambda\]</div><p>His slide, exactly. The green path is the move itself, along the SWR circle from the load to \(1 + j1.58\). Your red arc is a different path: it starts near the top, where \(y_L = 0.4 + j0.8\) sits (WTG 0.115), and stops at the right end of the real axis (0.25). That is only about 0.135λ, so it is neither 0.313λ nor load-to-\(V_{\text{max}}\); see the fixes in the wrap up.</p>`},
+    {title: 'Check it, and the other direction', html: r`<p>Check with the input impedance formula. \(\beta l = 360° \times 0.313 = 112.7°\) and \(\tan 112.7° = -2.39\):</p><div class="eq">\[z_{in} = \frac{z_L + j\tan\beta l}{1 + jz_L\tan\beta l}\]\[= \frac{0.5 - j3.39}{-1.39 - j1.19} = 1.00 + j1.58\]</div><p>Counter-clockwise is "toward load". Your red "never move this direction" means: starting from the load and walking toward the generator, never go that way. From a point nearer the generator, counter-clockwise is exactly right.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const R = narrow ? Math.min(w * 0.34, h * 0.25) : Math.min(h * 0.31, w * 0.25);
+    const pl = narrow ? plane(w / 2, 40 + R * 1.3 + 4, R) : plane(w * 0.31, h * 0.52, R);
+    const cap = ['WTG = (180° − θ)/720° λ', 'load reads 0.365λ', '1 + j1.58 reads 0.178λ', '0.5 − 0.365 = 0.135λ', 'l = (0.5 − 0.365) + 0.178 = 0.313λ', 'z_{in}(0.313λ) = 1.00 + j1.58'][step];
+    L.txt(ctx, cap, narrow ? w / 2 : pl.cx, 13, step >= 4 ? C.accent : C.ink, 'center', 13, 700);
+    chartGrid(ctx, pl, C, L, {});
+    wtgRing(ctx, pl, C, L, {narrow});
+    const aT = AC;                                       /* angle of 1 + j1.58 */
+    const pL = pl.P(GL[0], GL[1]), pT = pl.A(aT, GM);
+    if (step >= 2) { ctx.save(); ctx.beginPath(); ctx.arc(pl.cx, pl.cy, pl.R, 0, TAU); ctx.clip(); rCircle(ctx, pl, 1, C.h, 2.2); ctx.restore(); }
+    circ(ctx, pl.cx, pl.cy, GM * R, step >= 1 ? C.accent : C.rule, step >= 1 ? 1.6 : 1, [5, 4]);
+    if (step === 0) {
+      /* clockwise hint over the top, counter-clockwise hint under the bottom, labels outside both */
+      arcCW(ctx, pl, 1.25, Math.PI * 0.7, Math.PI * 0.3, C.ink, 2, {});
+      const q = pl.A(Math.PI / 2, 1.25); L.txt(ctx, 'toward generator (clockwise)', q[0], q[1] - 13, C.ink, 'center', 12, 700);
+      const a0 = -Math.PI * 0.7, a1 = -Math.PI * 0.3;         /* counter-clockwise: angle grows */
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(pl.cx, pl.cy, 1.25 * R, -a0, -a1, true); ctx.stroke(); ctx.restore();
+      const qa = pl.A(a1, 1.25), qb = pl.A(a1 - 0.12, 1.25); arrow(ctx, qb[0], qb[1], qa[0], qa[1], C.muted, 1.6, 9);
+      const q2 = pl.A(-Math.PI / 2, 1.25); L.txt(ctx, 'toward load (counter-clockwise)', q2[0], q2[1] + 13, C.muted, 'center', 12, 600);
+      const p0 = pl.P(-1, 0), p25 = pl.P(1, 0);
+      L.txt(ctx, 'start: 0', p0[0] + 8, p0[1] - 12, C.ink, 'left', 12, 700);
+      L.txt(ctx, '0.25', p25[0] - 8, p25[1] - 12, C.ink, 'right', 12, 700);
+    }
+    if (step >= 1) { radial(ctx, pl, GA, C.ink, 0.06); }
+    if (step >= 2) { radial(ctx, pl, aT, C.ink, 0.06); }
+    if (step === 3 || step === 4) arcCW(ctx, pl, 1.25, GA, -Math.PI, C.h, 3, {});
+    if (step === 4) arcCW(ctx, pl, 1.25, Math.PI, aT, C.h, 3, {});
+    if (step >= 4) arcCW(ctx, pl, GM, GA, aT, C.accent, 4, {});
+    if (step === 5) {
+      /* both directions, starting at the load's spot on the ring */
+      arcCW(ctx, pl, 1.25, GA - 0.12, GA - 0.75, C.accent, 2.4, {});
+      const qq = pl.A(GA - 0.5, 1.4); L.txt(ctx, 'clockwise: toward generator', qq[0] - 4, qq[1] + 8, C.accent, 'right', 12, 700);
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = C.e; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(pl.cx, pl.cy, 1.25 * R, -(GA + 0.12), -(GA + 0.7), true); ctx.stroke(); ctx.restore();
+      const qa = pl.A(GA + 0.75, 1.25), qb = pl.A(GA + 0.63, 1.25); arrow(ctx, qb[0], qb[1], qa[0], qa[1], C.e, 2, 9);
+      const q3 = pl.A(GA + 0.5, 1.4); L.txt(ctx, 'toward load', q3[0] + 4, q3[1] + 8, C.e, 'left', 12, 700);
+    }
+    /* points and labels */
+    ring(ctx, pL[0], pL[1], C.e, 5, 2.4); L.reserve(pL[0] - 6, pL[1] - 6, 12, 12);
+    if (step >= 1) {
+      L.txt(ctx, 'z_L', pL[0] + 9, pL[1] + 11, C.e, 'left', 13, 700);
+      const q = pl.A(GA, 1.42); L.txt(ctx, '0.365', q[0], q[1], C.ink, 'center', 13, 700);
+    }
+    if (step >= 2) {
+      dot(ctx, pT[0], pT[1], C.h, 6); L.reserve(pT[0] - 6, pT[1] - 6, 12, 12);
+      L.txt(ctx, '1+j1.58', pT[0] + 22, pT[1] - 12, C.h, 'left', 12, 700);
+      const q = pl.A(aT, 1.42); L.txt(ctx, '0.178', q[0] + 4, q[1], C.ink, 'center', 13, 700);
+      /* just under the bottom of the blue r = 1 circle, clear of it at every size */
+      const rq = pl.P(0.5, -0.5); L.txt(ctx, 'r = 1', rq[0], rq[1] + 14, C.h, 'center', 12, 700);
+    }
+    if (step === 3 || step === 4) {
+      const q = pl.A((GA - Math.PI) / 2, 1.38); L.txt(ctx, '0.135λ', q[0] - 6, q[1] + 6, C.h, 'right', 12.5, 700);
+    }
+    if (step === 4) {
+      const q = pl.A((Math.PI + aT) / 2, 1.38); L.txt(ctx, '0.178λ', q[0] - 8, q[1] - 6, C.h, 'right', 12.5, 700);
+    }
+    /* the sum, at the side */
+    if (step >= 3 && !narrow) {
+      const x0 = w * 0.66, y0 = h * 0.3;
+      L.txt(ctx, '0.5 − 0.365 = 0.135', x0, y0, C.h, 'left', 13.5, 700);
+      if (step >= 4) { L.txt(ctx, '+ 0.178', x0 + 72, y0 + 26, C.h, 'left', 13.5, 700); line(ctx, x0, y0 + 42, x0 + 150, y0 + 42, C.muted, 1.2); L.txt(ctx, 'l = 0.313λ', x0 + 40, y0 + 60, C.accent, 'left', 15, 700); }
+      if (step === 5) L.txt(ctx, 'z_{in} = 1.00 + j1.58', x0, y0 + 96, C.accent, 'left', 13.5, 700);
+    }
+    if (step >= 3 && narrow) {
+      const y0 = pl.cy + R * 1.42 + 18;
+      L.txt(ctx, step >= 4 ? '(0.5 − 0.365) + 0.178 = 0.313λ' : '0.5 − 0.365 = 0.135λ', w / 2, y0, step >= 4 ? C.accent : C.h, 'center', 13, 700);
+    }
+  }
+});
+
+/* ---------- Chapter 4 lab: walk any load toward the generator ---------- */
+const labState = v => {
+  const g0 = gOf(v.r, v.x), m = Math.hypot(g0[0], g0[1]);
+  const g = turn(g0, v.l), z = zOf(g[0], g[1]);
+  return {g0, m, g, z, a: Math.atan2(g[1], g[0]), mag: Math.hypot(1 + g[0], g[1])};
+};
+const zs = z => (!isFinite(z[0]) || Math.abs(z[0]) > 999 || Math.abs(z[1]) > 999) ? '∞ (open circuit)' : cstr(z[0], z[1]);
+Lesson.fig('wl-cv', {
+  animate: false,
+  ratio: w => w < 520 ? 1.5 : 0.84,
+  minH: 340, maxH: 600,
+  sliders: {
+    l: {id: 'wl-l', fmt: v => v.toFixed(3) + 'λ'},
+    r: {id: 'wl-r', fmt: v => v.toFixed(2)},
+    x: {id: 'wl-x', fmt: v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2)}
+  },
+  onInput(v) {
+    const s = labState(v);
+    Lesson.out('wl-z', zs(s.z));
+    Lesson.out('wl-w', s.m < 0.004 ? 'none (centre)' : wtgOf(s.a).toFixed(3) + 'λ');
+    Lesson.out('wl-g', s.m < 0.004 ? '0 (matched)' : s.m.toFixed(3) + ' ∠ ' + fmt(s.a / RAD, 1) + '°');
+    Lesson.out('wl-v', s.mag.toFixed(2));
+    let say;
+    const S = (1 + s.m) / (1 - s.m);
+    if (s.m < 0.004) say = 'A matched load sits at the centre. Turning does nothing: z = 1 everywhere on the line and there is no standing wave.';
+    else if (s.m > 0.995) say = 'On the rim: the load is a pure reactance (or a short or open), so all of every wave comes back. The SWR is infinite and z stays purely imaginary as you walk.';
+    else if (v.l < 0.0005) say = 'At the load. Drag the distance and the point turns clockwise around its green SWR circle, 7.2° for every 0.01λ.';
+    else if (Math.abs(s.z[0] - 1) < 0.03) say = 'On the r = 1 circle: here z = 1 ' + (s.z[1] < 0 ? '− j' : '+ j') + Math.abs(s.z[1]).toFixed(2) + '. A series stub of ' + (s.z[1] < 0 ? '+j' : '−j') + Math.abs(s.z[1]).toFixed(2) + ' at this spot would finish the match.';
+    else if (Math.abs(s.g[1]) < 0.012 && s.g[0] < 0) say = 'A voltage minimum: Γ points left, z = 1/S = ' + (1 / S).toFixed(3) + ' is real and small, and |V| is down to 1 − |Γ| = ' + (1 - s.m).toFixed(2) + '.';
+    else if (Math.abs(s.g[1]) < 0.012 && s.g[0] > 0) say = 'A voltage maximum: Γ points right, z = S = ' + S.toFixed(2) + ' is real and large, and |V| is up to 1 + |Γ| = ' + (1 + s.m).toFixed(2) + '.';
+    else if (v.l > 0.4995) say = 'Half a wavelength: one full turn, so you are back at the load\'s impedance. Lines repeat every λ/2.';
+    else say = 'Moved ' + v.l.toFixed(3) + 'λ toward the generator, which turned Γ by ' + (720 * v.l).toFixed(0) + '° clockwise. |Γ| is still ' + s.m.toFixed(3) + ', so the SWR is still ' + S.toFixed(2) + '.';
+    Lesson.out('wl-say', say);
+  },
+  draw(ctx, env) {
+    const {w, h, C, v, narrow} = env;
+    const L = labeler(env);
+    const s = labState(v);
+    const sb = narrow ? {x: 34, y: h - 126, w: w - 50, h: 96} : {x: 48, y: h - 150, w: w - 72, h: 112};
+    const R = narrow ? Math.min(w * 0.36, (sb.y - 92) / 2) : Math.min(w * 0.25, (sb.y - 84) / 2);
+    const pl = narrow ? plane(w / 2, 36 + R + 14, R) : plane(w * 0.33, 34 + R + 16, R);
+    chartGrid(ctx, pl, C, L, {});
+    wtgRing(ctx, pl, C, L, {narrow});
+    ctx.save(); ctx.beginPath(); ctx.arc(pl.cx, pl.cy, pl.R, 0, TAU); ctx.clip(); rCircle(ctx, pl, 1, C.h, 1.4, [5, 4]); ctx.restore();
+    const pL = pl.P(s.g0[0], s.g0[1]), p = pl.P(s.g[0], s.g[1]);
+    if (s.m > 0.004) {
+      circ(ctx, pl.cx, pl.cy, s.m * R, C.accent, 2.2);
+      if (v.l > 0.0005) arcCW(ctx, pl, s.m, Math.atan2(s.g0[1], s.g0[0]), s.a, C.e, 3, {});
+      radial(ctx, pl, s.a, C.ink, 0.06);
+      /* keep the radial clear for the z_in label */
+      for (let k = 1; k <= 5; k++) { const rq = pl.A(s.a, k * 0.2); L.reserve(rq[0] - 4, rq[1] - 4, 8, 8); }
+      /* the WTG reading: outside the ring, but never down in the strip */
+      const q = pl.A(s.a, 1.31);
+      if (q[1] > sb.y - 26) { const q2 = pl.A(s.a, 1 + 26 / R); q[0] = q2[0]; q[1] = Math.min(q2[1], sb.y - 26); }
+      /* through the labeler: it keeps the reading inside the canvas (near WTG 0 the spot is at x ≈ 0)
+         and steps it off the ring's own reserved tick labels, preferring up/sideways over down into the strip */
+      L.txt(ctx, wtgOf(s.a).toFixed(3), q[0], q[1], C.ink, 'center', 12.5, 700,
+        {dirs: [[0, 0], [0, -1], [1, 0], [-1, 0], [0, -2], [1, -1], [-1, -1], [0, 1], [1, 1], [-1, 1]]});
+    }
+    ring(ctx, pL[0], pL[1], C.ink, 5, 2.2); L.reserve(pL[0] - 6, pL[1] - 6, 12, 12);
+    dot(ctx, p[0], p[1], C.e, 6); L.reserve(p[0] - 6, p[1] - 6, 12, 12);
+    L.txt(ctx, 'load', pL[0] - 9, pL[1] + 2, C.ink, 'right', 12, 600);
+    L.txt(ctx, 'z_{in}', p[0] + 9, p[1] - 10, C.e, 'left', 13, 700);
+    const rq = pl.P(0.5, -0.57); L.txt(ctx, 'r = 1', rq[0], rq[1], C.h, 'center', 11.5, 600);
+    /* side panel */
+    if (!narrow) {
+      const x0 = w * 0.68, y0 = 64, S = (1 + s.m) / (1 - s.m);
+      L.txt(ctx, 'z_L = ' + zs([v.r, v.x]), x0, y0, C.ink, 'left', 13, 700);
+      L.txt(ctx, 'l = ' + v.l.toFixed(3) + 'λ', x0, y0 + 24, C.muted, 'left', 13, 700);
+      L.txt(ctx, 'turned ' + (720 * v.l).toFixed(0) + '° clockwise', x0, y0 + 48, C.muted, 'left', 12.5, 600);
+      L.txt(ctx, 'z_{in} = ' + zs(s.z), x0, y0 + 78, C.e, 'left', 13.5, 700);
+      L.txt(ctx, 'SWR = ' + (s.m > 0.995 ? '∞' : S.toFixed(2)), x0, y0 + 104, C.accent, 'left', 13, 700);
+    }
+    /* standing-wave strip with the current spot */
+    const vmax = Math.max(1.6, 1 + s.m + 0.15);
+    const St = strip(ctx, env, L, sb, {g: s.g0, dmax: 0.5, vmax});
+    const y1 = St.Y(1); dashed(ctx, sb.x, y1, sb.x + sb.w, y1, C.rule, 1, [3, 4]);
+    L.txt(ctx, '1', sb.x - 6, y1, C.muted, 'right', 10.5, 600);
+    L.txt(ctx, '|V|', sb.x - 6, St.Y(vmax * 0.85), C.e, 'right', 12, 700);
+    const xc = St.X(v.l), yc = St.Y(St.mag(v.l));
+    dashed(ctx, xc, sb.y + 2, xc, sb.y + sb.h, C.ink, 1, [2, 3]);
+    dot(ctx, xc, yc, C.ink, 5);
+    const yh = yc < sb.y + 24 ? yc + 16 : yc - 14, xh = clamp(xc, sb.x + 16, sb.x + sb.w - 16);
+    L.txt(ctx, 'here', xh, yh, C.ink, 'center', 11.5, 700);
+  }
+});
+Lesson.presets('#wl-try', {
+  load:    {'wl-l': 0,     'wl-r': 0.5, 'wl-x': -1},
+  vmin:    {'wl-l': 0.135, 'wl-r': 0.5, 'wl-x': -1},
+  r1a:     {'wl-l': 0.313, 'wl-r': 0.5, 'wl-x': -1},
+  vmax:    {'wl-l': 0.385, 'wl-r': 0.5, 'wl-x': -1},
+  r1b:     {'wl-l': 0.457, 'wl-r': 0.5, 'wl-x': -1},
+  matched: {'wl-l': 0.2,   'wl-r': 1,   'wl-x': 0}
+});
+
+/* ---------- Chapter 5: finishing the stub (my completion) ---------- */
+const AS1 = Math.atan2(gOf(0, -XC)[1], gOf(0, -XC)[0]);   /* rim point −j1.58: −64.6°, WTG 0.340 */
+const AS2 = -AS1;                                          /* rim point +j1.58: +64.6°, WTG 0.160 */
+const GY = [-GL[0], -GL[1]], GYA = Math.atan2(GY[1], GY[0]);  /* y_L = 0.4 + j0.8, half a turn away */
+Lesson.walk('w-stub', {
+  ratio: w => w < 520 ? 1.5 : 0.7,
+  maxH: 520, minH: 320,
+  freezeT: 1.0,
+  steps: [
+    {title: 'Two places on the r = 1 circle', html: r`<p>Draw the \(r = 1\) circle (blue) and the load's SWR circle (green). They cross twice, at \(z = 1 \pm j1.58\), as chapter 4 found with \(x^2 = 2.5\).</p><p>Either crossing is a place where the line already looks like 50 Ω of resistance plus some reactance. That is step ② on your Sep 23 page, done on the chart.</p>`},
+    {title: 'First stop: 0.313λ', html: r`<p>Turning clockwise from the load, the first crossing is the upper one, \(1 + j1.58\), at \(d = 0.313\lambda\): his slide. In ohms the line there looks like</p><div class="eq">\[Z = 50(1 + j1.58) = 50 + j79\ \Omega\]</div><p>Inductive: the upper half of the chart is where \(x > 0\).</p>`},
+    {title: 'The series stub slides you to the centre', html: r`<p>A series reactance changes \(x\) and leaves \(r\) alone, so adding it moves the point <b>along</b> the \(r = 1\) circle. Add \(-j1.58\) and you slide down to the centre:</p><div class="eq">\[(1 + j1.58) + (-j1.58) = 1\]</div><p>In ohms the stub must look like \(-j79\ \Omega\), a capacitive reactance. That is step ③.</p>`},
+    {title: 'How long is the stub? Read the rim', html: r`<p>A shorted stub has \(z = j\tan\beta\ell\): it starts at the short (\(z = 0\), the left end, WTG 0) and walks clockwise around the rim as \(\ell\) grows. Stop where the rim reads \(-j1.58\):</p><div class="eq">\[\tan\beta\ell = -1.58\ \Rightarrow\ \beta\ell = 122.3°\]\[\ell = \frac{122.3°}{360°}\lambda = 0.340\lambda\]</div><p>An open stub starts at the right end (WTG 0.25) instead, so it needs only \(0.340 - 0.25 = 0.090\lambda\). Same reactance, shorter piece of line.</p>`},
+    {title: 'Second stop: 0.457λ', html: r`<p>Keep turning and you reach the lower crossing, \(1 - j1.58\), at \(d = 0.457\lambda\) (WTG 0.322, so \(0.135 + 0.322\)). Now the stub must add \(+j1.58\) and slides you <b>up</b> to the centre.</p><p>On the rim \(+j1.58\) reads 0.160: a shorted stub of \(0.160\lambda\), or an open one of \(0.160 + 0.25 = 0.410\lambda\).</p>`},
+    {title: 'The admittance route', html: r`<p>Now redo it the Sep 16 way. Plot \(y_L = 1/z_L = 0.4 + j0.8\): the point straight across the centre (amber), reading the same printed circles as admittances, so the blue \(r = 1\) circle is now \(g = 1\).</p><p>From WTG 0.115 it reaches \(1 + j1.58\) after only \(0.178 - 0.115 = 0.063\lambda\), and \(1 - j1.58\) after \(0.322 - 0.115 = 0.207\lambda\). Those are the 0.062λ and 0.21λ in your Sep 16 notes.</p>`},
+    {title: '"NOT SAME", by exactly λ/4', html: r`<p>Watch both points walk together. They stay on opposite ends of a diameter, because \(y = 1/z\) means \(\Gamma \to -\Gamma\). The amber \(y\) is half a turn ahead, and half a turn is \(\lambda/4\).</p><p>So the shunt distances (0.063λ, 0.207λ) and the series distances (0.313λ, 0.457λ) differ by exactly 0.25λ. Different spot on the line, different stub, same final match.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const R = narrow ? Math.min(w * 0.34, h * 0.25) : Math.min(h * 0.32, w * 0.25);
+    const pl = narrow ? plane(w / 2, 36 + R * 1.4 + 6, R) : plane(w * 0.31, h * 0.52, R);
+    const cap = ['SWR circle meets r = 1 twice', 'first stop: 1 + j1.58 at 0.313λ', 'series −j1.58: slide to z = 1', 'stub length: read on the rim', 'second stop: 1 − j1.58 at 0.457λ', 'shunt route: y_L, half a turn away', 'shunt and series differ by λ/4'][step];
+    L.txt(ctx, cap, narrow ? w / 2 : pl.cx, 13, step === 2 || step === 6 ? C.accent : C.ink, 'center', 13, 700);
+    chartGrid(ctx, pl, C, L, {});
+    if (step === 3 || step === 4) wtgRing(ctx, pl, C, L, {narrow});
+    ctx.save(); ctx.beginPath(); ctx.arc(pl.cx, pl.cy, pl.R, 0, TAU); ctx.clip(); rCircle(ctx, pl, 1, C.h, 1.8); ctx.restore();
+    circ(ctx, pl.cx, pl.cy, GM * R, C.accent, 1.8, [5, 4]);
+    const pA = pl.A(AC, GM), pB = pl.A(-AC, GM), pL = pl.P(GL[0], GL[1]), pY = pl.P(GY[0], GY[1]), pc = [pl.cx, pl.cy];
+    const rq = pl.P(0.79, 0.22); L.txt(ctx, 'r = 1', rq[0], rq[1], C.h, 'center', 12, 700);
+    /* series path(s) */
+    if (step >= 1 && step <= 4) arcCW(ctx, pl, GM, GA, AC, C.e, 3.2, {head: step === 1 || step === 2});
+    if (step === 4) arcCW(ctx, pl, GM, AC, -AC, C.e, 3.2, {});
+    /* slide along r = 1 to the centre: the arc of the r = 1 circle (centre (1/2, 0), radius 1/2) */
+    const slide = (from) => {
+      const c = pl.P(0.5, 0), rr = R / 2, a0 = Math.atan2(-(from[1] - c[1]), from[0] - c[0]), a1 = Math.PI;
+      const up = from[1] > c[1];
+      ctx.save(); ctx.strokeStyle = C.accent; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath();
+      ctx.arc(c[0], c[1], rr, -a0, up ? -a1 : a1, !up); ctx.stroke(); ctx.restore();
+      const ang = up ? -Math.PI + 0.22 : Math.PI - 0.22, q = [c[0] + rr * Math.cos(ang), c[1] - rr * Math.sin(ang)];
+      arrow(ctx, q[0], q[1], pc[0], pc[1], C.accent, 4, 11);
+    };
+    if (step === 2) slide(pA);
+    if (step === 4) slide(pB);
+    if (step >= 2 && step <= 4) { dot(ctx, pc[0], pc[1], C.accent, 6); L.reserve(pc[0] - 6, pc[1] - 6, 12, 12); L.txt(ctx, 'z = 1', pc[0] - 8, pc[1] - 12, C.accent, 'right', 13, 700); }
+    /* the stub on the rim */
+    if (step === 3 || step === 4) {
+      const aEnd = step === 3 ? AS1 : AS2;
+      arcCW(ctx, pl, 1, Math.PI, aEnd, C.h, 4.5, {});
+      arcCW(ctx, pl, 1.32, 0, aEnd, C.muted, 2, {dashed: true});
+      const pe = pl.A(aEnd, 1); dot(ctx, pe[0], pe[1], C.h, 6); L.reserve(pe[0] - 6, pe[1] - 6, 12, 12);
+      const ps = pl.P(-1, 0); ring(ctx, ps[0], ps[1], C.h, 5, 2.4); L.reserve(ps[0] - 6, ps[1] - 6, 12, 12);
+      L.txt(ctx, 'short', ps[0] + 9, ps[1] - 12, C.h, 'left', 12, 700);
+      const po = pl.P(1, 0); ring(ctx, po[0], po[1], C.muted, 5, 2.4); L.reserve(po[0] - 6, po[1] - 6, 12, 12);
+      L.txt(ctx, 'open', po[0] + 8, po[1] + 15, C.muted, 'left', 12, 700);
+      const lq = pl.A(aEnd, 0.78); L.txt(ctx, step === 3 ? '−j1.58' : '+j1.58', lq[0], lq[1], C.h, 'center', 12.5, 700);
+      /* name the two arcs: the thick blue rim is the shorted stub, the dashed outer one the open stub */
+      /* narrow: the small chart has room only for the name here; the length is in the rows just below */
+      const sq = narrow ? pl.A(Math.PI / 2 + 0.26, 0.77) : pl.A(Math.PI / 2, 0.86);
+      L.txt(ctx, narrow ? 'short stub' : step === 3 ? 'short stub 0.340λ' : 'short stub 0.160λ', sq[0], sq[1], C.h, 'center', 12, 700);
+      if (step === 3) { const oq = pl.A(aEnd / 2, 1.32); L.txt(ctx, 'open stub 0.090λ', oq[0] + 8, oq[1] + 10, C.muted, 'left', 12, 700); }
+      else { const oq = pl.A(-Math.PI / 2, 1.32); L.txt(ctx, 'open stub 0.410λ', oq[0], oq[1] + 14, C.muted, 'center', 12, 700); }
+    }
+    /* points */
+    if (step <= 4) { ring(ctx, pL[0], pL[1], C.e, 5, 2.4); L.reserve(pL[0] - 6, pL[1] - 6, 12, 12); L.txt(ctx, 'z_L', pL[0] - 9, pL[1] + 12, C.e, 'right', 13, 700); }
+    [[pA, '1 + j1.58', 1], [pB, '1 − j1.58', -1]].forEach(q => {
+      dot(ctx, q[0][0], q[0][1], C.ink, 5.5); L.reserve(q[0][0] - 6, q[0][1] - 6, 12, 12);
+      /* step 4 on a narrow chart: the upper point's name would sit on the +j1.58 rim label, and the step is about the lower one */
+      if (step !== 3 && !(narrow && step === 4 && q[2] > 0)) L.txt(ctx, q[1], q[0][0] + 12, q[0][1] + (q[2] > 0 ? -14 : 14), C.ink, 'left', 12.5, 700);
+    });
+    if (step === 5) {
+      dashed(ctx, pL[0], pL[1], pY[0], pY[1], C.muted, 1.2);
+      arcCW(ctx, pl, GM, GYA, AC, C.warn, 3.6, {});
+      arcCW(ctx, pl, GM, AC, -AC, C.warn, 2, {dashed: true});
+      ring(ctx, pY[0], pY[1], C.warn, 5, 2.4); L.reserve(pY[0] - 6, pY[1] - 6, 12, 12);
+      L.txt(ctx, narrow ? 'y_L' : 'y_L = 0.4 + j0.8', pY[0] - 10, pY[1] - 12, C.warn, 'right', 12.5, 700);
+      const yq = pl.A((GYA + AC) / 2, GM + 0.16); L.txt(ctx, 'y path 0.063λ', yq[0] + 4, yq[1] - 4, C.warn, 'left', 12, 700);
+      ring(ctx, pL[0], pL[1], C.e, 5, 2.4); L.reserve(pL[0] - 6, pL[1] - 6, 12, 12); L.txt(ctx, 'z_L', pL[0] - 9, pL[1] + 12, C.e, 'right', 13, 700);
+    }
+    if (step === 6) {
+      const l = walkL(env.t), gz = turn(GL, l), gy = [-gz[0], -gz[1]];
+      const pz = pl.P(gz[0], gz[1]), py = pl.P(gy[0], gy[1]);
+      dashed(ctx, pz[0], pz[1], py[0], py[1], C.muted, 1.2);
+      if (l > 0.002) { arcCW(ctx, pl, GM, GA, GA - 2 * TAU * l, C.e, 2.4, {head: false}); arcCW(ctx, pl, GM, GYA, GYA - 2 * TAU * l, C.warn, 2.4, {head: false}); }
+      /* where they started */
+      ring(ctx, pL[0], pL[1], C.e, 5, 2.2); ring(ctx, pY[0], pY[1], C.warn, 5, 2.2);
+      L.reserve(pL[0] - 6, pL[1] - 6, 12, 12); L.reserve(pY[0] - 6, pY[1] - 6, 12, 12);
+      L.txt(ctx, 'z_L', pL[0] - 9, pL[1] + 12, C.e, 'right', 12, 700);
+      L.txt(ctx, 'y_L', pY[0] - 9, pY[1] - 12, C.warn, 'right', 12, 700);
+      dot(ctx, pz[0], pz[1], C.e, 6.5); dot(ctx, py[0], py[1], C.warn, 6.5);
+      L.reserve(pz[0] - 7, pz[1] - 7, 14, 14); L.reserve(py[0] - 7, py[1] - 7, 14, 14);
+      const az = Math.atan2(gz[1], gz[0]), qz = pl.A(az, GM + 0.15), qy = pl.A(az + Math.PI, GM + 0.15);
+      L.txt(ctx, 'z', qz[0], qz[1], C.e, 'center', 14, 700);
+      L.txt(ctx, 'y', qy[0], qy[1], C.warn, 'center', 14, 700);
+    }
+    /* side panel */
+    const rows = [];
+    if (step === 0) { rows.push(['z = 1 + j1.58 (WTG 0.178)', C.ink]); rows.push(['z = 1 − j1.58 (WTG 0.322)', C.ink]); rows.push(['load at WTG 0.365', C.e]); }
+    if (step === 1) { rows.push(['d = 0.5 − 0.365 + 0.178', C.e]); rows.push(['  = 0.313λ', C.e]); rows.push(['Z = 50 + j79 Ω there', C.ink]); }
+    if (step === 2) { rows.push(['(1 + j1.58) + (−j1.58)', C.ink]); rows.push(['= 1: matched', C.accent]); rows.push(['stub: −j79 Ω', C.h]); }
+    if (step === 3) { rows.push(['short stub: 0 → 0.340', C.h]); rows.push(['ℓ = 0.340λ', C.h]); rows.push(['open stub: 0.25 → 0.340', C.muted]); rows.push(['ℓ = 0.090λ', C.muted]); }
+    if (step === 4) { rows.push(['d = 0.135 + 0.322 = 0.457λ', C.e]); rows.push(['stub: +j1.58', C.h]); rows.push(['short 0.160λ, open 0.410λ', C.h]); }
+    if (step === 5) { rows.push(['blue circle: r = 1 for z, g = 1 for y', C.h]); rows.push([narrow ? 'y_L = 0.4 + j0.8 at WTG 0.115' : 'y_L at WTG 0.115', C.warn]); rows.push(['to 1 + j1.58: 0.063λ', C.warn]); rows.push(['to 1 − j1.58: 0.207λ', C.warn]); rows.push(['series route: 0.313λ, 0.457λ', C.e]); }
+    if (step === 6) {
+      const l = walkL(env.t);
+      rows.push(['d = ' + l.toFixed(3) + 'λ', C.muted]);
+      rows.push(['y on g = 1 at 0.063λ, 0.207λ', C.warn]);
+      rows.push(['z on r = 1 at 0.313λ, 0.457λ', C.e]);
+      rows.push(['difference: 0.250λ', C.accent]);
+    }
+    const x0 = narrow ? 16 : w * 0.63, y0 = narrow ? pl.cy + R * ((step === 3 || step === 4) ? 1.32 : 1.12) + ((step === 3 || step === 4) ? 40 : 16) : h * 0.24;
+    rows.forEach((rw, i) => L.txt(ctx, rw[0], x0, y0 + i * 23, rw[1], 'left', 13, 700));
+  }
+});
+})();
+</script>
+</body>
+</html>

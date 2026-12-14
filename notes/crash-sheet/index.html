@@ -1,0 +1,436 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>EE 370 Crash Sheet</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one scroll, no gating. Same graph-paper family as the Plane Waves lessons. Numbered cards for the 8 must-knows, a decoder table to keep open in lecture, recipes, then today's preview. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --px:#7a3fc4; --loss:#9c3d1f;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --px:#c49bff; --loss:#ff9d7a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --px:#c49bff; --loss:#ff9d7a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+header .wrap{padding-block:28px 14px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);text-decoration:none;white-space:nowrap}
+nav.toc a.today{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+section{scroll-margin-top:64px;padding-block:26px 6px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(25px,5.5vw,32px);line-height:1.12;margin:2px 0 12px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 12px;max-width:66ch}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.92em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.3em 0 !important}
+.diagram{display:block;width:100%;max-width:640px;margin:10px auto}
+.diagram text{font-family:var(--f-body)}
+/* story track */
+.track{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:0}
+.track li{display:grid;grid-template-columns:34px 1fr;gap:12px;position:relative;padding-bottom:14px}
+.track li::before{content:"";position:absolute;left:16px;top:30px;bottom:0;width:2px;background:var(--rule)}
+.track li:last-child::before{display:none}
+.track .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 var(--f-mono);background:var(--card);border:1.5px solid var(--ink);color:var(--ink)}
+.track li.next .n{background:var(--ink);color:var(--paper)}
+.track b{display:block;font-size:16.5px}
+.track span{color:var(--muted);font-size:15px}
+/* must-know cards */
+.cards{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;min-width:0}
+.card .top{display:flex;gap:12px;align-items:baseline;margin-bottom:6px}
+.card .num{font:600 13px/1 var(--f-mono);color:var(--accent);flex:none}
+.card .say{font-size:17px;font-weight:600;line-height:1.4;margin:0 0 8px}
+.card .deeper{font-size:13px;color:var(--muted);margin:6px 0 0}
+.card ul{margin:4px 0 8px;padding-left:20px}
+.card li{margin-bottom:4px}
+/* decoder */
+.tblwrap{overflow-x:auto;margin:8px 0 10px;background:var(--card);border:1px solid var(--rule);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.sym{font-family:var(--f-mono);font-size:16px;white-space:nowrap;color:var(--ink)}
+/* recipes */
+.recipes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.recipe{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;min-width:0}
+.recipe ol{margin:6px 0 0;padding-left:20px}
+.recipe li{margin-bottom:5px}
+.recipe .q{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;display:block}
+/* callouts */
+.callout{border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout ul{margin:0;padding-left:20px}
+.today-box{border:2px solid var(--ink);border-radius:16px;padding:16px;background:var(--card)}
+/* gamma widget */
+.lab{background:var(--paper);border-radius:12px;padding:12px;margin:12px 0}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.bars{display:grid;gap:6px;margin-top:10px}
+.bar{display:grid;grid-template-columns:110px 1fr 56px;gap:8px;align-items:center;font-size:13.5px}
+.bar .track2{height:14px;border-radius:7px;background:var(--rule);overflow:hidden}
+.bar .fill{height:100%;border-radius:7px;transition:width .2s}
+.bar .v{font-family:var(--f-mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.readout{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.readout div{background:var(--card);border-radius:8px;padding:7px 10px;font-family:var(--f-mono);font-size:14px}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.btn{font:600 13px/1.2 var(--f-body);padding:6px 11px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer .wrap{padding-block:24px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--rule);margin-top:24px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<header><div class="wrap">
+  <div class="eyebrow">EE 370 · Oct 14 through 28 in one page</div>
+  <h1>EE 370 Crash Sheet</h1>
+  <p class="lede">Read it top to bottom once (about 10 minutes), then keep it open in lecture. The decoder table is the part to glance at when the board stops making sense.</p>
+</div></header>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#story">The story</a><a href="#know">11 things to know</a><a href="#decoder">Board decoder</a><a href="#recipes">Recipes</a><a href="#today" class="today">Reflection + midterm</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<!-- STORY -->
+<section id="story">
+  <div class="kicker">60 seconds</div>
+  <h2>The whole story so far</h2>
+  <p>Three lectures are really one plot. If you remember nothing else, remember this sequence:</p>
+  <ol class="track">
+    <li><span class="n">1</span><div><b>A changing E makes H, and a changing H makes E.</b><span>So they can keep regenerating each other and travel through empty space. That's an electromagnetic wave. (Maxwell's equations.)</span></div></li>
+    <li><span class="n">2</span><div><b>We drop time and use phasors.</b><span>Everything wiggles at one frequency ω, so we only track size and phase. Every ∂/∂t turns into jω. A tilde (~) means "phasor."</span></div></li>
+    <li><span class="n">3</span><div><b>The simplest wave is a uniform plane wave.</b><span>E points one way, H points perpendicular, both perpendicular to the travel direction. Their sizes are locked: |E| / |H| = η ≈ 377 Ω in air.</span></div></li>
+    <li><span class="n">4</span><div><b>One formula gets H from E.</b><span>H̃ = (1/η) k̂ × Ẽ. It's just the right-hand rule written as math.</span></div></li>
+    <li><span class="n">5</span><div><b>Polarization: the shape the tip of E draws.</b><span>Split E into an x piece and a y piece. Their timing gap δ decides: line, circle, or ellipse.</span></div></li>
+    <li><span class="n">6</span><div><b>In lossy material the wave shrinks.</b><span>An extra e<sup>−αz</sup> shows up. Skin depth δ<sub>s</sub> = 1/α is how far it gets before it's mostly gone.</span></div></li>
+    <li><span class="n">7</span><div><b>A wave carries power: S = E × H.</b><span>Average power is E²/(2η). In lossy stuff it drops as e<sup>−2αz</sup> and E and H fall out of step. (Oct 26.)</span></div></li>
+    <li><span class="n">8</span><div><b>At a wall between two materials, tangential E matches on both sides.</b><span>So incident + reflected = transmitted at the wall. Four boundary rules total. (Oct 26.)</span></div></li>
+    <li><span class="n">9</span><div><b>Solving it gives Γ = (η₂ − η₁)/(η₂ + η₁) and τ = 1 + Γ.</b><span>Same as transmission lines with η in place of Z. |Γ|² of the power reflects. Power is conserved, field size isn't. (Oct 28.)</span></div></li>
+    <li class="next"><span class="n">→</span><div><b>Next: oblique incidence (the wave hits at an angle), then antennas.</b><span>Midterm 2 is coming: see the last section.</span></div></li>
+  </ol>
+</section>
+
+<!-- 8 THINGS -->
+<section id="know">
+  <div class="kicker">The core</div>
+  <h2>11 things to actually know</h2>
+  <div class="cards">
+
+    <div class="card">
+      <div class="top"><span class="num">01</span><h3>How to read any wave expression</h3></div>
+      <p class="say">Every wave on the board is built from the same four parts. Learn to point at each one.</p>
+      <svg class="diagram" viewBox="0 0 640 170" role="img" aria-label="The expression E tilde equals x hat E zero e to the minus alpha z e to the minus j beta z, with each part labeled: direction, amplitude, shrink, wiggle and travel direction">
+        <style>.big{font-family:var(--f-mono);font-size:30px;fill:var(--ink)}.lb{font-size:13px;font-weight:600}.ls{font-size:12px;fill:var(--muted)}</style>
+        <text class="big" x="20" y="88">Ẽ =</text>
+        <text class="big" x="100" y="88" style="fill:var(--e)">x̂</text>
+        <text class="big" x="150" y="88">E₀</text>
+        <text class="big" x="230" y="88" style="fill:var(--loss)">e<tspan font-size="18" dy="-14">−αz</tspan></text>
+        <text class="big" x="370" y="88" style="fill:var(--accent)">e<tspan font-size="18" dy="-14">−jβz</tspan></text>
+        <line x1="112" y1="98" x2="112" y2="120" stroke="var(--e)" stroke-width="1.5"/><text class="lb" x="112" y="136" text-anchor="middle" style="fill:var(--e)">points along x</text><text class="ls" x="112" y="152" text-anchor="middle">(where E aims)</text>
+        <line x1="170" y1="62" x2="170" y2="36" stroke="var(--ink)" stroke-width="1.5"/><text class="lb" x="170" y="28" text-anchor="middle" style="fill:var(--ink)">how big</text><text class="ls" x="170" y="14" text-anchor="middle">(can be complex)</text>
+        <line x1="270" y1="98" x2="270" y2="120" stroke="var(--loss)" stroke-width="1.5"/><text class="lb" x="270" y="136" text-anchor="middle" style="fill:var(--loss)">shrinks with distance</text><text class="ls" x="270" y="152" text-anchor="middle">only if lossy (no j)</text>
+        <line x1="420" y1="98" x2="420" y2="120" stroke="var(--accent)" stroke-width="1.5"/><text class="lb" x="420" y="136" text-anchor="middle" style="fill:var(--accent)">wiggles</text><text class="ls" x="420" y="152" text-anchor="middle">has a j</text>
+        <path d="M 455 58 C 500 30, 560 30, 600 52" fill="none" stroke="var(--accent)" stroke-width="1.5"/><polygon points="604,56 592,54 598,46" fill="var(--accent)"/>
+        <text class="lb" x="560" y="80" text-anchor="middle" style="fill:var(--accent)">minus sign → travels +z</text><text class="ls" x="560" y="96" text-anchor="middle">plus sign → travels −z</text>
+      </svg>
+      <p class="muted">Lossless waves skip the red part and often write k instead of β. Same thing.</p>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="num">02</span><h3>Phasor ↔ real time</h3></div>
+      <p class="say">To get the real field: multiply by e<sup>jωt</sup>, take the real part. Every e<sup>j(stuff)</sup> becomes cos(stuff).</p>
+      <div class="eq">\[\mathbf{E}(z,t) = \text{Re}\{\Et(z)\,e^{j\omega t}\} \qquad \xh\,5e^{j\phi}e^{-jkz}\ \longrightarrow\ \xh\,5\cos(\omega t - kz + \phi)\]</div>
+      <ul>
+        <li>A <b>j</b> in front of something = a <b>+90°</b> shift. A <b>−j</b> = −90°.</li>
+        <li>Phasors never have t. Time-domain fields never have j.</li>
+      </ul>
+      <p class="deeper">Deeper: <a href="../plane-waves-from-zero/#ch3">Part One ch 3</a>, <a href="../plane-waves-2/#ch4">Part Two ch 4</a></p>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="num">03</span><h3>k, λ, and speed</h3></div>
+      <p class="say">k is how fast the wave wiggles in space. Denser material (bigger ε<sub>r</sub>) means a bigger k, shorter wavelength, and slower wave.</p>
+      <div class="eq">\[k = \omega\sqrt{\mu\epsilon} = \frac{2\pi}{\lambda} \qquad u_p = \frac{\omega}{k} = \frac{1}{\sqrt{\mu\epsilon}} = \frac{c}{\sqrt{\epsilon_r\mu_r}} \qquad c = 3\times10^8\ \text{m/s}\]</div>
+      <p class="deeper">Deeper: <a href="../plane-waves-from-zero/#ch6">Part One ch 6</a></p>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="num">04</span><h3>η, the E-to-H ratio</h3></div>
+      <p class="say">In a plane wave, E is always η times bigger than H. η is set by the material, like Ohm's law for waves.</p>
+      <div class="eq">\[\eta = \sqrt{\frac{\mu}{\epsilon}} \qquad \eta_0 = 120\pi \approx 377\ \Omega \qquad |\mathbf{H}| = \frac{|\mathbf{E}|}{\eta} \qquad \eta = \frac{\eta_0}{\sqrt{\epsilon_r}}\ \ (\mu_r = 1)\]</div>
+      <p class="deeper">Deeper: <a href="../plane-waves-from-zero/#ch8">Part One ch 8</a></p>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="num">05</span><h3>H from E</h3></div>
+      <p class="say">H̃ = (1/η) k̂ × Ẽ. Index finger along travel, middle finger along E, thumb gives H.</p>
+      <svg class="diagram" viewBox="0 0 640 150" role="img" aria-label="Cross product cycle x to y to z: forward gives plus, backward gives minus. Example: z cross x equals y">
+        <style>.cy{font-family:var(--f-mono);font-size:22px;fill:var(--ink)}.cl{font-size:13px;fill:var(--muted)}.cb{font-size:15px;font-weight:600}</style>
+        <g transform="translate(110,75)">
+          <circle r="52" fill="none" stroke="var(--rule)" stroke-width="2"/>
+          <text class="cy" x="0" y="-56" text-anchor="middle">x</text><text class="cy" x="54" y="40" text-anchor="middle">y</text><text class="cy" x="-54" y="40" text-anchor="middle">z</text>
+          <path d="M 18 -48 A 52 52 0 0 1 50 10" fill="none" stroke="var(--accent)" stroke-width="3"/><polygon points="52,18 44,6 56,6" fill="var(--accent)"/>
+          <text class="cl" x="0" y="6" text-anchor="middle">forward</text><text class="cl" x="0" y="22" text-anchor="middle">= plus</text>
+        </g>
+        <text class="cb" x="230" y="44" style="fill:var(--accent)">x̂ × ŷ = ẑ    ŷ × ẑ = x̂    ẑ × x̂ = ŷ</text>
+        <text class="cb" x="230" y="76" style="fill:var(--e)">backward: ŷ × x̂ = −ẑ   (and so on)</text>
+        <text class="cl" x="230" y="108">k̂ comes from the exponent sign: e<tspan dy="-6" font-size="10">−jkz</tspan><tspan dy="6"> → k̂ = +ẑ,  e</tspan><tspan dy="-6" font-size="10">+jkz</tspan><tspan dy="6"> → k̂ = −ẑ</tspan></text>
+        <text class="cl" x="230" y="132">Order matters: k̂ always first. Swap the order and the answer flips.</text>
+      </svg>
+      <div class="eq">\[\text{Example: } \Et = \xh E_0 e^{-jkz} \Rightarrow \Ht = \frac{1}{\eta}\,(\zh\times\xh)\,E_0e^{-jkz} = \yh\,\frac{E_0}{\eta}\,e^{-jkz}\]</div>
+      <p class="muted">Exam check the professor likes: E and H should be perpendicular, and E × H should point the way the wave travels.</p>
+      <p class="deeper">Deeper: <a href="../plane-waves-2/#ch5">Part Two ch 5–7</a></p>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="num">06</span><h3>Polarization</h3></div>
+      <p class="say">Write E as an x piece plus a y piece. Their sizes (a<sub>x</sub>, a<sub>y</sub>) and timing gap (δ) decide the shape the tip of E draws.</p>
+      <div class="eq">\[\mathbf{E}(z,t) = \xh\,a_x\cos(\omega t - kz) + \yh\,a_y\cos(\omega t - kz + \delta)\]</div>
+      <svg class="diagram" viewBox="0 0 640 140" role="img" aria-label="Three shapes: line when delta is 0 or pi, circle when delta is plus or minus pi over 2 and sizes are equal, ellipse otherwise">
+        <style>.pt{font-size:14px;font-weight:600;fill:var(--ink)}.ps{font-size:12px;fill:var(--muted)}</style>
+        <g transform="translate(110,52)"><line x1="-30" y1="30" x2="30" y2="-30" stroke="var(--e)" stroke-width="3.5" stroke-linecap="round"/><text class="pt" x="0" y="62" text-anchor="middle">Line</text><text class="ps" x="0" y="80" text-anchor="middle">δ = 0 or π</text></g>
+        <g transform="translate(320,52)"><circle r="34" fill="none" stroke="var(--e)" stroke-width="3.5"/><text class="pt" x="0" y="62" text-anchor="middle">Circle</text><text class="ps" x="0" y="80" text-anchor="middle">δ = ±π/2 AND a<tspan font-size="9" dy="3">x</tspan><tspan dy="-3"> = a</tspan><tspan font-size="9" dy="3">y</tspan></text></g>
+        <g transform="translate(530,52)"><ellipse rx="20" ry="36" fill="none" stroke="var(--e)" stroke-width="3.5" transform="rotate(25)"/><text class="pt" x="0" y="62" text-anchor="middle">Ellipse</text><text class="ps" x="0" y="80" text-anchor="middle">anything else</text></g>
+      </svg>
+      <ul>
+        <li><b>Left or right hand?</b> For a wave going +z: <b>δ = +π/2 → LHCP</b>, <b>δ = −π/2 → RHCP</b>. In phasor form: (x̂ + jŷ) is left, (x̂ − jŷ) is right.</li>
+        <li>Hand test: thumb along travel. If your fingers curl the way E spins, that's the hand.</li>
+        <li>Length of E: |E| = √(E<sub>x</sub>² + E<sub>y</sub>²). Direction: ψ = arctan(E<sub>y</sub>/E<sub>x</sub>). Circle means |E| stays constant while ψ turns.</li>
+      </ul>
+      <p class="deeper">Deeper: <a href="../plane-waves-3/#ch1">Part Three ch 1–5</a> (has the sorting game)</p>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="num">07</span><h3>Lossy media</h3></div>
+      <p class="say">If the material conducts, ε becomes complex and the wave picks up a shrink factor e<sup>−αz</sup>. One ratio, ε″/ε′, tells you how lossy it is.</p>
+      <div class="eq">\[\epsilon_c = \epsilon' - j\epsilon'',\quad \epsilon'' = \frac{\sigma}{\omega} \qquad \gamma = \alpha + j\beta \qquad \Et = \xh E_0\,e^{-\alpha z}e^{-j\beta z}\]</div>
+      <ul>
+        <li><b>α</b> = how fast it shrinks (Np/m). <b>β</b> = how fast it wiggles (rad/m), same idea as k.</li>
+        <li><b>Low loss</b> (ε″/ε′ ≪ 1): α ≈ (σ/2)√(μ/ε), β ≈ ω√(με) (same as lossless).</li>
+        <li><b>Good conductor</b> (ε″/ε′ > 100): α ≈ β ≈ √(πfμσ).</li>
+        <li>In between: use the full formulas on your equation sheet (α has −1 inside, β has +1).</li>
+        <li>H gets η<sub>c</sub> (complex), so H lags E a bit. Up to 45° in a good conductor.</li>
+      </ul>
+      <p class="deeper">Deeper: <a href="../plane-waves-3/#ch6">Part Three ch 6–8</a> (has an α, β calculator)</p>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="num">08</span><h3>Skin depth</h3></div>
+      <p class="say">δ<sub>s</sub> = 1/α. After one skin depth the wave is at 37%. After three it's basically gone (5%).</p>
+      <svg class="diagram" viewBox="0 0 640 120" role="img" aria-label="A wave decaying inside a material, with markers at one, two and three skin depths showing 37, 14 and 5 percent">
+        <rect x="160" y="10" width="460" height="90" fill="var(--rule)" opacity=".5" rx="6"/>
+        <text x="80" y="108" text-anchor="middle" font-size="12" fill="var(--muted)">air</text><text x="390" y="108" text-anchor="middle" font-size="12" fill="var(--muted)">conductor</text>
+        <path d="M 20 55 C 40 15, 60 15, 80 55 S 120 95, 140 55 S 155 25, 160 25 C 175 25, 185 55, 195 55 S 215 78, 230 70 S 255 50, 270 52 S 300 62, 315 58 S 345 53, 360 55 S 400 57, 420 55 L 610 55" fill="none" stroke="var(--e)" stroke-width="2.5"/>
+        <path d="M 160 25 C 230 40, 300 50, 610 55" fill="none" stroke="var(--loss)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <g font-size="12" font-family="var(--f-mono)"><line x1="240" y1="14" x2="240" y2="96" stroke="var(--muted)" stroke-dasharray="2 3"/><text x="240" y="24" text-anchor="middle" fill="var(--ink)">1δₛ 37%</text>
+        <line x1="320" y1="14" x2="320" y2="96" stroke="var(--muted)" stroke-dasharray="2 3"/><text x="320" y="24" text-anchor="middle" fill="var(--ink)">2δₛ 14%</text>
+        <line x1="400" y1="14" x2="400" y2="96" stroke="var(--muted)" stroke-dasharray="2 3"/><text x="400" y="24" text-anchor="middle" fill="var(--ink)">3δₛ 5%</text></g>
+      </svg>
+      <p class="muted">Higher frequency → bigger α → thinner skin depth. Copper at 1 MHz: about 66 μm.</p>
+      <p class="deeper">Deeper: <a href="../plane-waves-3/#ch9">Part Three ch 9</a></p>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="num">09</span><h3>Power: the Poynting vector</h3></div>
+      <p class="say">S = E × H is the power per square meter, pointing where the wave goes. The useful number is its average.</p>
+      <div class="eq">\[\mathbf{S}_{av} = \tfrac{1}{2}\text{Re}\{\Et\times\Ht^{*}\} = \zh\,\frac{|E_{x0}|^2 + |E_{y0}|^2}{2\eta}\quad(\text{lossless}) \qquad P = SA\cos\theta\]</div>
+      <ul>
+        <li>Lossy: multiply by e<sup>−2αz</sup> (power dies twice as fast as the field: 14% at one skin depth) and by cos θ<sub>η</sub> (E and H out of step), with |η<sub>c</sub>| in place of η.</li>
+        <li>dB: 10 log<sub>10</sub> for a power ratio, 20 log<sub>10</sub> for a voltage or field ratio.</li>
+      </ul>
+      <p class="deeper">Deeper: <a href="../plane-waves-4/#ch1">Part Four ch 1–5</a></p>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="num">10</span><h3>Boundary conditions</h3></div>
+      <p class="say">At a wall between two materials, the part of E along the wall is the same on both sides. That's the rule that solves reflection problems.</p>
+      <div class="eq">\[E_{1t} = E_{2t} \qquad D_{1n} - D_{2n} = \rho_s \qquad \hat{\mathbf{n}}\times(\mathbf{H}_1 - \mathbf{H}_2) = \mathbf{J}_s \qquad B_{1n} = B_{2n}\]</div>
+      <ul>
+        <li>Head-on wave at z = 0: <b>E<sup>i</sup> + E<sup>r</sup> = E<sup>t</sup></b>. Side 1 has incident <i>plus</i> reflected; side 2 has only transmitted.</li>
+        <li>Reflected wave travels −ẑ, so if E<sup>r</sup> is along +x̂, H<sup>r</sup> is along −ŷ (into the page, ⊗). That's the whole "WTF" diagram.</li>
+      </ul>
+      <p class="deeper">Deeper: <a href="../plane-waves-4/#ch6">Part Four ch 6–8</a> (the diagrams, animated)</p>
+    </div>
+
+    <div class="card">
+      <div class="top"><span class="num">11</span><h3>Reflection and transmission</h3></div>
+      <p class="say">How much bounces off a wall between two materials depends only on the two η's. It's the transmission-line Γ with η in place of Z.</p>
+      <div class="eq">\[\Gamma = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1} \qquad \tau = 1 + \Gamma = \frac{2\eta_2}{\eta_2 + \eta_1} \qquad E_0^{r} = \Gamma E_0^{i},\ \ E_0^{t} = \tau E_0^{i} \qquad \text{SWR} = \frac{1+|\Gamma|}{1-|\Gamma|}\]</div>
+      <ul>
+        <li>Where it comes from: two tangential boundary conditions at z = 0. E: E<sub>0</sub><sup>i</sup> + E<sub>0</sub><sup>r</sup> = E<sub>0</sub><sup>t</sup>. H: E<sub>0</sub><sup>i</sup>/η₁ <b>−</b> E<sub>0</sub><sup>r</sup>/η₁ = E<sub>0</sub><sup>t</sup>/η₂ (minus because the reflected H flipped).</li>
+        <li>Non-magnetic: Γ = (√ε<sub>r1</sub> − √ε<sub>r2</sub>)/(√ε<sub>r1</sub> + √ε<sub>r2</sub>). Air → glass (ε<sub>r</sub> = 4): Γ = −1/3, τ = 2/3.</li>
+        <li>Γ &lt; 0 means the reflected E flipped. η₂ = 0 (metal): Γ = −1, nothing gets through.</li>
+        <li>τ &gt; 1 is allowed. Field isn't conserved; power is: |Γ|² reflects, 1 − |Γ|² transmits, S<sub>av1</sub> = S<sub>av2</sub>.</li>
+      </ul>
+      <p class="deeper">Deeper: <a href="../plane-waves-5/#ch3">Part Five</a> (derivation stepper and the reflection explorer)</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- DECODER -->
+<section id="decoder">
+  <div class="kicker">Keep this open in lecture</div>
+  <h2>Board decoder</h2>
+  <p>When a symbol shows up and you blank, find it here.</p>
+  <div class="tblwrap"><table>
+    <tr><th>You see</th><th>It means</th></tr>
+    <tr><td class="sym">Ẽ, H̃ (tilde)</td><td>Phasor. No time in it. Convert with Re{ · e<sup>jωt</sup>}.</td></tr>
+    <tr><td class="sym">x̂, ŷ, ẑ, k̂</td><td>Direction only, length 1. k̂ = the way the wave travels.</td></tr>
+    <tr><td class="sym">e<sup>−jkz</sup></td><td>Wave traveling toward +z. No shrinking.</td></tr>
+    <tr><td class="sym">e<sup>+jkz</sup></td><td>Wave traveling toward −z.</td></tr>
+    <tr><td class="sym">e<sup>−αz</sup></td><td>The wave shrinks as it goes. Material is lossy.</td></tr>
+    <tr><td class="sym">E<sup>+</sup>, E<sup>−</sup>, V<sub>0</sub><sup>+</sup></td><td>Just labels: forward wave, backward wave. Not a sign.</td></tr>
+    <tr><td class="sym">j in front of a piece</td><td>That piece is 90° ahead in time. −j is 90° behind.</td></tr>
+    <tr><td class="sym">k, β</td><td>Same idea: phase per meter (rad/m). β is the name in lossy media.</td></tr>
+    <tr><td class="sym">γ = α + jβ</td><td>Propagation constant. α shrinks, β wiggles. Lossless: α = 0, γ = jk.</td></tr>
+    <tr><td class="sym">ε′, ε″</td><td>Real and lossy parts of permittivity. ε′ = ε, ε″ = σ/ω.</td></tr>
+    <tr><td class="sym">ε″/ε′ (or σ/ωε)</td><td>"How lossy?" Under 0.01: low loss. Over 100: good conductor.</td></tr>
+    <tr><td class="sym">η, η<sub>0</sub>, η<sub>c</sub></td><td>E/H ratio. η<sub>0</sub> ≈ 377 Ω (air). η<sub>c</sub> = complex version in lossy media.</td></tr>
+    <tr><td class="sym">a<sub>x</sub>, a<sub>y</sub></td><td>Sizes of the x and y pieces of E (your notes wrote these as Q).</td></tr>
+    <tr><td class="sym">δ (alone)</td><td>Timing gap between the y and x pieces (polarization).</td></tr>
+    <tr><td class="sym">δ<sub>s</sub></td><td>Skin depth = 1/α. Totally different thing from δ.</td></tr>
+    <tr><td class="sym">ψ</td><td>Angle E points at right now, in the x-y plane.</td></tr>
+    <tr><td class="sym">LHCP / RHCP</td><td>Left / right-hand circular polarization.</td></tr>
+    <tr><td class="sym">S, S<sub>av</sub></td><td>Poynting vector: power per m² carried by the wave, pointing where it goes. S<sub>av</sub> = ½ Re{Ẽ × H̃*}.</td></tr>
+    <tr><td class="sym">Ẽ × H̃*</td><td>Cross product with the conjugate of H (flip every j). Shows up in average power.</td></tr>
+    <tr><td class="sym">E<sub>t</sub>, E<sub>n</sub></td><td>Tangential (along the wall) and normal (through the wall) pieces of E at a boundary.</td></tr>
+    <tr><td class="sym">ρ<sub>s</sub>, J<sub>s</sub></td><td>Surface charge (C/m²) and surface current (A/m) sitting on the boundary. Usually zero.</td></tr>
+    <tr><td class="sym">⊙, ⊗</td><td>An arrow pointing toward you / into the page. Used for H in the boundary diagrams.</td></tr>
+    <tr><td class="sym">E<sup>i</sup>, E<sup>r</sup>, E<sup>t</sup></td><td>Incident, reflected, transmitted waves.</td></tr>
+    <tr><td class="sym">Γ, τ</td><td>Reflection and transmission coefficients: E<sub>0</sub><sup>r</sup> = ΓE<sub>0</sub><sup>i</sup>, E<sub>0</sub><sup>t</sup> = τE<sub>0</sub><sup>i</sup>, τ = 1 + Γ.</td></tr>
+    <tr><td class="sym">SWR</td><td>Standing wave ratio, (1 + |Γ|)/(1 − |Γ|). Max over min of the total field in medium 1.</td></tr>
+    <tr><td class="sym">k₁, η₁, k₂, η₂</td><td>Each wave uses the k and η of the material it lives in. The reflected wave is still in medium 1.</td></tr>
+    <tr><td class="sym">Np/m, rad/m</td><td>Units of α and β/k.</td></tr>
+  </table></div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipes">
+  <div class="kicker">Exam reflexes</div>
+  <h2>Five recipes</h2>
+  <div class="recipes">
+    <div class="recipe"><span class="q">Which way does it travel?</span>
+      <ol><li>Find the exponent with j and z in it.</li><li>Minus (e<sup>−jkz</sup>) → +z. Plus → −z.</li><li>Time form: cos(ωt − kz) → +z.</li></ol></div>
+    <div class="recipe"><span class="q">Find H from E</span>
+      <ol><li>Get k̂ from the exponent sign.</li><li>H̃ = (1/η) k̂ × Ẽ. Cross only the hats; numbers ride along.</li><li>Use the x→y→z cycle or the determinant.</li><li>Check: H ⟂ E, and E × H points along k̂.</li></ol></div>
+    <div class="recipe"><span class="q">Phasor → time</span>
+      <ol><li>Write each amplitude as size × e<sup>jφ</sup> (j = e<sup>jπ/2</sup>).</li><li>Each piece becomes size · cos(ωt − kz + φ).</li><li>Keep the hats. Drop every j.</li></ol></div>
+    <div class="recipe"><span class="q">Classify polarization</span>
+      <ol><li>Read a<sub>x</sub>, a<sub>y</sub>, and δ (the phase of the y piece relative to x).</li><li>δ = 0 or π, or one piece is 0 → <b>linear</b>.</li><li>δ = ±π/2 and a<sub>x</sub> = a<sub>y</sub> → <b>circular</b> (+ left, − right, for +z).</li><li>Else → <b>elliptical</b>.</li></ol></div>
+    <div class="recipe"><span class="q">Lossy problem</span>
+      <ol><li>Compute ε″/ε′ = σ/(ωε).</li><li>Pick: low-loss shortcut, good-conductor shortcut, or full formula.</li><li>Get α, β. Then δ<sub>s</sub> = 1/α.</li><li>Field at distance z: multiply by e<sup>−αz</sup>.</li></ol></div>
+  </div>
+  <div class="callout"><span class="label">Note fixes, so you don't study a typo</span>
+    <ul><li>ρ<sub>v</sub> is C/m³ (Oct 14 notes).</li><li>|E| for polarization uses cos²(ωt <b>−</b> kz + δ), both cosines squared (Oct 21, p.1).</li><li>β formula has <b>+1</b> inside (Oct 21, p.4).</li><li>η<sub>c</sub> exponent is <b>−½</b> (Oct 21, p.5).</li></ul></div>
+</section>
+
+<!-- TODAY -->
+<section id="today">
+  <div class="kicker">Oct 26 and 28, plus midterm 2</div>
+  <h2>Power, reflection, and the midterm</h2>
+  <div class="today-box">
+  <div class="callout" style="margin-top:0"><span class="label">Midterm 2, from the Oct 28 announcements</span><ul><li>He said "see you on Monday" and will email details. Watch for it.</li><li><b>Bring a ruler and a compass.</b> Smith charts are "definitely" on it; bounce diagrams are "good candidates."</li><li>Plane waves: polarization (linear vs circular, left vs right hand) and the field expressions.</li><li>One handwritten cheat sheet, front and back. His equation sheet is longer this time.</li><li>"All the problems are pretty much the same" as homework and class examples. "Practice, practice, practice."</li></ul></div>
+  <p>Oct 26 was part A (power) plus the setup for part B. Oct 28 solved part B. Full walkthroughs: <a href="../plane-waves-4/">Part Four</a> and <a href="../plane-waves-5/">Part Five</a>.</p>
+
+  <h3 style="margin-top:14px">A. Power carried by a wave (done Oct 26)</h3>
+  <p>A wave carries energy. The direction and amount come from the <b>Poynting vector</b>, which is just E × H (so it points the way the wave travels):</p>
+  <div class="eq">\[\mathbf{S} = \mathbf{E}\times\mathbf{H} \qquad \mathbf{S}_{av} = \tfrac{1}{2}\text{Re}\{\Et\times\Ht^*\} = \zh\,\frac{|E_0|^2}{2\eta}\ \ \text{W/m}^2\ \text{(lossless)}\]</div>
+  <p class="muted">In a lossy medium, power shrinks as e<sup>−2αz</sup> (twice as fast as the field, because power goes like E²). You may see this in decibels: loss in dB ≈ 8.686 αz.</p>
+
+  <h3 style="margin-top:14px">B. Reflection at a boundary (done Oct 28)</h3>
+  <p>A wave in material 1 hits material 2 head-on. Some bounces back, some goes through. Two tangential boundary conditions at the wall (E and H) give two equations; solving them gives coefficients that depend only on the two η's:</p>
+  <svg class="diagram" viewBox="0 0 640 170" role="img" aria-label="A wave in medium 1 hits a boundary with medium 2; a reflected wave goes back and a transmitted wave continues">
+    <style>.mt{font-size:14px;font-weight:600;fill:var(--ink)}.ms{font-size:12.5px;fill:var(--muted)}</style>
+    <rect x="320" y="10" width="300" height="140" fill="var(--rule)" opacity=".45" rx="6"/>
+    <line x1="320" y1="10" x2="320" y2="150" stroke="var(--ink)" stroke-width="2"/>
+    <text class="mt" x="160" y="28" text-anchor="middle">medium 1 (η₁)</text><text class="mt" x="470" y="28" text-anchor="middle">medium 2 (η₂)</text>
+    <line x1="60" y1="62" x2="300" y2="62" stroke="var(--e)" stroke-width="3"/><polygon points="310,62 298,56 298,68" fill="var(--e)"/><text class="ms" x="180" y="52" text-anchor="middle">incident wave</text>
+    <line x1="300" y1="108" x2="80" y2="108" stroke="var(--h)" stroke-width="3"/><polygon points="70,108 82,102 82,114" fill="var(--h)"/><text class="ms" x="180" y="130" text-anchor="middle">reflected: Γ × incident</text>
+    <line x1="340" y1="85" x2="580" y2="85" stroke="var(--accent)" stroke-width="3"/><polygon points="590,85 578,79 578,91" fill="var(--accent)"/><text class="ms" x="470" y="110" text-anchor="middle">transmitted: τ × incident</text>
+  </svg>
+  <div class="eq">\[\Gamma = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1} \qquad \tau = 1 + \Gamma = \frac{2\eta_2}{\eta_2 + \eta_1} \qquad \text{fraction of power reflected} = |\Gamma|^2\]</div>
+  <div class="callout insight"><span class="label">You've seen this before</span><p>It's the transmission-line formula Γ = (Z<sub>L</sub> − Z<sub>0</sub>)/(Z<sub>L</sub> + Z<sub>0</sub>) with η in place of Z. That's why the professor kept saying "like in transmission lines" and using E<sup>+</sup>/E<sup>−</sup> labels. Forward wave = incident, backward wave = reflected.</p></div>
+
+  <div class="lab">
+    <div class="ctrl"><label for="g-er">Medium 2 ε<sub>r</sub> (medium 1 is air)</label><output id="g-ero"></output><input type="range" id="g-er" min="1" max="81" step="1" value="4"></div>
+    <div class="btnrow"><button class="btn" data-er="1">Air → air</button><button class="btn" data-er="4">Air → glass</button><button class="btn" data-er="81">Air → water</button><button class="btn" data-er="0">Air → perfect conductor</button></div>
+    <div class="readout"><div id="g-eta"></div><div id="g-g"></div><div id="g-t"></div></div>
+    <div class="bars">
+      <div class="bar"><span>Power reflected</span><span class="track2"><span class="fill" id="g-br" style="background:var(--h)"></span></span><span class="v" id="g-vr"></span></div>
+      <div class="bar"><span>Power through</span><span class="track2"><span class="fill" id="g-bt" style="background:var(--accent)"></span></span><span class="v" id="g-vt"></span></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:14px">Three things he emphasized</h3>
+  <ul>
+    <li><b>Perfect conductor:</b> η<sub>2</sub> = 0, so Γ = −1. Everything bounces back, flipped. E is zero at the metal surface. SWR = ∞.</li>
+    <li><b>τ can be bigger than 1.</b> The transmitted field can be taller than the incident one (glass → air: τ = 4/3). Not a mistake. "There is no conservation of voltage, only conservation of power." H shrinks to compensate, and S<sub>av1</sub> = S<sub>av2</sub>.</li>
+    <li><b>The sign in the H equation.</b> E<sub>0</sub><sup>i</sup>/η₁ − E<sub>0</sub><sup>r</sup>/η₁ = E<sub>0</sub><sup>t</sup>/η₂. The minus is there because the reflected H points −ŷ. Forget it and Γ comes out with the wrong sign.</li>
+  </ul>
+  </div>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">Built from your Oct 14 through 28 EE 370 notes and lecture recordings. Full lessons: <a href="../plane-waves-from-zero/">Part One</a> · <a href="../plane-waves-2/">Part Two</a> · <a href="../plane-waves-3/">Part Three</a> · <a href="../plane-waves-4/">Part Four</a> · <a href="../plane-waves-5/">Part Five</a></div></footer>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'{\\tilde{\\mathbf{E}}}', Ht:'{\\tilde{\\mathbf{H}}}', xh:'{\\hat{\\mathbf{x}}}', yh:'{\\hat{\\mathbf{y}}}', zh:'{\\hat{\\mathbf{z}}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+  const er=document.getElementById('g-er');const eta0=376.7;let pec=false;
+  function upd(){const e=+er.value;const eta2=pec?0:eta0/Math.sqrt(e);const G=(eta2-eta0)/(eta2+eta0);const T=1+G;const R=G*G;
+    document.getElementById('g-ero').textContent=pec?'conductor':e;
+    document.getElementById('g-eta').textContent='η₂ = '+eta2.toFixed(0)+' Ω';
+    document.getElementById('g-g').textContent='Γ = '+G.toFixed(2);
+    document.getElementById('g-t').textContent='τ = '+T.toFixed(2);
+    document.getElementById('g-br').style.width=(R*100)+'%';document.getElementById('g-bt').style.width=((1-R)*100)+'%';
+    document.getElementById('g-vr').textContent=(R*100).toFixed(0)+'%';document.getElementById('g-vt').textContent=((1-R)*100).toFixed(0)+'%';}
+  er.addEventListener('input',()=>{pec=false;upd();});
+  document.querySelectorAll('[data-er]').forEach(b=>b.addEventListener('click',()=>{const v=+b.dataset.er;if(v===0){pec=true;}else{pec=false;er.value=v;}upd();}));
+  upd();
+})();
+</script>
+
+</body></html>

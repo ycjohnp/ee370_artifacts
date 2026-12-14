@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Transients: The First Bounces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<script src="../../assets/lesson.js"></script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Late September notes · Transients</div>
+  <h1>Transients: The First Bounces</h1>
+  <p class="lede">Close a switch on a DC source and the line does not jump straight to its final voltage. A step runs down the line, bounces off the load, bounces off the generator, and the bounces add up. Their sum turns out to be the plain voltage divider you would have guessed.</p>
+  <p class="lede links">Before this: <a href="../smith-chart-swr-stubs/">Around the Smith Chart</a> (the last of the sinusoidal steady state) · After this: <a href="../bounce-diagrams/">Bounce Diagrams</a> (the practice page: the recipe, current diagrams, special ends, pulses)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>When the switch closes, the generator first sees only Z<sub>0</sub>, so a step V<sub>1</sub><sup>+</sup> = V<sub>g</sub>Z<sub>0</sub>/(R<sub>g</sub> + Z<sub>0</sub>) runs down the line; every time it hits an end it is multiplied by that end's Γ, and all the bounces add up to the plain divider V<sub>g</sub>R<sub>L</sub>/(R<sub>g</sub> + R<sub>L</sub>).</p></div>
+  <p>This lesson stitches together two sets of your notes. The four "Transients" pages (I call them pages 1 to 4) build the bounces one at a time with sketches of \(V(z)\). The long Sep 28 page with the board photos sums the bounces, draws the lattice diagram and has the midterm box. Everything quoted from class here is something written on those pages.</p>
+  <div class="callout insight"><span class="label">What your notes say about exams</span>
+    <ul>
+      <li><b>Not on Midterm 1.</b> Your boxed "Midterm Notes" say this content and the Smith chart are not on Midterm 1.</li>
+      <li><b>What Midterm 1 is.</b> The same box: only the analytical way of solving transmission lines, calculators, impedances, a double-sided cheat sheet, "total comfort with KVL and KCL" and sinusoidal steady state.</li>
+      <li><b>Derivations.</b> "Might be derivations on the exam, not rederiving stuff from class. Might look at circuit, derive something." Also: difficulty is not in order, and write in a clean and clear manner.</li>
+      <li><b>This lesson's derivation.</b> Next to the steady-state result \(V_g R_L/(R_g + R_L)\) you wrote "potentially good question for quiz or midterms". That is chapter 4.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>The switch closes<br><span class="t">Your page 1 circuit, redrawn, with a step running down the line</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>The load answers<br><span class="t">Γ<sub>L</sub> and the V(z), I(z) snapshots at 3T/2 from your page 2</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Back at the generator<br><span class="t">Γ<sub>g</sub>, the 5T/2 snapshot, and the bounces piling up into a series</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>It ends as a voltage divider<br><span class="t">A lab: pick R<sub>g</sub> and R<sub>L</sub>, watch the bounces settle on the divider</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>The lattice diagram<br><span class="t">The zigzag built leg by leg, then a lab with a probe and a clock</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Wrap up<br><span class="t">Fixes for your notes and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="First wave" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>The switch closes</h2>
+  <div class="idea"><span class="label">The idea</span><p>The wave needs time to reach the load, so at first the generator cannot know R<sub>L</sub> is there. It sees only Z<sub>0</sub>, and the first step is the divider V<sub>1</sub><sup>+</sup> = V<sub>g</sub>Z<sub>0</sub>/(R<sub>g</sub> + Z<sub>0</sub>).</p></div>
+  <div class="walk" id="w-first" data-label="Your page 1 circuit: a battery V_g, resistor R_g and a switch driving a transmission line of length l into a load R_L, with a voltage step running down the line and the voltage along the line plotted underneath"></div>
+  <p>The numbers are mine, so that every level in this lesson is a number you can check: \(V_g = 12\ \text{V}\), \(R_g = 100\ \Omega\), \(Z_0 = 50\ \Omega\), \(R_L = 150\ \Omega\), and a 1 m line with \(u_p = 2\times10^8\ \text{m/s}\). They make both reflections positive, which is what the sketches on your pages 2 and 3 assume.</p>
+  <h3>Why the step is flat</h3>
+  <p>Behind the front the line is charged to \(V_1^+\) and carries \(I_1^+\); ahead of it nothing has happened yet. The front itself is the only place where anything changes, and it moves at \(u_p\). So a snapshot of \(V(z)\) is always made of flat pieces joined by vertical jumps, one jump per front on the line. Every sketch on your pages 2 and 3 is built that way.</p>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="The load" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>The load answers</h2>
+  <div class="idea"><span class="label">The idea</span><p>At t = T the front reaches R<sub>L</sub>, which does not match Z<sub>0</sub>. The load sends back V<sub>1</sub><sup>−</sup> = Γ<sub>L</sub>V<sub>1</sub><sup>+</sup>, and behind that returning front the line sits at V<sub>1</sub><sup>+</sup>(1 + Γ<sub>L</sub>) with current (V<sub>1</sub><sup>+</sup>/Z<sub>0</sub>)(1 − Γ<sub>L</sub>).</p></div>
+  <div class="walk" id="w-load" data-label="The circuit with the line shaded by its voltage, and plots of voltage and current along the line at several moments after the first front reaches the load, showing a reflected step travelling back toward the generator"></div>
+  <p>This is the middle of your page 2: the \(\Gamma_L\) line, the two expressions for \(V\) and \(I\), and the two sketches marked \(\tfrac32 T\).</p>
+  <h3>Why current reflects with a minus sign</h3>
+  <p>For any single wave the voltage over the current is \(\pm Z_0\): plus for a wave going toward the load, minus for one coming back, because its current flows the other way. So \(I_1^- = -V_1^-/Z_0 = -\Gamma_L I_1^+\). When \(\Gamma_L > 0\) the voltage goes up behind the returning front and the current goes down. When \(\Gamma_L &lt; 0\) (a load smaller than \(Z_0\)) it is the other way round. The <a href="../bounce-diagrams/">Bounce Diagrams</a> page turns this into a second, current, lattice.</p>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Generator" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Back at the generator</h2>
+  <div class="idea"><span class="label">The idea</span><p>The generator end reflects too, with Γ<sub>g</sub> = (R<sub>g</sub> − Z<sub>0</sub>)/(R<sub>g</sub> + Z<sub>0</sub>). Every trip down the line multiplies the wave by Γ<sub>L</sub>, every trip back by Γ<sub>g</sub>, and the voltage is the sum of all the waves that have passed so far.</p></div>
+  <div class="walk" id="w-gen" data-label="The line and plots of voltage and current along it after the first reflection reaches the generator, then a bar chart of every wave's size shrinking by Gamma at each bounce, then their running sum approaching 7.2 volts"></div>
+  <p>Steps 1 to 4 are the top half of your page 3; steps 5 and 6 are its blue series at the bottom.</p>
+  <div class="callout"><span class="label">Where the x comes from</span><p>Your page 3 groups the series in pairs: one trip down and back multiplies by \(\Gamma_L\Gamma_g\), which you called \(x\). After pulling out \((1 + \Gamma_L)\), what is left is \(1 + x + x^2 + \dots = \dfrac{1}{1 - x}\). That only adds up to a finite number when \(|x| &lt; 1\), which is true for any pair of resistors unless each end is a short or an open (for example an ideal source with \(R_g = 0\) driving an open load, where \(x = -1\)). Then \(|\Gamma| = 1\) at both ends and the step bounces forever.</p></div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Divider" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>It ends as a voltage divider</h2>
+  <div class="idea"><span class="label">The idea</span><p>Put the two Γs into V<sub>1</sub><sup>+</sup>(1 + Γ<sub>L</sub>)/(1 − Γ<sub>L</sub>Γ<sub>g</sub>) and every Z<sub>0</sub> cancels: V<sub>∞</sub> = V<sub>g</sub>R<sub>L</sub>/(R<sub>g</sub> + R<sub>L</sub>). Once the bouncing dies out, the line is just two wires.</p></div>
+  <div class="lab" id="runlab">
+    <div class="lab-head"><span class="kicker">Lab · watch the bounces settle</span><span class="muted" style="font-size:13px">V<sub>g</sub> = 12 V, Z<sub>0</sub> = 50 Ω, time runs to 9T and repeats</span></div>
+    <div class="btnrow"><span class="lbl">Try:</span>
+      <button class="btn small" data-preset="mine">Running example</button>
+      <button class="btn small" data-preset="over">R<sub>g</sub> = 25, R<sub>L</sub> = 100</button>
+      <button class="btn small" data-preset="mload">Matched load</button>
+      <button class="btn small" data-preset="msrc">Matched source</button>
+      <button class="btn small" data-preset="small">Small load, 20 Ω</button>
+    </div>
+    <canvas id="run-cv" role="img" aria-label="Top: the line shaded by its voltage with the travelling fronts marked. Middle: the voltage along the line at the current moment. Bottom: the voltage at the load against time, a staircase that settles on a dashed line at the voltage-divider value"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Generator resistance R<sub>g</sub></span> <output id="run-rg-o"></output><input type="range" id="run-rg" min="5" max="300" step="5" value="100"></label>
+      <label class="ctrl"><span>Load R<sub>L</sub></span> <output id="run-rl-o"></output><input type="range" id="run-rl" min="0" max="600" step="5" value="150"></label>
+    </div>
+    <div class="readout">
+      <div><b class="f">V<sub>1</sub><sup>+</sup></b><span id="run-v1"></span></div>
+      <div><b class="f">x = Γ<sub>L</sub>Γ<sub>g</sub></b><span id="run-g"></span></div>
+      <div><b class="f">series V<sub>1</sub><sup>+</sup>(1+Γ<sub>L</sub>)/(1−x)</b><span id="run-ser"></span></div>
+      <div><b class="f">divider V<sub>g</sub>R<sub>L</sub>/(R<sub>g</sub>+R<sub>L</sub>)</b><span id="run-div"></span></div>
+    </div>
+    <p class="say" id="run-say"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">The presets are mine. Slide R<sub>L</sub> anywhere you like: the last two readouts never disagree. That is the whole point of this chapter, and the algebra below proves it.</p>
+  <h3>The algebra on your Sep 28 page</h3>
+  <div class="walk" id="w-alg"></div>
+  <svg class="diagram" viewBox="0 0 360 170" role="img" aria-label="Your page 4 sketch, redrawn: the battery V_g, then R_g, then the place where the line was, now just two plain wires, then R_L. The load voltage V infinity and the current I infinity are marked">
+    <defs>
+      <marker id="mk-h4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--h)"/></marker>
+    </defs>
+    <path class="wire" d="M40 112 V136 H300 V112"/>
+    <path class="wire" d="M40 92 V40 H70"/>
+    <path class="wire" d="M70 40 l4 -7 l8 14 l8 -14 l8 14 l8 -14 l8 14 l4 -7"/>
+    <path class="wire" d="M118 40 H300 V60"/>
+    <path class="wire" d="M300 60 l-7 4 l14 8 l-14 8 l14 8 l-14 8 l7 4"/>
+    <path class="wire" d="M300 100 V112"/>
+    <line x1="28" y1="92" x2="52" y2="92" stroke="var(--ink)" stroke-width="2.6"/>
+    <line x1="34" y1="112" x2="46" y2="112" stroke="var(--ink)" stroke-width="4"/>
+    <path class="wire" d="M40 92 V96 M40 108 V112"/>
+    <text x="20" y="86" class="sb">+</text>
+    <text x="56" y="106" class="sb">V<tspan dy="3" font-size="10">g</tspan></text>
+    <text x="94" y="26" text-anchor="middle" class="sb">R<tspan dy="3" font-size="10">g</tspan></text>
+    <rect x="146" y="30" width="124" height="116" rx="6" class="guide" fill="none"/>
+    <text x="208" y="70" text-anchor="middle" class="sl">where the line was:</text>
+    <text x="208" y="86" text-anchor="middle" class="sl">at DC, two wires</text>
+    <text x="208" y="162" text-anchor="middle" class="sl">no voltage drop along it</text>
+    <text x="318" y="84" class="sb">R<tspan dy="3" font-size="10">L</tspan></text>
+    <text x="318" y="104" class="sb ta">V<tspan dy="3" font-size="10">∞</tspan></text>
+    <line x1="122" y1="28" x2="140" y2="28" stroke="var(--h)" stroke-width="2.5" marker-end="url(#mk-h4)"/>
+    <text x="122" y="18" class="sb th">I<tspan dy="3" font-size="10">∞</tspan></text>
+  </svg>
+  <p>That is the little sketch at the top of your page 4, where you wrote his remark "It would just turn into a voltage divider" and five question marks. (The resistor there is labelled \(R_e\); it is \(R_g\).)</p>
+  <div class="callout"><span class="label">Answering the ?????</span><p>Two ways to see it, both mine. The algebra: every \(Z_0\) cancels, so the answer cannot depend on the line. The physics: DC is zero frequency, so the line's electrical length \(\beta\ell\) is zero and \(Z_{in} = R_L\). A lossless line has no series resistance, so once nothing is changing it carries the same voltage at both ends. Careful: that makes it two wires, not a short. A short would put zero volts on the load; here the load gets the full divider voltage, \(7.2\ \text{V}\).</p></div>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Lattice" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>The lattice diagram</h2>
+  <div class="idea"><span class="label">The idea</span><p>Draw position across and time down, and each wave is a diagonal from one end to the other. A vertical line gives V(t) at one place, a horizontal line gives V(z) at one instant, and between crossings nothing changes.</p></div>
+  <div class="walk" id="w-lat" data-label="A lattice diagram with position across and time downward, the wave zigzagging between generator and load, with the voltage at the midpoint and at the load drawn as staircases against time, and two horizontal cuts giving the voltage along the line at 2.25T and 2.5T"></div>
+  <p>This is the second half of your Sep 28 page: the two board photos and the two little snapshots under them. The board draws every level as if it were bigger than the last; with my numbers they really are, because both Γs are positive.</p>
+  <h3>Probe it yourself</h3>
+  <div class="lab" id="latlab">
+    <div class="lab-head"><span class="kicker">Lab · a probe and a clock</span><span class="muted" style="font-size:13px">running example: 12 V, 100 Ω, 50 Ω, 150 Ω</span></div>
+    <div class="btnrow"><span class="lbl">Your board's cuts:</span>
+      <button class="btn small" data-preset="mid">Probe at ℓ/2</button>
+      <button class="btn small" data-preset="load">Probe at the load</button>
+      <button class="btn small" data-preset="src">Probe at the generator</button>
+      <button class="btn small" data-preset="t225">t = 2.25T</button>
+      <button class="btn small" data-preset="t25">t = 2.5T</button>
+    </div>
+    <canvas id="lat-cv" role="img" aria-label="A lattice diagram with a vertical probe line and a horizontal time line. Beside it the voltage at the probe against time, and under it the voltage along the line at the chosen time"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Probe position z</span> <output id="lat-z-o"></output><input type="range" id="lat-z" min="0" max="1" step="0.01" value="0.5"></label>
+      <label class="ctrl"><span>Time t</span> <output id="lat-t-o"></output><input type="range" id="lat-t" min="0" max="5" step="0.05" value="2.5"></label>
+    </div>
+    <div class="readout">
+      <div><b>Voltage at probe</b><span id="lat-v"></span></div>
+      <div><b>Current at probe</b><span id="lat-i"></span></div>
+      <div><b>Fronts passed</b><span id="lat-n"></span></div>
+      <div><b>Next change</b><span id="lat-next"></span></div>
+    </div>
+    <p class="say" id="lat-say"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">Slide the probe toward the load and watch the steps pair up: after a forward front passes \(z\), its reflection has to go on to the load and come back, an extra \(2(\ell - z)\), so the two arrive \(2(\ell - z)/u_p\) apart in time. At the load that gap is zero and they arrive together, which is why the load staircase has half as many steps.</p>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>First wave: V<sub>1</sub><sup>+</sup> = V<sub>g</sub>Z<sub>0</sub>/(R<sub>g</sub> + Z<sub>0</sub>), I<sub>1</sub><sup>+</sup> = V<sub>1</sub><sup>+</sup>/Z<sub>0</sub>. One-way time T = ℓ/u<sub>p</sub>. Each bounce multiplies by Γ = (R − Z<sub>0</sub>)/(R + Z<sub>0</sub>) of that end; returning current flips sign. Steady state: V<sub>∞</sub> = V<sub>g</sub>R<sub>L</sub>/(R<sub>g</sub> + R<sub>L</sub>), I<sub>∞</sub> = V<sub>g</sub>/(R<sub>g</sub> + R<sub>L</sub>).</p></div>
+  <div class="tblwrap"><table class="sum">
+    <thead><tr><th>On the lattice</th><th>What it gives you</th></tr></thead>
+    <tbody>
+      <tr><td>A diagonal leg</td><td>One wave, labelled with its size; orange toward the load, blue back</td></tr>
+      <tr><td>A vertical line at \(z\)</td><td>\(V(t)\) at that place: a staircase that jumps where it crosses a leg</td></tr>
+      <tr><td>A horizontal line at \(t\)</td><td>\(V(z)\) at that instant: flat pieces with a jump at each leg it crosses</td></tr>
+      <tr><td>The corner at the load</td><td>Arrival and reflection together, so \(V(\ell, t)\) jumps by \(V^+(1 + \Gamma_L)\)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Fixes for your notes</h3>
+  <div class="callout bad"><span class="label">Copying slips, and the margin cards</span>
+    <ul>
+      <li><b>Page 2, the bottom sketch.</b> It is the current, so its axis is \(I\), not \(V\), and its left level is \(I_1^+ = V_1^+/Z_0\) (80 mA in the running example), not \(V_1^+\). The right level is \(\frac{V_1^+}{Z_0}(1 - \Gamma_L)\); the + on \(V_1^+\) is missing. As drawn it reads as a voltage dropping, which is the opposite of what the voltage does.</li>
+      <li><b>Page 2 top and page 4 sketch.</b> The \(B_g\) in the height label and the \(R_e\) on the resistor are both \(R_g\).</li>
+      <li><b>Page 1, the last line.</b> In \(u_p = 1/\sqrt{LC}\), \(L\) and \(C\) are per meter, \(L'\) and \(C'\). With the whole line's \(L\) and \(C\) you would get \(1/\sqrt{LC} = 1/T\), which is in 1/s, not m/s.</li>
+      <li><b>Sep 28 page, the grey margin cards beside the board photos.</b> Two of them say the one-way delay is \(t_d = T/2\) and the round trip is \(T = 2t_d\). Not on this board: \(T\) is marked where the first leg hits the load, so \(T\) is the one-way time and the round trip is \(2T\). \(T/2\) is only the time to reach the midpoint. (If \(T\) were the round trip, the midpoint crossings would be at \(T/4, 3T/4, \dots\), not at \(T/2, 3T/2\).)</li>
+      <li><b>Sep 28 page, the card beside the divider result.</b> It calls the result \(V(0)\); it is \(V(\infty)\). It also says the line ends up looking "like a short". It looks like two plain wires: a short would put 0 V on the load, while the load actually gets the full divider voltage.</li>
+      <li><b>Small labels.</b> Page 1 "the is" → "there is"; page 2 middle sketch \(1+\Gamma\) → \(1+\Gamma_L\); page 3 both the \(V\) and the \(I\) line need a closing parenthesis; Sep 28 snapshots: \(\Gamma_1\) → \(\Gamma_L\) and "t = 2.25" → \(t = 2.25T\).</li>
+      <li><b>Sep 28 page, second line of the derivation.</b> The \(V_1^+\) in front drops off the right-hand fraction and comes back two lines later. Keep it on every line.</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>Same source (12 V, R<sub>g</sub> = 100 Ω, Z<sub>0</sub> = 50 Ω), but now R<sub>L</sub> = 50 Ω. When is the line finished, and at what voltage?</summary><p>\(\Gamma_L = 0\), so nothing comes back. \(V_1^+ = 12\times\frac{50}{150} = 4\ \text{V}\) covers the line and the load at \(t = T\), and that is the end. Check with the divider: \(12\times\frac{50}{150} = 4\ \text{V}\). A matched load makes the first wave already the final answer ("Matched load" in the chapter 4 lab).</p></details>
+  <details class="q"><summary>Running example (12 V, 100 Ω, 50 Ω, 150 Ω). What are V and I at z = 3ℓ/4 at t = 1.3T?</summary><p>The first wave passed \(3\ell/4\) at \(0.75T\). Its reflection leaves the load at \(T\) and needs another \(0.25T\) to get back to \(3\ell/4\), so it passed at \(1.25T\). At \(1.3T\) both have passed: \(V = 4(1 + 0.5) = 6\ \text{V}\) and \(I = 80(1 - 0.5) = 40\ \text{mA}\). Set the chapter 5 lab's probe to 0.75 and the clock to 1.30 to see it.</p></details>
+  <details class="q"><summary>For how long after the switch closes does the generator still see the line as a plain Z<sub>0</sub> resistor: T or 2T?</summary><p>\(2T\). The wave needs \(T\) to reach the load, and the news (the reflection) needs another \(T\) to come back. Until it arrives, nothing at the generator end has changed, so the source current stays \(I_1^+ = V_g/(R_g + Z_0)\).</p></details>
+  <details class="q"><summary>Take R<sub>g</sub> = 25 Ω and R<sub>L</sub> = 100 Ω (still 12 V and 50 Ω). What does the load voltage do on its way to the end?</summary><p>\(V_1^+ = 12\times\frac{50}{75} = 8\ \text{V}\), \(\Gamma_L = \tfrac13\), \(\Gamma_g = -\tfrac13\), so \(x = \Gamma_L\Gamma_g = -\tfrac19\). The load jumps to \(8\times\tfrac43 = 10.67\ \text{V}\) at \(T\), drops to \(10.67(1 - \tfrac19) = 9.48\ \text{V}\) at \(3T\), rises to \(9.61\ \text{V}\) at \(5T\), and settles at \(12\times\frac{100}{125} = 9.6\ \text{V}\). Because \(x\) is negative it overshoots and rings ("R<sub>g</sub> = 25, R<sub>L</sub> = 100" in the chapter 4 lab).</p></details>
+
+  <h3>Next</h3>
+  <p>The practice page, <a href="../bounce-diagrams/">Bounce Diagrams</a>, turns all of this into a recipe and adds what these notes don't have yet: the current lattice, the four special ends (matched, open, short, and a matched source), pulses instead of steps, and homework problems. Its worked circuit keeps this source and line (12 V, 100 Ω, 50 Ω) but uses \(R_L = 200\ \Omega\), so its levels differ from the 150 Ω numbers here. It also writes the line length as \(l\) where this page writes \(\ell\). <a href="../animated-bounce-diagram/">EE 370 Animated: Bounce Diagram</a> plays the step and the zigzag in sync, and your <a href="../midterm-2-playbook/">Midterm 2 Playbook</a> (separate notes, not these pages) has the exam version.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your late September transients handwritten notes.</div></footer>
+
+<script>
+(function(){
+const r = String.raw;
+const D = Lesson.draw;
+const {txt, measure, line, dashed, arrow, arrow2, dot, ring, path, curve, axis, labeler, dim, brace,
+       resistor, source, wire, node, terminal, sw, tline, fmt, clamp, lerp, loop} = D;
+
+/* ---------- shared physics: a DC step on a lossless line (times in units of T, positions in units of l) ---------- */
+function sys(Vg, Rg, Z0, RL) {
+  return {Vg, Rg, Z0, RL, V1: Vg * Z0 / (Rg + Z0), I1: Vg / (Rg + Z0),
+    GL: (RL - Z0) / (RL + Z0), Gg: (Rg - Z0) / (Rg + Z0), Vinf: Vg * RL / (Rg + RL), Iinf: Vg / (Rg + RL)};
+}
+/* total V and I at position z (0..1) and time t (in T). Forward wave n reaches z at 2n + z, backward wave n at 2n + 2 - z. */
+function VI(s, z, t) {
+  let V = 0, I = 0, A = s.V1;
+  for (let n = 0; n < 80; n++) {
+    if (t < 2 * n + z) break;
+    V += A; I += A / s.Z0;
+    const B = s.GL * A;
+    if (t < 2 * n + 2 - z) break;
+    V += B; I -= B / s.Z0;
+    A = s.Gg * B;
+  }
+  return {V, I};
+}
+/* the fronts on the line at time t: {z, dir:+1 forward / -1 backward, amp} */
+function fronts(s, t) {
+  const out = []; let A = s.V1;
+  for (let n = 0; n < 80; n++) {
+    const zf = t - 2 * n; if (zf < 0) break;
+    if (zf <= 1) out.push({z: zf, dir: 1, amp: A});
+    const B = s.GL * A, zb = 2 * n + 2 - t;
+    if (zb >= 0 && zb <= 1 && t >= 2 * n + 1) out.push({z: zb, dir: -1, amp: B});
+    A = s.Gg * B;
+  }
+  return out;
+}
+const S = sys(12, 100, 50, 150);   /* the running example: V1+ = 4 V, GL = 1/2, Gg = 1/3, V_inf = 7.2 V */
+const V2 = v => (Math.abs(v - Math.round(v)) < 0.005 ? String(Math.round(v)) : v.toFixed(2).replace(/0$/, '')).replace(/-/g, '−');
+const mA = i => (Math.abs(i * 1000 - Math.round(i * 1000)) < 0.05 ? String(Math.round(i * 1000)) : (i * 1000).toFixed(1)).replace(/-/g, '−');
+
+/* ---------- shared layout for chapters 1-3: the circuit on top, plots of V(z) and I(z) under the line ---------- */
+function layout(env, nplots) {
+  const {w, h, narrow: n} = env;
+  const xS = n ? 20 : 38, xA = n ? 76 : 118, x0 = n ? 112 : 166, xL = w - (n ? 22 : 34), x1 = xL - (n ? 20 : 30);
+  const yT = 56, yB = yT + (n ? 38 : 44);
+  const X = z => x0 + z * (x1 - x0);
+  const ptop = yB + 58, gap = 44, avail = h - ptop - 26;
+  const ph = nplots ? (avail - gap * (nplots - 1)) / nplots : 0;
+  const plots = [];
+  for (let i = 0; i < nplots; i++) plots.push({x: x0, y: ptop + i * (ph + gap), w: x1 - x0, h: ph});
+  return {xS, xA, x0, x1, xL, yT, yB, X, plots, ptop};
+}
+/* the page 1 circuit. o: {closed, shade: z => V (fills the line by voltage), vmax} */
+function circuit(ctx, env, g, L, o) {
+  const {C} = env; o = o || {};
+  if (o.shade) {
+    ctx.save();
+    for (let x = g.x0; x < g.x1; x += 2) {
+      const v = o.shade((x + 1 - g.x0) / (g.x1 - g.x0));
+      if (Math.abs(v) < 1e-6) continue;
+      ctx.globalAlpha = clamp(0.06 + 0.3 * Math.abs(v) / (o.vmax || 8), 0, 0.4);
+      ctx.fillStyle = C.e; ctx.fillRect(x, g.yT + 4, 2, g.yB - g.yT - 8);
+    }
+    ctx.restore();
+  }
+  wire(ctx, [[g.xS, g.yB], [g.x0, g.yB]]);
+  wire(ctx, [[g.x1, g.yT], [g.xL, g.yT]]);
+  wire(ctx, [[g.x1, g.yB], [g.xL, g.yB]]);
+  source(ctx, g.xS, g.yB, g.xS, g.yT, {kind: 'battery', label: 'V_g', side: -1, labelGap: 16});
+  txt(ctx, '+', g.xS - 11, (g.yT + g.yB) / 2 - 12, C.ink, 'center', 12, 700);
+  resistor(ctx, g.xS, g.yT, g.xA, g.yT, {label: 'R_g'});
+  sw(ctx, g.xA, g.yT, g.x0, g.yT, {closed: !!o.closed, label: o.closed ? null : 't = 0'});
+  tline(ctx, g.x0, g.x1, g.yT, g.yB, {});
+  const fz = o.fz || [], zl = [0.5, 0.3, 0.7, 0.15, 0.85].find(z => fz.every(f => Math.abs(f - z) > 0.09));
+  if (zl != null) txt(ctx, 'Z_0', g.X(zl), (g.yT + g.yB) / 2, C.ink, 'center', 14, 700);
+  resistor(ctx, g.xL, g.yT, g.xL, g.yB, {});
+  L.reserve(g.xS - 16, g.yT - 4, g.xA - g.xS + 30, g.yB - g.yT + 8);
+  L.reserve(g.x0 - 4, g.yT - 6, g.x1 - g.x0 + 8, 12); L.reserve(g.x0 - 4, g.yB - 6, g.x1 - g.x0 + 8, 12);
+  L.reserve(g.xL - 9, g.yT, 18, g.yB - g.yT);
+  L.reserve(g.xS, g.yT - 30, g.x0 - g.xS, 22);
+  L.txt(ctx, 'R_L', g.xL, g.yB + 16, o.rlCol || C.ink, 'center', 13, 700);
+}
+/* arrows marking the fronts above the line */
+function frontMarks(ctx, env, g, fs) {
+  const {C} = env;
+  fs.forEach(f => {
+    const x = g.X(f.z), col = f.dir > 0 ? C.e : C.h;
+    line(ctx, x, g.yT - 4, x, g.yB + 4, col, 2.4);
+    arrow(ctx, x, g.yT - 12, x + f.dir * 26, g.yT - 12, col, 2.4, 8);
+  });
+}
+/* axes for a plot against z under the line. o: {ymax, ylab, unit} -> Y(v) */
+function zAxes(ctx, env, L, b, o) {
+  const {C} = env;
+  const lo = o.ymin || 0, brk = lo > 0 ? 16 : 0;
+  /* with ymin > 0 the axis is broken: 0 sits at the bottom, a zigzag, then ymin..ymax fills the rest */
+  const Y = lo > 0 ? (v => v <= 0 ? b.y + b.h : b.y + b.h - brk - (clamp(v, lo, o.ymax) - lo) / (o.ymax - lo) * (b.h - brk))
+                   : (v => b.y + b.h - v / o.ymax * b.h);
+  [0.5, 1].forEach(z => dashed(ctx, b.x + z * b.w, b.y - 4, b.x + z * b.w, b.y + b.h, C.rule, 1.2, [4, 4]));
+  axis(ctx, b.x, b.y + b.h, b.x + b.w + 14, b.y + b.h, null, {});
+  axis(ctx, b.x, b.y + b.h, b.x, b.y - 10, null, {});
+  L.reserve(b.x - 2, b.y - 12, 4, b.h + 14);
+  L.txt(ctx, 'ℓ/2', b.x + b.w / 2, b.y + b.h + 13, C.muted, 'center', 11.5, 600);
+  L.txt(ctx, 'ℓ', b.x + b.w, b.y + b.h + 13, C.muted, 'center', 11.5, 600);
+  L.txt(ctx, 'z', b.x + b.w + 16, b.y + b.h + 13, C.muted, 'center', 11.5, 600);
+  L.txt(ctx, o.ylab, b.x - 8, b.y + (o.ylabDy || -8), C.muted, 'right', 12, 700);
+  L.txt(ctx, '0', b.x - 8, b.y + b.h, C.muted, 'right', 11);
+  if (brk) zigzag(ctx, env, b.x, b.y + b.h - brk / 2);
+  return Y;
+}
+/* the broken-axis mark: a short white gap with two slashes across the vertical axis at (x, y) */
+function zigzag(ctx, env, x, y) {
+  const {C} = env;
+  ctx.save(); ctx.fillStyle = C.card; ctx.fillRect(x - 7, y - 3, 14, 6); ctx.restore();
+  line(ctx, x - 6, y + 1, x + 6, y - 5, C.muted, 1.4);
+  line(ctx, x - 6, y + 5, x + 6, y - 1, C.muted, 1.4);
+}
+/* a profile f(z) drawn across the plot box, sampled once per pixel so jumps come out vertical */
+function zProfile(ctx, b, Y, f, col, lw) {
+  const pts = [], N = Math.ceil(b.w);
+  for (let i = 0; i <= N; i++) { const z = clamp(i / N, 1e-4, 1 - 1e-4); pts.push([b.x + i / N * b.w, Y(f(z))]); }
+  path(ctx, pts, col, lw || 2.6);
+}
+/* tick and value label for a level on the left of the plot */
+function yTick(ctx, env, L, b, Y, v, s, col, noText) {
+  line(ctx, b.x - 4, Y(v), b.x, Y(v), env.C.muted, 1.2);
+  if (!noText) L.txt(ctx, s, b.x - 8, Y(v), col || env.C.muted, 'right', 11.5, 600, {dirs: [[0, 0], [-1, 0], [-2, 0]]});
+}
+
+/* ---------- Chapter 1: the switch closes ---------- */
+Lesson.walk('w-first', {
+  ratio: w => w < 520 ? 1.2 : 0.6,
+  minH: 300, maxH: 460,
+  freezeT: 1.1,
+  steps: [
+    {title: 'The circuit on your page 1', html: r`<p>A DC source \(V_g\) with its own resistance \(R_g\), a switch that closes at \(t = 0\), a lossless line of characteristic impedance \(Z_0\) and length \(\ell\), and a load \(R_L\) at the far end. The bottom conductor is the return.</p><p>Before the switch closes nothing is connected, so the whole line sits at zero volts. The plot under the line is \(V(z)\), the voltage between the two conductors at each position \(z\).</p><p>Note the change of convention from the Smith chart lessons: there, distance was measured back from the load (\(d\), or \(l\) on your Sep 16 pages). Here \(z\) runs forward from the generator, \(z = 0\), to the load, \(z = \ell\), and \(\ell\) is the whole line's length.</p>`},
+    {title: 'Close the switch', html: r`<p>At \(t = 0\) the switch closes and a voltage step starts down the line. Behind the front the line is charged; ahead of it, nothing yet.</p><p>Your page 1 puts it nicely: it takes a certain amount of time for the voltage to reach the load and realize "uh oh the[re] is a resistance". Until the front gets there, the load might as well not exist.</p>`},
+    {title: 'What the generator sees', html: r`<p>So what does the generator see at \(t = 0^+\)? Only a wave going forward. And the ratio of voltage to current when only the forward wave is present is, by definition, \(Z_0\). That is the sentence at the top of your page 1.</p><p>So for now the line is just a resistor \(Z_0\). That is the board photo on page 1: the line becomes \(Z_0\), and the × marks cut off everything beyond it.</p>`},
+    {title: 'A voltage divider gives the first wave', html: r`<p>\(R_g\) and \(Z_0\) in series across \(V_g\) make a divider:</p><div class="eq">\[V_1^+ = V_g\,\frac{Z_0}{R_g + Z_0},\]\[I_1^+ = \frac{V_g}{R_g + Z_0} = \frac{V_1^+}{Z_0}\]</div><p>With my numbers: \(V_1^+ = 12\times\frac{50}{150} = 4\ \text{V}\) and \(I_1^+ = \frac{12}{150} = 80\ \text{mA}\). Check: \(4\ \text{V}/80\ \text{mA} = 50\ \Omega = Z_0\).</p>`},
+    {title: 'How long the trip takes', html: r`<p>The front moves at the phase velocity of the line, and reaches the load after the one-way time \(T\):</p><div class="eq">\[u_p = \frac{1}{\sqrt{\mu\varepsilon}} = \frac{1}{\sqrt{L'C'}},\]\[T = \frac{\ell}{u_p}\]</div><p>\(L'\) and \(C'\) are per meter. A coax with \(L' = 250\ \text{nH/m}\) and \(C' = 100\ \text{pF/m}\) has \(u_p = 2\times10^8\ \text{m/s}\) (and \(Z_0 = \sqrt{L'/C'} = 50\ \Omega\)), so a 1 m line gives \(T = 5\ \text{ns}\).</p>`},
+    {title: 'The snapshot at T/2', html: r`<p>Freeze the picture at \(t = T/2\). The front is exactly halfway: \(V_1^+ = 4\ \text{V}\) from the generator to \(\ell/2\), zero from \(\ell/2\) to the load, and the front is moving right.</p><p>That is the red sketch at the top of your page 2, with its green arrow. (Its label says \(B_g\); it is \(R_g\).) Nothing will change at the load until \(t = T\).</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    const nplots = (step === 2 || step === 3) ? 0 : 1;
+    const g = layout(env, nplots);
+    let zf = null;
+    if (step === 1) zf = loop(env.t, 3.2, 0.6);
+    if (step === 2) zf = 0.1;   /* t = 0+: a short charged stretch, only a forward wave */
+    if (step === 4) zf = env.still ? 1 : loop(env.t, 3.2, 0.6);   /* the frozen frame shows the front at the load, t = T */
+    if (step === 5) zf = 0.5;
+    const cap = ['switch open: the line is dead', 'the switch closes: a step runs right', 'at t = 0⁺ the line looks like Z_0',
+      'V_1^+ = V_g Z_0/(R_g + Z_0) = 4 V',
+      /* on a phone the clock readout goes into the caption: there is no room for both on the top line */
+      narrow ? 'T = ℓ/u_p;  now t = ' + (zf || 0).toFixed(2) + ' T' : 'the front reaches the load at T = ℓ/u_p',
+      't = T/2: halfway down the line'][step];
+    L.txt(ctx, cap, w / 2, 14, step === 3 ? C.accent : C.ink, 'center', 13, 700);
+    circuit(ctx, env, g, L, {closed: step > 0, fz: zf != null ? [zf] : [], shade: zf != null ? (z => z <= zf ? S.V1 : 0) : null,
+      rlCol: step === 1 && zf < 0.98 ? C.muted : C.ink});
+    if (zf != null) frontMarks(ctx, env, g, [{z: zf, dir: 1}]);
+    /* the animation holds the front at the load for a moment: drop the label then, or it contradicts the picture */
+    if (step === 1 && zf < 0.98) L.txt(ctx, 'not reached yet', g.xL - 16, g.yB + 16, C.muted, 'right', 11.5, 600);
+    if (step === 0 || step === 4) dim(ctx, g.x0, g.yB + (step === 4 ? 36 : 24), g.x1, g.yB + (step === 4 ? 36 : 24), 'ℓ', {col: C.muted});
+    if (step === 4) {
+      const xf = g.X(zf);
+      if (zf > 0.1) {
+        /* label drawn on a solid gap: the halo alone leaves the dimension line showing above the subscript */
+        dim(ctx, g.x0, g.yB + 16, xf, g.yB + 16, null, {col: C.e, ext: 4});
+        const lw = measure(ctx, 'u_p t', 13, 700), xm = (g.x0 + xf) / 2;
+        ctx.save(); ctx.fillStyle = C.card; ctx.fillRect(xm - lw / 2 - 4, g.yB + 16 - 8, lw + 8, 16); ctx.restore();
+        txt(ctx, 'u_p t', xm, g.yB + 16, C.e, 'center', 13, 700);
+      }
+      if (!narrow) L.txt(ctx, 't = ' + zf.toFixed(2) + ' T', g.x1, g.yT - 30, C.muted, 'right', 12, 600, {font: 'mono'});
+    }
+    if (nplots) {
+      const b = g.plots[0];
+      const Y = zAxes(ctx, env, L, b, {ymax: 8, ylab: 'V(z)'});
+      if (step === 0) {
+        zProfile(ctx, b, Y, () => 0, C.e, 2.6);
+        L.txt(ctx, 'V = 0 everywhere', b.x + b.w * 0.5, b.y + b.h - 16, C.muted, 'center', 12, 600);
+      } else {
+        zProfile(ctx, b, Y, z => z <= zf ? S.V1 : 0, C.e, 2.8);
+        yTick(ctx, env, L, b, Y, S.V1, '4 V', C.e);
+        const xf = b.x + zf * b.w;
+        if (zf < 0.9) arrow(ctx, xf + 6, Y(S.V1 / 2), xf + 34, Y(S.V1 / 2), C.e, 2.2, 8);
+        L.txt(ctx, 'V_1^+', b.x + Math.max(zf * b.w / 2, 18), Y(S.V1) - 13, C.e, 'center', 13, 700);
+        if (step === 5) {
+          L.txt(ctx, 'still 0 here', b.x + b.w * 0.75, Y(0) - 14, C.muted, 'center', 12, 600);
+        }
+      }
+    } else {
+      /* the equivalent circuit from the board photo, in the space where the plot was */
+      L.txt(ctx, narrow ? 'for now the line acts like Z_0' : 'to the generator, for now, the whole line acts like a resistor Z_0',
+        (g.x0 + g.x1) / 2, g.yB + 24, C.muted, 'center', 12, 600);
+      const ex0 = narrow ? 30 : w * 0.24, ex1 = narrow ? w * 0.56 : w * 0.56, ey0 = g.yB + 92, ey1 = h - 24;
+      const exm = narrow ? ex0 + 70 : ex0 + 110;
+      wire(ctx, [[ex0, ey1], [ex1, ey1]]);
+      wire(ctx, [[exm, ey0], [ex1, ey0]]);
+      source(ctx, ex0, ey1, ex0, ey0, {kind: 'battery', label: 'V_g', side: -1, labelGap: 16, value: step === 3 ? '12 V' : null});
+      txt(ctx, '+', ex0 - 11, (ey0 + ey1) / 2 - 12, C.ink, 'center', 12, 700);
+      resistor(ctx, ex0, ey0, exm, ey0, {label: 'R_g', value: step === 3 ? '100 Ω' : null});
+      terminal(ctx, exm, ey0);
+      resistor(ctx, ex1, ey0, ex1, ey1, {label: 'Z_0', side: -1, value: step === 3 ? '50 Ω' : null});
+      L.reserve(ex0 - 4, ey0 - 44, ex1 - ex0 + 8, 52); L.reserve(ex1 - 60, ey0 + 4, 64, ey1 - ey0 - 8);
+      [ey0, ey1].forEach(y => { line(ctx, ex1, y, ex1 + 22, y, C.muted, 1.6); const k = 5, xx = ex1 + 22;
+        line(ctx, xx - k, y - k, xx + k, y + k, C.muted, 2); line(ctx, xx - k, y + k, xx + k, y - k, C.muted, 2); });
+      /* current around the loop (blue) and the voltage across Z0 (orange) */
+      const ax0 = exm + 10, ax1 = Math.min(ex1 - 10, exm + 60);
+      arrow(ctx, ax0, ey0 - 12, ax1, ey0 - 12, C.h, 2.6, 8);
+      L.txt(ctx, step === 3 ? 'I_1^+ = 80 mA' : 'I_1^+', (ax0 + ax1) / 2, ey0 - 26, C.h, 'center', 13, 700);
+      const vx = ex1 + 16, ym = (ey0 + ey1) / 2;
+      txt(ctx, '+', vx, ym - 24, C.e, 'center', 15, 700);
+      txt(ctx, '−', vx, ym + 24, C.e, 'center', 15, 700);
+      L.txt(ctx, step === 3 ? 'V_1^+ = 4 V' : 'V_1^+', vx + 10, ym, C.e, 'left', 14, 700);
+    }
+  }
+});
+
+/* ---------- a full snapshot at time t: shaded line, front arrows, V(z) and I(z) plots ----------
+ * o: {dimV, dimI, vlabs:[[z, text, col]], ilabs:[...]}; plot 0 is V (0..8 V), plot 1 is I (0..100 mA) */
+function levelsAt(s, t, which) {
+  const fs = fronts(s, t).map(f => f.z).concat([0, 1]).sort((a, b) => a - b), out = [];
+  for (let i = 0; i < fs.length - 1; i++) {
+    if (fs[i + 1] - fs[i] < 0.01) continue;
+    const q = VI(s, (fs[i] + fs[i + 1]) / 2, t)[which];
+    if (!out.some(u => Math.abs(u - q) < 1e-6)) out.push(q);
+  }
+  return out;
+}
+function snapshot(ctx, env, L, g, s, t, o) {
+  const {C} = env; o = o || {};
+  const fs = fronts(s, t).filter(f => f.z > 0.004 && f.z < 0.996);
+  frontMarks(ctx, env, g, fs);
+  const specs = [
+    {key: 'V', ymax: 8, ylab: 'V(z)', col: C.e, tick: v => V2(v) + ' V', dim: o.dimV, labs: o.vlabs || [], zoom: o.zoomV},
+    {key: 'I', ymax: 0.1, ylab: 'I(z)', col: C.h, tick: i => mA(i) + ' mA', dim: o.dimI, labs: o.ilabs || [], zoom: o.zoomI}
+  ];
+  specs.forEach((sp, k) => {
+    const b = g.plots[k]; if (!b) return;
+    ctx.save(); if (sp.dim) ctx.globalAlpha = 0.28;
+    const Y = zAxes(ctx, env, L, b, sp.zoom ? {ymin: sp.zoom[0], ymax: sp.zoom[1], ylab: sp.ylab} : {ymax: sp.ymax, ylab: sp.ylab});
+    zProfile(ctx, b, Y, z => VI(s, z, t)[sp.key], sp.col, 2.8);
+    /* level ticks: a tick for every level, but its number only when it is at least 16 px from the last numbered one
+       (otherwise the in-plot labels carry the value) */
+    if (!sp.dim) {
+      const ys = [];
+      levelsAt(s, t, sp.key).filter(v => Math.abs(v) > 1e-9).sort((a, c) => c - a).forEach(v => {
+        const close = ys.some(y => Math.abs(y - Y(v)) < 16);
+        yTick(ctx, env, L, b, Y, v, sp.tick(v), sp.col, close);
+        if (!close) ys.push(Y(v));
+      });
+    }
+    fs.forEach(f => {
+      const x = b.x + f.z * b.w, a = VI(s, f.z - 0.002, t)[sp.key], c = VI(s, f.z + 0.002, t)[sp.key];
+      const ym = Y((a + c) / 2), acol = f.dir > 0 ? C.e : C.h;
+      arrow(ctx, x - f.dir * 4, ym, x + f.dir * 30, ym, acol, 2.2, 8);
+      if (!sp.dim) { L.reserve(Math.min(x - f.dir * 4, x + f.dir * 30) - 2, ym - 5, 38, 10);   /* level labels stay off the arrow */
+        L.reserve(x - 3, Math.min(Y(a), Y(c)) - 2, 6, Math.abs(Y(a) - Y(c)) + 4); }               /* ...and off the jump itself */
+    });
+    /* level labels sit above their level; when crowded they move up or sideways, never down onto the curve */
+    if (!sp.dim) sp.labs.forEach(q => L.txt(ctx, q[1], b.x + q[0] * b.w, Y(VI(s, q[0], t)[sp.key]) - 14, q[2] || sp.col, 'center', 12.5, 700,
+      {dirs: [[0, 0], [0, -1], [1, 0], [-1, 0], [1, -1], [-1, -1], [0, -2]]}));
+    ctx.restore();
+  });
+}
+
+/* ---------- Chapter 2: the load answers ---------- */
+Lesson.walk('w-load', {
+  animate: false,
+  ratio: w => w < 520 ? 1.6 : 0.82,
+  minH: 420, maxH: 600,
+  steps: [
+    {title: 'The front arrives at t = T', html: r`<p>Just before \(t = T\) the whole line is at \(V_1^+ = 4\ \text{V}\) and carries \(I_1^+ = 80\ \text{mA}\). The ratio is \(50\ \Omega\), because there is still only a forward wave.</p><p>But the load is a \(150\ \Omega\) resistor. It insists that its voltage over its current is \(150\ \Omega\). The line and the load disagree, and something has to give.</p>`},
+    {title: 'The load sends some back', html: r`<p>The fix is a reflected wave. Its size is set by the load reflection coefficient, the same \(\Gamma_L\) as in sinusoidal steady state, here with real resistances:</p><div class="eq">\[\Gamma_L = \frac{R_L - Z_0}{R_L + Z_0}\]\[= \frac{150 - 50}{150 + 50} = 0.5,\]\[V_1^- = \Gamma_L V_1^+ = 2\ \text{V}\]</div><p>In the picture a blue front has just left the load, going left. Its current is \(-V_1^-/Z_0 = -40\ \text{mA}\).</p>`},
+    {title: 'Add them up behind the front', html: r`<p>Between the returning front and the load, both waves are present, so they add:</p><div class="eq">\[V = V_1^+(1 + \Gamma_L) = 6\ \text{V},\]\[I = \frac{V_1^+}{Z_0}(1 - \Gamma_L) = 40\ \text{mA}\]</div><p>Check at the load: \(6\ \text{V}/40\ \text{mA} = 150\ \Omega = R_L\). That is exactly why \(\Gamma_L\) has the value it has: it is the one size of reflection that makes the load happy.</p>`},
+    {title: 'The voltage at 3T/2', html: r`<p>At \(t = \tfrac32 T\) the returning front is at \(\ell/2\). Left of it the line is still at \(V_1^+ = 4\ \text{V}\); right of it, \(V_1^+(1 + \Gamma_L) = 6\ \text{V}\). The front moves left.</p><p>That is the middle sketch on your page 2, with the blue arrow and the words "little by little it is going to take over". The higher level spreads back toward the generator.</p>`},
+    {title: 'The current at 3T/2', html: r`<p>Same moment, current this time. Left of the front, \(I_1^+ = 80\ \text{mA}\); right of it, \(\frac{V_1^+}{Z_0}(1 - \Gamma_L) = 40\ \text{mA}\). The current steps <b>down</b> where the voltage stepped up.</p><p>That is the bottom sketch on your page 2. Its axis should say \(I\), not \(V\), and its left level is \(I_1^+ = V_1^+/Z_0\), not \(V_1^+\).</p>`},
+    {title: 'At t = 2T it reaches the generator', html: r`<p>The returning front arrives at the generator end at \(t = 2T\). The picture is a moment before, at \(1.94T\), with the blue front just about to reach \(R_g\). When it gets there the whole line is at \(6\ \text{V}\) and \(40\ \text{mA}\).</p><p>Now the generator finds out about the load, one full round trip after the switch closed. And the generator end is not matched either: \(R_g = 100\ \Omega \ne Z_0\). So there will be another reflection. That is the next chapter.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, step, C, narrow} = env;
+    const L = labeler(env);
+    const g = layout(env, 2);
+    const t = [0.99999, 1.06, 1.24, 1.5, 1.5, 1.94][step];
+    const cap = ['t = T⁻: 4 V / 80 mA, but R_L = 150 Ω', 'the load sends back V_1^− = Γ_L V_1^+', 'behind it: 6 V, 40 mA, and 6/0.04 = 150 Ω',
+      't = 3T/2: the voltage (page 2, middle)', 't = 3T/2: the current (page 2, bottom)', 't = 1.94T: the front is about to reach R_g'][step];
+    L.txt(ctx, cap, w / 2, 14, step === 2 ? C.accent : C.ink, 'center', 13, 700);
+    circuit(ctx, env, g, L, {closed: true, fz: fronts(S, t).map(f => f.z), shade: z => VI(S, z, t).V});
+    if (step >= 1 && step <= 2) L.txt(ctx, 'Γ_L = 0.5', g.xL - 14, g.yB + 16, C.h, 'right', 12.5, 700);
+    if (step === 5) L.txt(ctx, narrow ? 'R_g ≠ Z_0' : 'R_g = 100 Ω ≠ Z_0', g.xS, g.yB + 18, C.e, 'left', 12.5, 700);
+    const vl = [], il = [];
+    if (step === 0) { vl.push([0.5, 'V_1^+ = 4 V']); il.push([0.5, 'I_1^+ = 80 mA']); }
+    if (step === 2) { vl.push([0.3, 'V_1^+'], [0.88, narrow ? '6 V' : 'V_1^+(1 + Γ_L)']); il.push([0.3, 'I_1^+'], [0.88, '40 mA']); }
+    if (step === 3) { vl.push([0.25, 'V_1^+'], [0.75, 'V_1^+(1 + Γ_L)']); }
+    if (step === 4) { il.push([0.25, narrow ? 'I_1^+ = 80 mA' : 'I_1^+ = V_1^+/Z_0'], [narrow ? 0.8 : 0.75, narrow ? '40 mA' : '(V_1^+/Z_0)(1 − Γ_L)']); }
+    if (step === 5) { vl.push([0.55, 'V_1^+(1 + Γ_L) = 6 V']); il.push([0.55, '40 mA']); }
+    snapshot(ctx, env, L, g, S, t, {dimI: step === 3, dimV: step === 4, vlabs: vl, ilabs: il});
+    if (step === 1) {
+      /* label the 4 -> 6 V step itself, left of the returning front's arrow, at mid-height */
+      const b = g.plots[0], Yv = v => b.y + b.h - v / 8 * b.h, xs = b.x + 0.94 * b.w;
+      L.txt(ctx, 'V_1^− = 2 V', xs - 40, Yv(5), C.h, 'right', 12.5, 700);
+    }
+    if (step === 5) {
+      const xf = g.X(t - 2 < 0 ? 2 - t : 0);
+      L.txt(ctx, 'arriving at R_g', xf + 12, g.yT - 16, C.h, 'left', 12, 700, {dirs: [[0, 0], [1, 0]]});
+    }
+  }
+});
+
+/* ---------- Chapter 3: back at the generator ---------- */
+const waveAmps = (s, n) => { const out = []; let A = s.V1; for (let k = 0; k < n; k++) { out.push(A); if (k % 2 === 0) A *= s.GL; else A *= s.Gg; } return out; };
+const waveNames = ['V_1^+', 'V_1^−', 'V_2^+', 'V_2^−', 'V_3^+', 'V_3^−', 'V_4^+', 'V_4^−'];
+Lesson.walk('w-gen', {
+  animate: false,
+  ratio: w => w < 520 ? 1.6 : 0.82,
+  minH: 420, maxH: 600,
+  steps: [
+    {title: 'A second mismatch', html: r`<p>The returning front is about to reach the generator. There it meets \(R_g\) in series with the source, and \(R_g = 100\ \Omega\) does not match \(Z_0 = 50\ \Omega\) either. (For a step that has already started, the DC source is just a fixed voltage; only \(R_g\) decides the reflection.)</p><div class="eq">\[\Gamma_g = \frac{R_g - Z_0}{R_g + Z_0} = \frac{100 - 50}{100 + 50} = \frac13\]</div>`},
+    {title: 'The second forward wave', html: r`<p>Just after \(2T\) a new forward wave leaves the generator. It is the returning wave times \(\Gamma_g\):</p><div class="eq">\[V_2^+ = \Gamma_g V_1^- = \Gamma_g\Gamma_L V_1^+\]\[= \tfrac13\times\tfrac12\times4 = 0.667\ \text{V}\]</div><p>In the picture it is the small orange front near the generator. Its current is \(+V_2^+/Z_0 = 13.3\ \text{mA}\), because it goes forward.</p>`},
+    {title: 'Three waves behind the front', html: r`<p>Behind the new front all three waves are present. This is the "\(t = 2T^+\)" line on your page 3:</p><div class="eq">\[V = V_1^+ + V_1^- + V_2^+\]\[= V_1^+(1 + \Gamma_L + \Gamma_L\Gamma_g) = 6.67\ \text{V}\]\[I = \frac{V_1^+}{Z_0}(1 - \Gamma_L + \Gamma_L\Gamma_g)\]\[= 53.3\ \text{mA}\]</div><p>Here \(t = 2.25T\), so the front is a quarter of the way down.</p>`},
+    {title: 'The snapshot at 5T/2', html: r`<p>At \(t = \tfrac52 T\) the new front is at \(\ell/2\), moving right. Left of it, \(V_1^+(1 + \Gamma_L + \Gamma_L\Gamma_g) = 6.67\ \text{V}\); right of it, still \(V_1^+(1 + \Gamma_L) = 6\ \text{V}\).</p><p>That is the sketch in the middle of your page 3. The step goes <b>down</b> to the right because \(\Gamma_L\Gamma_g\) is positive here; with opposite signs it would go up.</p>`},
+    {title: 'Every bounce multiplies by Γ', html: r`<p>It never stops: \(V_2^+\) reaches the load and sends back \(V_2^- = \Gamma_L V_2^+\), which reaches the generator and sends \(V_3^+ = \Gamma_g V_2^-\), and so on. The bars below the voltage plot are the sizes of the waves, in order:</p><div class="eq">\[4,\; 2,\; 0.667,\]\[0.333,\; 0.111,\; 0.056,\;\dots\]</div><p>Each round trip shrinks them by \(\Gamma_L\Gamma_g = \tfrac16\). The top plot is \(t = 3.5T\): \(V_2^-\) is halfway back, with \(7\ \text{V}\) behind it.</p>`},
+    {title: 'Sum the series', html: r`<p>Wait long enough and every wave has passed every point, so the final voltage is the sum of all of them. Your page 3:</p><div class="eq">\[V_\infty = V_1^+\big(1 + \Gamma_L + \Gamma_L\Gamma_g\]\[\qquad + \Gamma_L^2\Gamma_g + \Gamma_L^2\Gamma_g^2 + \dots\big)\]\[= V_1^+(1 + \Gamma_L)(1 + x + x^2 + \dots)\]\[= V_1^+\,\frac{1 + \Gamma_L}{1 - \Gamma_L\Gamma_g}\]</div><p>With numbers: \(4\times\frac{1.5}{1 - 1/6} = 4\times1.8 = 7.2\ \text{V}\). The green bars are the running sums, creeping up on that dashed line.</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, step, C, narrow} = env;
+    const L = labeler(env);
+    const g = layout(env, 2);
+    const t = [1.9, 2.06, 2.25, 2.5, 3.5, 12][step];
+    const cap = ['at the generator: Γ_g = 1/3', 'just after 2T: V_2^+ = Γ_g Γ_L V_1^+', 't = 2.25T: three waves behind the front',
+      't = 5T/2 (page 3)', 'each round trip: × Γ_L Γ_g = 1/6', 'V_∞ = V_1^+(1 + Γ_L)/(1 − Γ_L Γ_g) = 7.2 V'][step];
+    L.txt(ctx, cap, w / 2, 14, step === 5 ? C.accent : C.ink, 'center', 13, 700);
+    circuit(ctx, env, g, L, {closed: true, fz: fronts(S, t).map(f => f.z), shade: z => VI(S, z, t).V});
+    if (step <= 1) L.txt(ctx, 'Γ_g = 1/3', g.xS, g.yB + 18, C.e, 'left', 12.5, 700);
+    const vl = [], il = [];
+    if (step === 1) vl.push([0.5, '6 V']);
+    if (step === 2) { vl.push([0.12, '6.67 V'], [0.62, '6 V']); il.push([0.12, '53.3 mA'], [0.62, '40 mA']); }
+    if (step === 3) { vl.push([0.25, narrow ? '6.67 V' : 'V_1^+(1 + Γ_L + Γ_L Γ_g)'], [0.75, narrow ? '6 V' : 'V_1^+(1 + Γ_L)']); il.push([0.25, '53.3 mA'], [0.75, '40 mA']); }
+    if (step === 4) vl.push([0.25, '6.67 V'], [0.75, '7 V']);
+    if (step === 5) vl.push([0.5, '7.2 V everywhere']);
+    /* from step 2 on the levels are all above 5 V / 30 mA: zoom in (broken axis) so the small V_2^+ step is visible */
+    const zoomV = step >= 1 && step <= 4 ? [5, 7.5] : null, zoomI = step >= 1 && step <= 3 ? [0.03, 0.06] : null;
+    if (step <= 3) { snapshot(ctx, env, L, g, S, t, {vlabs: vl, ilabs: il, zoomV, zoomI}); }
+    else {
+      snapshot(ctx, env, L, Object.assign({}, g, {plots: [g.plots[0]]}), S, t, {vlabs: vl, zoomV});
+      /* lower panel: the waves themselves */
+      const b = g.plots[1], n = 8, amps = waveAmps(S, n);
+      const ymax = step === 4 ? 4.6 : 8;
+      const Y = v => b.y + b.h - v / ymax * b.h;
+      axis(ctx, b.x, b.y + b.h, b.x + b.w + 14, b.y + b.h, null, {});
+      axis(ctx, b.x, b.y + b.h, b.x, b.y - 10, null, {});
+      L.reserve(b.x - 2, b.y - 12, 4, b.h + 14);
+      L.txt(ctx, step === 4 ? 'size of each wave' : 'running sum', b.x - 8, b.y - 8, C.muted, 'right', 12, 700);
+      const bw = b.w / n;
+      let sum = 0;
+      if (step === 5) {
+        dashed(ctx, b.x, Y(S.Vinf), b.x + b.w + 6, Y(S.Vinf), C.accent, 1.8, [6, 4]);
+        L.txt(ctx, 'V_∞ = 7.2 V', b.x + b.w, Y(S.Vinf) - 13, C.accent, 'right', 12.5, 700);
+      }
+      for (let k = 0; k < n; k++) {
+        sum += amps[k];
+        const ww = bw * (narrow ? 0.8 : 0.64), x = b.x + k * bw + (bw - ww) / 2, col = k % 2 === 0 ? C.e : C.h;
+        const v = step === 4 ? amps[k] : sum;
+        ctx.save(); ctx.fillStyle = step === 4 ? col : C.accent; ctx.globalAlpha = step === 4 ? 0.85 : 0.75;
+        ctx.fillRect(x, Y(v), ww, b.y + b.h - Y(v)); ctx.restore();
+        if (step === 5 && k > 0) { ctx.save(); ctx.fillStyle = col; ctx.fillRect(x, Y(sum), ww, Math.max(2, Y(sum - amps[k]) - Y(sum))); ctx.restore(); }
+        txt(ctx, waveNames[k], x + ww / 2, b.y + b.h + 13, col, 'center', narrow ? 10.5 : 11.5, 700);
+        const show = narrow ? k < (step === 4 ? 3 : 4) : k < 6;   /* on a phone the wave sizes get too small to label past three */
+        /* running sums near V_inf go inside the bar, under its coloured cap, so the dashed line stays clear */
+        const inside = step === 5 && k >= 2;
+        /* a crowded value moves up, never down onto its own bar */
+        if (show && !inside) L.txt(ctx, V2(v), x + ww / 2, Y(v) - 10, step === 4 ? col : C.ink, 'center', 11, 600, {dirs: [[0, 0], [0, -1], [0, -2]]});
+        /* only if the white value fits inside the bar; otherwise it would spill onto the white card and lose digits */
+        if (show && inside && measure(ctx, V2(v), 11, 700) < ww - 2) txt(ctx, V2(v), x + ww / 2, Math.max(Y(sum - amps[k]), Y(sum) + 2) + 11, C.card, 'center', 11, 700, {halo: false});
+      }
+      if (step === 4) L.txt(ctx, '× Γ_L, × Γ_g, × Γ_L, …', b.x + b.w * 0.62, b.y + 6, C.muted, 'center', 12, 600);
+    }
+  }
+});
+
+/* ---------- Chapter 4: lab, the bounces settle on the divider ---------- */
+const TMAX = 9;
+const sysOf = v => sys(12, v.rg, 50, v.rl);
+Lesson.fig('run-cv', {
+  ratio: w => w < 520 ? 1.3 : 0.68,
+  minH: 360, maxH: 520,
+  freezeT: 7.5,
+  sliders: {rg: {id: 'run-rg', fmt: v => v + ' Ω'}, rl: {id: 'run-rl', fmt: v => v + ' Ω'}},
+  onInput(v) {
+    const s = sysOf(v), x = s.GL * s.Gg;
+    Lesson.out('run-v1', fmt(s.V1) + ' V');
+    Lesson.out('run-g', fmt(x, 3));
+    Lesson.out('run-ser', fmt(s.V1 * (1 + s.GL) / (1 - x)) + ' V');
+    Lesson.out('run-div', fmt(s.Vinf) + ' V');
+    let say;
+    if (Math.abs(s.GL) < 0.005) say = 'Matched load: nothing comes back. The load jumps straight to its final voltage at t = T, and the line is finished.';
+    else if (Math.abs(s.Gg) < 0.005) say = 'Matched source: the load reflects once, the generator swallows the reflection. The load is done at T, the whole line at 2T.';
+    else if (x < 0) say = 'The two Γs have opposite signs, so the load voltage overshoots and rings around the final value. Each swing is ' + fmt(Math.abs(x), 2) + ' times the one before.';
+    else say = 'Both reflections have the same sign, so the load voltage creeps toward the final value from one side. Each step is ' + fmt(x, 2) + ' times the one before.';
+    if (Math.abs(x) > 0.6) say += ' That ratio is close to 1, so it takes many round trips to settle.';
+    if (v.rl === 0) say = 'A short at the load: its Γ is −1, and the final voltage is 0. Every wave that reaches the load is cancelled there, and the current builds up to 12 V divided by the generator resistance instead.';
+    Lesson.out('run-say', say);
+  },
+  draw(ctx, env) {
+    const {w, h, C, v, narrow} = env;
+    const L = labeler(env);
+    const s = sysOf(v);
+    const tt = loop(env.t, 12, 1.5) * TMAX;
+    /* a nice V scale that holds the largest voltage the load ever sees */
+    let vmax = Math.max(s.Vg * 0.75, s.Vinf);
+    for (let k = 0; k < 12; k++) vmax = Math.max(vmax, VI(s, 1, 2 * k + 1.0001).V, VI(s, 0.5, k + 0.5001).V);
+    const vtop = Math.ceil(vmax * 1.08 / 2) * 2;
+    const m = narrow ? 50 : 66, x0 = m, x1 = w - (narrow ? 26 : 34);
+    /* strip: the line, shaded by voltage */
+    const yT = 34, yB = 54;
+    const g = {x0, x1, yT, yB, X: z => x0 + z * (x1 - x0)};
+    ctx.save();
+    for (let x = x0; x < x1; x += 2) { const q = VI(s, (x + 1 - x0) / (x1 - x0), tt).V; if (Math.abs(q) < 1e-6) continue;
+      ctx.globalAlpha = clamp(0.06 + 0.3 * Math.abs(q) / vtop, 0, 0.4); ctx.fillStyle = C.e; ctx.fillRect(x, yT + 4, 2, yB - yT - 8); }
+    ctx.restore();
+    tline(ctx, x0, x1, yT, yB, {});
+    txt(ctx, 'R_g', x0 - 8, (yT + yB) / 2, C.ink, 'right', 12.5, 700);
+    txt(ctx, 'R_L', x1 + 6, (yT + yB) / 2, C.ink, 'left', 12.5, 700);
+    const fs = fronts(s, tt).filter(f => f.z > 0.004 && f.z < 0.996 && Math.abs(f.amp) > 0.004);
+    fs.forEach(f => { const x = g.X(f.z), col = f.dir > 0 ? C.e : C.h; line(ctx, x, yT - 3, x, yB + 3, col, 2.2); arrow(ctx, x, yT - 10, x + f.dir * 22, yT - 10, col, 2.2, 7); });
+    L.reserve(x0 - 30, yT - 16, x1 - x0 + 60, yB - yT + 20);
+    L.txt(ctx, 't = ' + tt.toFixed(2) + ' T', w / 2, 10, C.muted, 'center', 12, 600, {font: 'mono'});
+    /* middle: V(z) right now */
+    const gap = narrow ? 52 : 46;
+    const b1 = {x: x0, y: yB + 34, w: x1 - x0, h: (h - yB - 34 - gap - 34) * 0.42};
+    const Y1 = zAxes(ctx, env, L, b1, {ymax: vtop, ylab: 'V(z)', ylabDy: -20});
+    yTick(ctx, env, L, b1, Y1, vtop, vtop + ' V');
+    dashed(ctx, b1.x, Y1(s.Vinf), b1.x + b1.w, Y1(s.Vinf), C.accent, 1.4, [6, 4]);
+    yTick(ctx, env, L, b1, Y1, s.Vinf, fmt(s.Vinf) + ' V', C.accent);
+    zProfile(ctx, b1, Y1, z => VI(s, z, tt).V, C.e, 2.6);
+    /* bottom: V at the load against time */
+    const b2 = {x: x0, y: b1.y + b1.h + gap, w: x1 - x0, h: h - (b1.y + b1.h + gap) - 30};
+    const X2 = q => b2.x + q / TMAX * b2.w, Y2 = q => b2.y + b2.h - q / vtop * b2.h;
+    for (let k = 1; k <= TMAX; k += 2) { line(ctx, X2(k), b2.y + b2.h, X2(k), b2.y + b2.h + 4, C.muted, 1); txt(ctx, (k === 1 ? '' : k) + 'T', X2(k), b2.y + b2.h + 14, C.muted, 'center', 11); }
+    axis(ctx, b2.x, b2.y + b2.h, b2.x + b2.w + 14, b2.y + b2.h, null, {});
+    axis(ctx, b2.x, b2.y + b2.h, b2.x, b2.y - 8, null, {});
+    L.reserve(b2.x - 2, b2.y - 10, 4, b2.h + 12);
+    L.reserve(b2.x, b2.y + b2.h + 6, b2.w + 20, 16);
+    L.txt(ctx, 'V(ℓ, t)', b2.x - 8, b2.y - 20, C.muted, 'right', 12, 700);
+    txt(ctx, 't', b2.x + b2.w + 16, b2.y + b2.h + 14, C.muted, 'center', 11.5, 600);
+    yTick(ctx, env, L, b2, Y2, vtop, vtop + ' V');
+    dashed(ctx, b2.x, Y2(s.Vinf), b2.x + b2.w + 6, Y2(s.Vinf), C.accent, 1.8, [6, 4]);
+    yTick(ctx, env, L, b2, Y2, s.Vinf, fmt(s.Vinf) + ' V', C.accent);
+    const pts = [];
+    for (let i = 0; i <= Math.ceil(b2.w); i++) { const q = i / Math.ceil(b2.w) * TMAX; if (q > tt) break; pts.push([X2(q), Y2(VI(s, 1, q).V)]); }
+    path(ctx, pts, C.e, 2.8);
+    if (pts.length) dot(ctx, pts[pts.length - 1][0], pts[pts.length - 1][1], C.ink, 4.5);
+    L.txt(ctx, narrow ? 'divider' : 'divider: V_g R_L/(R_g + R_L)', b2.x + b2.w, Y2(s.Vinf) - 13, C.accent, 'right', 12, 700);
+    L.txt(ctx, 'V(z) now', b1.x + b1.w, b1.y - 6, C.e, 'right', 12, 700);
+  }
+});
+Lesson.presets('#runlab', {
+  mine:  {'run-rg': 100, 'run-rl': 150},
+  over:  {'run-rg': 25, 'run-rl': 100},
+  mload: {'run-rg': 100, 'run-rl': 50},
+  msrc:  {'run-rg': 50, 'run-rl': 150},
+  small: {'run-rg': 100, 'run-rl': 20}
+});
+
+/* ---------- Chapter 4: the algebra, one move per step (text only; the lab above is the figure) ---------- */
+Lesson.walk('w-alg', {
+  steps: [
+    {title: 'Start from the series result', html: r`<p>The top line of your Sep 28 page, with your note "result of geometric series":</p><div class="eq">\[V(\infty) = V_1^+(1 + \Gamma_L)\,\frac{1}{1 - \Gamma_L\Gamma_G}\]</div><p>Your Sep 28 page writes \(R_G\) and \(\Gamma_G\); your page 3 writes \(R_g\) and \(\Gamma_g\). Same thing.</p>`},
+    {title: 'Put in both Γs', html: r`<div class="eq">\[V(\infty) = V_1^+\;\times\]\[\frac{1 + \dfrac{R_L - Z_0}{R_L + Z_0}}{1 - \dfrac{R_G - Z_0}{R_G + Z_0}\cdot\dfrac{R_L - Z_0}{R_L + Z_0}}\]</div><p>Fractions inside fractions. The next move clears them all at once.</p>`},
+    {title: 'Clear the fractions', html: r`<p>Multiply top and bottom by \((R_G + Z_0)(R_L + Z_0)\):</p><div class="eq">\[V(\infty) = V_1^+\;\times\]\[\frac{(R_L + Z_0 + R_L - Z_0)(R_G + Z_0)}{D}\]\[D = (R_G + Z_0)(R_L + Z_0)\]\[\qquad - (R_G - Z_0)(R_L - Z_0)\]</div><p>In the numerator, \(R_L + Z_0 + R_L - Z_0 = 2R_L\). (On your page the \(V_1^+\) slips off this line and comes back two lines later. It belongs on every line.)</p>`},
+    {title: 'Expand and cross out', html: r`<p>Multiply out both products in the denominator \(D\):</p><div class="eq">\[D = (R_GR_L + R_GZ_0\]\[\qquad + R_LZ_0 + Z_0^2)\]\[\qquad - (R_GR_L - R_GZ_0\]\[\qquad - R_LZ_0 + Z_0^2)\]\[= 2R_GZ_0 + 2R_LZ_0\]\[= 2Z_0(R_G + R_L)\]</div><p>The \(R_GR_L\) and \(Z_0^2\) terms cancel in pairs: the yellow-green cross-outs in the board photo.</p>`},
+    {title: 'Substitute V₁⁺ and cancel', html: r`<div class="eq">\[V(\infty) = V_g\,\frac{Z_0}{R_G + Z_0}\;\times\]\[\frac{2R_L(R_G + Z_0)}{2Z_0(R_G + R_L)}\]</div><p>The \((R_G + Z_0)\) cancels, the \(Z_0\) cancels, the 2 cancels. These are the red-ink strikes on your page. What is left:</p><div class="eq">\[V(\infty) = V_g\,\frac{R_L}{R_G + R_L},\]\[I(\infty) = \frac{V_g}{R_G + R_L}\]</div>`},
+    {title: 'Check it with numbers', html: r`<p>Running example: series \(4\times\frac{1 + 0.5}{1 - 1/6} = 7.2\ \text{V}\); divider \(12\times\frac{150}{250} = 7.2\ \text{V}\). Current \(\frac{12}{250} = 48\ \text{mA}\), and \(7.2\ \text{V}/150\ \Omega = 48\ \text{mA}\) too.</p><p>Limit checks: a matched load (\(R_L = Z_0\)) gives \(V_g Z_0/(R_g + Z_0) = V_1^+\), the first wave and nothing more. A short (\(R_L = 0\)) gives 0. Both make sense.</p>`}
+  ]
+});
+
+/* ---------- Chapter 5: the lattice diagram ---------- */
+const tName = q => {
+  const k = Math.round(q * 2);
+  if (Math.abs(q * 2 - k) < 1e-6) { if (k === 0) return '0'; if (k % 2 === 0) return (k / 2 === 1 ? '' : k / 2) + 'T'; return (k === 1 ? '' : k) + 'T/2'; }
+  return q.toFixed(2) + 'T';
+};
+/* arrival times of fronts at position z, up to tmax */
+const arrivals = (z, tmax) => { const out = []; for (let n = 0; n < 20; n++) { [2 * n + z, 2 * n + 2 - z].forEach(q => { if (q <= tmax + 1e-9 && !out.some(u => Math.abs(u - q) < 1e-9)) out.push(q); }); } return out.sort((a, b) => a - b); };
+function latGeom(env, o) {
+  const {w, h, narrow: n} = env;
+  const top = 62, box = {y: top, h: o.latH != null ? o.latH : h * o.latFrac};
+  let lp = null, rp;
+  if (o.full) { box.x = n ? 40 : w * 0.16; box.w = n ? w - 90 : w * 0.62; rp = {x0: w - 10, x1: w - 4}; }
+  else if (n) { box.x = 34; box.w = w * 0.46; rp = {x0: w * 0.7, x1: w - 12}; }
+  else if (o.leftPanel) { lp = {x0: 22, x1: w * 0.2}; box.x = w * 0.31; box.w = w * 0.33; rp = {x0: w * 0.73, x1: w - 18}; }
+  else { box.x = 60; box.w = w * 0.46; rp = {x0: w * 0.68, x1: w - 18}; }
+  const Xz = z => box.x + z * box.w, Yt = q => box.y + q / o.tmax * box.h;
+  return {box, lp, rp, Xz, Yt, tmax: o.tmax, below: box.y + box.h + 34};
+}
+function drawLattice(ctx, env, L, G, s, o) {
+  const {C, narrow} = env, b = G.box;
+  axis(ctx, b.x, b.y, b.x + b.w + 16, b.y, null, {});
+  axis(ctx, b.x, b.y, b.x, b.y + b.h + 10, null, {});
+  axis(ctx, b.x + b.w, b.y, b.x + b.w, b.y + b.h + 10, null, {});
+  L.reserve(b.x - 2, b.y - 2, b.w + 18, 4); L.reserve(b.x - 2, b.y, 4, b.h + 12); L.reserve(b.x + b.w - 2, b.y, 4, b.h + 12);
+  L.txt(ctx, 'z', b.x + b.w + 18, b.y + 12, C.muted, 'center', 11.5, 600);
+  L.txt(ctx, 't', b.x - 8, b.y + b.h + 8, C.muted, 'right', 11.5, 600);
+  L.txt(ctx, '0', b.x, b.y - 12, C.muted, 'center', 11.5, 600);
+  L.txt(ctx, 'ℓ', b.x + b.w, b.y - 12, C.muted, 'center', 11.5, 600);
+  L.txt(ctx, narrow || !o.gvals ? 'Γ_g' : 'Γ_g = 1/3', b.x, b.y - 30, C.ink, 'center', 12, 700);
+  L.txt(ctx, narrow || !o.gvals ? 'Γ_L' : 'Γ_L = 1/2', b.x + b.w, b.y - 30, C.ink, 'center', 12, 700);
+  const amps = waveAmps(s, 8);
+  for (let k = 0; k < (o.legs || 0); k++) {
+    if (k >= G.tmax) break;
+    const t0 = k, t1 = Math.min(k + 1, G.tmax), dir = k % 2 ? -1 : 1, z0 = k % 2 ? 1 : 0, z1 = z0 + dir * (t1 - t0);
+    const col = dir > 0 ? C.e : C.h;
+    line(ctx, G.Xz(z0), G.Yt(t0), G.Xz(z1), G.Yt(t1), col, 2.4);
+    if (t1 - t0 > 0.6) {
+      const a = 0.42, c = 0.6;
+      arrow(ctx, G.Xz(z0 + dir * a), G.Yt(t0 + a), G.Xz(z0 + dir * c), G.Yt(t0 + c), col, 2.4, 9);
+      if (o.legLabels) {
+        /* label just under the leg, ending at the midline (forward legs: left half; returning legs: right half),
+           so neither the leg nor the dashed l/2 line runs through the text */
+        L.txt(ctx, o.legLabels === 'num' ? waveNames[k] + ' = ' + V2(amps[k]) + ' V' : waveNames[k], G.Xz(0.5) - dir * 8, G.Yt(t0 + 0.5) + 13, col, dir > 0 ? 'right' : 'left', 11.5, 700, {dirs: [[0, 0], [0, 1], [0, 2]]});
+      }
+    }
+    if (t1 === k + 1) {
+      if (z1 === 1) L.txt(ctx, tName(t1), b.x + b.w + 6, G.Yt(t1), C.muted, 'left', 11.5, 600);
+      else L.txt(ctx, tName(t1), b.x - 6, G.Yt(t1), C.muted, 'right', 11.5, 600);
+    }
+  }
+}
+/* V(t) at position zp as a staircase with time running down, in panel p = {x0, x1} */
+function drawStair(ctx, env, L, G, p, s, zp, o) {
+  const {C} = env, b = G.box, vmax = 8;
+  const Xv = v => p.x0 + v / vmax * (p.x1 - p.x0);
+  axis(ctx, p.x0, b.y, p.x1 + 8, b.y, null, {});
+  axis(ctx, p.x0, b.y, p.x0, b.y + b.h + 10, null, {});
+  L.reserve(p.x0 - 2, b.y - 2, p.x1 - p.x0 + 10, 4); L.reserve(p.x0 - 2, b.y, 4, b.h + 12);
+  L.txt(ctx, o.title, p.x0 + 2, b.y - 30, o.titleCol || C.accent, 'left', 12, 700);
+  L.txt(ctx, 'V', p.x1 + 6, b.y - 12, C.muted, 'center', 11.5, 600);
+  L.txt(ctx, 't', p.x0 - 8, b.y + b.h + 8, C.muted, 'right', 11.5, 600);
+  const upto = o.upto == null ? G.tmax : o.upto;
+  const arr = arrivals(zp, G.tmax);
+  if (o.ticks !== false) arr.forEach(q => { line(ctx, p.x0 - 4, G.Yt(q), p.x0, G.Yt(q), C.muted, 1.2); L.txt(ctx, tName(q), p.x0 - 6, G.Yt(q), C.muted, 'right', 11, 600); });
+  const pts = [], N = Math.ceil(b.h);
+  for (let i = 0; i <= N; i++) { const q = i / N * G.tmax; if (q > upto) break; pts.push([Xv(VI(s, zp, q).V), G.Yt(q)]); }
+  path(ctx, pts, C.accent, 3);
+  if (o.levels) {
+    const edges = [0].concat(arr).concat([G.tmax]);
+    /* reserve the staircase itself (its vertical runs and its jumps) so no level label lands on it */
+    let vprev = 0;
+    for (let i = 0; i < edges.length - 1; i++) {
+      const a = edges[i], c = Math.min(edges[i + 1], upto); if (a > upto) break;
+      const v = VI(s, zp, (a + Math.max(c, a + 1e-6)) / 2).V;
+      L.reserve(Math.min(Xv(vprev), Xv(v)) - 2, G.Yt(a) - 2, Math.abs(Xv(v) - Xv(vprev)) + 4, 4);
+      if (c > a) L.reserve(Xv(v) - 2, G.Yt(a), 4, G.Yt(c) - G.Yt(a));
+      vprev = v;
+    }
+    for (let i = 0; i < edges.length - 1; i++) {
+      const a = edges[i], c = Math.min(edges[i + 1], upto); if (c - a < 1e-6 || a > upto) continue;
+      const v = VI(s, zp, (a + c) / 2).V; if (Math.abs(v) < 1e-9) continue;
+      if (G.Yt(c) - G.Yt(a) < 15) continue;
+      /* right of the step if it fits on the canvas, else left of it (never across the line) */
+      const lab = V2(v) + ' V', right = Xv(v) + 6 + measure(ctx, lab, 11.5, 700) <= env.w - 4;
+      L.txt(ctx, lab, right ? Xv(v) + 6 : Xv(v) - 6, (G.Yt(a) + G.Yt(c)) / 2, C.ink, right ? 'left' : 'right', 11.5, 700, {dirs: [[0, 0], [0, 1], [0, -1]]});
+    }
+  }
+  return Xv;
+}
+/* V(z) at time tc in a small plot under the lattice */
+/* o: {ymin} zooms the voltage axis to ymin..7.5 V with a break above 0; o.zticks adds dashed l/4 and l/2 guides */
+function drawCut(ctx, env, L, G, s, tc, y, hh, title, o) {
+  const {C} = env, b = {x: G.box.x, y, w: G.box.w, h: hh};
+  o = o || {};
+  const lo = o.ymin || 0, hi = lo ? 7.5 : 8, brk = lo ? 14 : 0;
+  const Y = v => lo && v <= 0 ? b.y + b.h : b.y + b.h - brk - (clamp(v, lo, hi) - lo) / (hi - lo) * (b.h - brk);
+  const guides = [];
+  if (o.zticks) [0.25, 0.5].forEach(z => {
+    dashed(ctx, b.x + z * b.w, b.y - 4, b.x + z * b.w, b.y + b.h, C.muted, 1.1, [4, 4]);
+    txt(ctx, z === 0.25 ? 'ℓ/4' : 'ℓ/2', b.x + z * b.w, b.y + b.h + 12, C.muted, 'center', 11, 600);
+    L.reserve(b.x + z * b.w - 12, b.y + b.h + 4, 24, 16);
+    L.reserve(b.x + z * b.w - 1, b.y - 4, 2, b.h + 4);   /* keep level labels off the dashed guide */
+    guides.push(L.boxes[L.boxes.length - 1]);
+  });
+  axis(ctx, b.x, b.y + b.h, b.x + b.w + 12, b.y + b.h, null, {});
+  axis(ctx, b.x, b.y + b.h, b.x, b.y - 8, null, {});
+  if (brk) zigzag(ctx, env, b.x, b.y + b.h - brk / 2);
+  L.reserve(b.x - 2, b.y - 10, 4, b.h + 12); L.reserve(b.x, b.y + b.h - 2, b.w + 14, 4);
+  if (env.narrow) L.txt(ctx, title, b.x + 8, b.y - 6, C.e, 'left', 11.5, 700);
+  else L.txt(ctx, title, b.x - 6, b.y - 4, C.e, 'right', 11.5, 700);
+  zProfile(ctx, b, Y, z => VI(s, z, tc).V, C.e, 2.6);
+  const fz = fronts(s, tc).map(f => f.z).filter(z => z > 0.004 && z < 0.996);
+  /* arrows at the fronts first (reserved), placed at mid-step height, then the level labels */
+  fz.forEach(z => { const f = fronts(s, tc).find(q => Math.abs(q.z - z) < 1e-9); const x = b.x + z * b.w;
+    const ym = (Y(VI(s, z - 0.003, tc).V) + Y(VI(s, z + 0.003, tc).V)) / 2;
+    arrow(ctx, x, ym, x + f.dir * 22, ym, f.dir > 0 ? C.e : C.h, 2, 7);
+    L.reserve(Math.min(x, x + f.dir * 22) - 2, ym - 5, 26, 10); });
+  const edges = [0].concat(fz).concat([1]).sort((a, c) => a - c);
+  for (let i = 0; i < edges.length - 1; i++) {
+    const zm = (edges[i] + edges[i + 1]) / 2, v = VI(s, zm, tc).V, lab = V2(v) + ' V';
+    const segW = (edges[i + 1] - edges[i]) * b.w, lw = measure(ctx, lab, 11.5, 700);
+    if (segW > lw + 8) {
+      /* centred if that is clear; else the clear spot in the segment nearest the centre (a z guide can run through the
+         middle); on a phone there may be none, and then the label stays centred and the guide is broken behind it */
+      const x0s = b.x + edges[i] * b.w + 3, x1s = b.x + edges[i + 1] * b.w - 3, lh = 11.5 * 1.3, ly = Y(v) - 11 - 11.5 * 0.65;
+      const clear = (cx, skipGuides) => cx - lw / 2 >= x0s && cx + lw / 2 <= x1s && !L.boxes.some(q => !(skipGuides && guides.includes(q)) &&
+        cx - lw / 2 < q.x + q.w + 5 && cx + lw / 2 + 5 > q.x && ly < q.y + q.h + 2 && ly + lh + 2 > q.y);   /* 5 px of air at the sides */
+      let cx = null;
+      /* first the centre, then the middle of each piece the guides cut the segment into (widest first), then a scan */
+      const cuts = [edges[i]].concat(guides.map(q => (q.x + 1 - b.x) / b.w).filter(z => z > edges[i] && z < edges[i + 1])).concat([edges[i + 1]]);
+      const mids = [zm].concat(cuts.slice(1).map((z, k) => [cuts[k], z]).sort((p, q) => (q[1] - q[0]) - (p[1] - p[0])).map(p => (p[0] + p[1]) / 2));
+      mids.forEach(z => { if (cx == null && clear(b.x + z * b.w)) cx = b.x + z * b.w; });
+      for (let d = 0; d <= segW / 2 && cx == null; d += 2) [b.x + zm * b.w - d, b.x + zm * b.w + d].forEach(c => { if (cx == null && clear(c)) cx = c; });
+      if (cx == null && clear(b.x + zm * b.w, true)) {
+        cx = b.x + zm * b.w;
+        guides.forEach(q => { const gx = q.x + 1;
+          if (Math.abs(gx - cx) < lw / 2 + 3) { ctx.save(); ctx.fillStyle = C.card; ctx.fillRect(gx - 2, ly - 2, 4, lh + 4); ctx.restore(); } });
+      }
+      if (cx != null) L.txt(ctx, lab, cx, Y(v) - 11, C.e, 'center', 11.5, 700, {dirs: [[0, 0]]});
+      else L.txt(ctx, lab, b.x + zm * b.w, Y(v) - 11, C.e, 'center', 11.5, 700, {dirs: [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]});
+    }
+    else if (i === 0) {
+      /* too narrow to centre: start at the axis; if only a z guide is in the way (phones), break the guide behind it */
+      const lx = b.x + 4, lh = 11.5 * 1.3, ly = Y(v) - 11 - 11.5 * 0.65;
+      const hits = L.boxes.filter(q => lx < q.x + q.w + 2 && lx + lw + 2 > q.x && ly < q.y + q.h + 2 && ly + lh + 2 > q.y);
+      if (hits.length && hits.every(q => guides.includes(q))) {
+        hits.forEach(q => { ctx.save(); ctx.fillStyle = C.card; ctx.fillRect(q.x - 1, ly - 2, 4, lh + 4); ctx.restore(); });
+        L.txt(ctx, lab, lx, Y(v) - 11, C.e, 'left', 11.5, 700, {dirs: [[0, 0]]});
+      } else L.txt(ctx, lab, lx, Y(v) - 11, C.e, 'left', 11.5, 700, {dirs: [[0, 0], [0, -1], [-1, 0]]});
+    }
+  }
+  txt(ctx, 'ℓ', b.x + b.w, b.y + b.h + 12, C.muted, 'center', 11, 600);
+  L.reserve(b.x + b.w - 6, b.y + b.h + 4, 12, 16);
+  return b;
+}
+Lesson.walk('w-lat', {
+  animate: false,
+  ratio: w => w < 520 ? 2.0 : 1.0,
+  minH: 460, maxH: 720,
+  steps: [
+    {title: 'Position across, time down', html: r`<p>The top edge is the line, from the generator at \(z = 0\) to the load at \(z = \ell\). Time runs <b>down</b> the two side lines. The ends are marked with their reflection coefficients, \(\Gamma_g\) and \(\Gamma_L\), as on the board.</p><p>Every point of this rectangle is one place at one time.</p>`},
+    {title: 'The first leg', html: r`<p>The first wave leaves the generator at \(t = 0\) and reaches the load at \(t = T\), so it is a straight diagonal from the top-left corner to the right edge at \(T\). Label it with its size, \(V_1^+ = 4\ \text{V}\).</p><p>The board marks \(T\) where this first leg hits the load. So \(T\) is the <b>one-way</b> time, exactly as on your page 1.</p>`},
+    {title: 'Bounce, bounce, bounce', html: r`<p>At each end the leg turns around and is multiplied by that end's Γ: \(V_1^- = \Gamma_L V_1^+ = 2\ \text{V}\) back to the generator at \(2T\), \(V_2^+ = \Gamma_g V_1^- = 0.667\ \text{V}\) to the load at \(3T\), \(V_2^- = 0.333\ \text{V}\) back at \(4T\).</p><p>Orange legs go toward the load, blue legs come back. The zigzag is the whole history of the line.</p>`},
+    {title: 'Stand in the middle', html: r`<p>Now draw the vertical line \(z = \ell/2\) (purple on the board). The zigzag crosses it at \(\tfrac{T}{2}, \tfrac32 T, \tfrac52 T, \tfrac72 T\): once on every leg, so once every \(T\).</p><p>Run a horizontal line from each crossing to a new plot on the right. Your note beside the photo says it: "In between purple lines there are no changes."</p>`},
+    {title: 'The midpoint staircase', html: r`<p>At each crossing the voltage at \(\ell/2\) jumps by the size of that leg:</p><div class="eq">\[V_1^+,\quad V_1^+(1 + \Gamma_L),\]\[V_1^+(1 + \Gamma_L + \Gamma_L\Gamma_g),\]\[V_1^+(1 + \Gamma_L + \Gamma_L\Gamma_g + \Gamma_L^2\Gamma_g)\]</div><p>With numbers: 4, 6, 6.67, 7 V. That is the yellow staircase on the board's green axes (green here), levelling off toward \(7.2\ \text{V}\).</p>`},
+    {title: 'Stand at the load', html: r`<p>At \(z = \ell\) each arriving leg and its reflection happen at the same instant, so the voltage jumps by both at once. Changes only at \(T, 3T, 5T, \dots\): zero until \(T\), then \(V_1^+(1 + \Gamma_L) = 6\ \text{V}\), then \(V_1^+(1 + \Gamma_L)(1 + \Gamma_L\Gamma_g) = 7\ \text{V}\) after \(3T\).</p><p>That is the plot on the left of your second board photo. It leaves the level after \(3T\) unlabelled; it is the 7 V one.</p>`},
+    {title: 'Cut across in time', html: r`<p>A horizontal line is one instant. At \(t = 2.25T\) it crosses the \(V_2^+\) leg at \(z = \ell/4\); at \(t = 2.5T\), at \(z = \ell/2\). Left of the crossing the line is at \(6.67\ \text{V}\), right of it at \(6\ \text{V}\).</p><p>Those are the two little snapshots at the bottom of your Sep 28 page, with the dashed \(\ell/4\) line they share. Your page puts \(2.5T\) on top; here they are in time order, and the voltage axis starts at 5 V so the \(0.67\ \text{V}\) step is easy to see. (Your \(2.5T\) sketch puts the step a touch short of \(\ell/2\); it belongs exactly at the middle.)</p>`}
+  ],
+  draw(ctx, env) {
+    const {w, h, step, C, narrow} = env;
+    const L = labeler(env);
+    /* steps 1-6: the lattice gets the full height (and, before the side plots arrive, the full width);
+       step 7 shrinks it to half height to make room for the two cuts underneath */
+    const G = latGeom(env, step === 6 ? {leftPanel: true, latFrac: 0.5, tmax: 4.4}
+                                      : {leftPanel: step >= 3, full: step <= 2, latH: h - 62 - 36, tmax: 4.4});
+    const cap = ['position across, time down', 'the first leg: V_1^+ reaches the load at T', 'every bounce: × Γ',
+      'the midpoint line: a crossing every T', 'V(ℓ/2, t): a staircase', 'V(ℓ, t): steps only at T, 3T, …', 'horizontal cuts: V(z) at 2.25T and 2.5T'][step];
+    L.txt(ctx, cap, w / 2, 12, C.ink, 'center', 13, 700);
+    drawLattice(ctx, env, L, G, S, {legs: step === 0 ? 0 : step === 1 ? 1 : 5, legLabels: narrow ? 'sym' : 'num', gvals: true});
+    const b = G.box;
+    const showMid = step >= 3 && !(narrow && step >= 5);
+    if (step >= 3) {
+      dashed(ctx, G.Xz(0.5), b.y, G.Xz(0.5), b.y + b.h, C.ink, 1.4, [6, 4]);
+      L.txt(ctx, 'ℓ/2', G.Xz(0.5), b.y - 12, C.ink, 'center', 11.5, 700);
+      [0.5, 1.5, 2.5, 3.5].forEach(q => {
+        /* stop short of the staircase's tick label, so the label does not sit on the dotted line */
+        if (showMid) dashed(ctx, G.Xz(0.5), G.Yt(q), G.rp.x0 - 10 - measure(ctx, tName(q), 11, 600), G.Yt(q), C.muted, 1, [2, 4]);
+        dot(ctx, G.Xz(0.5), G.Yt(q), C.ink, 4);
+      });
+    }
+    if (showMid) drawStair(ctx, env, L, G, G.rp, S, 0.5, {title: 'V(ℓ/2, t)', upto: step >= 4 ? G.tmax : 0, levels: step >= 4});
+    if (step >= 5) {
+      const p = narrow ? G.rp : G.lp;
+      [1, 3].forEach(q => { dot(ctx, G.Xz(1), G.Yt(q), C.ink, 4); if (!narrow) dashed(ctx, p.x1 + 8, G.Yt(q), G.Xz(1), G.Yt(q), C.muted, 1, [2, 4]); });
+      /* on a phone the panel sits right against the lattice, whose own T and 3T labels name the same rows */
+      drawStair(ctx, env, L, G, p, S, 1, {title: 'V(ℓ, t)', titleCol: C.accent, levels: true, ticks: !narrow});
+    }
+    if (step === 6) {
+      [2.25, 2.5].forEach((q, i) => {
+        line(ctx, b.x, G.Yt(q), b.x + b.w, G.Yt(q), C.accent, 1.8);
+        ring(ctx, G.Xz(q - 2), G.Yt(q), C.accent, 4.5, 2.2);
+      });
+      txt(ctx, '2.25T', b.x - 6, G.Yt(2.25), C.accent, 'right', 11, 700);
+      txt(ctx, '2.5T', b.x - 6, G.Yt(2.5), C.accent, 'right', 11, 700);
+      L.reserve(b.x - 40, G.Yt(2.25) - 8, 38, G.Yt(2.5) - G.Yt(2.25) + 16);
+      /* in time order, as in the lattice: 2.25T first, then 2.5T; zoomed to 5-7.5 V so the 0.67 V step shows */
+      const y0 = G.below, avail = h - y0 - 34, hh = (avail - 44) / 2;   /* room under the lower cut for its z tick labels */
+      drawCut(ctx, env, L, G, S, 2.25, y0 + 10, hh, 't = 2.25T', {ymin: 5, zticks: true});
+      drawCut(ctx, env, L, G, S, 2.5, y0 + 10 + hh + 40, hh, 't = 2.5T', {ymin: 5, zticks: true});
+    }
+  }
+});
+
+/* ---------- Chapter 5: lab, a probe and a clock ---------- */
+const LT = 5;
+Lesson.fig('lat-cv', {
+  animate: false,
+  ratio: w => w < 520 ? 1.6 : 0.8,
+  minH: 420, maxH: 580,
+  sliders: {z: {id: 'lat-z', fmt: v => v === 0.5 ? 'ℓ/2' : v === 1 ? 'ℓ (load)' : v === 0 ? '0 (generator)' : v.toFixed(2) + ' ℓ'},
+            t: {id: 'lat-t', fmt: v => tName(v)}},
+  onInput(v) {
+    const q = VI(S, v.z, v.t), arr = arrivals(v.z, 40);
+    /* count every wave, not every distinct time: at the ends a front and its reflection pass at the same instant */
+    let passed = 0;
+    for (let n = 0; n < 40; n++) { if (2 * n + v.z <= v.t + 1e-9) passed++; if (2 * n + 2 - v.z <= v.t + 1e-9) passed++; }
+    const next = arr.find(a => a > v.t + 1e-9);
+    Lesson.out('lat-v', V2(q.V) + ' V');
+    Lesson.out('lat-i', mA(q.I) + ' mA');
+    Lesson.out('lat-n', String(passed));
+    Lesson.out('lat-next', next == null ? '—' : 'at ' + tName(next));
+    const fs = fronts(S, v.t).filter(f => f.z > 0.001 && f.z < 0.999);
+    let say;
+    if (v.z === 1) say = 'At the load each front arrives together with its own reflection, so the voltage changes only at T, 3T, 5T, …, in bigger steps.';
+    else if (v.z === 0) say = 'At the generator the returning front and the new forward front leave together, so changes come at 0, 2T, 4T, ….';
+    else if (Math.abs(v.z - 0.5) < 1e-9) say = 'At the midpoint the crossings are evenly spaced, one every T. Between them, nothing changes.';
+    else say = 'Here the forward and returning fronts arrive ' + (2 * (1 - v.z)).toFixed(2) + 'T apart, then there is a ' + (2 * v.z).toFixed(2) + 'T wait before the next pair.';
+    if (fs.length) say += ' Right now a ' + (fs[0].dir > 0 ? 'forward' : 'returning') + ' front of ' + V2(fs[0].amp) + ' V is at z = ' + fs[0].z.toFixed(2) + 'ℓ.';
+    Lesson.out('lat-say', say);
+  },
+  draw(ctx, env) {
+    const {w, h, C, v, narrow} = env;
+    const L = labeler(env);
+    const G = latGeom(env, {leftPanel: false, latFrac: 0.6, tmax: LT});
+    const b = G.box;
+    drawLattice(ctx, env, L, G, S, {legs: 6, legLabels: null, gvals: false});
+    /* the probe (vertical) and the clock (horizontal) */
+    const xp = G.Xz(v.z), yt = G.Yt(v.t);
+    line(ctx, xp, b.y, xp, b.y + b.h, C.accent, 2);
+    line(ctx, b.x, yt, b.x + b.w, yt, C.accent, 1.6, [6, 4]);
+    arrivals(v.z, LT).forEach(q => dot(ctx, xp, G.Yt(q), C.ink, 3.6));
+    ring(ctx, xp, yt, C.accent, 5, 2.4);
+    L.txt(ctx, 'probe', xp, b.y + b.h + 16, C.accent, 'center', 11.5, 700);
+    /* the clock line runs to the staircase, stopping short of a tick label at the same time */
+    const tickHere = !narrow && arrivals(v.z, LT).some(q => Math.abs(G.Yt(q) - yt) < 9);
+    dashed(ctx, xp, yt, G.rp.x0 - (tickHere ? 10 + measure(ctx, tName(arrivals(v.z, LT).find(q => Math.abs(G.Yt(q) - yt) < 9)), 11, 600) : 0), yt, C.accent, 1, [2, 4]);
+    const Xv = drawStair(ctx, env, L, G, G.rp, S, v.z, {title: 'V at the probe', levels: !narrow, ticks: !narrow});
+    const vq = VI(S, v.z, v.t).V;
+    dot(ctx, Xv(vq), yt, C.ink, 5);
+    if (narrow) {
+      /* right of the staircase if it fits, else left of it, so the value never sits on the staircase's vertical run */
+      const lab = V2(vq) + ' V', fitsR = Xv(vq) + 8 + measure(ctx, lab, 12, 700) <= w - 4;
+      L.txt(ctx, lab, fitsR ? Xv(vq) + 8 : Xv(vq) - 8, yt + 12, C.ink, fitsR ? 'left' : 'right', 12, 700);
+    }
+    const y0 = G.below + 8, hh = h - y0 - 26;
+    /* after 2T nothing on the line is below 6 V, so the cut zooms in (broken axis) to show the small steps */
+    const cb = drawCut(ctx, env, L, G, S, v.t, y0 + 6, hh, narrow ? 'V(z)' : 'V(z) at t', {ymin: v.t >= 2 ? 5 : 0, zticks: true});
+    line(ctx, cb.x + v.z * cb.w, cb.y - 4, cb.x + v.z * cb.w, cb.y + cb.h, C.accent, 1.4, [3, 3]);
+  }
+});
+Lesson.presets('#latlab', {
+  mid:  {'lat-z': 0.5},
+  load: {'lat-z': 1},
+  src:  {'lat-z': 0},
+  t225: {'lat-t': 2.25},
+  t25:  {'lat-t': 2.5}
+});
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,884 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Plane Waves, Part Two</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same graph-paper lesson column as Part One; chapters unfold in beats; E orange, H blue, results and cross products green, matching the board */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --ok:#0f7d4c; --ok-soft:#e1f3e9; --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --ok:#4fd1a2; --ok-soft:#15332b; --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --ok:#4fd1a2; --ok-soft:#15332b; --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+header.top .wrap{padding-block:28px 16px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+h1 .e{color:var(--e)} h1 .h{color:var(--h)}
+.lede{color:var(--muted);margin:0 0 14px;max-width:56ch}
+a{color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;background:var(--card);padding:3px;gap:2px}
+.seg button{font:500 13px/1 var(--f-body);padding:7px 12px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+nav.chapters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.chapters .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.chapters .wrap::-webkit-scrollbar{display:none}
+.prog{height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip .n{font-family:var(--f-mono);margin-right:5px;opacity:.75}
+.chip.done{color:var(--ink)}
+.chip[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .wrap{padding-block:24px 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(27px,6vw,35px);line-height:1.12;margin:4px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:65ch}
+.big{font-size:19px;line-height:1.55}
+.muted{color:var(--muted)}
+.ce{color:var(--e);font-weight:600} .ch-{color:var(--h);font-weight:600} .ca{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 16px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.35em 0 !important}
+.beat{scroll-margin-top:72px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.beat.reveal,.ch.enter{animation:fadeUp .4s ease-out both}
+.cont{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;font:600 15px/1.2 var(--f-body);padding:13px 16px;border-radius:12px;border:1.5px dashed var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer;margin:6px 0 22px}
+.cont:hover{border-style:solid}
+.callout{border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout ul{margin:0;padding-left:20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:20px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px}
+.check input{accent-color:var(--accent);width:18px;height:18px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.btnrow .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.quiz{border:1.5px dashed var(--rule);border-radius:14px;padding:16px;margin:28px 0 8px}
+.quiz .kicker{color:var(--accent)}
+.quiz .q{font-weight:600;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:400 15px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-size:14.5px;margin:12px 0 0}
+.fb strong{font-weight:600}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;counter-reset:s}
+.step{counter-increment:s;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-width:0}
+.step::before{content:"Step " counter(s);display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step .why{color:var(--muted);font-size:14.5px;margin:0}
+.step.reveal{animation:fadeUp .35s ease-out both}
+.stepper-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.s-count{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.result{border:2px solid var(--ink);border-radius:12px;padding:6px 14px;background:var(--card);margin:18px 0}
+.road{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.road button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;font:400 15.5px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.road .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:20px}
+.road .t{color:var(--muted);font-size:14px}
+details{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:12px 0}
+details summary{cursor:pointer;font-weight:600}
+details summary .kicker{display:block;margin-bottom:2px}
+details[open] summary{margin-bottom:8px}
+details .sol{border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
+.diagram{display:block;width:100%;max-width:480px;margin:14px auto}
+.diagram text{font-family:var(--f-body)}
+.pager .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:22px 44px;border-top:1px solid var(--rule)}
+.pager .btn{max-width:48%}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+/* determinant calculator */
+.detgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:8px 0}
+.detgrid label{display:grid;gap:2px;font-size:12.5px;color:var(--muted);font-family:var(--f-mono)}
+.detgrid input{width:100%;font:500 16px/1.2 var(--f-mono);padding:7px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:4px 18px;padding:6px 14px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);font-family:var(--f-mono);font-size:17px;margin:8px 0}
+.det span{text-align:center}
+.det .rA{color:var(--e)} .det .rB{color:var(--h)}
+.expand{font-family:var(--f-mono);font-size:14.5px;line-height:1.9;overflow-x:auto}
+.expand .t{color:var(--muted)}
+.expand .x{color:var(--accent);font-weight:500}
+.cyc{display:flex;gap:6px;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:22px;margin:12px 0 4px}
+.cyc span{padding:6px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--card)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Oct 19 lecture</div>
+  <h1>Plane <span class="e">W</span>a<span class="h">v</span>es, Part Two</h1>
+  <p class="lede">Today's lecture rebuilt from the ground up: what a vector is, what a cross product does, how to get H from E in one line, and what polarization means. Part One is <a href="../plane-waves-from-zero/">here</a> if you need it.</p>
+  <div class="seg" role="group" aria-label="Pacing"><button id="pace-on" aria-pressed="true">Step by step</button><button id="pace-off" aria-pressed="false">Show whole chapter</button></div>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Start">
+  <div class="kicker">Chapter 0</div>
+  <h2>Where we are</h2>
+  <div class="beat">
+  <p>Part One ended with the plane wave. Here it is in one picture, because every single thing today builds on it:</p>
+  <svg class="diagram" viewBox="0 0 480 190" role="img" aria-label="A plane wave: E along x, H along y, traveling along z, with E over H equal to eta">
+    <style>.ot{fill:var(--ink);font-size:14px;font-weight:600}.ol{fill:var(--muted);font-size:12.5px}</style>
+    <line x1="60" y1="120" x2="420" y2="120" stroke="var(--rule)" stroke-width="1.5"/>
+    <path d="M60 120 C 90 60, 120 60, 150 120 S 210 180, 240 120 S 300 60, 330 120 S 390 180, 420 120" fill="none" stroke="var(--e)" stroke-width="2.5"/>
+    <path d="M60 120 C 90 90, 120 90, 150 120 S 210 150, 240 120 S 300 90, 330 120 S 390 150, 420 120" fill="none" stroke="var(--h)" stroke-width="2.5" opacity=".9"/>
+    <line x1="105" y1="120" x2="105" y2="76" stroke="var(--e)" stroke-width="3"/><polygon points="105,70 100,80 110,80" fill="var(--e)"/>
+    <text class="ot" x="112" y="78" style="fill:var(--e)">E along x̂</text>
+    <line x1="105" y1="120" x2="105" y2="98" stroke="var(--h)" stroke-width="3"/><polygon points="105,92 100,102 110,102" fill="var(--h)"/>
+    <text class="ot" x="30" y="104" style="fill:var(--h)">H along ŷ</text>
+    <line x1="340" y1="40" x2="420" y2="40" stroke="var(--muted)" stroke-width="2"/><polygon points="428,40 418,35 418,45" fill="var(--muted)"/>
+    <text class="ol" x="380" y="30" text-anchor="middle">travels along +ẑ</text>
+    <text class="ot" x="240" y="165" text-anchor="middle">|E| ÷ |H| = η   (377 Ω in air)</text>
+  </svg>
+  <div class="result"><div class="eq">\[\Et(z) = \xh\,E_{x0}^{+}\,e^{-jkz}\qquad\qquad \Ht(z) = \yh\,\frac{E_{x0}^{+}}{\eta}\,e^{-jkz}\]</div></div>
+  <p>Today added two things to this picture:</p>
+  <ul class="facts">
+    <li><b>A one-line formula</b> that gives H from E for any direction: H̃ = (1/η) k̂ × Ẽ. The × is a cross product, so we learn that properly first.</li>
+    <li><b>Polarization:</b> what shape the tip of the E arrow draws as time passes. Line, circle, or ellipse.</li>
+  </ul>
+  <p>Tap any step to jump there, or hit Next.</p>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>What a vector is<br><span class="t">Arrows, components, and the hats on x̂ ŷ ẑ</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>The cross product by hand<br><span class="t">Right-hand rule, and the x→y→z cycle</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>The cross product by determinant<br><span class="t">The 3×3 box, expanded one term at a time</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Phasor back to time<br><span class="t">"Is this complex or not?"</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>The H-from-E formula<br><span class="t">H̃ = (1/η) k̂ × Ẽ, and why it's the right-hand rule</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Example: wave going backward<br><span class="t">The sign of k̂ matters</span></span></button></li>
+    <li><button data-go="7"><span class="n">7</span><span>Example: E with two components<br><span class="t">The DIY problem, and the graphical check</span></span></button></li>
+    <li><button data-go="8"><span class="n">8</span><span>Polarization<br><span class="t">Linear, circular, elliptical, animated</span></span></button></li>
+    <li><button data-go="9"><span class="n">9</span><span>Practice, cheat sheet, what's next</span></button></li>
+  </ol>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Vectors" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>What a vector is</h2>
+  <div class="beat">
+  <p>A <b>vector</b> is an arrow. It has a length and a direction, and that's all. E and H are vectors because at any point in space the field pushes with some strength in some direction.</p>
+  <p>To write an arrow down as numbers, we split it into three pieces along the three axes. Those pieces are called <b>components</b>:</p>
+  <div class="eq">\[\mathbf{E} = \xh\,E_x + \yh\,E_y + \zh\,E_z\]</div>
+  <p>The hats matter. <b>x̂</b> (say "x hat") is a special arrow of length exactly 1 pointing along the x axis. It only carries direction. E<sub>x</sub> is a plain number that says how far to go in that direction. So x̂E<sub>x</sub> means "go E<sub>x</sub> units along x." Add the three pieces and you've rebuilt the arrow.</p>
+  <div class="lab" id="vb">
+    <div class="lab-head"><span class="kicker">Try it · build a vector from pieces</span></div>
+    <canvas id="vb-cv" aria-label="3D axes showing the three component arrows and the vector they add up to"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--muted)"></i>x̂, ŷ, ẑ (length 1)</span><span><i class="sw" style="background:var(--e)"></i>the three pieces</span><span><i class="sw" style="background:var(--accent)"></i>the vector they add to</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="vb-x">E<sub>x</sub></label><output id="vb-xo"></output><input type="range" id="vb-x" min="-1" max="1" step="0.1" value="0.8"></div>
+      <div class="ctrl"><label for="vb-y">E<sub>y</sub></label><output id="vb-yo"></output><input type="range" id="vb-y" min="-1" max="1" step="0.1" value="0.5"></div>
+      <div class="ctrl"><label for="vb-z">E<sub>z</sub></label><output id="vb-zo"></output><input type="range" id="vb-z" min="-1" max="1" step="0.1" value="0"></div>
+    </div>
+    <div class="readout"><div><b>Written out</b><span id="vb-r"></span></div><div><b>Length |E|</b><span id="vb-len"></span></div></div>
+  </div>
+  <p>The axes are drawn the way your professor draws them: z up, y to the right, x coming toward you. Keep that picture; every diagram today uses it.</p>
+  </div>
+  <div class="beat">
+  <h3>Three things you'll use constantly</h3>
+  <ul class="facts">
+    <li><b>Scaling.</b> 3x̂ is an arrow three times as long as x̂. −x̂ is x̂ flipped around. (−2)ŷ is ŷ flipped and doubled.</li>
+    <li><b>Length.</b> |E| = √(E<sub>x</sub>² + E<sub>y</sub>² + E<sub>z</sub>²). Pythagoras, three times.</li>
+    <li><b>A unit vector along anything.</b> Divide an arrow by its own length and you get a length-1 arrow pointing the same way. That's what k̂ will be: a unit vector that only says which way the wave travels.</li>
+  </ul>
+  <div class="callout insight"><span class="label">Why phasors don't change this</span><p>In Ẽ = x̂ E<sub>x0</sub> e<sup>−jkz</sup>, the direction part (x̂) and the size part (E<sub>x0</sub> e<sup>−jkz</sup>) are separate. The size part can be complex. The hat is still just a direction. Cross products only act on the hats.</p></div>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="c">
+    <div class="kicker">Quick check</div>
+    <p class="q">What does −2ŷ mean?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">An arrow of length 2 pointing along +y</button>
+      <button class="opt" data-opt="b">The number −2</button>
+      <button class="opt" data-opt="c">An arrow of length 2 pointing along −y</button>
+    </div>
+    <p class="fb" data-for="a" hidden>The minus sign flips the direction. Set E<sub>y</sub> to −1 above and watch which way the piece points.</p>
+    <p class="fb" data-for="b" hidden>The ŷ makes it an arrow, not a number. −2 is how long and which way; ŷ is the axis.</p>
+    <p class="fb" data-for="c" hidden><strong>Right.</strong> ŷ gives the axis, 2 gives the length, the minus flips it.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Cross ×" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>The cross product, by hand</h2>
+  <div class="beat">
+  <p>There are two ways to multiply vectors. The <b>cross product</b>, written A × B, takes two arrows and gives you a <b>third arrow perpendicular to both</b>. That's its whole job. If A and B lie flat on a table, A × B points straight up or straight down out of the table.</p>
+  <p>Which one, up or down? That's the <b>right-hand rule</b>, exactly as your professor said it:</p>
+  <div class="callout insight"><span class="label">Right-hand rule</span><p>Index finger along the first vector. Middle finger along the second vector. Your thumb points along the result.</p></div>
+  <div class="lab" id="cp">
+    <div class="lab-head"><span class="kicker">Try it · every pair of axes</span></div>
+    <div class="btnrow" id="cp-a"><span class="lbl">First (index)</span><button class="btn small" data-v="+x" aria-pressed="false">x̂</button><button class="btn small" data-v="-x" aria-pressed="false">−x̂</button><button class="btn small" data-v="+y" aria-pressed="false">ŷ</button><button class="btn small" data-v="-y" aria-pressed="false">−ŷ</button><button class="btn small" data-v="+z" aria-pressed="true">ẑ</button><button class="btn small" data-v="-z" aria-pressed="false">−ẑ</button></div>
+    <div class="btnrow" id="cp-b"><span class="lbl">Second (middle)</span><button class="btn small" data-v="+x" aria-pressed="true">x̂</button><button class="btn small" data-v="-x" aria-pressed="false">−x̂</button><button class="btn small" data-v="+y" aria-pressed="false">ŷ</button><button class="btn small" data-v="-y" aria-pressed="false">−ŷ</button><button class="btn small" data-v="+z" aria-pressed="false">ẑ</button><button class="btn small" data-v="-z" aria-pressed="false">−ẑ</button></div>
+    <canvas id="cp-cv" aria-label="3D axes showing the first vector, the second vector, and their cross product"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>first</span><span><i class="sw" style="background:var(--h)"></i>second</span><span><i class="sw" style="background:var(--accent)"></i>first × second</span></div>
+    <div class="readout"><div><b>Result</b><span id="cp-r"></span></div><div><b>Swapped</b><span id="cp-s"></span></div></div>
+    <p class="fb" id="cp-say" style="margin-bottom:0"></p>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>The cycle that answers every axis question</h3>
+  <p>For the three axes, there's a pattern you can memorize instead of using your hand every time. Going around the loop <b>forward</b> gives a plus answer:</p>
+  <div class="cyc"><span>x</span>→<span>y</span>→<span>z</span>→<span>x</span></div>
+  <div class="eq">\[\xh\times\yh=\zh\qquad \yh\times\zh=\xh\qquad \zh\times\xh=\yh\]</div>
+  <p>Going <b>backward</b> around the loop gives a minus:</p>
+  <div class="eq">\[\yh\times\xh=-\zh\qquad \zh\times\yh=-\xh\qquad \xh\times\zh=-\yh\]</div>
+  <p>And an axis crossed with itself gives zero, because there's no perpendicular direction to pick:</p>
+  <div class="eq">\[\xh\times\xh = \yh\times\yh = \zh\times\zh = 0\]</div>
+  <div class="callout"><span class="label">Order matters</span><p>A × B = −(B × A). Swapping the order flips the answer. This is different from ordinary multiplication, and it's exactly why your professor keeps saying "first vector, second vector." In H̃ = (1/η) k̂ × Ẽ, k̂ is always first.</p></div>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">What is ẑ × ŷ?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">x̂</button>
+      <button class="opt" data-opt="b">−x̂</button>
+      <button class="opt" data-opt="c">0</button>
+      <button class="opt" data-opt="d">ŷ</button>
+    </div>
+    <p class="fb" data-for="a" hidden>Close. z→y is backward around the cycle (the forward order is y→z). Backward means a minus sign.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> ŷ × ẑ = x̂ is forward around the cycle, so ẑ × ŷ, the swapped order, is −x̂. Try it in the widget.</p>
+    <p class="fb" data-for="c" hidden>Zero only happens when the two vectors are parallel. ẑ and ŷ are perpendicular.</p>
+    <p class="fb" data-for="d" hidden>The answer has to be perpendicular to both ẑ and ŷ. ŷ is one of the inputs, so it can't be the answer.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Determinant" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>The cross product, by determinant</h2>
+  <div class="beat">
+  <p>The hand rule is great for single axes. When a vector has several components, your professor's recommendation is the <b>determinant</b>. It's a mechanical recipe that can't get the sign wrong, which is why he calls it a good exam-time check.</p>
+  <p>Write a 3×3 box. Top row is always x̂ ŷ ẑ. Second row is the components of the <b>first</b> vector. Third row is the components of the <b>second</b> vector:</p>
+  <div class="eq">\[\mathbf{A}\times\mathbf{B} = \begin{vmatrix}\xh &amp; \yh &amp; \zh\\ A_x &amp; A_y &amp; A_z\\ B_x &amp; B_y &amp; B_z\end{vmatrix}\]</div>
+  <p>Then expand it. The rule, which the calculator below does for you so you can watch it:</p>
+  <div class="eq">\[= \xh\,(A_yB_z - A_zB_y)\;-\;\yh\,(A_xB_z - A_zB_x)\;+\;\zh\,(A_xB_y - A_yB_x)\]</div>
+  <p class="muted">Each hat gets the 2×2 box left over when you cover its row and column. The middle one gets a minus sign. That minus is the thing people forget.</p>
+  </div>
+  <div class="beat">
+  <div class="lab" id="dt">
+    <div class="lab-head"><span class="kicker">Try it · type any two vectors</span></div>
+    <div class="btnrow" id="dt-pre"><span class="lbl">From class</span><button class="btn small" data-a="0,0,1" data-b="1,0,0">ẑ × x̂</button><button class="btn small" data-a="0,0,-1" data-b="1,0,0">(−ẑ) × x̂</button><button class="btn small" data-a="0,0,1" data-b="2,1,0">ẑ × (2x̂ + ŷ)</button><button class="btn small" data-a="1,0,0" data-b="0,1,0">x̂ × ŷ</button></div>
+    <div class="detgrid">
+      <label>A<sub>x</sub><input type="number" id="dt-ax" value="0" step="1" min="-5" max="5"></label>
+      <label>A<sub>y</sub><input type="number" id="dt-ay" value="0" step="1" min="-5" max="5"></label>
+      <label>A<sub>z</sub><input type="number" id="dt-az" value="1" step="1" min="-5" max="5"></label>
+      <label>B<sub>x</sub><input type="number" id="dt-bx" value="1" step="1" min="-5" max="5"></label>
+      <label>B<sub>y</sub><input type="number" id="dt-by" value="0" step="1" min="-5" max="5"></label>
+      <label>B<sub>z</sub><input type="number" id="dt-bz" value="0" step="1" min="-5" max="5"></label>
+    </div>
+    <div class="det" id="dt-box"></div>
+    <div class="expand" id="dt-ex"></div>
+    <canvas id="dt-cv" aria-label="3D axes showing A, B, and A cross B"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>A (first)</span><span><i class="sw" style="background:var(--h)"></i>B (second)</span><span><i class="sw" style="background:var(--accent)"></i>A × B</span></div>
+  </div>
+  <p>Notice in the ẑ × x̂ example how five of the six little products are zero and only one survives. That's typical: with unit vectors the determinant is mostly zeros, and the recipe just makes sure you keep the right sign on the one that's left.</p>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="a">
+    <div class="kicker">Quick check</div>
+    <p class="q">In the determinant, which row holds the components of k̂ when you compute k̂ × Ẽ?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">The second row (right under x̂ ŷ ẑ)</button>
+      <button class="opt" data-opt="b">The third row</button>
+      <button class="opt" data-opt="c">The first row</button>
+    </div>
+    <p class="fb" data-for="a" hidden><strong>Right.</strong> First vector in the formula goes in the second row. k̂ is first in k̂ × Ẽ, so it goes right under the hats.</p>
+    <p class="fb" data-for="b" hidden>The third row is for the second vector, which is Ẽ here. Swapping rows flips the sign of the answer, so this matters.</p>
+    <p class="fb" data-for="c" hidden>The first row is always x̂ ŷ ẑ. It never changes.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Time" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Phasor back to time</h2>
+  <div class="beat">
+  <p>You wrote "IS THIS COMPLEX OR NOT?" next to this line in your notes. Good question. Here's the answer slowly.</p>
+  <p>The phasor Ẽ(z) is a <b>recipe</b>, not the actual field. It has no t in it on purpose. To get the real, measurable field at a time t, you follow the rule from Part One:</p>
+  <div class="eq">\[\mathbf{E}(z,t) = \text{Re}\left\{\Et(z)\,e^{j\omega t}\right\}\]</div>
+  <p>Plug in Ẽ(z) = x̂ E<sub>x0</sub><sup>+</sup> e<sup>−jkz</sup>:</p>
+  <div class="eq">\[= \xh\,\text{Re}\left\{E_{x0}^{+}\,e^{-jkz}\,e^{j\omega t}\right\} = \xh\,\text{Re}\left\{E_{x0}^{+}\,e^{j(\omega t - kz)}\right\}\]</div>
+  <p class="muted">The two exponentials merged because e<sup>a</sup>e<sup>b</sup> = e<sup>a+b</sup>. The x̂ came out front because Re{} only acts on numbers, not directions.</p>
+  </div>
+  <div class="beat">
+  <h3>Now the "complex or not" part</h3>
+  <p>The amplitude E<sub>x0</sub><sup>+</sup> is allowed to be a complex number. Any complex number can be written as a size times a phase:</p>
+  <div class="eq">\[E_{x0}^{+} = |E_{x0}^{+}|\,e^{j\phi_0^{+}}\]</div>
+  <p>|E<sub>x0</sub><sup>+</sup>| is a plain positive number, the peak strength. φ<sub>0</sub><sup>+</sup> is just a starting angle. Put that in, merge the exponents again, and take the real part. Re{e<sup>jθ</sup>} = cos θ, so:</p>
+  <div class="result"><div class="eq">\[\mathbf{E}(z,t) = \xh\,|E_{x0}^{+}|\cos(\omega t - kz + \phi_0^{+})\]</div></div>
+  <p><b>So: the phasor can be complex. The time-domain field never is.</b> The complex part of the amplitude only shows up as φ<sub>0</sub><sup>+</sup>, which slides the wave a bit along z. That's what "apparently for a phase difference" in your notes means.</p>
+  <div class="lab" id="pt">
+    <div class="lab-head"><span class="kicker">Try it · what φ₀ does</span><button class="btn small play">Pause</button></div>
+    <canvas id="pt-cv" aria-label="E as a function of z at the current time, with H drawn alongside; changing the phase slides the wave"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>E(z,t)</span><span><i class="sw" style="background:var(--h)"></i>H(z,t) × η</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="pt-A">|E<sub>x0</sub><sup>+</sup>|</label><output id="pt-Ao"></output><input type="range" id="pt-A" min="0.3" max="1" step="0.05" value="1"></div>
+      <div class="ctrl"><label for="pt-p">φ<sub>0</sub><sup>+</sup></label><output id="pt-po"></output><input type="range" id="pt-p" min="-180" max="180" step="5" value="0"></div>
+      <label class="check"><input type="checkbox" id="pt-h" checked> Show H too</label>
+    </div>
+    <div class="readout"><div><b>E(z,t)</b><span id="pt-r"></span></div><div><b>H(z,t)</b><span id="pt-rh"></span></div></div>
+  </div>
+  <p>H does the same thing. It has the same e<sup>−jkz</sup> and the same φ<sub>0</sub><sup>+</sup>, just divided by η and pointing along ŷ:</p>
+  <div class="eq">\[\mathbf{H}(z,t) = \yh\,\frac{|E_{x0}^{+}|}{\eta}\cos(\omega t - kz + \phi_0^{+})\]</div>
+  <p>Same cosine, same phase. The peaks of E and H line up. That's what "in phase" means, and you can see it above: the orange and blue curves never slide apart no matter what φ<sub>0</sub> you choose.</p>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">Ẽ = x̂ 5e<sup>jπ/2</sup> e<sup>−jkz</sup>. What is E(z,t)?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">x̂ 5e<sup>jπ/2</sup> cos(ωt − kz)</button>
+      <button class="opt" data-opt="b">x̂ 5 cos(ωt − kz + π/2)</button>
+      <button class="opt" data-opt="c">x̂ 5j cos(ωt − kz)</button>
+    </div>
+    <p class="fb" data-for="a" hidden>The time-domain field can't have a complex number left in it. The e<sup>jπ/2</sup> becomes a phase inside the cosine.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> |E<sub>x0</sub>| = 5 and φ<sub>0</sub> = π/2. Also note 5e<sup>jπ/2</sup> = 5j, so a "j" in the amplitude is just a 90° phase shift.</p>
+    <p class="fb" data-for="c" hidden>A j in front of a real field makes no physical sense. Convert e<sup>jπ/2</sup> into a phase inside the cosine instead.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="H from E" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>The H-from-E formula</h2>
+  <div class="beat">
+  <p>In Part One we got H by writing out the curl of E as a determinant and grinding through it. Today's lecture gave the shortcut. For <b>any</b> uniform plane wave:</p>
+  <div class="result"><div class="eq">\[\Ht = \frac{1}{\eta}\,\hat{\mathbf{k}}\times\Et \qquad\qquad \Et = -\eta\,\hat{\mathbf{k}}\times\Ht\]</div></div>
+  <p>Three ingredients:</p>
+  <ul class="facts">
+    <li><b>k̂</b> is a unit vector pointing the way the wave travels. For e<sup>−jkz</sup> it's +ẑ. For e<sup>+jkz</sup> it's −ẑ.</li>
+    <li><b>×</b> is the cross product from chapters 2 and 3. k̂ always goes first.</li>
+    <li><b>1/η</b> fixes the size. k̂ has length 1 and is perpendicular to Ẽ, so k̂ × Ẽ comes out the same length as Ẽ. Dividing by η shrinks it to H's size, the same E/H = η from Part One.</li>
+  </ul>
+  <p>Your professor called this "the mathematical expression of the right-hand rule." That's exactly what it is: index finger along k̂, middle finger along E, thumb gives H.</p>
+  <div class="lab" id="he1">
+    <div class="lab-head"><span class="kicker">Try it · the formula, live</span></div>
+    <div class="btnrow" id="he1-k"><span class="lbl">Wave travels</span><button class="btn small" data-v="+z" aria-pressed="true">+ẑ (e<sup>−jkz</sup>)</button><button class="btn small" data-v="-z" aria-pressed="false">−ẑ (e<sup>+jkz</sup>)</button></div>
+    <canvas id="he1-cv" aria-label="3D axes showing the travel direction, E, and the H computed from the formula"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--muted)"></i>k̂</span><span><i class="sw" style="background:var(--e)"></i>E</span><span><i class="sw" style="background:var(--h)"></i>H = (1/η) k̂ × E</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="he1-x">E<sub>x</sub></label><output id="he1-xo"></output><input type="range" id="he1-x" min="-1" max="1" step="0.1" value="1"></div>
+      <div class="ctrl"><label for="he1-y">E<sub>y</sub></label><output id="he1-yo"></output><input type="range" id="he1-y" min="-1" max="1" step="0.1" value="0"></div>
+    </div>
+    <div class="readout"><div><b>ηH =</b><span id="he1-r"></span></div><div><b>Checks</b><span id="he1-c"></span></div></div>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>Example 1, the one you already know</h3>
+  <p>Wave travels +ẑ, E along x̂. Same as Part One, now in three lines:</p>
+  <div class="stepper">
+    <ol class="steps">
+      <li class="step"><div class="eq">\[\Et = \xh\,E_{x0}^{+}e^{-jkz},\qquad \hat{\mathbf{k}} = +\zh\]</div><p class="why">Write down what you know. Minus in the exponent means the wave goes toward +z, so k̂ = +ẑ.</p></li>
+      <li class="step"><div class="eq">\[\Ht = \frac{1}{\eta}\,\zh\times\left(\xh\,E_{x0}^{+}e^{-jkz}\right) = \frac{1}{\eta}\,(\zh\times\xh)\,E_{x0}^{+}e^{-jkz}\]</div><p class="why">Plug into the formula. The size part E<sub>x0</sub><sup>+</sup>e<sup>−jkz</sup> is just a number, so it slides out of the cross product. Only the hats get crossed.</p></li>
+      <li class="step"><div class="eq">\[\zh\times\xh = \begin{vmatrix}\xh &amp; \yh &amp; \zh\\ 0 &amp; 0 &amp; 1\\ 1 &amp; 0 &amp; 0\end{vmatrix} = \yh \qquad\Rightarrow\qquad \Ht = \yh\,\frac{E_{x0}^{+}}{\eta}\,e^{-jkz}\]</div><p class="why">z→x is forward around the cycle, so it's +ŷ. The determinant agrees (try it in chapter 3). Matches Part One exactly.</p></li>
+    </ol>
+    <div class="stepper-controls"><button class="btn primary s-next">Show next step</button><button class="btn s-reset">Start over</button><span class="s-count"></span></div>
+  </div>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="a">
+    <div class="kicker">Quick check</div>
+    <p class="q">Wave travels +ẑ, Ẽ = ŷ E<sub>0</sub> e<sup>−jkz</sup>. Which way does H̃ point?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">−x̂</button>
+      <button class="opt" data-opt="b">+x̂</button>
+      <button class="opt" data-opt="c">+ẑ</button>
+    </div>
+    <p class="fb" data-for="a" hidden><strong>Right.</strong> ẑ × ŷ = −x̂ (backward around the cycle). So H̃ = −x̂ (E<sub>0</sub>/η) e<sup>−jkz</sup>. Set E<sub>x</sub> = 0, E<sub>y</sub> = 1 above to see it.</p>
+    <p class="fb" data-for="b" hidden>Check the order: ẑ × ŷ. z→y is backward around the x→y→z cycle, so there's a minus sign.</p>
+    <p class="fb" data-for="c" hidden>H must be perpendicular to the travel direction, so it can never point along ẑ for a wave going along z.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Backward" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Example: wave going backward</h2>
+  <div class="beat">
+  <p>Now the wave travels toward <b>−z</b>, with E still along +x̂. This is the example that trips people up, because it's tempting to write k̂ = ẑ out of habit.</p>
+  <div class="eq">\[\Et = \xh\,E_{x0}^{-}\,e^{+jkz}\]</div>
+  <p>Two things changed. The exponent is <b>+jkz</b>, because that's the backward-traveling solution from Part One. And the amplitude is labeled E<sup>−</sup> instead of E<sup>+</sup>.</p>
+  <div class="callout"><span class="label">The question someone asked in class</span><p>"Why is it E<sup>−</sup> and not negative?" The minus on top is <b>only a label</b>. It's a name tag that says "this is the amplitude of the backward wave," the same way V<sub>0</sub><sup>+</sup> and V<sub>0</sub><sup>−</sup> labeled forward and backward waves on a transmission line. It doesn't make anything negative. Your professor said you could call it "a" and nothing would change. The actual direction information lives in the exponent sign and in k̂.</p></div>
+  </div>
+  <div class="beat">
+  <div class="stepper">
+    <ol class="steps">
+      <li class="step"><div class="eq">\[\hat{\mathbf{k}} = -\zh\]</div><p class="why">Plus in the exponent means travel toward −z. So k̂ is −ẑ, and you must carry that minus sign. "If you see k̂, don't be tempted to just write ẑ."</p></li>
+      <li class="step"><div class="eq">\[\Ht = \frac{1}{\eta}\,(-\zh)\times\left(\xh\,E_{x0}^{-}e^{+jkz}\right) = \frac{1}{\eta}\,\big((-\zh)\times\xh\big)\,E_{x0}^{-}e^{+jkz}\]</div><p class="why">Same formula, same move: the number part slides out, only hats get crossed.</p></li>
+      <li class="step"><div class="eq">\[(-\zh)\times\xh = \begin{vmatrix}\xh &amp; \yh &amp; \zh\\ 0 &amp; 0 &amp; -1\\ 1 &amp; 0 &amp; 0\end{vmatrix} = -\yh\]</div><p class="why">Second row is now (0, 0, −1). The only surviving product is the ŷ one, and it picks up the −1. Or faster: (−ẑ) × x̂ = −(ẑ × x̂) = −ŷ.</p></li>
+      <li class="step"><div class="eq">\[\Ht = -\yh\,\frac{E_{x0}^{-}}{\eta}\,e^{+jkz}\]</div><p class="why">H flipped to −ŷ. Makes sense: E stayed the same but the wave reversed, so H had to flip for E × H to point the new way.</p></li>
+    </ol>
+    <div class="stepper-controls"><button class="btn primary s-next">Show next step</button><button class="btn s-reset">Start over</button><span class="s-count"></span></div>
+  </div>
+  <p>Go back to the widget in chapter 5, press "−ẑ", and watch H swing from +ŷ to −ŷ while E stays put.</p>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="c">
+    <div class="kicker">Quick check</div>
+    <p class="q">What does the "−" in E<sub>x0</sub><sup>−</sup> do to the math?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">Makes the amplitude negative</button>
+      <button class="opt" data-opt="b">Flips the direction of E</button>
+      <button class="opt" data-opt="c">Nothing. It's a name for the backward wave's amplitude</button>
+    </div>
+    <p class="fb" data-for="a" hidden>No. The amplitude is whatever it is. The superscript is a label, not a sign.</p>
+    <p class="fb" data-for="b" hidden>E's direction is set by the hat (x̂ here). The label on the amplitude doesn't touch it.</p>
+    <p class="fb" data-for="c" hidden><strong>Right.</strong> Pure bookkeeping, so you can tell forward and backward waves apart when both exist at once (which happens after reflections).</p>
+  </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="ch" data-short="DIY" hidden>
+  <div class="kicker">Chapter 7</div>
+  <h2>Example: E with two components</h2>
+  <div class="beat">
+  <p>The DIY problem. Wave travels +ẑ, and E has both an x piece and a y piece:</p>
+  <div class="eq">\[\Et = \xh\,\tilde E_x(z) + \yh\,\tilde E_y(z)\]</div>
+  <p class="muted">Each piece carries its own e<sup>−jkz</sup> inside: Ẽ<sub>x</sub>(z) = E<sub>x0</sub><sup>+</sup>e<sup>−jkz</sup>, and likewise for y. Your professor left them out to save ink and said it changes nothing. We'll do the same.</p>
+  <p>The only new difficulty: the cross product now has two terms to hit. That's the <b>distributive property</b>, which works for cross products just like it does for numbers: a × (b + c) = a × b + a × c.</p>
+  </div>
+  <div class="beat">
+  <div class="stepper">
+    <ol class="steps">
+      <li class="step"><div class="eq">\[\Ht = \frac{1}{\eta}\,\zh\times\left(\xh\,\tilde E_x + \yh\,\tilde E_y\right)\]</div><p class="why">Formula, with k̂ = +ẑ because the wave goes forward.</p></li>
+      <li class="step"><div class="eq">\[\begin{vmatrix}\xh &amp; \yh &amp; \zh\\ 0 &amp; 0 &amp; 1\\ \tilde E_x &amp; \tilde E_y &amp; 0\end{vmatrix}\]</div><p class="why">Determinant. Second row is ẑ = (0, 0, 1). Third row is E's components (Ẽ<sub>x</sub>, Ẽ<sub>y</sub>, 0). Yes, you can put symbols in the box.</p></li>
+      <li class="step"><div class="eq">\[= \xh\,(0\cdot 0 - 1\cdot\tilde E_y)\;-\;\yh\,(0\cdot 0 - 1\cdot\tilde E_x)\;+\;\zh\,(0\cdot\tilde E_y - 0\cdot\tilde E_x)\]</div><p class="why">Expand with the recipe from chapter 3. Most products are zero.</p></li>
+      <li class="step"><div class="eq">\[= -\xh\,\tilde E_y + \yh\,\tilde E_x\]</div><p class="why">The ŷ term had a minus from the recipe and a minus inside, so it came out positive. The x̂ term keeps its minus. ẑ term is zero, as it must be.</p></li>
+      <li class="step"><div class="eq">\[\Ht = \frac{1}{\eta}\left(-\xh\,\tilde E_y + \yh\,\tilde E_x\right)\]</div><p class="why">Done. The x piece of E became the y piece of H, and the y piece of E became the <i>negative</i> x piece of H. Both components got rotated 90° the same way.</p></li>
+    </ol>
+    <div class="stepper-controls"><button class="btn primary s-next">Show next step</button><button class="btn s-reset">Start over</button><span class="s-count"></span></div>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>The graphical check your professor wants on the test</h3>
+  <p>Draw the axes. Draw E with its x and y pieces. Point your index finger along +z, middle finger along E. Your thumb should land on an arrow with a <b>positive y piece and a negative x piece</b>. The math says the same. "Two seconds, and it shows you know how to verify."</p>
+  <div class="lab" id="he2">
+    <div class="lab-head"><span class="kicker">Try it · both components</span></div>
+    <div class="btnrow" id="he2-k"><span class="lbl">Wave travels</span><button class="btn small" data-v="+z" aria-pressed="true">+ẑ</button><button class="btn small" data-v="-z" aria-pressed="false">−ẑ</button></div>
+    <canvas id="he2-cv" aria-label="3D axes showing E with x and y components and the resulting H, with the component pieces dashed"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>E and its pieces</span><span><i class="sw" style="background:var(--h)"></i>H and its pieces</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="he2-x">E<sub>x</sub></label><output id="he2-xo"></output><input type="range" id="he2-x" min="-1" max="1" step="0.1" value="0.8"></div>
+      <div class="ctrl"><label for="he2-y">E<sub>y</sub></label><output id="he2-yo"></output><input type="range" id="he2-y" min="-1" max="1" step="0.1" value="0.6"></div>
+    </div>
+    <div class="readout"><div><b>ηH =</b><span id="he2-r"></span></div><div><b>Checks</b><span id="he2-c"></span></div></div>
+  </div>
+  <div class="callout insight"><span class="label">What if the wave doesn't travel along an axis?</span><p>Someone asked. Answer: nothing changes. k̂ is some unit vector like (0.6, 0, 0.8), E is perpendicular to it, and you do the exact same determinant with those numbers in the rows. It's just messier to draw.</p></div>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">E has pieces E<sub>x</sub> = 3 and E<sub>y</sub> = 4 (times e<sup>−jkz</sup>), wave going +ẑ. What are H's pieces, times η?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">H<sub>x</sub> = 3, H<sub>y</sub> = 4</button>
+      <button class="opt" data-opt="b">H<sub>x</sub> = −4, H<sub>y</sub> = 3</button>
+      <button class="opt" data-opt="c">H<sub>x</sub> = 4, H<sub>y</sub> = −3</button>
+    </div>
+    <p class="fb" data-for="a" hidden>That would make H parallel to E. They have to be perpendicular. Use ηH = −x̂E<sub>y</sub> + ŷE<sub>x</sub>.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> ηH = −x̂(4) + ŷ(3). Check perpendicular: (3)(−4) + (4)(3) = 0. ✓</p>
+    <p class="fb" data-for="c" hidden>That's perpendicular to E, but it's the wrong one of the two: it would make the wave travel toward −z. Set the sliders to 0.6 and 0.8 above and compare.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="ch" data-short="Polarization" hidden>
+  <div class="kicker">Chapter 8</div>
+  <h2>Polarization</h2>
+  <div class="beat">
+  <p>Stand at one spot and watch the E arrow as time passes. Its tip moves. <b>Polarization is the shape the tip draws.</b> That's the whole definition ("the locus traced by the tip of the electric field as a function of time").</p>
+  <p>Every wave so far had E along a single fixed axis, so the tip just moved back and forth on a line. That's <b>linear polarization</b>. The new idea: if E has an x piece and a y piece, and they're <b>out of step in time</b>, the tip can go around in a circle instead.</p>
+  <div class="eq">\[\mathbf{E}(0,t) = \xh\,E_x\cos(\omega t) + \yh\,E_y\cos(\omega t + \delta)\]</div>
+  <p>δ is the phase difference between the y piece and the x piece. Two sliders, one for E<sub>y</sub> and one for δ, give every polarization there is:</p>
+  <div class="lab" id="po">
+    <div class="lab-head"><span class="kicker">Try it · watch the tip of E</span><button class="btn small play">Pause</button></div>
+    <div class="btnrow" id="po-pre"><span class="lbl">Presets</span><button class="btn small" data-ey="0" data-d="0">Linear (x)</button><button class="btn small" data-ey="1" data-d="0">Linear (45°)</button><button class="btn small" data-ey="1" data-d="-90">Right-hand circular</button><button class="btn small" data-ey="1" data-d="90">Left-hand circular</button><button class="btn small" data-ey="0.5" data-d="-90">Elliptical</button></div>
+    <canvas id="po-cv" aria-label="Left: looking at the wave coming toward you, the E arrow and the path its tip traces. Right: the same E arrows laid out along z"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>E and the path of its tip</span><span><i class="sw" style="background:var(--h)"></i>H, rotating with E</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="po-ey">E<sub>y</sub> (with E<sub>x</sub> = 1)</label><output id="po-eyo"></output><input type="range" id="po-ey" min="0" max="1" step="0.05" value="1"></div>
+      <div class="ctrl"><label for="po-d">δ, phase of the y piece</label><output id="po-do"></output><input type="range" id="po-d" min="-180" max="180" step="5" value="-90"></div>
+    </div>
+    <div class="readout"><div><b>Polarization</b><span id="po-cls"></span></div><div><b>Phasor</b><span id="po-ph"></span></div></div>
+    <p class="fb" id="po-say" style="margin-bottom:0"></p>
+  </div>
+  <p>The left panel is the view your professor used: the wave is coming <b>toward you</b> out of the screen (+z points at you), x to the right, y up. The right panel lays the same arrows out along z so you can see the corkscrew.</p>
+  </div>
+  <div class="beat">
+  <h3>The three kinds</h3>
+  <ul class="facts">
+    <li><b>Linear.</b> Tip moves on a straight line. Happens when δ = 0 or 180°, or when one piece is zero. All of Part One was linear.</li>
+    <li><b>Circular.</b> Tip goes around a circle at constant length. Needs <b>two conditions at once</b>: equal amplitudes (E<sub>x</sub> = E<sub>y</sub>) and δ = ±90°. H goes around with it, always perpendicular, because it's still a uniform plane wave.</li>
+    <li><b>Elliptical.</b> Anything in between: the tip goes around but stretches and squashes. This is what you get when circular is attempted but the amplitudes don't quite match or δ isn't quite 90°. Usually not what anyone wants.</li>
+  </ul>
+  <h3>Right-hand vs. left-hand circular</h3>
+  <p>The convention your professor uses (the IEEE standard): <b>point your right thumb the way the wave travels. If E rotates the way your fingers curl, it's right-hand circular (RHCP).</b> If it rotates the other way, left-hand (LHCP).</p>
+  <p>With the wave coming toward you, that means RHCP rotates counterclockwise on the screen. Press the two circular presets and watch the direction flip. The only difference between them is the sign of δ.</p>
+  <div class="callout insight"><span class="label">Why anyone cares</span><p>Satellites mostly use circular polarization, because a circularly polarized signal doesn't care how the receiving antenna is rotated. The cost: the antenna has to produce two perpendicular pieces of E that are exactly 90° apart in phase, which is harder to build than one piece. That's the antenna part of the course, later.</p></div>
+  <p class="muted">Next lecture writes these three cases as phasors and as time-domain expressions. The phasor readout in the widget above is a preview: a j on the y piece is what a 90° phase shift looks like in phasor form.</p>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="c">
+    <div class="kicker">Quick check</div>
+    <p class="q">E<sub>x</sub> = E<sub>y</sub> and δ = 0. What polarization is this?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">Circular</button>
+      <button class="opt" data-opt="b">Elliptical</button>
+      <button class="opt" data-opt="c">Linear, along a 45° line</button>
+    </div>
+    <p class="fb" data-for="a" hidden>Equal amplitudes is only half of circular. You also need δ = ±90°. With δ = 0 both pieces peak at the same instant, so the tip just moves along a diagonal line.</p>
+    <p class="fb" data-for="b" hidden>With δ = 0 the tip never goes around at all. Try the "Linear (45°)" preset.</p>
+    <p class="fb" data-for="c" hidden><strong>Right.</strong> Both pieces rise and fall together, so E always points along the x = y diagonal. Linear, just tilted.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="ch" data-short="Practice" hidden>
+  <div class="kicker">Chapter 9</div>
+  <h2>Practice, cheat sheet, what's next</h2>
+  <div class="beat">
+  <p>Do each one on paper first. The widgets in chapters 3, 5, and 8 will check your answer.</p>
+  <details><summary><span class="kicker">Problem 1</span>Wave travels −ẑ. Ẽ = ŷ E<sub>0</sub> e<sup>+jkz</sup>. Find H̃.</summary>
+    <div class="sol">
+      <p>k̂ = −ẑ. Then (−ẑ) × ŷ = −(ẑ × ŷ) = −(−x̂) = +x̂.</p>
+      <div class="eq">\[\Ht = \xh\,\frac{E_0}{\eta}\,e^{+jkz}\]</div>
+    </div></details>
+  <details><summary><span class="kicker">Problem 2</span>You're given H̃ = x̂ H<sub>0</sub> e<sup>−jkz</sup> instead. Find Ẽ.</summary>
+    <div class="sol">
+      <p>Use the other form: Ẽ = −η k̂ × H̃, with k̂ = +ẑ. ẑ × x̂ = ŷ, so</p>
+      <div class="eq">\[\Et = -\eta\,\yh\,H_0\,e^{-jkz} = -\yh\,\eta H_0\,e^{-jkz}\]</div>
+      <p>Check: E × H direction is (−ŷ) × x̂ = −(ŷ × x̂) = −(−ẑ) = +ẑ. ✓ Travel direction.</p>
+    </div></details>
+  <details><summary><span class="kicker">Problem 3</span>Free space, Ẽ = x̂ 4e<sup>jπ/3</sup> e<sup>−j10z</sup> V/m. Write E(z,t) and H(z,t).</summary>
+    <div class="sol">
+      <p>|E<sub>x0</sub>| = 4, φ<sub>0</sub> = π/3, k = 10 rad/m, so ω = kc = 3×10⁹ rad/s.</p>
+      <div class="eq">\[\mathbf{E}(z,t) = \xh\,4\cos(3\times10^{9}t - 10z + \pi/3)\ \text{V/m}\]</div>
+      <div class="eq">\[\mathbf{H}(z,t) = \yh\,\frac{4}{377}\cos(3\times10^{9}t - 10z + \pi/3) \approx \yh\,0.0106\cos(\ldots)\ \text{A/m}\]</div>
+    </div></details>
+  <details><summary><span class="kicker">Problem 4</span>Wave travels +ẑ, Ẽ = (x̂ 2 + ŷ 5) e<sup>−jkz</sup>. Find H̃ and do the graphical check.</summary>
+    <div class="sol">
+      <p>ηH̃ = −x̂ Ẽ<sub>y</sub> + ŷ Ẽ<sub>x</sub> = (−x̂ 5 + ŷ 2) e<sup>−jkz</sup>, so H̃ = (1/η)(−5x̂ + 2ŷ) e<sup>−jkz</sup>.</p>
+      <p>Check: E·H ∝ (2)(−5) + (5)(2) = 0, perpendicular ✓. Index along z, middle finger along E (mostly +y), thumb lands at mostly −x ✓.</p>
+    </div></details>
+  <details><summary><span class="kicker">Problem 5</span>Classify each (all travel +ẑ): (a) Ẽ = (x̂ + ŷ)E<sub>0</sub>e<sup>−jkz</sup>  (b) Ẽ = (x̂ − jŷ)E<sub>0</sub>e<sup>−jkz</sup>  (c) Ẽ = (x̂ + jŷ)E<sub>0</sub>e<sup>−jkz</sup>  (d) Ẽ = (x̂ + 2jŷ)E<sub>0</sub>e<sup>−jkz</sup></summary>
+    <div class="sol">
+      <p>Read the y piece: its size and its phase relative to the x piece. −j = e<sup>−jπ/2</sup> is δ = −90°. +j is δ = +90°.</p>
+      <ul class="facts">
+        <li>(a) Equal sizes, δ = 0: <b>linear</b> at 45°.</li>
+        <li>(b) Equal sizes, δ = −90°: <b>circular, right-hand</b> (for +ẑ travel).</li>
+        <li>(c) Equal sizes, δ = +90°: <b>circular, left-hand</b>.</li>
+        <li>(d) Sizes 1 and 2, δ = +90°: <b>elliptical</b>.</li>
+      </ul>
+      <p>Punch each into the chapter 8 widget to see it.</p>
+    </div></details>
+  </div>
+  <div class="beat">
+  <h3>Cheat sheet</h3>
+  <div class="card">
+    <div class="eq">\[\xh\times\yh=\zh\quad \yh\times\zh=\xh\quad \zh\times\xh=\yh \qquad \mathbf{A}\times\mathbf{B} = -\mathbf{B}\times\mathbf{A}\]</div>
+    <div class="eq">\[\mathbf{A}\times\mathbf{B} = \begin{vmatrix}\xh &amp; \yh &amp; \zh\\ A_x &amp; A_y &amp; A_z\\ B_x &amp; B_y &amp; B_z\end{vmatrix} = \xh(A_yB_z - A_zB_y) - \yh(A_xB_z - A_zB_x) + \zh(A_xB_y - A_yB_x)\]</div>
+    <div class="eq">\[\Ht = \frac{1}{\eta}\hat{\mathbf{k}}\times\Et \qquad \Et = -\eta\,\hat{\mathbf{k}}\times\Ht \qquad e^{-jkz}\!:\ \hat{\mathbf{k}}=+\zh,\quad e^{+jkz}\!:\ \hat{\mathbf{k}}=-\zh\]</div>
+    <div class="eq">\[\mathbf{E}(z,t) = \text{Re}\{\Et e^{j\omega t}\} = \xh\,|E_{x0}^{+}|\cos(\omega t - kz + \phi_0^{+}) \qquad \eta_0 = 120\pi \approx 377\ \Omega\]</div>
+    <div class="eq">\[\text{linear: } \delta = 0,\pi \text{ or one piece} = 0 \qquad \text{circular: } E_x = E_y,\ \delta = \pm 90^\circ \qquad \text{else elliptical}\]</div>
+  </div>
+  <h3>Where the course goes from here</h3>
+  <p>Your professor laid out the road: polarization in phasor and time form (next lecture), then lossy media, then reflection and transmission of plane waves, then oblique incidence with its special cases (Brewster angle, critical angle, total internal reflection, which is how fiber optics works), and finally antennas, with a lab where you build dipoles and monopoles.</p>
+  <p style="margin-top:18px">Done here? <a href="../plane-waves-3/">Part Three</a> picks up with the Oct 21 lecture: the math behind polarization, lossy media, and skin depth.</p>
+  <p>Stuck anywhere? Bring the chapter number back to chat.</p>
+  </div>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Oct 19 EE 370 notes and the lecture recording.</div></footer>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: {
+      Et:'{\\tilde{\\mathbf{E}}}', Ht:'{\\tilde{\\mathbf{H}}}',
+      xh:'{\\hat{\\mathbf{x}}}', yh:'{\\hat{\\mathbf{y}}}', zh:'{\\hat{\\mathbf{z}}}'
+    }
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MONO="'Spline Sans Mono', ui-monospace, Menlo, monospace";
+const BODY="'Spline Sans', system-ui, sans-serif";
+
+const colors={};
+function readColors(){const cs=getComputedStyle(document.documentElement);['ink','muted','rule','e','h','accent','card','paper'].forEach(k=>colors[k]=cs.getPropertyValue('--'+k).trim());}
+readColors();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);}catch(e){}
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* pacing */
+let paced=true; try{paced=localStorage.getItem('pw2-pace')!=='off';}catch(e){}
+const paceOn=$('#pace-on'),paceOff=$('#pace-off');
+function setPace(v){paced=v;paceOn.setAttribute('aria-pressed',String(v));paceOff.setAttribute('aria-pressed',String(!v));try{localStorage.setItem('pw2-pace',v?'on':'off');}catch(e){}renderBeats(chapters[cur],false);}
+paceOn.addEventListener('click',()=>setPace(true));paceOff.addEventListener('click',()=>setPace(false));
+const shown=new Map();
+function renderBeats(sec,scrollNew){
+  const beats=$$(':scope > .beat',sec);let n=shown.get(sec)||1;if(!paced)n=beats.length;
+  let btn=sec.querySelector(':scope > .cont');
+  beats.forEach((b,i)=>{const was=b.hidden;b.hidden=i>=n;if(was&&!b.hidden&&scrollNew){b.classList.add('reveal');b.addEventListener('animationend',()=>b.classList.remove('reveal'),{once:true});}});
+  if(n<beats.length){if(!btn){btn=document.createElement('button');btn.className='cont';btn.type='button';btn.addEventListener('click',()=>{shown.set(sec,(shown.get(sec)||1)+1);renderBeats(sec,true);});}
+    btn.textContent='Continue ↓';beats[n-1].after(btn);}
+  else if(btn)btn.remove();
+  if(scrollNew&&n>1&&n<=beats.length){beats[n-1].scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});}
+}
+
+/* chapters */
+const chapters=$$('.ch'); const chipsEl=$('#chips'); let cur=0; const prog=$('#prog');
+const chips=chapters.map((c,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<span class="n">'+i+'</span>'+c.dataset.short;b.addEventListener('click',()=>go(i));chipsEl.appendChild(b);return b;});
+const prev=$('#prev'), next=$('#next');
+function go(i,scroll=true){
+  const from=cur;cur=Math.max(0,Math.min(chapters.length-1,i));
+  chapters.forEach((c,k)=>{c.hidden=k!==cur;});
+  if(scroll&&from!==cur){const c=chapters[cur];c.classList.add('enter');c.addEventListener('animationend',()=>c.classList.remove('enter'),{once:true});}
+  renderBeats(chapters[cur],false);
+  chips.forEach((b,k)=>{b.setAttribute('aria-current',k===cur?'step':'false');b.classList.toggle('done',k<cur);});
+  prog.style.width=((cur+1)/chapters.length*100)+'%';
+  prev.disabled=cur===0;next.disabled=cur===chapters.length-1;
+  next.textContent=cur===chapters.length-1?'You made it':'Next: '+chapters[cur+1].dataset.short+' →';
+  const ch=chips[cur]; chipsEl.scrollLeft=ch.offsetLeft-chipsEl.clientWidth/2+ch.offsetWidth/2;
+  try{localStorage.setItem('pw2-ch',String(cur));}catch(e){}
+  if(scroll){const navH=$('nav.chapters').offsetHeight;window.scrollTo({top:Math.max(0,$('#main').offsetTop-navH-4),behavior:'auto'});}
+}
+prev.addEventListener('click',()=>go(cur-1)); next.addEventListener('click',()=>go(cur+1));
+$$('#road button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+let start=0;
+const hm=/^#ch(\d+)$/.exec(location.hash||''); if(hm) start=+hm[1];
+else { try{const s=localStorage.getItem('pw2-ch'); if(s!==null&&+s<chapters.length) start=+s;}catch(e){} }
+paceOn.setAttribute('aria-pressed',String(paced));paceOff.setAttribute('aria-pressed',String(!paced));
+go(start,false);
+
+/* quizzes */
+$$('.quiz').forEach(q=>{const ans=q.dataset.answer;const opts=$$('.opt',q);opts.forEach(b=>b.addEventListener('click',()=>{opts.forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.dataset.opt===ans?'right':'wrong');$$('.fb',q).forEach(f=>f.hidden=f.dataset.for!==b.dataset.opt);}));});
+
+/* steppers */
+$$('.stepper').forEach(s=>{const steps=$$('.step',s);let n=1;const nx=$('.s-next',s),rs=$('.s-reset',s),cnt=$('.s-count',s);
+  function render(anim){steps.forEach((st,i)=>{const was=st.hidden;st.hidden=i>=n;if(anim&&was&&!st.hidden){st.classList.add('reveal');st.addEventListener('animationend',()=>st.classList.remove('reveal'),{once:true});}});
+    cnt.textContent='Step '+n+' of '+steps.length;nx.disabled=n>=steps.length;nx.textContent=n>=steps.length?'All steps shown':'Show next step';}
+  nx.addEventListener('click',()=>{if(n<steps.length){n++;render(true);steps[n-1].scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});}});
+  rs.addEventListener('click',()=>{n=1;render(false);});render(false);});
+
+function group(sel,cb){const btns=$$(sel+' button');btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cb(b);}));}
+
+/* canvas helpers */
+function setupCanvas(cv,hOf){const ctx=cv.getContext('2d');const st={cv,ctx,w:0,h:0};
+  st.size=function(){const w=cv.parentElement.clientWidth;if(!w)return;const h=Math.round(hOf(w));const d=window.devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);st.w=w;st.h=h;};
+  st.size();return st;}
+function arrow(ctx,x1,y1,x2,y2,color,lw,head){lw=lw||2;head=head||8;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw;ctx.lineCap='round';const L=Math.hypot(x2-x1,y2-y1);if(L<1.5)return;const a=Math.atan2(y2-y1,x2-x1);const hh=Math.min(head,L*0.45);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-hh*0.6*Math.cos(a),y2-hh*0.6*Math.sin(a));ctx.stroke();ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-hh*Math.cos(a-0.42),y2-hh*Math.sin(a-0.42));ctx.lineTo(x2-hh*Math.cos(a+0.42),y2-hh*Math.sin(a+0.42));ctx.closePath();ctx.fill();}
+function line(ctx,x1,y1,x2,y2,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function label(ctx,txt,x,y,color,align,size,font){ctx.fillStyle=color;ctx.font=(size||12)+'px '+(font||MONO);ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(txt,x,y);}
+function dot(ctx,x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+
+const widgets=[];
+function addWidget(root,cv,hOf,draw){const w={st:setupCanvas(cv,hOf),t:0,playing:!reduce,draw};
+  const pb=root.querySelector('.play'); if(pb){const sync=()=>pb.textContent=w.playing?'Pause':'Play';sync();pb.addEventListener('click',()=>{w.playing=!w.playing;sync();});}
+  widgets.push(w);return w;}
+
+/* Board-style 3D: z up, y right, x toward the viewer (down-left) */
+function board(w,h,scale){const s=scale||Math.min(h*0.3,w*0.22,95);return {s,P:(x,y,z)=>[w/2+y*s-x*0.6*s, h/2+10-z*s+x*0.45*s]};}
+function boardAxes(ctx,B,L){L=L||1.45;const {P}=B;const o=P(0,0,0);
+  line(ctx,...P(0,-L*0.5,0),...o,colors.rule,1);line(ctx,...P(0,0,-L*0.4),...o,colors.rule,1);line(ctx,...P(-L*0.5,0,0),...o,colors.rule,1);
+  arrow(ctx,...o,...P(L,0,0),colors.muted,1.3,7);arrow(ctx,...o,...P(0,L,0),colors.muted,1.3,7);arrow(ctx,...o,...P(0,0,L),colors.muted,1.3,7);
+  const px=P(L,0,0),py=P(0,L,0),pz=P(0,0,L);label(ctx,'x',px[0]-8,px[1]+8,colors.muted,'center',13,BODY);label(ctx,'y',py[0]+10,py[1],colors.muted,'center',13,BODY);label(ctx,'z',pz[0],pz[1]-10,colors.muted,'center',13,BODY);}
+function vec(ctx,B,v,color,lw,name,k){k=k||1;const t=B.P(v[0]*k,v[1]*k,v[2]*k);if(Math.hypot(v[0],v[1],v[2])<0.02){dot(ctx,...B.P(0,0,0),4,color);return;}arrow(ctx,...B.P(0,0,0),...t,color,lw,11);if(name){const dx=(v[1]*k)*0+(v[0]?-12:0)+(v[1]?12*Math.sign(v[1]):0),dy=(v[2]?-13*Math.sign(v[2]):0)+(v[0]?10*Math.sign(v[0]):0);label(ctx,name,t[0]+dx,t[1]+dy,color,'center',14,BODY);}}
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const UV={'+x':[1,0,0],'-x':[-1,0,0],'+y':[0,1,0],'-y':[0,-1,0],'+z':[0,0,1],'-z':[0,0,-1]};
+const HATS=['x̂','ŷ','ẑ'];
+function vname(v){const nz=v.map((c,i)=>[c,i]).filter(([c])=>Math.abs(c)>1e-9);if(!nz.length)return '0';return nz.map(([c,i],j)=>{const a=Math.abs(c);const s=c<0?'−':(j?'+ ':'');const num=Math.abs(a-1)<1e-9?'':(Number.isInteger(a)?a:a.toFixed(1));return s+num+HATS[i];}).join(' ');}
+function hatname(v){const i=v.findIndex(c=>Math.abs(c)>1e-9);if(i<0)return '0';return (v[i]<0?'−':'')+HATS[i];}
+
+/* ---- Vector builder (ch1) ---- */
+(function(){const root=$('#vb');const X=$('#vb-x'),Y=$('#vb-y'),Z=$('#vb-z');
+  function txt(){const v=[+X.value,+Y.value,+Z.value];$('#vb-xo').textContent=v[0].toFixed(1);$('#vb-yo').textContent=v[1].toFixed(1);$('#vb-zo').textContent=v[2].toFixed(1);
+    $('#vb-r').textContent='E = '+v[0].toFixed(1)+' x̂ '+(v[1]<0?'− ':'+ ')+Math.abs(v[1]).toFixed(1)+' ŷ '+(v[2]<0?'− ':'+ ')+Math.abs(v[2]).toFixed(1)+' ẑ';$('#vb-len').textContent=Math.hypot(...v).toFixed(2);}
+  [X,Y,Z].forEach(i=>i.addEventListener('input',txt));txt();
+  addWidget(root,$('#vb-cv'),w=>Math.max(250,Math.min(300,w*0.56)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const B=board(w,h);boardAxes(ctx,B);const {P}=B;
+    const v=[+X.value,+Y.value,+Z.value];
+    vec(ctx,B,[1,0,0],colors.muted,2,null);vec(ctx,B,[0,1,0],colors.muted,2,null);vec(ctx,B,[0,0,1],colors.muted,2,null);
+    const p0=P(0,0,0),p1=P(v[0],0,0),p2=P(v[0],v[1],0),p3=P(v[0],v[1],v[2]);
+    arrow(ctx,...p0,...p1,colors.e,2.2,8);arrow(ctx,...p1,...p2,colors.e,2.2,8);arrow(ctx,...p2,...p3,colors.e,2.2,8);
+    line(ctx,...p3,...P(v[0],v[1],0),colors.rule,1,[3,3]);
+    arrow(ctx,...p0,...p3,colors.accent,3.2,11);
+    label(ctx,'E',p3[0]+12,p3[1]-10,colors.accent,'center',15,BODY);
+    if(Math.abs(v[0])>0.15)label(ctx,v[0].toFixed(1)+'x̂',(p0[0]+p1[0])/2-14,(p0[1]+p1[1])/2+8,colors.e,'center',12);
+    if(Math.abs(v[1])>0.15)label(ctx,v[1].toFixed(1)+'ŷ',(p1[0]+p2[0])/2,(p1[1]+p2[1])/2+14,colors.e,'center',12);
+    if(Math.abs(v[2])>0.15)label(ctx,v[2].toFixed(1)+'ẑ',(p2[0]+p3[0])/2+18,(p2[1]+p3[1])/2,colors.e,'center',12);
+  });})();
+
+/* ---- Cross product picker (ch2) ---- */
+(function(){const root=$('#cp');let a='+z',b='+x';
+  const fingers={'+x':'index toward you (x)','-x':'index away from you (−x)','+y':'index to the right (y)','-y':'index to the left (−y)','+z':'index up (z)','-z':'index down (−z)'};
+  function txt(){const A=UV[a],Bv=UV[b],C=cross(A,Bv),D=cross(Bv,A);$('#cp-r').textContent=hatname(A)+' × '+hatname(Bv)+' = '+hatname(C);$('#cp-s').textContent=hatname(Bv)+' × '+hatname(A)+' = '+hatname(D);
+    const say=$('#cp-say');if(hatname(C)==='0')say.textContent='Parallel arrows have no perpendicular to pick, so the cross product is zero.';
+    else say.textContent='Right hand: '+fingers[a]+', middle finger along '+hatname(Bv)+'. Your thumb points along '+hatname(C)+'. Swap the order and the thumb flips.';}
+  group('#cp-a',x=>{a=x.dataset.v;txt();});group('#cp-b',x=>{b=x.dataset.v;txt();});txt();
+  addWidget(root,$('#cp-cv'),w=>Math.max(250,Math.min(300,w*0.56)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const B=board(w,h);boardAxes(ctx,B);
+    const A=UV[a],Bv=UV[b],C=cross(A,Bv);
+    vec(ctx,B,A,colors.e,3.2,'first',0.95);vec(ctx,B,Bv,colors.h,3.2,'second',1.05);vec(ctx,B,C,colors.accent,3.6,'result',1.15);
+  });})();
+
+/* ---- Determinant calculator (ch3) ---- */
+(function(){const root=$('#dt');const ids=['ax','ay','az','bx','by','bz'];const el=Object.fromEntries(ids.map(k=>[k,$('#dt-'+k)]));
+  const f=v=>Number.isInteger(v)?String(v):v.toFixed(1);const neg=v=>v<0?'('+f(v)+')':f(v);
+  function vals(){return ids.map(k=>{const v=parseFloat(el[k].value);return isNaN(v)?0:v;});}
+  function upd(){const [ax,ay,az,bx,by,bz]=vals();
+    $('#dt-box').innerHTML='<span>x̂</span><span>ŷ</span><span>ẑ</span><span class="rA">'+f(ax)+'</span><span class="rA">'+f(ay)+'</span><span class="rA">'+f(az)+'</span><span class="rB">'+f(bx)+'</span><span class="rB">'+f(by)+'</span><span class="rB">'+f(bz)+'</span>';
+    const cx=ay*bz-az*by,cy=-(ax*bz-az*bx),cz=ax*by-ay*bx;
+    $('#dt-ex').innerHTML='<div><span class="x">x̂</span> <span class="t">(A<sub>y</sub>B<sub>z</sub> − A<sub>z</sub>B<sub>y</sub>)</span> = x̂ ('+neg(ay)+'·'+neg(bz)+' − '+neg(az)+'·'+neg(by)+') = <b>'+f(cx)+' x̂</b></div>'+
+      '<div><span class="x">− ŷ</span> <span class="t">(A<sub>x</sub>B<sub>z</sub> − A<sub>z</sub>B<sub>x</sub>)</span> = −ŷ ('+neg(ax)+'·'+neg(bz)+' − '+neg(az)+'·'+neg(bx)+') = <b>'+f(cy)+' ŷ</b></div>'+
+      '<div><span class="x">+ ẑ</span> <span class="t">(A<sub>x</sub>B<sub>y</sub> − A<sub>y</sub>B<sub>x</sub>)</span> = ẑ ('+neg(ax)+'·'+neg(by)+' − '+neg(ay)+'·'+neg(bx)+') = <b>'+f(cz)+' ẑ</b></div>'+
+      '<div style="margin-top:4px">A × B = <b style="color:var(--accent)">'+vname([cx,cy,cz])+'</b></div>';}
+  ids.forEach(k=>el[k].addEventListener('input',upd));
+  $$('#dt-pre button').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.a.split(','),bb=b.dataset.b.split(',');[el.ax.value,el.ay.value,el.az.value]=a;[el.bx.value,el.by.value,el.bz.value]=bb;upd();}));upd();
+  addWidget(root,$('#dt-cv'),w=>Math.max(230,Math.min(270,w*0.5)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const B=board(w,h);boardAxes(ctx,B);
+    const [ax,ay,az,bx,by,bz]=vals();const A=[ax,ay,az],Bv=[bx,by,bz],C=cross(A,Bv);const m=Math.max(1,Math.hypot(...A),Math.hypot(...Bv),Math.hypot(...C)*0.7);
+    vec(ctx,B,A,colors.e,3,'A',1/m);vec(ctx,B,Bv,colors.h,3,'B',1/m);vec(ctx,B,C,colors.accent,3.4,'A×B',0.7/m);
+  });})();
+
+/* ---- Phasor to time (ch4) ---- */
+(function(){const root=$('#pt');const A=$('#pt-A'),Pp=$('#pt-p'),Hc=$('#pt-h');
+  function txt(){const a=+A.value,p=+Pp.value;$('#pt-Ao').textContent=a.toFixed(2);$('#pt-po').textContent=p+'°';const ph=p===0?'':(p<0?' − '+(-p)+'°':' + '+p+'°');
+    $('#pt-r').textContent='x̂ '+a.toFixed(2)+' cos(ωt − kz'+ph+')';$('#pt-rh').textContent='ŷ ('+a.toFixed(2)+'/η) cos(ωt − kz'+ph+')';}
+  [A,Pp].forEach(i=>i.addEventListener('input',txt));txt();
+  const om=2*Math.PI*0.35,k=2*Math.PI,zs=3;
+  addWidget(root,$('#pt-cv'),w=>Math.max(190,Math.min(240,w*0.46)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const a=+A.value,p=+Pp.value*Math.PI/180;
+    const left=14,right=14,mid=h*0.5,amp=h*0.36;const X=z=>left+z/zs*(w-left-right),Y=v=>mid-v*amp;
+    line(ctx,left,mid,w-right,mid,colors.rule,1);for(let n=1;n<zs;n++){line(ctx,X(n),mid-4,X(n),mid+4,colors.muted,1);label(ctx,n+'λ',X(n),h-10,colors.muted,'center');}label(ctx,'z →',w-right,h-10,colors.muted,'right');
+    function plot(f,color,lw,alpha){ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.beginPath();for(let i=0;i<=300;i++){const z=i/300*zs;i?ctx.lineTo(X(z),Y(f(z))):ctx.moveTo(X(z),Y(f(z)));}ctx.stroke();ctx.globalAlpha=1;}
+    plot(z=>a*Math.cos(om*t-k*z),colors.rule,1.4,1);
+    if(Hc.checked)plot(z=>a*Math.cos(om*t-k*z+p),colors.h,2,0.85);
+    plot(z=>a*Math.cos(om*t-k*z+p),colors.e,2.6,1);
+    label(ctx,'grey: the same wave with φ₀ = 0',left+4,14,colors.muted,'left',11);
+  });})();
+
+/* ---- H from E (ch5, ch7) ---- */
+function hFromE(id,defs){const root=$('#'+id);let kd='+z';const X=$('#'+id+'-x'),Y=$('#'+id+'-y');X.value=defs[0];Y.value=defs[1];
+  function txt(){const E=[+X.value,+Y.value,0],K=UV[kd],H=cross(K,E);$('#'+id+'-xo').textContent=(+X.value).toFixed(1);$('#'+id+'-yo').textContent=(+Y.value).toFixed(1);
+    $('#'+id+'-r').textContent=vname(H);const dotp=E[0]*H[0]+E[1]*H[1];const ExH=cross(E,H);const ok=ExH[2]*K[2]>0;
+    $('#'+id+'-c').textContent=(Math.hypot(...E)<0.05?'E is zero':('E·H = '+dotp.toFixed(1)+' ✓   E×H → '+(ok?hatname(K)+' ✓':'?')));}
+  [X,Y].forEach(i=>i.addEventListener('input',txt));group('#'+id+'-k',b=>{kd=b.dataset.v;txt();});txt();
+  addWidget(root,$('#'+id+'-cv'),w=>Math.max(250,Math.min(300,w*0.56)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const B=board(w,h);boardAxes(ctx,B);const {P}=B;
+    const E=[+X.value,+Y.value,0],K=UV[kd],H=cross(K,E);
+    vec(ctx,B,K,colors.muted,2.2,'k̂',1.25);
+    ctx.globalAlpha=0.6;line(ctx,...P(0,0,0),...P(E[0],0,0),colors.e,1.5,[4,3]);line(ctx,...P(E[0],0,0),...P(E[0],E[1],0),colors.e,1.5,[4,3]);
+    line(ctx,...P(0,0,0),...P(H[0],0,0),colors.h,1.5,[4,3]);line(ctx,...P(H[0],0,0),...P(H[0],H[1],0),colors.h,1.5,[4,3]);ctx.globalAlpha=1;
+    vec(ctx,B,E,colors.e,3.2,'E');vec(ctx,B,H,colors.h,3.2,'H');
+  });}
+hFromE('he1',[1,0]);hFromE('he2',[0.8,0.6]);
+
+/* ---- Polarization (ch8) ---- */
+(function(){const root=$('#po');const EY=$('#po-ey'),D=$('#po-d');
+  function cls(){const ey=+EY.value,d=+D.value;const dd=((d%360)+360)%360;const lin=ey<0.03||Math.abs(dd)<3||Math.abs(dd-180)<3||Math.abs(dd-360)<3;
+    if(lin)return ['Linear','The two pieces rise and fall together (or one is missing), so the tip only moves along a line.'];
+    const circ=Math.abs(ey-1)<0.03&&(Math.abs(dd-90)<3||Math.abs(dd-270)<3);
+    if(circ){const rh=Math.abs(dd-270)<3;return [rh?'Circular, right-hand':'Circular, left-hand',rh?'Equal pieces, 90° apart. Wave coming at you, E goes counterclockwise: thumb toward you, fingers curl this way. Right-hand.':'Equal pieces, 90° apart, but E goes clockwise with the wave coming at you. Left-hand.'];}
+    return ['Elliptical',Math.abs(ey-1)<0.03?'δ isn’t ±90°, so the tip goes around but the circle is squashed into an ellipse.':'The two pieces have different sizes, so the tip goes around an ellipse instead of a circle.'];}
+  function txt(){const ey=+EY.value,d=+D.value;$('#po-eyo').textContent=ey.toFixed(2);$('#po-do').textContent=d+'°';const [c,s]=cls();$('#po-cls').textContent=c;$('#po-say').textContent=s;
+    let yph;if(d===0)yph='';else if(d===90)yph='j';else if(d===-90)yph='−j';else if(Math.abs(d)===180)yph='−';else yph='e^{j'+d+'°}';
+    $('#po-ph').textContent=ey===0?'Ẽ = x̂ E₀ e^{−jkz}':'Ẽ = (x̂ + '+yph+(ey===1?'':ey.toFixed(2))+' ŷ) E₀ e^{−jkz}';}
+  [EY,D].forEach(i=>i.addEventListener('input',txt));
+  $$('#po-pre button').forEach(b=>b.addEventListener('click',()=>{EY.value=b.dataset.ey;D.value=b.dataset.d;txt();}));txt();
+  const om=1.6;
+  addWidget(root,$('#po-cv'),w=>w<520?Math.max(420,w*0.95):Math.max(240,Math.min(290,w*0.5)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const ey=+EY.value,d=+D.value*Math.PI/180;
+    const stacked=w<520;const pw=stacked?w:w*0.46,ph=stacked?h*0.5:h;
+    /* left: end-on view, wave coming toward you */
+    const cx=pw/2,cy=ph/2,R=Math.min(pw,ph)*0.36;
+    line(ctx,cx-R-14,cy,cx+R+14,cy,colors.rule,1);line(ctx,cx,cy-R-14,cx,cy+R+14,colors.rule,1);
+    label(ctx,'x',cx+R+10,cy-10,colors.muted,'center',13,BODY);label(ctx,'y',cx+10,cy-R-8,colors.muted,'center',13,BODY);
+    ctx.strokeStyle=colors.ink;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(cx,cy,7,0,Math.PI*2);ctx.stroke();dot(ctx,cx,cy,2.5,colors.ink);label(ctx,'z toward you',cx-12,cy+16,colors.muted,'center',10.5);
+    const Ef=s=>[Math.cos(s),ey*Math.cos(s+d)];
+    ctx.strokeStyle=colors.e;ctx.lineWidth=1.6;ctx.globalAlpha=0.5;ctx.beginPath();for(let i=0;i<=120;i++){const s=i/120*Math.PI*2;const [x,y]=Ef(s);i?ctx.lineTo(cx+x*R,cy-y*R):ctx.moveTo(cx+x*R,cy-y*R);}ctx.stroke();ctx.globalAlpha=1;
+    const [ex,eyv]=Ef(om*t);const hx=-eyv,hy=ex;
+    arrow(ctx,cx,cy,cx+hx*R,cy-hy*R,colors.h,2.2,9);arrow(ctx,cx,cy,cx+ex*R,cy-eyv*R,colors.e,3.2,11);
+    dot(ctx,cx+ex*R,cy-eyv*R,4,colors.e);
+    /* right: along z */
+    const ox=stacked?0:pw+10,oy=stacked?ph:0,rw=stacked?w:w-pw-10,rh=stacked?h-ph:h;
+    const zL=rw-40;const sx=Math.min(rh*0.3,60);const Q=(x,y,z)=>[ox+20+z*zL-x*0.5*sx,oy+rh/2-y*sx*0.9+x*0.35*sx];
+    arrow(ctx,...Q(0,0,0),...Q(0,0,1.02),colors.muted,1.3,7);label(ctx,'z',Q(0,0,1.02)[0]-6,Q(0,0,1.02)[1]+12,colors.muted,'center',13,BODY);
+    arrow(ctx,...Q(0,0,0),...Q(1.2,0,0),colors.muted,1.2,6);label(ctx,'x',Q(1.2,0,0)[0]-8,Q(1.2,0,0)[1]+4,colors.muted,'center',12,BODY);
+    arrow(ctx,...Q(0,0,0),...Q(0,1.2,0),colors.muted,1.2,6);label(ctx,'y',Q(0,1.2,0)[0],Q(0,1.2,0)[1]-9,colors.muted,'center',12,BODY);
+    const k=2*Math.PI*1.6;const N=160;
+    ctx.strokeStyle=colors.e;ctx.lineWidth=1.8;ctx.beginPath();for(let i=0;i<=N;i++){const z=i/N;const [x,y]=Ef(om*t-k*z);const p=Q(x*0.9,y*0.9,z);i?ctx.lineTo(...p):ctx.moveTo(...p);}ctx.stroke();
+    for(let i=0;i<=24;i++){const z=i/24;const [x,y]=Ef(om*t-k*z);arrow(ctx,...Q(0,0,z),...Q(x*0.9,y*0.9,z),colors.e,1.4,5);}
+    label(ctx,'the same arrows, laid out along z',ox+rw/2,oy+rh-10,colors.muted,'center',10.5);
+  });})();
+
+/* animation loop */
+let last=performance.now();
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+  for(const w of widgets){const cv=w.st.cv;if(!cv.offsetParent)continue;const pw=cv.parentElement.clientWidth;if(pw&&pw!==w.st.w)w.st.size();if(!w.st.w)continue;if(w.playing)w.t+=dt;w.draw();}
+  requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,471 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Midterm 2 Playbook</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: graph-paper lesson column; one chapter per problem type, each a Next/Back walkthrough of the professor's own procedure. Light per screen. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+header.top .wrap{padding-block:28px 16px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 6px;max-width:58ch}
+a{color:var(--accent)}
+nav.chapters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.chapters .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.chapters .wrap::-webkit-scrollbar{display:none}
+.prog{height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip .n{font-family:var(--f-mono);margin-right:5px;opacity:.75}
+.chip.done{color:var(--ink)}
+.chip[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .wrap{padding-block:24px 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(27px,6vw,35px);line-height:1.12;margin:4px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:65ch}
+.muted{color:var(--muted)}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 16px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.35em 0 !important}
+.idea{background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:4px 0 20px}
+.idea .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.idea p{margin:0;font-size:18px;line-height:1.45;font-weight:500}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ch.enter{animation:fadeUp .4s ease-out both}
+.callout{border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout.bad{background:var(--bad-soft)}
+.callout.bad .label{color:var(--bad)}
+.callout ul{margin:0;padding-left:20px}
+.callout li{margin-bottom:5px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:20px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctrl input[type=number]{grid-column:1/-1;width:100%;font:500 16px/1.2 var(--f-mono);padding:7px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.btnrow .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* walkthrough */
+.walk{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;margin:18px 0}
+.walk .wstep{min-height:120px}
+.walk .wnum{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.walk .wtitle{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0 0 8px;line-height:1.25}
+.walk .wbody p{font-size:16px;margin-bottom:10px}
+.walk .wbody p:last-child{margin-bottom:0}
+.wnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.wnav .cnt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule);display:block}
+.dots i.on{background:var(--accent)}
+.dots i.cur{background:var(--ink)}
+.road{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.road button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;font:400 15.5px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.road .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:20px}
+.road .t{color:var(--muted);font-size:14px}
+.checks{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:15px}
+.checks input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin-top:3px}
+.checks li.on{opacity:.55;text-decoration:line-through}
+.tblwrap{overflow-x:auto;margin:12px 0 18px}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.pager .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:22px 44px;border-top:1px solid var(--rule)}
+.pager .btn{max-width:48%}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+.diagram{display:block;width:100%;max-width:520px;margin:12px auto}
+.diagram text{font-family:var(--f-body)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Nov 2 review session · exam Wed Nov 4, 2 PM</div>
+  <h1>Midterm 2 Playbook</h1>
+  <p class="lede">The review session, distilled. He gave the exact mechanical steps he wants for each problem type and named the mistakes that cost the most points. Each chapter is one procedure you step through.</p>
+  <p class="lede" style="font-size:14px">Lessons: <a href="../smith-chart-basics/">Smith Chart Basics</a> · <a href="../bounce-diagrams/">Bounce Diagrams</a> · <a href="../plane-waves-step-by-step/">Plane Waves, Step by Step</a> · <a href="../midterm-2-sample-problems/">Sample Problems</a></p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Scope">
+  <div class="kicker">Chapter 0</div>
+  <h2>What the review told us</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>Four problems, same shapes as the homework: a Smith chart analysis or matching problem (guaranteed), a bounce diagram, a plane wave expression problem, and polarization. "If you know how to solve one, you know how to solve all."</p></div>
+  <div class="tblwrap"><table class="sum">
+    <tr><th>On it</th><th>Not on it</th></tr>
+    <tr><td>Smith chart: Z<sub>in</sub>, Γ, SWR, V<sub>max</sub>/V<sub>min</sub> positions, impedance ↔ admittance</td><td>Normal incidence (Oct 28), reflection and transmission of plane waves</td></tr>
+    <tr><td>Matching: series or shunt stub (short or open), quarter-wave transformer</td><td>Oblique incidence</td></tr>
+    <tr><td>Bounce diagrams: V or I vs time at a point, and V vs position at a time; pulse input</td><td>Integral problems (Stokes, surface integrals): "probably not"</td></tr>
+    <tr><td>Plane waves: E and H expressions in phasor and time, any travel direction, lossy allowed, power ½Re{E×H*}</td><td>Lossy transmission lines on the Smith chart: "realistically impossible"</td></tr>
+    <tr><td>Polarization: linear, circular, which hand, with the wave coming toward you</td><td></td></tr>
+  </table></div>
+  <div class="callout insight"><span class="label">His strategy advice, in order</span>
+    <ul>
+      <li>"Have a mechanical system figured out first. First thing I gotta do, second thing, third thing." That's what chapters 1 to 3 are.</li>
+      <li>Find the problem you can do "with your hands tied behind your back" (for most people the bounce diagram), do it first, "bank your 25 points," then move to the rest with a calmer head.</li>
+      <li>Practice cold: pick a homework problem, close everything, ruler and compass out, 20 minutes. "Humans tend to cheat on themselves."</li>
+      <li>Validate numbers: if you did something analytically, check it on the chart, or the other way around. If they disagree, there's a problem somewhere.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>Smith chart matching, his 10 steps<br><span class="t">Impedance or admittance, normalize, point, SWR circle, move, stub</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Smith number checker<br><span class="t">Type z<sub>L</sub>, get every number you should be reading off the chart</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Bounce diagrams, his steps<br><span class="t">Both question types, plus the pulse trick</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Plane waves and polarization<br><span class="t">What he'll actually ask</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>The trap list<br><span class="t">Every mistake he called out, as a checklist</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Your questions from the notes, answered</span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Smith" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Smith chart matching, his 10 steps</h2>
+  <div class="idea"><span class="label">The idea</span><p>Every matching problem is the same sequence. He said there's "not a lot of creativity." Get the first two steps right and the rest follows; get them wrong and "all bets are off."</p></div>
+  <svg class="diagram" viewBox="0 0 520 300" role="img" aria-label="Simplified Smith chart: the SWR circle through the load point, the r equals 1 circle, the two intersections, and the clockwise direction toward the generator">
+    <style>.sl{fill:var(--muted);font-size:12px}.sb{fill:var(--ink);font-size:13px;font-weight:600}</style>
+    <circle cx="200" cy="150" r="130" fill="none" stroke="var(--rule)" stroke-width="2"/>
+    <line x1="70" y1="150" x2="330" y2="150" stroke="var(--rule)" stroke-width="1.5"/>
+    <circle cx="265" cy="150" r="65" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text class="sl" x="300" y="222" text-anchor="middle" style="fill:var(--accent)">r = 1 circle</text>
+    <circle cx="200" cy="150" r="78" fill="none" stroke="var(--ink)" stroke-width="2"/>
+    <text class="sl" x="138" y="235" text-anchor="middle">SWR circle</text>
+    <circle cx="146" cy="93" r="5" fill="var(--e)"/><text class="sb" x="130" y="80" style="fill:var(--e)">z_L</text>
+    <circle cx="242" cy="83" r="5" fill="var(--h)"/><text class="sb" x="252" y="74" style="fill:var(--h)">1 + jx</text>
+    <circle cx="242" cy="217" r="5" fill="var(--h)"/><text class="sb" x="252" y="236" style="fill:var(--h)">1 − jx</text>
+    <path d="M 152 86 A 78 78 0 0 1 236 80" fill="none" stroke="var(--e)" stroke-width="2.5"/><polygon points="242,78 229,76 234,88" fill="var(--e)"/>
+    <text class="sl" x="196" y="60" text-anchor="middle" style="fill:var(--e)">toward generator (clockwise) = l₁</text>
+    <circle cx="278" cy="150" r="4" fill="var(--muted)"/><text class="sl" x="286" y="166">V_max, read SWR here</text>
+    <circle cx="122" cy="150" r="4" fill="var(--muted)"/><text class="sl" x="112" y="166" text-anchor="end">V_min</text>
+    <text class="sl" x="200" y="292" text-anchor="middle">matched when you land on the r = 1 circle, then cancel the jx</text>
+  </svg>
+  <div class="walk" id="w-smith">
+    <div class="wstep"><div class="wnum"></div><div class="wtitle"></div><div class="wbody"></div></div>
+    <div class="wnav"><button class="btn w-prev">← Back</button><button class="btn primary w-next">Next →</button><div class="dots"></div><span class="cnt"></span></div>
+  </div>
+  <div class="callout"><span class="label">Quarter-wave transformer, the version he wants</span>
+    <p>Z₁ = √(Z₀ Z<sub>L</sub>) only works if Z<sub>L</sub> is real. If it's complex, don't put the transformer at the load. Walk toward the generator on the SWR circle until you cross the real axis (that's a V<sub>max</sub> or V<sub>min</sub> point), read the real Z<sub>in</sub> there, denormalize it, and put the quarter-wave section there: Z₁ = √(Z₀ · Z<sub>in</sub>). Then Z₀ line, quarter-wave section, original line to the load.</p>
+    <p><b>Trap he flagged:</b> if any section has a different Z₀, you can't keep walking on the same chart. Denormalize by the old Z₀, renormalize by the new one, then continue. "A 1 relative to 50 is not a 1 relative to 200."</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Checker" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Smith number checker</h2>
+  <div class="idea"><span class="label">The idea</span><p>Page 4 of your notes: "validate numbers with Smith chart, analytically or graph." Type a normalized load, and this computes every number you should be reading off the chart. Do the problem on paper first, then compare.</p></div>
+  <p class="muted">On the exam, Smith chart problems must be solved on the chart. This is for practice only, so you know when your chart reading is off.</p>
+  <div class="lab" id="sc">
+    <div class="lab-head"><span class="kicker">Check it · normalized load z<sub>L</sub> = r + jx</span></div>
+    <div class="btnrow" id="sc-mode"><span class="lbl">Working in</span><button class="btn small" data-m="z" aria-pressed="true">impedances (series stub)</button><button class="btn small" data-m="y" aria-pressed="false">admittances (shunt stub)</button></div>
+    <div class="btnrow" id="sc-pre"><span class="lbl">Examples</span><button class="btn small" data-r="0.6" data-x="0.8">0.6 + j0.8 (2014 P4)</button><button class="btn small" data-r="0.5" data-x="-1">0.5 − j1</button><button class="btn small" data-r="2" data-x="1">2 + j1</button><button class="btn small" data-r="0.3" data-x="0">0.3 (real)</button></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="sc-r">r (normalized resistance)</label><input type="number" id="sc-r" value="0.6" step="0.05" min="0"></div>
+      <div class="ctrl"><label for="sc-x">x (normalized reactance, sign matters)</label><input type="number" id="sc-x" value="0.8" step="0.05"></div>
+    </div>
+    <canvas id="sc-cv" aria-label="Simplified Smith chart in the Gamma plane showing the plotted point, its SWR circle, the r equals 1 circle, and the two matching points"></canvas>
+    <div class="readout">
+      <div><b>Plotted point</b><span id="sc-pt"></span></div>
+      <div><b>Γ (of the plotted quantity)</b><span id="sc-g"></span></div>
+      <div><b>SWR</b><span id="sc-s"></span></div>
+      <div><b>V<sub>max</sub> from load</b><span id="sc-vmax"></span></div>
+      <div><b>V<sub>min</sub> from load</b><span id="sc-vmin"></span></div>
+    </div>
+    <h3 style="margin-top:14px">Matching, both choices</h3>
+    <div class="tblwrap"><table class="sum">
+      <tr><th>Option</th><th>Distance l₁</th><th>Lands on</th><th>Stub must give</th><th>Short stub l₂</th><th>Open stub l₂</th></tr>
+      <tr><td>A (shortest)</td><td class="mono" id="sc-d1"></td><td class="mono" id="sc-p1"></td><td class="mono" id="sc-n1"></td><td class="mono" id="sc-s1"></td><td class="mono" id="sc-o1"></td></tr>
+      <tr><td>B</td><td class="mono" id="sc-d2"></td><td class="mono" id="sc-p2"></td><td class="mono" id="sc-n2"></td><td class="mono" id="sc-s2"></td><td class="mono" id="sc-o2"></td></tr>
+    </table></div>
+    <p class="fb" id="sc-say" style="font-size:14px;margin:0"></p>
+  </div>
+  <p>Chart readings land within about ±0.01λ and ±0.05 on reactance. If yours is off by more, the usual culprits are: wrong sign on x (upper half is +, lower half is −), reading "toward load" instead of "toward generator," or subtracting the wavelength readings in the wrong order.</p>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Bounce" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Bounce diagrams, his steps</h2>
+  <div class="idea"><span class="label">The idea</span><p>Get the four starting numbers right and "this diagram is almost hard to mess up." Then there are exactly two kinds of question: voltage over time at one spot, or a snapshot of the whole line at one time.</p></div>
+  <div class="walk" id="w-bounce">
+    <div class="wstep"><div class="wnum"></div><div class="wtitle"></div><div class="wbody"></div></div>
+    <div class="wnav"><button class="btn w-prev">← Back</button><button class="btn primary w-next">Next →</button><div class="dots"></div><span class="cnt"></span></div>
+  </div>
+  <div class="callout insight"><span class="label">Sanity check he gave twice</span><p>Every correction is a product of numbers smaller than 1, so each bump on the staircase must be smaller than the one before. "It wouldn't be reasonable to add a bump and then a bigger bump later. Something that should make you extremely suspicious."</p></div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Waves" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Plane waves and polarization</h2>
+  <div class="idea"><span class="label">The idea</span><p>"Plane waves is all a little bit about remembering the expression." He gives a direction and a field; you write E and H in phasor and time form, maybe with loss, and name the polarization. Nothing deeper than that.</p></div>
+  <div class="walk" id="w-waves">
+    <div class="wstep"><div class="wnum"></div><div class="wtitle"></div><div class="wbody"></div></div>
+    <div class="wnav"><button class="btn w-prev">← Back</button><button class="btn primary w-next">Next →</button><div class="dots"></div><span class="cnt"></span></div>
+  </div>
+  <div class="callout bad"><span class="label">The one he warned about most</span><p>"Not all plane waves go in the z direction." If the wave travels along ŷ, the fields live in x̂ and ẑ, and the exponent has y in it. Don't write ẑ by reflex. Write the travel direction first, then pick the two perpendicular axes for E and H.</p></div>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Traps" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>The trap list</h2>
+  <div class="idea"><span class="label">The idea</span><p>Everything he explicitly said people get wrong, as a checklist. Tick each one once you've caught yourself doing it in practice and know the fix. Ticks are saved on this device.</p></div>
+  <h3>Smith chart</h3>
+  <ul class="checks" data-key="smith">
+    <li><input type="checkbox" id="t1"><label for="t1">Mixed impedance and admittance. Divide Z by Z₀, or Y by Y₀ = 1/Z₀. Never Z by Y₀.</label></li>
+    <li><input type="checkbox" id="t2"><label for="t2">Normalized wrong. "You start wrong here, all bets are off." Check it twice.</label></li>
+    <li><input type="checkbox" id="t3"><label for="t3">Plotted the point in the wrong half. 0.6 + j0.2 is in the top half, 0.6 − j0.2 in the bottom.</label></li>
+    <li><input type="checkbox" id="t4"><label for="t4">Gave a complex SWR. SWR = (1 + |Γ|)/(1 − |Γ|) is a real number ≥ 1.</label></li>
+    <li><input type="checkbox" id="t5"><label for="t5">Reported |Γ| > 1. "That would make me really upset."</label></li>
+    <li><input type="checkbox" id="t6"><label for="t6">Moved the wrong way. Toward the generator is clockwise, always, when going from load to source.</label></li>
+    <li><input type="checkbox" id="t7"><label for="t7">A distance bigger than 0.5λ. The chart repeats every 0.5λ. Reduce it.</label></li>
+    <li><input type="checkbox" id="t8"><label for="t8">Wrong element for the sign. Impedance: +jx is an inductor, −jx a capacitor. Admittance: reversed.</label></li>
+    <li><input type="checkbox" id="t9"><label for="t9">Stub length from the wrong starting point. Impedance: short at the left (z = 0), open at the right. Admittance: short at the right (y = ∞), open at the left.</label></li>
+    <li><input type="checkbox" id="t10"><label for="t10">Kept walking after a Z₀ change. Denormalize, renormalize, then continue.</label></li>
+    <li><input type="checkbox" id="t11"><label for="t11">Solved a Smith chart problem analytically. Not accepted even if correct. Do it on the chart.</label></li>
+    <li><input type="checkbox" id="t12"><label for="t12">Jumped from formula to number. Show β, tan(βl), every intermediate value.</label></li>
+  </ul>
+  <h3>Bounce diagrams</h3>
+  <ul class="checks" data-key="bounce">
+    <li><input type="checkbox" id="t13"><label for="t13">Unit slip in T. "Don't get picoseconds when it should be nano."</label></li>
+    <li><input type="checkbox" id="t14"><label for="t14">V₀⁺ computed without the voltage divider: V₀⁺ = V<sub>g</sub> Z₀/(Z₀ + R<sub>g</sub>).</label></li>
+    <li><input type="checkbox" id="t15"><label for="t15">Forgot that current reflections flip sign: the current staircase uses −Γ<sub>L</sub>, +Γ<sub>L</sub>Γ<sub>g</sub>, … alternating.</label></li>
+    <li><input type="checkbox" id="t16"><label for="t16">A later bump bigger than an earlier one. Impossible; recheck the weights.</label></li>
+    <li><input type="checkbox" id="t17"><label for="t17">Snapshot question: forgot that the wavefront's position splits the line, with one more term on the generator side.</label></li>
+  </ul>
+  <h3>Plane waves</h3>
+  <ul class="checks" data-key="waves">
+    <li><input type="checkbox" id="t18"><label for="t18">Wrote ẑ by reflex when the wave travels another direction.</label></li>
+    <li><input type="checkbox" id="t19"><label for="t19">E and H not perpendicular to each other and to k̂. Check with the right-hand rule or E × H.</label></li>
+    <li><input type="checkbox" id="t20"><label for="t20">Left a j in a time-domain expression, or a t in a phasor.</label></li>
+    <li><input type="checkbox" id="t21"><label for="t21">Lossy wave with no e<sup>−αz</sup>, or lossless wave with one.</label></li>
+    <li><input type="checkbox" id="t22"><label for="t22">Called it circular without checking both: equal amplitudes AND ±90°.</label></li>
+    <li><input type="checkbox" id="t23"><label for="t23">Decided the hand without putting yourself where the wave is coming toward you.</label></li>
+  </ul>
+  <h3>Logistics</h3>
+  <ul class="checks" data-key="logi">
+    <li><input type="checkbox" id="t24"><label for="t24">Ruler and compass packed the night before. Calculator with fresh batteries. Spare pens. Student ID.</label></li>
+    <li><input type="checkbox" id="t25"><label for="t25">Handwritten cheat sheet, one page, both sides. Done by Tuesday night.</label></li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="Your Qs" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>Your questions from the notes, answered</h2>
+  <div class="card" style="margin-bottom:12px">
+    <p><b>"Why z = 0 here? Displacement?"</b> (page 1)</p>
+    <p style="margin:0">He puts z = 0 at the load on purpose. Every distance on the chart is then measured from the load toward the generator, which is the direction you rotate (clockwise, "wavelengths toward generator"). It's a bookkeeping choice, not physics. If you put z = 0 at the generator, all your distances would be backwards.</p>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <p><b>"SWR vs SWL???"</b> (page 1)</p>
+    <p style="margin:0">There's no SWL. You heard SWR (standing wave ratio), which some books write as S or VSWR (voltage SWR). All the same number: (1 + |Γ|)/(1 − |Γ|). It's the ratio of the biggest voltage on the line to the smallest, and it's always real and ≥ 1. The thing he was stressing: it's built from |Γ|, the size, not from the complex Γ.</p>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <p><b>"l₁ = my impedance to constant SWR"</b> (page 3)</p>
+    <p style="margin:0">Almost. l₁ is the distance you travel <i>along</i> the constant-SWR circle, from your load point to the point where it crosses the r = 1 circle. You read it as the difference between two "wavelengths toward generator" numbers on the outer rim. l₂ is a separate trip: from the short (or open) point around the outer rim to the reactance the stub needs.</p>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <p><b>"Quarter wave transform??"</b> (page 3)</p>
+    <p style="margin:0">A quarter-wavelength piece of line with Z₁ = √(Z₀ Z<sub>L</sub>) in between the main line and the load. It only works when Z<sub>L</sub> is real. His trick for a complex load: walk toward the generator until the impedance is real (on the horizontal axis of the chart), then insert the transformer there. Details in chapter 1's yellow box.</p>
+  </div>
+  <div class="card">
+    <p><b>"Got from l₂" and "+j1.4"</b> (page 3)</p>
+    <p style="margin:0">That sketch is the series-stub version: the main line brings you to 1 − j1.4 at distance l₁, and a short-circuited stub of length l₂ in series adds +j1.4, so the total is 1. He then said real designs use the shunt (parallel) version "99% of the time," done in admittances, where the picture is the second one on that page with Y<sub>L</sub>.</p>
+  </div>
+  <p style="margin-top:18px">Tomorrow: the <a href="../midterm-2-sample-problems/">five sample problems</a> timed, with chapters 1 to 3 here as the procedure. Then the cheat sheet.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Nov 2 review notes and the session recording.</div></footer>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const colors={};
+function readColors(){const cs=getComputedStyle(document.documentElement);['ink','muted','rule','e','h','accent','card','paper'].forEach(k=>colors[k]=cs.getPropertyValue('--'+k).trim());}
+readColors();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);}catch(e){}
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* chapters */
+const chapters=$$('.ch'); const chipsEl=$('#chips'); let cur=0; const prog=$('#prog');
+const chips=chapters.map((c,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<span class="n">'+i+'</span>'+c.dataset.short;b.addEventListener('click',()=>go(i));chipsEl.appendChild(b);return b;});
+const prev=$('#prev'), next=$('#next');
+function go(i,scroll=true){
+  const from=cur;cur=Math.max(0,Math.min(chapters.length-1,i));
+  chapters.forEach((c,k)=>{c.hidden=k!==cur;});
+  if(scroll&&from!==cur){const c=chapters[cur];c.classList.add('enter');c.addEventListener('animationend',()=>c.classList.remove('enter'),{once:true});}
+  chips.forEach((b,k)=>{b.setAttribute('aria-current',k===cur?'step':'false');b.classList.toggle('done',k<cur);});
+  prog.style.width=((cur+1)/chapters.length*100)+'%';
+  prev.disabled=cur===0;next.disabled=cur===chapters.length-1;
+  next.textContent=cur===chapters.length-1?'Done':'Next: '+chapters[cur+1].dataset.short+' →';
+  const ch=chips[cur]; chipsEl.scrollLeft=ch.offsetLeft-chipsEl.clientWidth/2+ch.offsetWidth/2;
+  try{localStorage.setItem('m2pb-ch',String(cur));}catch(e){}
+  if(scroll){const navH=$('nav.chapters').offsetHeight;window.scrollTo({top:Math.max(0,$('#main').offsetTop-navH-4),behavior:'auto'});}
+  if(typeof MathJax!=='undefined'&&MathJax.typesetPromise)MathJax.typesetPromise([chapters[cur]]).catch(()=>{});
+}
+prev.addEventListener('click',()=>go(cur-1)); next.addEventListener('click',()=>go(cur+1));
+$$('#road button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+let start=0;
+const hm=/^#ch(\d+)$/.exec(location.hash||''); if(hm) start=+hm[1];
+else { try{const s=localStorage.getItem('m2pb-ch'); if(s!==null&&+s<chapters.length) start=+s;}catch(e){} }
+go(start,false);
+
+/* walkthroughs */
+const WALKS={
+ 'w-smith':[
+  ['Decide: impedances or admittances','<p>Read the problem for a prescription. A <b>series</b> stub means you work in impedances. A <b>shunt</b> (parallel) stub means admittances. If nothing is prescribed, you choose, but then you have to say which you chose and why.</p><p>Whatever you pick, stay in it. Z gets divided by Z₀. Y gets divided by Y₀ = 1/Z₀. Never Z by Y₀. "Don\u2019t mix and match."</p>'],
+  ['Normalize, and check it twice','<p>\\(z_L = Z_L / Z_0\\) or \\(y_L = Y_L / Y_0\\). This is one division, and it is the step he said people lose everything on: "You start wrong here, all bets are off. Nothing can work again." Write it, then recompute it once more before you touch the chart.</p><p>If you were given an impedance but want to work in admittances, you can convert on the chart later (step 4) or compute \\(y_L = 1/z_L\\) now.</p>'],
+  ['Plot the point','<p>Find the circle for the real part and the arc for the imaginary part. Their intersection is your point. The top half of the chart is positive reactance (or susceptance), the bottom half is negative. \\(0.6 + j0.2\\) and \\(0.6 - j0.2\\) are different points, and he said people have plotted the wrong one on tests.</p><p>Spend extra time here. Like step 2, everything after it depends on it.</p>'],
+  ['Draw the constant-SWR circle','<p>Compass point at the center of the chart, pencil on your plotted point, draw the circle. Every point on it has the same |Γ| and the same SWR, because moving along a lossless line only changes the angle of Γ, not its size.</p><p>His tip: also draw a vertical line through the center so you have a 90° reference when you read angles. If you need the admittance, it\u2019s the point on this circle diametrically opposite your impedance point.</p>'],
+  ['Read SWR and Γ','<p>SWR: where the circle crosses the horizontal axis on the right side, read the \\(r\\) value there. That number is the SWR (also written S or VSWR). It\u2019s real and ≥ 1. Or carry the circle\u2019s radius down to the bottom scale.</p><p>|Γ|: the radius of your circle divided by the radius of the whole chart, measured with a ruler, or read from the bottom scale. Angle of Γ: the outer degree scale where a line from the center through your point exits. Then \\(\\Gamma = |\\Gamma|\\angle\\theta\\). Never report |Γ| &gt; 1.</p>'],
+  ['Move toward the generator to the r = 1 circle','<p>From your point, rotate <b>clockwise</b> ("wavelengths toward generator") along the SWR circle until you hit the circle where the real part is 1. There are two such points, one in the top half (\\(1 + jx\\)) and one in the bottom (\\(1 - jx\\)).</p><p>Which one? If the problem says "shortest distance," your hands are tied: the first one you reach. If it says to match with an inductor or a capacitor, that also decides it, because the stub has to cancel the reactance you land on. Otherwise, either is acceptable if you say why.</p>'],
+  ['Read l₁','<p>On the outer "wavelengths toward generator" scale, note the reading at your load point and the reading at the point you stopped. \\(l_1\\) is the difference, in wavelengths. If the subtraction goes negative because you passed the 0.5λ wrap, add 0.5.</p><p>Never report a distance over 0.5λ. The chart repeats every half wavelength, "like 2π." Convert to meters at the end with the given λ, and show that step.</p>'],
+  ['Read what the stub must cancel','<p>At the stopping point you have \\(1 + jx\\) (impedance) or \\(1 + jb\\) (admittance). The real part is already right. The stub\u2019s job is to add the <b>opposite</b> of the imaginary part: \\(-jx\\) in series, or \\(-jb\\) in parallel.</p><p>Translate to a component if asked. Impedances: \\(+jx\\) is an inductor (\\(j\\omega L\\)), \\(-jx\\) is a capacitor. Admittances: reversed, \\(+jb\\) is a capacitor (\\(j\\omega C\\)), \\(-jb\\) is an inductor. He said to "sit tight and make sure you get this transformation correctly."</p>'],
+  ['Find the stub length l₂: a separate problem','<p>Forget the SWR circle you just used. A short- or open-circuited stub has |Γ| = 1, so it lives on the <b>outer rim</b> of the chart. Start at the short or open point and rotate clockwise along the rim until you reach the reactance (or susceptance) you need. The wavelength difference is \\(l_2\\).</p><p>Where to start: in impedances, a short (\\(z = 0\\)) is the far left point, an open is the far right. In admittances it\u2019s reversed: a short is \\(y = \\infty\\), far right; an open is \\(y = 0\\), far left. "What is the short becomes the open." If you\u2019re free to choose, pick whichever gives the shorter stub; opens radiate at high frequency, so designers often prefer shorts.</p>'],
+  ['Assemble and verify','<p>Series version: line of length \\(l_1\\) from the load, then the stub of length \\(l_2\\) in series. Shunt version (what real designs use "99% of the time"): line of length \\(l_1\\), then the stub in parallel at that point. Looking in from the generator side, the normalized input is exactly 1.</p><p>Check with the definition: \\(\\Gamma = (Z_{in} - Z_0)/(Z_{in} + Z_0)\\). With \\(Z_{in} = Z_0\\) that\u2019s zero, so the line is matched and SWR = 1 to the left of the stub. Say that in your answer. He likes seeing the verification.</p>']
+ ],
+ 'w-bounce':[
+  ['Compute the four starting numbers','<p>\\(\\Gamma_L = \\dfrac{Z_L - Z_0}{Z_L + Z_0}\\), \\(\\Gamma_g = \\dfrac{R_g - Z_0}{R_g + Z_0}\\), \\(V_0^{+} = V_g\\dfrac{Z_0}{Z_0 + R_g}\\), and the one-way flight time \\(T = l/u_p\\).</p><p>He said once these are right "the diagram is almost hard to mess up," and once they\u2019re wrong nothing can be saved. Check units on T (nanoseconds vs picoseconds), and check that both |Γ| are ≤ 1. The voltage divider for \\(V_0^{+}\\) is the one people forget: at t = 0 the line looks like a resistor \\(Z_0\\) in series with \\(R_g\\).</p>'],
+  ['Draw the zigzag with arrows and weights','<p>Vertical axis is time, horizontal is position from the generator (left) to the load (right). Mark T, 2T, 3T on the left edge. Draw the first segment from (0, 0) down to (l, T), then back to (0, 2T), and so on. Put an arrowhead on every segment so the direction is obvious.</p><p>Write the weight above each segment: \\(1\\), then \\(\\Gamma_L\\), then \\(\\Gamma_L\\Gamma_g\\), then \\(\\Gamma_L^2\\Gamma_g\\), then \\(\\Gamma_L^2\\Gamma_g^2\\). Each bounce multiplies by the Γ of the end it hit. "We do it like kids so we don\u2019t make mistakes."</p>'],
+  ['Question type A: V(t) at one spot','<p>Draw a vertical line at the given position (say \\(l/4\\) from the load). Mark every place it crosses a zigzag segment; those are the moments something arrives. Carry each crossing up to a separate time graph.</p><p>The graph is a staircase. Zero until the first crossing. Then \\(V_0^{+}\\). At the next crossing add \\(\\Gamma_L V_0^{+}\\), which is a step down if \\(\\Gamma_L\\) is negative. Then add \\(\\Gamma_L\\Gamma_g V_0^{+}\\), and so on. For current, do the same but the reflected terms flip sign: \\(1, -\\Gamma_L, +\\Gamma_L\\Gamma_g, -\\Gamma_L^2\\Gamma_g, \\ldots\\)</p>'],
+  ['Question type B: V(z) at one time','<p>Draw a horizontal line at the given time (say 2.5T). It crosses one zigzag segment somewhere; that crossing is where the wavefront is right now. To the generator side of it, one more term has arrived than to the load side.</p><p>So the snapshot is two flat levels with a jump at the wavefront. At 2.5T, the left part is \\(V_0^{+}(1 + \\Gamma_L + \\Gamma_L\\Gamma_g)\\) and the right part is \\(V_0^{+}(1 + \\Gamma_L)\\), because the third wave hasn\u2019t reached the right side yet. "Like a camera taking a picture of the voltage on the line."</p>'],
+  ['A pulse instead of a step','<p>Someone asked. His answer: solve it as two step problems. A pulse of width \\(\\tau\\) is a step up at t = 0 plus a step down (same size, negative) at t = \\(\\tau\\). Do the bounce diagram for each, then add the two results at every point and time.</p><p>You can draw both on one diagram, but it gets messy and that\u2019s where errors come from. Two clean diagrams, then add. "The result is the sum of the results."</p>']
+ ],
+ 'w-waves':[
+  ['Write the travel direction first','<p>Read which way the wave goes. That gives you \\(\\hat{k}\\) and the variable in the exponent. Travel along \\(+\\hat{z}\\): \\(e^{-jkz}\\). Along \\(-\\hat{z}\\): \\(e^{+jkz}\\). Along \\(+\\hat{y}\\): \\(e^{-jky}\\), and then E and H live in \\(\\hat{x}\\) and \\(\\hat{z}\\).</p><p>Then \\(k = \\omega\\sqrt{\\mu\\epsilon}\\), \\(\\eta = \\sqrt{\\mu/\\epsilon}\\), \\(\\lambda = 2\\pi/k\\), \\(u_p = \\omega/k\\). If the medium is lossy, the exponent becomes \\(e^{-\\alpha z}e^{-j\\beta z}\\) with α and β from the equation sheet, and η becomes complex. If it\u2019s lossless, no \\(e^{-\\alpha z}\\) at all.</p>'],
+  ['Write E, then get H from it','<p>E is along some axis perpendicular to \\(\\hat{k}\\): \\(\\tilde{\\mathbf{E}} = \\hat{\\mathbf{x}}E_0 e^{-jkz}\\) for example. Then \\(\\tilde{\\mathbf{H}} = \\frac{1}{\\eta}\\hat{k}\\times\\tilde{\\mathbf{E}}\\). Do the cross product with the x→y→z cycle or the determinant, and check with the right-hand rule that \\(\\mathbf{E}\\times\\mathbf{H}\\) points along \\(\\hat{k}\\).</p><p>He said the problems "roam around" these: given E find H, given H find E, given a direction and a field write everything, convert to time, find power. All the same skeleton.</p>'],
+  ['Phasor to time, and power','<p>\\(\\mathbf{E}(z,t) = \\text{Re}\\{\\tilde{\\mathbf{E}}e^{j\\omega t}\\}\\). Every \\(e^{j(\\ldots)}\\) becomes \\(\\cos(\\ldots)\\), a \\(j\\) in an amplitude becomes +90° inside the cosine, and no \\(j\\) survives. Phasors never have \\(t\\); time-domain fields never have \\(j\\).</p><p>Average power density: \\(\\mathbf{S}_{av} = \\tfrac{1}{2}\\text{Re}\\{\\tilde{\\mathbf{E}}\\times\\tilde{\\mathbf{H}}^{*}\\} = \\hat{k}\\,\\frac{|E_0|^2}{2\\eta}\\) for a lossless wave, the twin of \\(\\tfrac{1}{2}\\text{Re}\\{VI^{*}\\}\\). He mentioned this one when asked what else could show up.</p>'],
+  ['Polarization: the shape and the hand','<p>Look at the two field pieces perpendicular to \\(\\hat{k}\\). Same phase (or 180° apart), or one piece missing: <b>linear</b>. Equal amplitudes and exactly ±90° apart: <b>circular</b>. Anything else: elliptical. A \\(j\\) on one piece is the 90°.</p><p>For the hand, put yourself where the wave is coming <b>toward you</b> and watch E rotate as time goes on. Thumb along the travel direction: if the fingers of your right hand curl the way E goes, it\u2019s right-hand; otherwise left. For a +z wave with \\(E_y\\) at +90° relative to \\(E_x\\) (a +j on the y piece) it\u2019s left-hand; −90° is right-hand. H rotates with E, 90° behind, so you could read the hand from H too. "Don\u2019t just remember z": the plane may be x-z or y-z.</p>']
+ ]
+};
+$$('.walk').forEach(w=>{const steps=WALKS[w.id];let n=0;const num=$('.wnum',w),ttl=$('.wtitle',w),body=$('.wbody',w),pv=$('.w-prev',w),nx=$('.w-next',w),dots=$('.dots',w),cnt=$('.cnt',w);
+  dots.innerHTML=steps.map(()=>'<i></i>').join('');
+  function render(){num.textContent='Step '+(n+1)+' of '+steps.length;ttl.textContent=steps[n][0];body.innerHTML=steps[n][1];pv.disabled=n===0;nx.disabled=n===steps.length-1;nx.textContent=n===steps.length-1?'All steps shown':'Next →';cnt.textContent='';
+    $$('i',dots).forEach((d,i)=>{d.classList.toggle('on',i<n);d.classList.toggle('cur',i===n);});
+    if(typeof MathJax!=='undefined'&&MathJax.typesetPromise)MathJax.typesetPromise([body]).catch(()=>{});}
+  pv.addEventListener('click',()=>{if(n>0){n--;render();}});nx.addEventListener('click',()=>{if(n<steps.length-1){n++;render();}});render();});
+
+/* trap checklist persistence */
+$$('.checks input').forEach(c=>{const k='m2pb-'+c.id;try{c.checked=localStorage.getItem(k)==='1';}catch(e){}c.parentElement.classList.toggle('on',c.checked);
+  c.addEventListener('change',()=>{c.parentElement.classList.toggle('on',c.checked);try{localStorage.setItem(k,c.checked?'1':'0');}catch(e){}});});
+
+/* Smith checker */
+(function(){const R=$('#sc-r'),X=$('#sc-x');let mode='z';
+  const cv=$('#sc-cv');const ctx=cv.getContext('2d');
+  function size(){const w=cv.parentElement.clientWidth;if(!w)return;const h=Math.min(360,Math.max(240,w*0.6));const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);return [w,h];}
+  const cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];const cdiv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];};
+  const gam=z=>cdiv([z[0]-1,z[1]],[z[0]+1,z[1]]);const zof=g=>cdiv([1+g[0],g[1]],[1-g[0],-g[1]]);
+  const f2=v=>(Math.abs(v)<5e-4?0:v).toFixed(2),f3=v=>(Math.abs(v)<5e-4?0:v).toFixed(3);
+  const cj=(r,x)=>f2(r)+(x<0?' − j':' + j')+f2(Math.abs(x));
+  const mod=(v,m)=>((v%m)+m)%m;
+  function compute(){let r=parseFloat(R.value),x=parseFloat(X.value);if(!(r>=0))r=0;if(isNaN(x))x=0;let p=[r,x];if(mode==='y'){p=cdiv([1,0],[r,x]);}
+    const g=gam(p);const mag=Math.hypot(g[0],g[1]);const ang=Math.atan2(g[1],g[0]);const swr=mag>=0.9999?Infinity:(1+mag)/(1-mag);
+    /* scan d in [0,0.5) for Re z(d) = 1 */
+    const sols=[];let prevv=null;const N=4000;for(let i=0;i<=N;i++){const d=i/N*0.5;const rot=[Math.cos(-4*Math.PI*d),Math.sin(-4*Math.PI*d)];const z=zof(cmul(g,rot));const v=z[0]-1;if(prevv!==null&&((prevv<0&&v>=0)||(prevv>0&&v<=0))){const dd=d-(0.5/N)*v/(v-prevv);const rot2=[Math.cos(-4*Math.PI*dd),Math.sin(-4*Math.PI*dd)];const z2=zof(cmul(g,rot2));sols.push({d:mod(dd,0.5),x:z2[1]});}prevv=v;}
+    sols.sort((a,b)=>a.d-b.d);
+    const dmax=mod(ang/(4*Math.PI),0.5),dmin=mod(dmax+0.25,0.5);
+    return {p,g,mag,ang,swr,sols:sols.slice(0,2),dmax,dmin};}
+  function stub(need){/* need: reactance (z mode) or susceptance (y mode) the stub must provide */
+    let sh,op;if(mode==='z'){sh=mod(Math.atan(need)/(2*Math.PI),0.5);op=mod(Math.atan(-1/need)/(2*Math.PI),0.5);}
+    else{sh=mod(Math.atan(-1/need)/(2*Math.PI),0.5);op=mod(Math.atan(need)/(2*Math.PI),0.5);}
+    if(Math.abs(need)<1e-6){sh=mode==='z'?0:0.25;op=mode==='z'?0.25:0;}return [sh,op];}
+  function upd(){const c=compute();const nm=mode==='z'?'z':'y';
+    $('#sc-pt').textContent=nm+' = '+cj(c.p[0],c.p[1]);$('#sc-g').textContent=f3(c.mag)+' ∠ '+(c.ang*180/Math.PI).toFixed(1)+'°';$('#sc-s').textContent=c.swr===Infinity?'∞':f2(c.swr);
+    $('#sc-vmax').textContent=f3(c.dmax)+' λ';$('#sc-vmin').textContent=f3(c.dmin)+' λ';
+    const rows=[['sc-d1','sc-p1','sc-n1','sc-s1','sc-o1'],['sc-d2','sc-p2','sc-n2','sc-s2','sc-o2']];
+    rows.forEach((ids,i)=>{const s=c.sols[i];if(!s){ids.forEach(id=>$('#'+id).textContent='—');return;}const [sh,op]=stub(-s.x);
+      $('#'+ids[0]).textContent=f3(s.d)+' λ';$('#'+ids[1]).textContent='1 '+(s.x<0?'− j':'+ j')+f2(Math.abs(s.x));$('#'+ids[2]).textContent=(s.x<0?'+ j':'− j')+f2(Math.abs(s.x))+(mode==='z'?(s.x<0?' (inductor)':' (capacitor)'):(s.x<0?' (capacitor)':' (inductor)'));
+      $('#'+ids[3]).textContent=f3(sh)+' λ';$('#'+ids[4]).textContent=f3(op)+' λ';});
+    $('#sc-say').textContent=c.mag<1e-6?'Already matched: the point is the center. Nothing to do.':(c.sols.length<2?'Only one crossing found (the point is on the r = 1 circle already, so one option is l₁ = 0).':('Working in '+(mode==='z'?'impedances: stub goes in series.':'admittances: stub goes in parallel. Short-stub start is y = ∞ (right side), open-stub start is y = 0 (left side).')));
+    draw(c);}
+  function draw(c){const s=size();if(!s)return;const [w,h]=s;ctx.clearRect(0,0,w,h);const cx=w*0.5,cy=h*0.5,Rr=Math.min(w,h)*0.42;const P=g=>[cx+g[0]*Rr,cy-g[1]*Rr];
+    ctx.strokeStyle=colors.rule;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,Rr,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(cx-Rr,cy);ctx.lineTo(cx+Rr,cy);ctx.stroke();ctx.beginPath();ctx.moveTo(cx,cy-Rr);ctx.lineTo(cx,cy+Rr);ctx.stroke();
+    /* r=1 circle: center (0.5,0) radius 0.5 in Gamma plane */
+    ctx.strokeStyle=colors.accent;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(cx+0.5*Rr,cy,0.5*Rr,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=colors.accent;ctx.font='12px '+"'Spline Sans', sans-serif";ctx.textAlign='left';ctx.fillText((mode==='z'?'r':'g')+' = 1 circle',cx+0.5*Rr+6,cy+0.5*Rr+14);
+    /* SWR circle */
+    ctx.strokeStyle=colors.ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,c.mag*Rr,0,Math.PI*2);ctx.stroke();
+    /* arcs to solutions */
+    c.sols.forEach((s,i)=>{const a0=c.ang,a1=c.ang-4*Math.PI*s.d;ctx.strokeStyle=i===0?colors.e:colors.h;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,c.mag*Rr,-a0,-a1,false);ctx.stroke();
+      const g1=[c.mag*Math.cos(a1),c.mag*Math.sin(a1)];const p=P(g1);ctx.fillStyle=i===0?colors.e:colors.h;ctx.beginPath();ctx.arc(p[0],p[1],5,0,Math.PI*2);ctx.fill();ctx.textAlign='left';ctx.fillText((i===0?'A ':'B ')+f3(s.d)+'λ',p[0]+8,p[1]+(g1[1]>=0?-8:14));});
+    const p0=P(c.g);ctx.fillStyle=colors.ink;ctx.beginPath();ctx.arc(p0[0],p0[1],5.5,0,Math.PI*2);ctx.fill();ctx.fillText(mode==='z'?'z_L':'y_L',p0[0]+9,p0[1]-6);
+    ctx.fillStyle=colors.muted;ctx.textAlign='center';ctx.fillText('clockwise = toward generator',cx,h-8);ctx.textAlign='right';ctx.fillText('V_max',cx+Rr-4,cy-8);ctx.textAlign='left';ctx.fillText('V_min',cx-Rr+4,cy-8);}
+  [R,X].forEach(i=>i.addEventListener('input',upd));
+  $$('#sc-mode button').forEach(b=>b.addEventListener('click',()=>{$$('#sc-mode button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));mode=b.dataset.m;upd();}));
+  $$('#sc-pre button').forEach(b=>b.addEventListener('click',()=>{R.value=b.dataset.r;X.value=b.dataset.x;upd();}));
+  window.addEventListener('resize',()=>upd());
+  const obs=new MutationObserver(()=>{if(!$('#sc').closest('.ch').hidden)upd();});obs.observe($('#sc').closest('.ch'),{attributes:true,attributeFilter:['hidden']});
+  upd();})();
+})();
+</script>
+
+</body></html>

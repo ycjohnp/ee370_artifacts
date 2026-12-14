@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EE 370 Final Playbook</title>
+<meta name="claude:search" content="A study playbook for the EE 370 electromagnetics final. It has a day-by-day checklist, recipe walkthroughs, timed practice problems with hidden answers, a two-hour mock exam and an equation sheet to copy by hand. Tabbed sections on a graph-paper background. Also a study plan or exam prep guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Layout: graph-paper study column. Tabs across the top follow the study days; each topic is recipe, then problems to do cold, each with a hidden answer list and a Next/Back/Play walkthrough. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.wrap{max-width:780px;margin:0 auto;padding-inline:16px}
+a{color:var(--accent)}
+p{margin:0 0 14px;max-width:66ch}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,6vw,34px);line-height:1.12;margin:4px 0 12px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:30px 0 10px;text-wrap:balance}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)} .small{font-size:14.5px}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btn.redo[aria-pressed="true"]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.callout{border-radius:12px;padding:14px 16px;margin:16px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child,.callout ol:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)} .callout.insight .label{color:var(--accent)}
+.callout.bad{background:var(--bad-soft)} .callout.bad .label{color:var(--bad)}
+.callout ul,.callout ol{margin:0;padding-left:20px} .callout li{margin-bottom:5px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+.tblwrap{overflow-x:auto;margin:12px 0 18px}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 12px;max-width:100%;padding:2px 0}
+.katex{font-size:1.06em}
+.katex-display{margin:.4em 0!important}
+.figwrap{margin:6px 0 12px;overflow-x:auto}
+.figwrap svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.figwrap svg text{font-family:var(--f-body)}
+/* shared lab pieces for section tools */
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:14px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctrl input[type=number],.ctrl select{grid-column:1/-1;width:100%;font:500 16px/1.2 var(--f-mono);padding:7px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+
+<style>
+header.top .wrap{padding-block:26px 14px}
+.lede{color:var(--muted);margin:0 0 6px;max-width:60ch}
+.countdown{display:inline-flex;gap:10px;align-items:baseline;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--rule);font-size:14.5px}
+.countdown b{font-family:var(--f-mono);font-size:17px;font-variant-numeric:tabular-nums}
+</style>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Lazzi section 015 · Final Fri Dec 11, 2 to 4 PM</div>
+  <h1>Final Playbook</h1>
+  <p class="lede">Four days, four likely problem types. Each tab is one type: the recipe, then problems to do cold on paper, then the walkthrough for whatever stopped you.</p>
+  <div class="countdown" id="countdown" aria-live="off"><b>Fri Dec 11</b><span>2:00 PM</span></div>
+</div></header>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+.chip{flex:none;font:500 13.5px/1 var(--f-body);padding:8px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.chip .n{font-family:var(--f-mono);font-size:11.5px;opacity:.8}
+.chip[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.full .n{color:var(--accent)} .chip[aria-current="page"].full .n{color:inherit}
+main .wrap{padding-block:22px 60px;min-height:60vh}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+
+<style>
+/* plan */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0 6px}
+.rules div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:15px}
+.rules b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:2px}
+.day{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:12px 0}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.day.past{opacity:.72}
+.day-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.day-head .d{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.day-head .t{font-family:var(--f-display);font-weight:600;font-size:20px}
+.day-head .pill{margin-left:auto}
+.pill{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;padding:3px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.pill.go{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.pill.made{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.checks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;padding:7px 0;border-top:1px solid var(--rule)}
+.checks li:first-child{border-top:0}
+.checks input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin-top:4px}
+.checks li.on label{color:var(--muted);text-decoration:line-through}
+.checks .time{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);white-space:nowrap;margin-left:auto;padding-left:8px}
+/* problems */
+.prob{background:var(--card);border:1px solid var(--rule);border-radius:14px;margin:10px 0;overflow:hidden}
+.prob.cold{border-left:4px solid var(--accent)} .prob.redo{border-left:4px solid var(--warn)}
+.prob-head{width:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;text-align:left;padding:12px 14px;background:none;border:0;color:inherit;cursor:pointer;font:inherit}
+.prob-head .tag{font-family:var(--f-mono);font-size:12px;padding:3px 8px;border-radius:6px;background:var(--paper);border:1px solid var(--rule);white-space:nowrap}
+.prob-head .ptitle{font-weight:600;flex:1 1 200px;min-width:0}
+.prob-head .meta{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.prob-head .car{font-family:var(--f-mono);color:var(--muted);transition:transform .2s}
+.prob-head[aria-expanded="true"] .car{transform:rotate(90deg)}
+.prob-body{padding:2px 16px 16px;border-top:1px solid var(--rule)}
+.prob-body .statement{margin-top:14px}
+.prob-body .statement ol{padding-left:22px;margin:0 0 12px} .prob-body .statement li{margin-bottom:4px}
+.orig{margin:14px 0 8px}
+.orig-cap{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.orig img{display:block;width:100%;max-width:600px;height:auto;background:#fff;border:1px solid var(--rule);border-radius:10px}
+details.plain{margin:8px 0 4px;border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:var(--paper)}
+details.plain summary{cursor:pointer;font-weight:600;font-size:14.5px}
+details.plain .statement{margin-top:10px}
+.timer{font-family:var(--f-mono);font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.timer.over{color:var(--bad)}
+.answers{background:var(--paper);border-radius:10px;padding:12px 14px;margin:10px 0}
+.answers dl{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:6px 14px;margin:0}
+.answers dt{color:var(--muted);font-size:14.5px} .answers dd{margin:0;overflow-x:auto}
+.rate{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.rate .lbl{font-size:14px;color:var(--muted);margin-right:2px}
+/* walkthrough */
+.walk{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;margin:12px 0}
+.prob-body .walk{background:var(--paper);border-color:var(--rule)}
+.walk .wnum{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.walk .wtitle{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0 0 8px;line-height:1.25}
+.walk .wbody p{font-size:16px;margin-bottom:10px}
+.walk .wstep{min-height:130px}
+.wnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--rule);padding-top:12px}
+.wnav .cnt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
+.dots{display:flex;gap:4px;flex-wrap:wrap;flex-basis:100%}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule);display:block}
+.dots i.on{background:var(--accent)} .dots i.cur{background:var(--ink)}
+/* mock */
+.mockbar{position:sticky;top:52px;z-index:4;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 14px;margin:10px 0 16px}
+.mockbar b{font-family:var(--f-mono);font-size:22px;font-variant-numeric:tabular-nums}
+.mockbar .btn{margin-left:auto}
+.mockq{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:12px 0}
+.mockq .qh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.mockq .qh b{font-family:var(--f-display);font-size:20px}
+.score{display:flex;gap:8px;align-items:center;font-size:14.5px;margin-top:10px}
+.score input{width:70px;font:500 16px/1.2 var(--f-mono);padding:6px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+/* sheet */
+.sheetrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:10px 0;border-top:1px solid var(--rule)}
+.sheetrow input{accent-color:var(--accent);width:18px;height:18px;margin-top:5px}
+.sheetrow .sl{font-weight:600;font-size:15px} .sheetrow .sn{color:var(--muted);font-size:14px}
+.sheetrow.on .sl{color:var(--muted)}
+.sheetblock{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:6px 16px 10px;margin:12px 0}
+.sheetblock h3{margin:12px 0 6px}
+.linklist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.linklist a{display:block;padding:9px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);text-decoration:none;font-size:15px}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+</style>
+<main><div class="wrap" id="view"></div></main>
+<footer><div class="wrap">Checkmarks and timers are saved in this browser only. Homework problems show the original textbook problem screenshot. The mock uses paraphrased statements of the posted Spring 2020 final. Anything tagged made-up practice is mine.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+/* ---------- registry (section files call EE370.register) ---------- */
+window.EE370 = { sections: {}, register: function (s) { if (s && s.id) this.sections[s.id] = s; } };
+</script>
+<script src="sections/antennas.js"></script>
+<script src="sections/oblique.js"></script>
+<script src="sections/smith.js"></script>
+<script src="sections/bounce.js"></script>
+<script src="sections/waves.js"></script>
+<script>
+(function () {
+'use strict';
+var ORDER = ['antennas', 'oblique', 'smith', 'bounce', 'waves'];
+/* original problem screenshots, textbook problem screenshots */
+var ORIG = {"ant-91": {"src": "hw/hw7-9-1.png", "w": 1036, "h": 209, "label": "HW7 9.1"}, "ant-93": {"src": "hw/hw7-9-3.png", "w": 1036, "h": 243, "label": "HW7 9.3"}, "ant-96": {"src": "hw/hw8-9-6.png", "w": 1036, "h": 439, "label": "HW8 9.6"}, "ant-910": {"src": "hw/hw8-9-10.png", "w": 1036, "h": 140, "label": "HW8 9.10"}, "ant-925": {"src": "hw/hw8-9-25.png", "w": 1036, "h": 187, "label": "HW8 9.25"}, "ant-927": {"src": "hw/hw8-9-27.png", "w": 1036, "h": 233, "label": "HW8 9.27"}, "ant-929": {"src": "hw/hw8-9-29.png", "w": 1036, "h": 1114, "label": "HW8 9.29"}, "ant-930a": {"src": "hw/hw8-9-30.png", "w": 1036, "h": 1020, "label": "HW8 9.30"}, "ant-930b": {"src": "hw/hw8-9-30.png", "w": 1036, "h": 1020, "label": "HW8 9.30"}, "ant-916": {"src": "hw/hw8-9-16.png", "w": 1036, "h": 1399, "label": "HW8 9.16"}, "oblique-829": {"src": "hw/hw7-8-29.png", "w": 1036, "h": 707, "label": "HW7 8.29"}, "oblique-835": {"src": "hw/hw7-8-35.png", "w": 1036, "h": 459, "label": "HW7 8.35"}, "oblique-833": {"src": "hw/hw7-8-33.png", "w": 1036, "h": 199, "label": "HW7 8.33"}, "oblique-820": {"src": "hw/hw6-8-20.png", "w": 1036, "h": 1050, "label": "HW6 8.20"}, "waves-hw82": {"src": "hw/hw6-8-2.png", "w": 1036, "h": 608, "label": "HW6 8.2"}, "waves-hw84": {"src": "hw/hw6-8-4.png", "w": 1036, "h": 696, "label": "HW6 8.4"}, "waves-hw89": {"src": "hw/hw7-8-9.png", "w": 1036, "h": 837, "label": "HW7 8.9"}, "waves-hw735": {"src": "hw/hw6-7-35.png", "w": 1036, "h": 557, "label": "HW6 7.35"}, "waves-hw79": {"src": "hw/hw6-7-9.png", "w": 1036, "h": 252, "label": "HW6 7.9"}, "waves-hw716": {"src": "hw/hw6-7-16.png", "w": 1036, "h": 313, "label": "HW6 7.16"}};
+var S = EE370.sections;
+var view = document.getElementById('view');
+var timers = [];
+
+/* ---------- saved state (this browser only) ---------- */
+var KEY = 'ee370-final-playbook-v1';
+var state = { status: {}, plan: {}, sheet: {}, mock: { start: null, end: null, scores: {} } };
+try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) state[k] = o[k]; } } catch (e) {}
+if (!state.mock) state.mock = { start: null, end: null, scores: {} };
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+/* ---------- helpers ---------- */
+function el(tag, attrs, kids) {
+  var n = document.createElement(tag);
+  if (attrs) for (var a in attrs) {
+    if (a === 'class') n.className = attrs[a];
+    else if (a === 'html') n.innerHTML = attrs[a];
+    else if (a === 'text') n.textContent = attrs[a];
+    else if (a.slice(0, 2) === 'on') n.addEventListener(a.slice(2), attrs[a]);
+    else if (attrs[a] !== false && attrs[a] != null) n.setAttribute(a, attrs[a]);
+  }
+  (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return n;
+}
+function math(node) {
+  if (window.renderMathInElement) {
+    try { renderMathInElement(node, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, strict: 'ignore' }); } catch (e) {}
+  }
+  return node;
+}
+function texBlock(tex) {
+  var wrap = el('div');
+  (Array.isArray(tex) ? tex : [tex]).forEach(function (t) {
+    var d = el('div', { class: 'eq' });
+    if (window.katex) { try { katex.render(t, d, { displayMode: true, throwOnError: false, strict: 'ignore' }); } catch (e) { d.textContent = t; } }
+    else d.textContent = t;
+    wrap.appendChild(d);
+  });
+  return wrap;
+}
+function figNode(f) {
+  var s = null;
+  try { s = typeof f === 'function' ? f() : f; } catch (e) { s = null; }
+  if (!s) return null;
+  return el('div', { class: 'figwrap', html: s });
+}
+function fmt(sec) { sec = Math.max(0, Math.floor(sec)); var m = Math.floor(sec / 60), s = sec % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+function fmtH(sec) { sec = Math.max(0, Math.floor(sec)); var h = Math.floor(sec / 3600); return h + ':' + fmt(sec % 3600); }
+function practice(sec) { return (sec.problems || []).filter(function (p) { return p.kind !== 'mock'; }); }
+function core(sec) { return practice(sec).filter(function (p) { return p.priority !== 'extra'; }); }
+function coldCount(sec) { return core(sec).filter(function (p) { return state.status[p.id] === 'cold'; }).length; }
+function mockProblems() {
+  var out = [];
+  ORDER.forEach(function (id) { if (S[id]) (S[id].problems || []).forEach(function (p) { if (p.kind === 'mock') out.push({ p: p, sec: S[id] }); }); });
+  return out.sort(function (a, b) { return (a.p.mockOrder || 0) - (b.p.mockOrder || 0); });
+}
+
+/* ---------- walkthrough: Next / Back / Play ---------- */
+function makeWalk(steps, label) {
+  var i = 0, play = null;
+  var num = el('div', { class: 'wnum' }), title = el('h4', { class: 'wtitle' }), figHost = el('div'), body = el('div', { class: 'wbody' }), eq = el('div');
+  var back = el('button', { class: 'btn small', type: 'button', text: 'Back' });
+  var next = el('button', { class: 'btn small primary', type: 'button', text: 'Next' });
+  var playB = el('button', { class: 'btn small', type: 'button', text: 'Play', 'aria-pressed': 'false' });
+  var cnt = el('span', { class: 'cnt' }), dots = el('div', { class: 'dots', 'aria-hidden': 'true' });
+  steps.forEach(function () { dots.appendChild(el('i')); });
+  var box = el('div', { class: 'walk', role: 'group', 'aria-label': label || 'Walkthrough' }, [
+    el('div', { class: 'wstep', 'aria-live': 'polite' }, [num, title, figHost, body, eq]),
+    el('div', { class: 'wnav' }, [back, next, playB, cnt, dots])
+  ]);
+  function stop() { if (play) { clearInterval(play); play = null; } playB.setAttribute('aria-pressed', 'false'); playB.textContent = 'Play'; }
+  function show() {
+    var s = steps[i];
+    num.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+    title.innerHTML = s.title || ''; math(title);
+    figHost.innerHTML = ''; var f = s.fig ? figNode(s.fig) : null; if (f) figHost.appendChild(f);
+    body.innerHTML = s.body || ''; math(body);
+    eq.innerHTML = ''; if (s.tex) eq.appendChild(texBlock(s.tex));
+    back.disabled = i === 0; next.disabled = i === steps.length - 1;
+    cnt.textContent = (i + 1) + ' / ' + steps.length;
+    Array.prototype.forEach.call(dots.children, function (d, j) { d.className = j < i ? 'on' : (j === i ? 'cur' : ''); });
+  }
+  back.addEventListener('click', function () { stop(); if (i > 0) { i--; show(); } });
+  next.addEventListener('click', function () { stop(); if (i < steps.length - 1) { i++; show(); } });
+  playB.addEventListener('click', function () {
+    if (play) return stop();
+    if (i === steps.length - 1) { i = 0; show(); }
+    playB.setAttribute('aria-pressed', 'true'); playB.textContent = 'Pause';
+    play = setInterval(function () { if (!document.body.contains(box)) return stop(); if (i < steps.length - 1) { i++; show(); } else stop(); }, 9000);
+    timers.push(play);
+  });
+  box.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') { next.click(); e.preventDefault(); } else if (e.key === 'ArrowLeft') { back.click(); e.preventDefault(); }
+  });
+  show();
+  return box;
+}
+
+/* ---------- problem card ---------- */
+function problemCard(p, opts) {
+  opts = opts || {};
+  var card = el('article', { class: 'prob', id: 'p-' + p.id });
+  function paint() { card.classList.toggle('cold', state.status[p.id] === 'cold'); card.classList.toggle('redo', state.status[p.id] === 'redo'); }
+  var head = el('button', { class: 'prob-head', type: 'button', 'aria-expanded': 'false' }, [
+    el('span', { class: 'tag', text: p.source }),
+    el('span', { class: 'ptitle', html: p.title }),
+    p.kind === 'variant' ? el('span', { class: 'pill made', text: 'Made-up practice' }) : null,
+    p.priority === 'extra' ? el('span', { class: 'pill', text: 'Only if time' }) : null,
+    el('span', { class: 'meta', text: p.minutes + ' min' }),
+    el('span', { class: 'car', 'aria-hidden': 'true', text: '›' })
+  ]);
+  math(head);
+  var body = el('div', { class: 'prob-body', hidden: '' });
+  var built = false;
+  function build() {
+    built = true;
+    var st = el('div', { class: 'statement', html: p.statement }); math(st);
+    var og = ORIG[p.id];
+    if (og) {
+      body.appendChild(el('div', { class: 'orig' }, [
+        el('div', { class: 'orig-cap', text: 'Original problem · ' + og.label + ', from the homework' }),
+        el('img', { src: og.src, width: og.w, height: og.h, loading: 'lazy', alt: 'Screenshot of the original statement of ' + og.label + '. The same problem is written out in the section below.' })
+      ]));
+      var det = el('details', { class: 'plain' }, [el('summary', { text: 'The same problem in plain words' }), st]);
+      if (p.fig) { var f0 = figNode(p.fig); if (f0) det.appendChild(f0); }
+      body.appendChild(det);
+    } else {
+      body.appendChild(st);
+      if (p.fig) { var f = figNode(p.fig); if (f) body.appendChild(f); }
+    }
+    var tEl = el('span', { class: 'timer', text: '00:00 of ' + fmt(p.minutes * 60) });
+    var t0 = null, acc = 0, iv = null;
+    var tBtn = el('button', { class: 'btn small primary', type: 'button', text: 'Start timer' });
+    function tick() { var s = acc + (t0 ? (Date.now() - t0) / 1000 : 0); tEl.textContent = fmt(s) + ' of ' + fmt(p.minutes * 60); tEl.classList.toggle('over', s > p.minutes * 60); }
+    tBtn.addEventListener('click', function () {
+      if (t0) { acc += (Date.now() - t0) / 1000; t0 = null; clearInterval(iv); tBtn.textContent = 'Resume timer'; }
+      else { t0 = Date.now(); iv = setInterval(function () { if (!document.body.contains(card)) return clearInterval(iv); tick(); }, 1000); timers.push(iv); tBtn.textContent = 'Pause timer'; }
+      tick();
+    });
+    var ansB = el('button', { class: 'btn small', type: 'button', text: 'Show answers', 'aria-expanded': 'false' });
+    var walkB = el('button', { class: 'btn small', type: 'button', text: 'Walk me through it', 'aria-expanded': 'false' });
+    body.appendChild(el('div', { class: 'btnrow' }, [tBtn, tEl]));
+    body.appendChild(el('p', { class: 'muted small', text: 'Work it on paper first, every part, with units. Then check.' }));
+    body.appendChild(el('div', { class: 'btnrow' }, [ansB, walkB]));
+    var ans = el('div', { hidden: '' }), walkHost = el('div', { hidden: '' });
+    body.appendChild(ans); body.appendChild(walkHost);
+    ansB.addEventListener('click', function () {
+      if (!ans.firstChild) {
+        var dl = el('dl');
+        (p.answers || []).forEach(function (a) { dl.appendChild(el('dt', { html: a.label })); dl.appendChild(el('dd', { html: a.value })); });
+        ans.appendChild(el('div', { class: 'answers' }, [dl]));
+        if (p.yourWork) ans.appendChild(el('div', { class: 'callout insight', html: '<span class="label">Watch out for</span>' + p.yourWork }));
+        math(ans);
+      }
+      var open = ans.hasAttribute('hidden'); if (open) ans.removeAttribute('hidden'); else ans.setAttribute('hidden', '');
+      ansB.setAttribute('aria-expanded', String(open)); ansB.textContent = open ? 'Hide answers' : 'Show answers';
+    });
+    walkB.addEventListener('click', function () {
+      if (!walkHost.firstChild) walkHost.appendChild(makeWalk(p.steps, 'Solution walkthrough'));
+      var open = walkHost.hasAttribute('hidden'); if (open) walkHost.removeAttribute('hidden'); else walkHost.setAttribute('hidden', '');
+      walkB.setAttribute('aria-expanded', String(open)); walkB.textContent = open ? 'Hide walkthrough' : 'Walk me through it';
+    });
+    if (opts.openSolutions) { ansB.click(); }
+    if (!opts.noRate) {
+      var cold = el('button', { class: 'btn small', type: 'button', text: 'Solved it cold' });
+      var redo = el('button', { class: 'btn small redo', type: 'button', text: 'Redo later' });
+      var sync = function () { cold.setAttribute('aria-pressed', String(state.status[p.id] === 'cold')); redo.setAttribute('aria-pressed', String(state.status[p.id] === 'redo')); paint(); paintTabs(); };
+      cold.addEventListener('click', function () { state.status[p.id] = state.status[p.id] === 'cold' ? undefined : 'cold'; save(); sync(); });
+      redo.addEventListener('click', function () { state.status[p.id] = state.status[p.id] === 'redo' ? undefined : 'redo'; save(); sync(); });
+      body.appendChild(el('div', { class: 'rate' }, [el('span', { class: 'lbl', text: 'How did it go?' }), cold, redo]));
+      sync();
+    }
+  }
+  head.addEventListener('click', function () {
+    if (!built) build();
+    var open = body.hasAttribute('hidden'); if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', '');
+    head.setAttribute('aria-expanded', String(open));
+  });
+  card.appendChild(head); card.appendChild(body); paint();
+  if (opts.open) head.click();
+  return card;
+}
+
+/* ---------- plan ---------- */
+var LESSONS = '../homework-lessons/';
+var WATCH = {
+  '2026-12-07': [['Straight-on reflection', '../animated-straight-on-reflection/'], ['Oblique incidence', '../animated-oblique-incidence/']],
+  '2026-12-08': [['Antenna basics', '../animated-antenna-basics/'], ['Friis link', '../animated-friis-link/']],
+  '2026-12-09': [['Bounce diagram', '../animated-bounce-diagram/']]
+};
+var DAYS = [
+  { date: '2026-12-07', d: 'Mon Dec 7', t: 'Reflection and oblique incidence', go: 'waves', items: [
+    ['L1', 'Lessons: Straight-on reflection (five short lessons). After each lesson, do its homework problem here on paper: HW6 8.2, then HW7 8.9. Skip HW6 8.4 unless you are ahead.', '75 min'],
+    ['L2', 'Lessons: Hitting at an angle (six short lessons). After each one: HW6 8.20, then HW7 8.29, 8.35 and 8.33.', '150 min'],
+    ['L3', 'Start your equation sheet: copy the Plane waves and Oblique blocks by hand.', '20 min'] ] },
+  { date: '2026-12-08', d: 'Tue Dec 8', t: 'Antennas and Smith chart', go: 'antennas', items: [
+    ['L4', 'Lessons: Antenna basics. After each one: HW7 9.1 and 9.3, then HW8 9.6 and 9.10.', '100 min'],
+    ['L5', 'Lessons: Antenna links. After each one: HW8 9.25, 9.27, 9.29 and 9.30(a).', '100 min'],
+    ['L7', 'Sheet: copy the Antennas block.', '15 min'],
+    ['s0', 'Print at least eight blank Smith charts. Ruler, compass, pencil.', '5 min'],
+    ['s1', 'The three Smith recipes.', '15 min'],
+    ['s2', 'On paper charts: Midterm 2 P2 and P3. Validate each chart reading with the number checker.', '70 min'],
+    ['s3', 'One made-up matching problem, 20 minutes on the clock.', '20 min'] ] },
+  { date: '2026-12-09', d: 'Wed Dec 9', t: 'Cold reps and bounce', go: 'bounce', items: [
+    ['C1', 'With every lesson closed: redo HW7 8.29 and 8.35, HW8 9.6 and 9.30(a) from a blank page.', '70 min'],
+    ['b1', 'Bounce recipes, then Midterm 2 P1 and 2014 P1 cold.', '50 min'],
+    ['b2', 'One made-up bounce problem. Do the current, not only the voltage.', '20 min'],
+    ['C2', 'Two fresh-number problems, timed: the made-up parallel-polarization problem in Oblique, and one made-up antenna problem.', '50 min'],
+    ['s4', 'Sheet: copy the Smith and Bounce blocks.', '15 min'],
+    ['w1', 'Catch-up: anything unchecked from Monday or Tuesday goes here. If you are caught up, do 2014 P4, 2018 P3 or 2019 P4 on a paper Smith chart.', ''] ] },
+  { date: '2026-12-10', d: 'Thu Dec 10', t: 'Mock, final sheets, pack', go: 'mock', items: [
+    ['m1', 'Mock exam, first thing. Two hours, four problems, your draft sheet, ruler and compass, no phone. Do not open the 2020 solutions before this.', '120 min'],
+    ['m2', 'Grade it with the walkthroughs. Mark every miss as Redo later.', '30 min'],
+    ['f1', 'Redo everything on your redo list, cold.', '60 min'],
+    ['f3', 'Write the final equation sheet: handwritten, both sides, full size. A printout of tablet handwriting is not allowed.', '45 min'],
+    ['f4', 'Pack: student ID, both sides of your equation sheet, scientific calculator with fresh batteries, ruler, compass, pencils, eraser, spare pen.', '10 min'] ] },
+  { date: '2026-12-11', d: 'Fri Dec 11', t: 'Exam day', go: 'sheet', items: [
+    ['x1', 'Read your 370 sheet and the trap lists once. Nothing new this morning.', '20 min'],
+    ['x3', 'EE 370 final, 2 to 4 PM. Start with the problem you can do blindfolded and bank it. Finish every part. Twenty-second sanity check before moving on.', ''] ] }
+];
+function todayStr() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+function renderPlan() {
+  var t = todayStr();
+  var w = el('div');
+  w.appendChild(el('div', { class: 'kicker', text: 'Start here' }));
+  w.appendChild(el('h2', { text: 'The plan, day by day' }));
+  w.appendChild(el('div', { class: 'callout insight', html: '<span class="label">How the week is laid out</span><p>The plan runs Monday to Thursday. Monday and Tuesday start with short lessons that teach just enough for HW7 and HW8, and each lesson sends you back here to do the matching problem. <a href="' + LESSONS + '">Open Learn the Homework</a>.</p><p><b>If you fall behind,</b> cut in this order: HW6 8.2, the made-up problems, then bounce down to one problem. Never cut the blank-page redo of HW7 and HW8 or the equation sheet. If Wednesday goes badly, do the mock open-sheet and untimed instead of skipping it.</p>' }));
+  w.appendChild(el('div', { class: 'rules', html:
+    '<div><b>Cold first</b>Open a problem, start the timer, work every part on paper. No peeking.</div>' +
+    '<div><b>Then check</b>Compare final answers. If they match, mark it and move on.</div>' +
+    '<div><b>Walk only the miss</b>If you got stuck, open the walkthrough and go to the step that stopped you. Then redo the problem later without it.</div>' }));
+  w.appendChild(el('div', { class: 'callout', html:
+    '<span class="label">What the exam probably looks like (my read, not announced)</span>' +
+    '<div class="tblwrap"><table class="sum"><thead><tr><th>Likely problem</th><th>Why I think so</th><th>Closest practice</th></tr></thead><tbody>' +
+    '<tr><td>Smith chart, with matching</td><td>He said the chart follows you to the final. It likely takes the place of the waveguide problem he told you to skip.</td><td>Midterm 2 P2 and P3</td></tr>' +
+    '<tr><td>Antennas and Friis</td><td>He called antennas prominent and said yes, Friis will be a problem.</td><td>2020 final P4, HW8</td></tr>' +
+    '<tr><td>Oblique incidence</td><td>On the 2020 final and on his Nov 9 list.</td><td>2020 final P2, HW7 8.29 and 8.35</td></tr>' +
+    '<tr><td>Bounce diagram, or a normal-incidence plane wave</td><td>Bounce opened the 2020 final. Normal incidence has never been tested.</td><td>2020 final P1, HW6 8.2 and 8.4</td></tr>' +
+    '</tbody></table></div><p class="small">If you fall behind, protect them in that order.</p>' }));
+
+  DAYS.forEach(function (day) {
+    var sec = S[day.go];
+    var box = el('section', { class: 'day' + (day.date === t ? ' today' : (day.date < t ? ' past' : '')) });
+    var head = el('div', { class: 'day-head' }, [el('span', { class: 'd', text: day.d }), el('span', { class: 't', text: day.t })]);
+    if (day.date === t) head.appendChild(el('span', { class: 'pill go', text: 'Today' }));
+    box.appendChild(head);
+    var ul = el('ul', { class: 'checks' });
+    day.items.forEach(function (it) {
+      var id = 'pl-' + it[0];
+      var cb = el('input', { type: 'checkbox', id: id }); cb.checked = !!state.plan[it[0]];
+      var li = el('li', { class: cb.checked ? 'on' : '' }, [cb, el('label', { for: id, text: it[1] }), it[2] ? el('span', { class: 'time', text: it[2] }) : null]);
+      cb.addEventListener('change', function () { state.plan[it[0]] = cb.checked; li.className = cb.checked ? 'on' : ''; save(); });
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    var links = el('div', { class: 'btnrow' });
+    var gos = day.date === '2026-12-07' ? ['waves', 'oblique'] : day.date === '2026-12-08' ? ['antennas', 'smith'] : day.date === '2026-12-09' ? ['oblique', 'antennas', 'bounce'] : day.date === '2026-12-10' ? ['mock', 'sheet'] : day.date === '2026-12-11' ? ['sheet'] : [day.go];
+    if (day.date === '2026-12-07') links.appendChild(el('a', { class: 'btn small primary', href: LESSONS + '#normal', text: 'Open the lessons' }));
+    if (day.date === '2026-12-08') links.appendChild(el('a', { class: 'btn small primary', href: LESSONS + '#radiate', text: 'Open the lessons' }));
+    (WATCH[day.date] || []).forEach(function (v) { links.appendChild(el('a', { class: 'btn small', href: v[1], text: 'Watch: ' + v[0] })); });
+    gos.forEach(function (g) {
+      var name = g === 'mock' ? 'Mock exam' : g === 'sheet' ? 'Equation sheet' : (S[g] ? S[g].title : g);
+      var extra = S[g] ? ' · ' + coldCount(S[g]) + ' of ' + core(S[g]).length + ' cold' : '';
+      links.appendChild(el('a', { class: 'btn small', href: '#' + g, text: 'Open ' + name + extra }));
+    });
+    box.appendChild(links);
+    w.appendChild(box);
+  });
+
+  var redo = [];
+  ORDER.forEach(function (id) { if (S[id]) (S[id].problems || []).forEach(function (p) { if (state.status[p.id] === 'redo') redo.push({ p: p, sec: S[id] }); }); });
+  w.appendChild(el('h3', { text: 'Your redo list' }));
+  if (!redo.length) w.appendChild(el('p', { class: 'muted', text: 'Nothing yet. Problems you mark Redo later show up here.' }));
+  else { var ul2 = el('ul', { class: 'linklist' }); redo.forEach(function (r) { ul2.appendChild(el('li', {}, [el('a', { href: '#' + r.sec.id, text: r.sec.title + ' · ' + r.p.source + ' · ' + r.p.title.replace(/<[^>]+>/g, '') })])); }); w.appendChild(ul2); }
+
+  w.appendChild(el('h3', { text: 'Exam rules, from his Dec 4 announcement' }));
+  w.appendChild(el('ul', { class: 'facts', html:
+    '<li>Friday Dec 11, 2 to 4 PM, Lazzi section 015.</li>' +
+    '<li>One two-sided 8.5 by 11 equation sheet that you prepare: handwritten, not reduced in size, not a printout of something written on a device.</li>' +
+    '<li>Allowed: pencils or pens, erasers, compass, ruler, scientific calculator, your sheet. No other electronics. Bring your student ID.</li>' +
+    '<li>Practice final: Spring 2020, on Brightspace. Skip Problem 3 (waveguides). Its Problem 2 key has a typo: the cosine should use ω = 18.96 × 10⁸ rad/s.</li>' }));
+  w.appendChild(el('div', { class: 'callout insight', html:
+    '<span class="label">Three habits that cost points</span><ul>' +
+    '<li><b>Finish the last part.</b> A blank last part is the easiest credit to lose.</li>' +
+    '<li><b>Check signs and directions.</b> H can never point the same way as E. A reflected wave flips its travel direction.</li>' +
+    '<li><b>Show the steps.</b> He gives no partial credit when the grader cannot see where it went wrong.</li></ul>' }));
+  return w;
+}
+
+/* ---------- topic section ---------- */
+function renderSection(sec) {
+  var w = el('div');
+  w.appendChild(el('div', { class: 'kicker', text: coldCount(sec) + ' of ' + core(sec).length + ' core problems solved cold' }));
+  w.appendChild(el('h2', { text: sec.title }));
+  w.appendChild(math(el('div', { html: sec.blurb })));
+  (sec.procedures || []).forEach(function (pr, i) {
+    var ptitle = String(pr.title).replace(/^(the\s+)?recipe\s*\d*\s*:\s*/i, '');
+    w.appendChild(el('h3', { text: 'Recipe ' + (i + 1) + ': ' + ptitle.charAt(0).toUpperCase() + ptitle.slice(1) }));
+    w.appendChild(makeWalk(pr.steps, pr.title));
+  });
+  var probs = practice(sec), coreP = probs.filter(function (p) { return p.kind === 'homework'; }), varP = probs.filter(function (p) { return p.kind !== 'homework'; });
+  if (coreP.length) {
+    w.appendChild(el('h3', { text: 'Problems you were assigned, redone cold' }));
+    coreP.forEach(function (p) { w.appendChild(problemCard(p)); });
+  }
+  if (varP.length) {
+    w.appendChild(el('h3', { text: 'Fresh numbers' }));
+    w.appendChild(el('p', { class: 'muted small', text: 'I made these up in the style of the homework so you can test the recipe on numbers you have not seen.' }));
+    varP.forEach(function (p) { w.appendChild(problemCard(p)); });
+  }
+  if ((sec.traps || []).length) {
+    w.appendChild(el('h3', { text: 'Traps' }));
+    w.appendChild(math(el('div', { class: 'callout bad', html: '<span class="label">Check these before you move on</span><ul>' + sec.traps.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' })));
+  }
+  (sec.tools || []).forEach(function (t) {
+    w.appendChild(el('h3', { text: t.title }));
+    var host = el('div');
+    w.appendChild(host);
+    try { t.mount(host); if (!host.querySelector('.lab')) host.className = 'lab'; math(host); } catch (e) { host.textContent = 'This tool did not load.'; }
+  });
+  if ((sec.lookup || []).length) {
+    w.appendChild(el('h3', { text: 'Earlier lessons, for lookup only' }));
+    w.appendChild(el('p', { class: 'muted small', text: 'Open one when a specific step is unclear. Do not reread them front to back.' }));
+    var ul = el('ul', { class: 'linklist' });
+    sec.lookup.forEach(function (l) { ul.appendChild(el('li', {}, [el('a', { href: l.url, text: l.label })])); });
+    w.appendChild(ul);
+  }
+  return w;
+}
+
+/* ---------- mock exam ---------- */
+var MOCK_SECONDS = 120 * 60;
+function renderMock() {
+  var w = el('div'), list = mockProblems(), m = state.mock;
+  w.appendChild(el('div', { class: 'kicker', text: 'Thursday' }));
+  w.appendChild(el('h2', { text: 'Mock exam' }));
+  if (!list.length) { w.appendChild(el('p', { text: 'The mock problems did not load.' })); return w; }
+  if (!m.start) {
+    w.appendChild(el('p', { text: 'Four problems, 25 points each, two hours. Three are the Spring 2020 final (Problems 1, 2 and 4). The Smith chart problem is one I made up to stand in for the waveguide problem he told you to skip.' }));
+    w.appendChild(el('ul', { class: 'facts', html: '<li>Set up like the real thing: draft equation sheet, calculator, ruler, compass, two blank Smith charts, phone away.</li><li>The statements appear when you start the clock. Solutions stay locked until you say you are finished.</li><li>Do the problem you are surest of first.</li>' }));
+    var go = el('button', { class: 'btn primary', type: 'button', text: 'Start the two-hour clock' });
+    go.addEventListener('click', function () { m.start = Date.now(); m.end = null; save(); route(); });
+    w.appendChild(go);
+    return w;
+  }
+  var running = !m.end;
+  if (running) {
+    var clock = el('b', { text: '2:00:00' }), fin = el('button', { class: 'btn small', type: 'button', text: 'I am finished. Show solutions.' });
+    var bar = el('div', { class: 'mockbar' }, [el('span', { text: 'Time left' }), clock, fin]);
+    var tick = function () { var left = MOCK_SECONDS - (Date.now() - m.start) / 1000; clock.textContent = left >= 0 ? fmtH(left) : 'Over by ' + fmt(-left); };
+    tick(); var iv = setInterval(function () { if (!document.body.contains(bar)) return clearInterval(iv); tick(); }, 1000); timers.push(iv);
+    var armed = false;
+    fin.addEventListener('click', function () {
+      if (!armed) { armed = true; fin.textContent = 'Tap again to end the mock and show solutions'; setTimeout(function () { armed = false; if (document.body.contains(fin)) fin.textContent = 'I am finished. Show solutions.'; }, 5000); return; }
+      m.end = Date.now(); save(); route();
+    });
+    w.appendChild(bar);
+    list.forEach(function (it, i) {
+      var q = el('section', { class: 'mockq' }, [el('div', { class: 'qh' }, [el('b', { text: 'Problem ' + (i + 1) }), el('span', { class: 'pill', text: '25 points' }), el('span', { class: 'muted small', html: it.p.title })])]);
+      q.appendChild(math(el('div', { class: 'statement', html: it.p.statement })));
+      if (it.p.fig) { var f = figNode(it.p.fig); if (f) q.appendChild(f); }
+      w.appendChild(q);
+    });
+    return w;
+  }
+  var used = (m.end - m.start) / 1000;
+  w.appendChild(el('p', { html: 'You used <b>' + fmtH(Math.min(used, 86400)) + '</b> of 2:00:00. Grade each problem against its answers, give yourself an honest score, and mark the misses.' }));
+  var total = el('b', { text: '0' });
+  function sum() { var t = 0; list.forEach(function (it) { t += Number(m.scores[it.p.id]) || 0; }); total.textContent = String(t); }
+  list.forEach(function (it, i) {
+    w.appendChild(el('h3', { text: 'Problem ' + (i + 1) + ' · ' + it.sec.title }));
+    w.appendChild(problemCard(it.p, { open: true, openSolutions: true }));
+    var inp = el('input', { type: 'number', min: '0', max: '25', step: '1', id: 'score-' + it.p.id, value: m.scores[it.p.id] != null ? m.scores[it.p.id] : '' });
+    inp.addEventListener('input', function () { var v = Math.max(0, Math.min(25, Number(inp.value) || 0)); m.scores[it.p.id] = inp.value === '' ? null : v; save(); sum(); });
+    w.appendChild(el('div', { class: 'score' }, [el('label', { for: 'score-' + it.p.id, text: 'My score out of 25' }), inp]));
+  });
+  w.appendChild(el('div', { class: 'callout insight' }, [el('span', { class: 'label', text: 'Total' }), el('p', {}, [total, ' out of 100. Anything under 20 on a problem goes on the redo list. Redo those today, before you write the final sheet.'])]));
+  sum();
+  var reset = el('button', { class: 'btn small', type: 'button', text: 'Reset the mock' }), ra = false;
+  reset.addEventListener('click', function () { if (!ra) { ra = true; reset.textContent = 'Tap again to clear the clock and scores'; return; } state.mock = { start: null, end: null, scores: {} }; save(); route(); });
+  w.appendChild(el('div', { class: 'btnrow' }, [reset]));
+  return w;
+}
+
+/* ---------- equation sheet ---------- */
+function renderSheet() {
+  var w = el('div');
+  w.appendChild(el('div', { class: 'kicker', text: 'Build it as you go, finalize Thursday' }));
+  w.appendChild(el('h2', { text: 'Your equation sheet' }));
+  w.appendChild(el('p', { text: 'This is the list to copy by hand. The sheet has to be handwritten on paper, both sides, full size. Writing it is study time, so do each block the day you finish that topic and tick the lines as you copy them.' }));
+  w.appendChild(el('p', { class: 'muted small', text: 'Suggested layout: front side for Smith chart, bounce and plane waves. Back side for oblique incidence and antennas. Leave a corner for the slips you want to remember.' }));
+  var blocks = [{ id: 'const', title: 'Constants and conversions', sheet: [
+    { label: 'Free space', tex: 'c = 3\\times10^{8}\\ \\text{m/s},\\quad \\eta_0 = 120\\pi \\approx 377\\ \\Omega,\\quad \\varepsilon_0 = 8.854\\times10^{-12}\\ \\text{F/m},\\quad \\mu_0 = 4\\pi\\times10^{-7}\\ \\text{H/m}' },
+    { label: 'In a dielectric', tex: 'u_p = \\frac{c}{\\sqrt{\\varepsilon_r}},\\quad \\lambda = \\frac{u_p}{f},\\quad k = \\beta = \\frac{2\\pi}{\\lambda} = \\frac{\\omega}{u_p},\\quad \\eta = \\frac{\\eta_0}{\\sqrt{\\varepsilon_r}}' },
+    { label: 'Decibels', tex: 'G_{\\text{dB}} = 10\\log_{10}G,\\quad G = 10^{G_{\\text{dB}}/10},\\quad 3\\ \\text{dB}\\approx 2\\times,\\quad 10\\ \\text{dB} = 10\\times', note: 'Power ratios use 10 log. Field ratios use 20 log.' },
+    { label: 'Unit prefixes', tex: '\\text{p}=10^{-12},\\ \\text{n}=10^{-9},\\ \\mu=10^{-6},\\ \\text{m}=10^{-3},\\ \\text{k}=10^{3},\\ \\text{M}=10^{6},\\ \\text{G}=10^{9}' } ] }];
+  ORDER.forEach(function (id) { if (S[id]) blocks.push(S[id]); });
+  blocks.forEach(function (b) {
+    var box = el('section', { class: 'sheetblock' }, [el('h3', { text: b.title })]);
+    (b.sheet || []).forEach(function (f, i) {
+      var key = b.id + ':' + i, id = 'sh-' + b.id + '-' + i;
+      var cb = el('input', { type: 'checkbox', id: id, 'aria-label': 'Copied: ' + f.label }); cb.checked = !!state.sheet[key];
+      var right = el('div', {}, [el('label', { class: 'sl', for: id, text: f.label }), texBlock(f.tex), f.note ? math(el('div', { class: 'sn', html: f.note })) : null]);
+      var row = el('div', { class: 'sheetrow' + (cb.checked ? ' on' : '') }, [cb, right]);
+      cb.addEventListener('change', function () { state.sheet[key] = cb.checked; row.className = 'sheetrow' + (cb.checked ? ' on' : ''); save(); });
+      box.appendChild(row);
+    });
+    w.appendChild(box);
+  });
+  return w;
+}
+
+/* ---------- tabs and routing ---------- */
+var TABS = [{ id: 'plan', label: 'Plan' }].concat(ORDER.map(function (id) { return { id: id, label: S[id] ? S[id].title : id }; }), [{ id: 'mock', label: 'Mock exam' }, { id: 'sheet', label: 'Sheet' }]);
+var tabsEl = document.getElementById('tabs');
+function paintTabs() {
+  var cur = current();
+  tabsEl.innerHTML = '';
+  TABS.forEach(function (t) {
+    var a = el('a', { class: 'chip', href: '#' + t.id, text: t.label });
+    if (S[t.id]) { var c = coldCount(S[t.id]), n = core(S[t.id]).length; a.appendChild(el('span', { class: 'n', text: c + '/' + n })); if (n && c === n) a.classList.add('full'); }
+    if (t.id === cur) a.setAttribute('aria-current', 'page');
+    tabsEl.appendChild(a);
+  });
+}
+function current() { var h = (location.hash || '').replace('#', ''); return TABS.some(function (t) { return t.id === h; }) ? h : 'plan'; }
+function route() {
+  timers.forEach(clearInterval); timers = [];
+  var id = current();
+  view.innerHTML = '';
+  var node;
+  if (id === 'plan') node = renderPlan();
+  else if (id === 'mock') node = renderMock();
+  else if (id === 'sheet') node = renderSheet();
+  else if (S[id]) node = renderSection(S[id]);
+  else node = el('p', { text: 'This section did not load. Reload the page.' });
+  view.appendChild(node);
+  paintTabs();
+  var act = tabsEl.querySelector('[aria-current]'); if (act && act.scrollIntoView) { try { act.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
+}
+window.addEventListener('hashchange', function () { route(); window.scrollTo(0, 0); });
+
+/* countdown line */
+(function () {
+  var exam = new Date(2026, 11, 11, 14, 0, 0).getTime(), left = exam - Date.now(), c = document.getElementById('countdown');
+  if (left > 0) { var d = Math.floor(left / 86400000), h = Math.floor((left % 86400000) / 3600000); c.innerHTML = '<b>' + (d > 0 ? d + ' d ' : '') + h + ' h</b><span>until the final, Fri Dec 11 at 2:00 PM</span>'; }
+})();
+route();
+})();
+</script>
+</body>
+</html>

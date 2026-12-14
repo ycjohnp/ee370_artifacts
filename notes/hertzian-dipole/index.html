@@ -1,0 +1,489 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>The Hertzian Dipole</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: graph-paper lesson column; each chapter is one idea card plus a Next/Back/Play walkthrough with its figure on top. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+header.top .wrap{padding-block:28px 16px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 6px;max-width:58ch}
+a{color:var(--accent)}
+nav.chapters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.chapters .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.chapters .wrap::-webkit-scrollbar{display:none}
+.prog{height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip .n{font-family:var(--f-mono);margin-right:5px;opacity:.75}
+.chip.done{color:var(--ink)}
+.chip[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .wrap{padding-block:24px 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(27px,6vw,35px);line-height:1.12;margin:4px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:65ch}
+.muted{color:var(--muted)}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 16px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.35em 0 !important}
+.idea{background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:4px 0 20px}
+.idea .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.idea p{margin:0;font-size:18px;line-height:1.45;font-weight:500}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ch.enter{animation:fadeUp .4s ease-out both}
+.callout{border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout.bad{background:var(--bad-soft)}
+.callout.bad .label{color:var(--bad)}
+.callout ul{margin:0;padding-left:20px}
+.callout li{margin-bottom:5px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:20px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctrl input[type=number]{grid-column:1/-1;width:100%;font:500 16px/1.2 var(--f-mono);padding:7px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.btnrow .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* walkthrough */
+.walk{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;margin:18px 0}
+.walk .wstep{min-height:120px}
+.walk .wnum{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.walk .wtitle{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0 0 8px;line-height:1.25}
+.walk .wbody p{font-size:16px;margin-bottom:10px}
+.walk .wbody p:last-child{margin-bottom:0}
+.wnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.wnav .cnt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule);display:block}
+.dots i.on{background:var(--accent)}
+.dots i.cur{background:var(--ink)}
+.road{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.road button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;font:400 15.5px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.road .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:20px}
+.road .t{color:var(--muted);font-size:14px}
+.checks{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:15px}
+.checks input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin-top:3px}
+.checks li.on{opacity:.55;text-decoration:line-through}
+.tblwrap{overflow-x:auto;margin:12px 0 18px}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.pager .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:22px 44px;border-top:1px solid var(--rule)}
+.pager .btn{max-width:48%}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+.diagram{display:block;width:100%;max-width:520px;margin:12px auto}
+.diagram text{font-family:var(--f-body)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<style>
+/* Part Six additions: walkthrough figures, problem tabs, reveal answers */
+.walk canvas.wfig{display:block;width:100%;border-radius:8px;margin:0 0 12px}
+.walk .ctrls{margin:0 0 12px}
+.walk .wbody .eq{margin:4px 0 10px}
+.walk .wstep{min-height:150px}
+.given{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin:0 0 4px;max-width:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .btn{flex:none;white-space:nowrap}
+details.q{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:8px 0}
+details.q summary{cursor:pointer;font-weight:500}
+details.q p{margin:10px 0 0}
+details.q .eq{margin:10px 0 0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.pair .card b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:4px}
+.pair .card p{margin:0;font-size:15px}
+</style>
+<style>
+.zoo{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+.zoo .card b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:4px}
+.zoo .card p{margin:0;font-size:15px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Mon Nov 16 lecture · second half</div>
+  <h1>Your First Antenna</h1>
+  <p class="lede">Antennas started today. This lesson covers the smallest one there is, a tiny piece of wire, and the handful of numbers used to describe how any antenna sends out power.</p>
+  <p class="lede" style="font-size:14px">First half of today: <a href="../snell-brewster/">Snell's Law, Then Brewster</a> · After this: <a href="../dipole-impedance-pattern/">Why Antennas Can't Be Small</a> (Nov 18)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>An antenna is judged by where it sends its power, and the simplest antenna sends it out sideways in the shape of a donut.</p></div>
+  <p>He gave the fields of this antenna without deriving them, then spent the rest of the time reading meaning out of them. So there is very little algebra here. It is mostly vocabulary: far field, radiation pattern, directivity, gain, beamwidth.</p>
+  <div class="callout"><span class="label">Logistics he mentioned</span>
+    <ul>
+      <li>Wednesday he is traveling. Professor Prata covers the class and continues this material.</li>
+      <li>He said something about a quiz right as the recording ended, and I can't tell from it when the quiz is. Worth checking the course page or asking a classmate.</li>
+      <li>On Nov 9 he said antennas will be "prominent" on the final.</li>
+    </ul>
+  </div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>The big picture<br><span class="t">Four kinds of antenna and the tradeoff nobody escapes</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>The setup<br><span class="t">The Hertzian dipole and the coordinates used to describe it</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Near and far<br><span class="t">Scary exact fields, and the short version you keep</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>The donut<br><span class="t">Pattern, power, directivity, gain, beamwidth</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Wrap up<br><span class="t">The numbers to remember and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Big picture" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>The big picture</h2>
+  <div class="idea"><span class="label">The idea</span><p>There is no perfect antenna. Small size, high gain and wide bandwidth pull against each other, and the type you pick depends on which one you can give up.</p></div>
+  <p>He opened with a tour of what is coming. None of this needs memorizing yet. It is here so the names don't surprise you later.</p>
+  <div class="zoo">
+    <div class="card"><b>Dipole</b><p>A straight wire fed in the middle. The famous one is the half-wavelength dipole, used everywhere. A real one is cut slightly shorter than λ/2.</p></div>
+    <div class="card"><b>Monopole</b><p>Half a dipole standing on a metal ground plane. The plane acts like a mirror and supplies the missing half.</p></div>
+    <div class="card"><b>Horn</b><p>A waveguide that flares open. The field is spread over a big opening, so it survives very high power. Thin structures like microstrip break down instead.</p></div>
+    <div class="card"><b>Array</b><p>Many small antennas working together to act like one big, directive one. Change their phases and the beam steers with no moving parts. That is electronic radar.</p></div>
+  </div>
+  <svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="Triangle with corners small size, high gain and wide bandwidth: you cannot have all three">
+    <style>.tl{fill:var(--ink);font-size:14.5px;font-weight:600}.ts{fill:var(--muted);font-size:12.5px}</style>
+    <path d="M180 34 L62 158 L298 158 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="180" y="22" text-anchor="middle" class="tl">small size</text>
+    <text x="52" y="178" text-anchor="middle" class="tl">high gain</text>
+    <text x="300" y="178" text-anchor="middle" class="tl">wide bandwidth</text>
+    <text x="180" y="112" text-anchor="middle" class="ts">you can't max out</text>
+    <text x="180" y="130" text-anchor="middle" class="ts">all three</text>
+  </svg>
+  <p>His examples of the squeeze: very high gain usually means the antenna only works over a narrow band of frequencies. A broadband antenna usually gives up gain. And a very small antenna can't be directive and wastes most of its power. He called the limit behind this the Chu principle.</p>
+  <p class="muted" style="font-size:14.5px">Two words used above that get defined properly in chapter 4: <b>directive</b> means the antenna concentrates its power toward one direction, and <b>gain</b> is the number that measures how much.</p>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Setup" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>The setup</h2>
+  <div class="idea"><span class="label">The idea</span><p>Put a tiny wire at the origin, pointing along z. Describe where you are standing with a distance and two angles.</p></div>
+  <div class="walk" id="w-sph" data-fig="sph" data-ratio="0.9" data-label="A short wire on the z axis and an observation point P described by distance R and angles theta and phi">
+    <div class="ctrls">
+      <label class="ctrl"><span>θ, down from the z axis</span> <output id="sp-th-o"></output><input type="range" id="sp-th" min="5" max="175" step="1" value="40"></label>
+      <label class="ctrl"><span>φ, around the z axis</span> <output id="sp-ph-o"></output><input type="range" id="sp-ph" min="0" max="360" step="1" value="60"></label>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Near/far" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Near and far</h2>
+  <div class="idea"><span class="label">The idea</span><p>The exact fields have pieces that die off at different speeds. Stand far enough away and only the slowest-dying piece is left, and that piece is simple.</p></div>
+  <div class="walk" id="w-far" data-fig="terms" data-ratio="0.56" data-label="Bars comparing the sizes of the three pieces of the field at the chosen distance">
+    <div class="ctrls"><label class="ctrl"><span>Distance from the antenna</span> <output id="tr-r-o"></output><input type="range" id="tr-r" min="-1.7" max="0.7" step="0.01" value="-0.9"></label></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Donut" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>The donut</h2>
+  <div class="idea"><span class="label">The idea</span><p>Compare the antenna with an imaginary one that sends power equally everywhere. The ratio in each direction is the directivity.</p></div>
+  <div class="walk" id="w-donut" data-fig="donut" data-ratio="0.82" data-label="Cross-section of the radiation pattern: two lobes pointing sideways, zero straight up and down">
+    <div class="ctrls"><label class="ctrl"><span>Look direction θ</span> <output id="dn-th-o"></output><input type="range" id="dn-th" min="0" max="180" step="1" value="60"></label></div>
+  </div>
+  <div class="callout insight"><span class="label">Where he said this goes</span><p>Make the wire longer and the lobe gets thinner and the directivity higher: a "pencil" beam. The price is side lobes, extra smaller lobes with dead directions between them, so the pattern starts to look like a flower. Fine for some jobs, bad for a phone link, where turning a little could drop you into a dead spot.</p></div>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>Hertzian dipole: fields go as sin θ, power as sin²θ, directivity is 1.5 sin²θ, peak 1.5 (1.76 dBi), half-power beamwidth 90°.</p></div>
+  <p>He called those "good numbers to remember" and said you will be surprised how often they come up.</p>
+  <div class="tblwrap"><table class="sum">
+    <tr><th>Word</th><th>What it means</th></tr>
+    <tr><td>Far field</td><td>Far enough that \(kR \gg 1\), roughly \(R \gg \lambda\). Only the \(1/R\) fields are left.</td></tr>
+    <tr><td>Radiation pattern</td><td>How the field or power changes with direction.</td></tr>
+    <tr><td>Isotropic radiator</td><td>Imaginary antenna, same power in every direction. The reference.</td></tr>
+    <tr><td>Directivity \(D\)</td><td>Power density in a direction, divided by the isotropic one.</td></tr>
+    <tr><td>Gain \(G\)</td><td>Directivity times efficiency.</td></tr>
+    <tr><td>dBi</td><td>Decibels compared with isotropic.</td></tr>
+    <tr><td>Half-power beamwidth</td><td>The angle range where power is at least half the peak.</td></tr>
+  </table></div>
+
+  <h3>One fix for your notes</h3>
+  <div class="callout bad"><span class="label">Copying slip</span>
+    <ul>
+      <li><b>Page 2, far-field H line.</b> There looks to be an extra symbol squeezed in before \(\sin\theta\). Nothing belongs there. The only difference between the two far-field lines is that E carries an \(\eta\) and H does not.</li>
+      <li><b>Page 1 sketch.</b> You labeled the wire's length "d". In the formulas it is \(dl\), which is one symbol for the length, not d times l.</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>A signal arrives from straight above a vertical Hertzian dipole. How much does it pick up?</summary><p>Nothing. Straight above is \(\theta = 0\), and everything is multiplied by \(\sin\theta = 0\). He said the top and bottom of the dipole are completely insensitive.</p></details>
+  <details class="q"><summary>What is the directivity at θ = 30°?</summary><p>\(D = \tfrac{3}{2}\sin^2 30° = 1.5\times0.25 = 0.375\). Less than 1, so in that direction it does worse than the isotropic antenna.</p></details>
+  <details class="q"><summary>At 300 MHz, about how far away does the far field start?</summary><p>\(\lambda = c/f = 1\) m. The condition is \(R \gg \lambda/2\pi \approx 16\) cm, which he rounds to \(R \gg \lambda\). So a few meters or more.</p></details>
+  <details class="q"><summary>An antenna has peak directivity 1.5 and is 50% efficient. What is its peak gain?</summary><p>\(G = 0.5\times1.5 = 0.75\). In decibels that is \(10\log_{10}0.75 = -1.25\) dBi. Losing half the power drops it below the isotropic reference.</p></details>
+
+  <h3>Next class</h3>
+  <p>Professor Prata continues from here on Wednesday. From today's preview, the next step is likely real wire antennas of any length, starting with the half-wave dipole. Send me the notes after.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Nov 16 antenna notes and the lecture recording.</div></footer>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=String.raw;
+const STORE_KEY='ant1-ch';
+const RAD=Math.PI/180;
+
+const C={};
+function readColors(){const cs=getComputedStyle(document.documentElement);['ink','muted','rule','e','h','accent','card','paper'].forEach(k=>C[k]=cs.getPropertyValue('--'+k).trim());kick();}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);}catch(e){}
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- drawing helpers ---------- */
+const FONT='"Spline Sans", system-ui, sans-serif';
+function runs(s){const out=[];let i=0,buf='';while(i<s.length){const c=s[i];if((c==='_'||c==='^')&&i+1<s.length){if(buf){out.push([buf,0]);buf='';}if(s[i+1]==='{'){const e=s.indexOf('}',i);out.push([s.slice(i+2,e),c==='_'?1:2]);i=e+1;}else{out.push([s[i+1],c==='_'?1:2]);i+=2;}}else{buf+=c;i++;}}if(buf)out.push([buf,0]);return out;}
+function txt(ctx,s,x,y,col,align,size,weight){align=align||'left';size=size||13;weight=weight||500;
+  const rs=runs(s);const f=m=>weight+' '+(m?size*0.72:size)+'px '+FONT;
+  let tw=0;rs.forEach(q=>{ctx.font=f(q[1]);q[2]=ctx.measureText(q[0]).width;tw+=q[2];});
+  let cx=align==='center'?x-tw/2:align==='right'?x-tw:x;
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';
+  rs.forEach(q=>{ctx.font=f(q[1]);const yy=y+(q[1]===1?size*0.3:q[1]===2?-size*0.36:0);ctx.strokeStyle=C.card;ctx.lineWidth=4;ctx.strokeText(q[0],cx,yy);ctx.fillStyle=col;ctx.fillText(q[0],cx,yy);cx+=q[2];});}
+function arrow(ctx,x1,y1,x2,y2,col,lw,head){lw=lw||2.5;head=head||9;const a=Math.atan2(y2-y1,x2-x1);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*head*0.7,y2-Math.sin(a)*head*0.7);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-0.42)*head,y2-Math.sin(a-0.42)*head);ctx.lineTo(x2-Math.cos(a+0.42)*head,y2-Math.sin(a+0.42)*head);ctx.closePath();ctx.fill();}
+function line(ctx,x1,y1,x2,y2,col,lw,dashed){ctx.save();if(dashed)ctx.setLineDash([5,4]);ctx.strokeStyle=col;ctx.lineWidth=lw||1.5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();}
+function dot(ctx,x,y,col,rad){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,rad||5,0,Math.PI*2);ctx.fill();}
+function dotOut(ctx,x,y,col){ctx.fillStyle=C.card;ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();ctx.stroke();dot(ctx,x,y,col,3);}
+function crossIn(ctx,x,y,col){ctx.fillStyle=C.card;ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();ctx.stroke();line(ctx,x-5,y-5,x+5,y+5,col,2);line(ctx,x-5,y+5,x+5,y-5,col,2);}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const loop=(t,period,hold)=>clamp((t%period)/(period-(hold||0)),0,1);
+
+/* ---------- figure registry and frame loop ---------- */
+const FIG={};const figs=[];
+function fit(f){const cv=f.cv;const w=cv.clientWidth;if(!w)return null;const h=Math.round(clamp(w*f.ratio,f.minH||230,f.maxH||380));const d=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';}
+  const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);return [w,h,ctx];}
+function drawAll(ts){figs.forEach(f=>{if(f.cv.offsetParent===null)return;const s=fit(f);if(!s)return;const [w,h,ctx]=s;ctx.clearRect(0,0,w,h);ctx.setLineDash([]);ctx.globalAlpha=1;try{FIG[f.name](ctx,w,h,f.step(),reduce?1e6:ts/1000);}catch(e){}});}
+function tick(ts){drawAll(ts);requestAnimationFrame(tick);}
+function kick(){if(reduce)requestAnimationFrame(()=>drawAll(0));}
+window.addEventListener('resize',kick);
+
+/* ---------- chapters ---------- */
+const chapters=$$('.ch'); const chipsEl=$('#chips'); let cur=0; const prog=$('#prog');
+const chips=chapters.map((c,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<span class="n">'+i+'</span>'+c.dataset.short;b.addEventListener('click',()=>go(i));chipsEl.appendChild(b);return b;});
+const prev=$('#prev'), next=$('#next');
+function typeset(el){if(typeof MathJax!=='undefined'&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});}
+function go(i,scroll){
+  if(scroll===undefined)scroll=true;
+  const from=cur;cur=clamp(i,0,chapters.length-1);
+  chapters.forEach((c,k)=>{c.hidden=k!==cur;});
+  if(scroll&&from!==cur){const c=chapters[cur];c.classList.add('enter');c.addEventListener('animationend',()=>c.classList.remove('enter'),{once:true});}
+  chips.forEach((b,k)=>{b.setAttribute('aria-current',k===cur?'step':'false');b.classList.toggle('done',k<cur);});
+  prog.style.width=((cur+1)/chapters.length*100)+'%';
+  prev.disabled=cur===0;next.disabled=cur===chapters.length-1;
+  next.textContent=cur===chapters.length-1?'Done':'Next: '+chapters[cur+1].dataset.short+' →';
+  const ch=chips[cur]; chipsEl.scrollLeft=ch.offsetLeft-chipsEl.clientWidth/2+ch.offsetWidth/2;
+  try{localStorage.setItem(STORE_KEY,String(cur));}catch(e){}
+  if(scroll){const navH=$('nav.chapters').offsetHeight;window.scrollTo({top:Math.max(0,$('#main').offsetTop-navH-4),behavior:'auto'});}
+  typeset(chapters[cur]);kick();
+}
+prev.addEventListener('click',()=>go(cur-1)); next.addEventListener('click',()=>go(cur+1));
+$$('#road button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+
+/* ---------- walkthrough text ---------- */
+const WALKS={
+ 'w-sph':[
+  ['The antenna',r`<p>A Hertzian dipole is a very short, straight piece of wire. Put it at the origin, pointing along the z axis. Its length is \(dl\) (one symbol, not d times l), and it carries a current \(I_0\) that is the same everywhere along it.</p><p>A real wire can't have perfectly even current. But he pointed out that when the wire is tiny, there is "no room for the current to have any shape," so the approximation is good. The reason to study something this small: longer wire antennas behave a lot like it, and he said the lectures build up to those from here.</p>`],
+  ['Where you are standing',r`<p>You measure the field at some point P. Because the antenna sends waves outward in all directions, spherical coordinates fit best. \(R\) is your distance from the antenna.</p><p>\(\theta\) is the angle down from the z axis: 0° is straight above the wire, 90° is level with it, 180° is straight below. \(\phi\) is the compass angle around the z axis, measured from x. Move both sliders and watch P travel.</p>`],
+  ['Three directions at P',r`<p>At P there are three arrows at right angles to each other. \(\Rh\) points straight away from the antenna. \(\th\) points the way P would move if \(\theta\) grew, which is "downhill" along the sphere. \(\ph\) points the way P would move if \(\phi\) grew, which is around the z axis.</p><p>The fields get written with these three. Here is where it ends up: E will point along \(\th\), H along \(\ph\), and the power will flow along \(\Rh\).</p>`]
+ ],
+ 'w-far':[
+  ['The exact fields (not for memorizing)',r`<p>He skipped the derivation, which needs something called the magnetic vector potential from graduate courses, and wrote the answer down:</p><div class="eq">\[\Ht = j\frac{I_0\,dl\,k}{4\pi R}\sin\theta\,e^{-jkR}\left[1 + \frac{1}{jkR}\right]\ph\]\[\Et = j\frac{I_0\,dl\,k}{4\pi R}\,e^{-jkR}\,\eta\sin\theta\;\times\]\[\left[\th + \frac{\th + 2\cot\theta\,\Rh}{jkR} - \frac{\th + 2\cot\theta\,\Rh}{(kR)^2}\right]\]</div><p>That is your page 1. You are not expected to reproduce it. The next three steps cut it down to something short.</p>`],
+  ['Sort the pieces by distance',r`<p>Both fields have the same thing out front, with a \(1/R\) in it. Inside the brackets there are three kinds of piece: a plain 1, pieces with \(\dfrac{1}{jkR}\), and pieces with \(\dfrac{1}{(kR)^2}\).</p><p>Multiply by the \(1/R\) out front and they fall off as \(1/R\), \(1/R^2\) and \(1/R^3\). The bars show how big the three bracket pieces are at the distance on the slider. Drag it: close to the antenna the bottom bars are the big ones, far away they shrink to nothing.</p>`],
+  ['Far field means kR is much bigger than 1',r`<p>The far field is where the plain 1 wins: \(kR \gg 1\). Since \(k = 2\pi/\lambda\), that says \(R \gg \dfrac{\lambda}{2\pi}\), and he rounds it to \(R \gg \lambda\). Far, measured in wavelengths.</p><p>His example: around 1 GHz the wavelength is 30 cm, so you want to be a meter or more away. Communication links and radar are always in the far field, so that is the case this course cares about.</p>`],
+  ['Throw away the small pieces',r`<p>Keep the 1 in each bracket and drop everything else. In E, that also removes every \(\Rh\) piece.</p><div class="eq">\[\Ht \approx j\frac{I_0\,dl\,k}{4\pi R}\,\sin\theta\,e^{-jkR}\,\ph\]\[\Et \approx j\frac{I_0\,dl\,k}{4\pi R}\,\eta\,\sin\theta\,e^{-jkR}\,\th\]</div><p>These two lines are what you carry forward. They are the top of your page 2.</p>`],
+  ['Read what is left',r`<p>The two lines are identical except that E has an extra \(\eta\). So \(E = \eta H\), the same as a plane wave. E is along \(\th\), H is along \(\ph\), they are at right angles, and \(\th\times\ph = \Rh\): the wave travels straight outward. Both shrink as \(1/R\).</p><p>There is no \(\phi\) anywhere. Walk in a circle around the wire and nothing changes, which makes sense because the wire looks the same from every side. The only thing that depends on direction is \(\sin\theta\).</p>`]
+ ],
+ 'w-donut':[
+  ['The radiation pattern',r`<p>A radiation pattern answers one question: how strong is the field in each direction? For this antenna the answer is \(\sin\theta\). The picture is a slice through the antenna, with the wire standing upright in the middle. The farther the curve is from the center, the stronger the field that way.</p><p>Straight up or down (\(\theta = 0°\) or \(180°\)) the field is zero. He put it this way: if your signal comes from the top, "goodbye." Level with the wire (\(\theta = 90°\)) is the best direction. Spin this slice around the z axis and you get a donut.</p>`],
+  ['Power density',r`<p>Power per square meter is the average Poynting vector, the same formula as for plane waves: \(\mathbf{S}_{av} = \tfrac12\mathrm{Re}\{\Et\times\Ht^{*}\}\). Put the two far-field lines in:</p><div class="eq">\[\mathbf{S}_{av} = \frac{I_0^{2}\,dl^{2}\,k^{2}\,\eta}{32\pi^{2}R^{2}}\,\sin^{2}\theta\;\Rh\]</div><p>It points along \(\Rh\), outward. Since power needs E times H, the sine gets squared, and the picture now shows \(\sin^2\theta\): the same two lobes, a little slimmer.</p>`],
+  ['Total power',r`<p>Add up the power crossing a whole sphere around the antenna. Each patch of sphere has area \(R^2\sin\theta\,d\theta\,d\phi\). The \(R^2\) cancels the \(1/R^2\) in \(S_{av}\), which is right: the same total power crosses every sphere, big or small.</p><div class="eq">\[P_{total} = \oint \mathbf{S}_{av}\cdot d\mathbf{s} = \frac{I_0^{2}\,dl^{2}\,\pi}{3c^{2}}\,f^{2}\,\eta\quad[\text{W}]\]</div><p>He did the integral for you. The \(f\) is the frequency (someone asked), and it appears because \(k = 2\pi f/c\).</p>`],
+  ['A measuring stick: the isotropic radiator',r`<p>Is that pattern good or bad? You need something to compare with. The standard is an imaginary antenna that radiates the same total power, spread perfectly evenly in every direction. Its power density is the total divided by the area of the sphere:</p><div class="eq">\[S_{isotropic} = \frac{P_{total}}{4\pi R^{2}}\]</div><p>It can't be built. It is only a reference, the dashed circle in the picture.</p>`],
+  ['Directivity',r`<p>Directivity is the antenna's power density in a direction, divided by the isotropic one. For the Hertzian dipole everything cancels except</p><div class="eq">\[D(\theta,\phi) = \frac{|\mathbf{S}_{av}|}{S_{isotropic}} = \frac32\sin^{2}\theta\]</div><p>Where the lobe pokes outside the dashed circle, \(D\) is above 1 and the dipole beats the isotropic antenna. Inside the circle it loses. The best is 1.5, at \(\theta = 90°\). Power can't be created, so the extra sent sideways is exactly what is missing up and down.</p>`],
+  ['Gain and dBi',r`<p>Not all the power you feed an antenna gets radiated. Some turns to heat in the metal and the materials around it. Efficiency is the fraction that makes it out, and gain is \(G = \text{efficiency}\times D\). He said about 90% is realistic for a good antenna, never 100%, and that very small antennas are far worse.</p><p>If the dipole were 100% efficient, its peak gain would be 1.5. In decibels, \(10\log_{10}1.5 = 1.76\) dBi. The "i" says the comparison is with isotropic.</p>`],
+  ['Half-power beamwidth',r`<p>One more number describes how wide the beam is. Find the two directions where the power has dropped to half its peak. Half of 1.5 is 0.75, so you need \(\sin^2\theta = 0.5\), which happens at \(\theta = 45°\) and \(135°\).</p><p>The angle between them, \(90°\), is the half-power beamwidth. That is a broad beam. Don't mix it up with bandwidth: beamwidth is a range of angles, bandwidth is a range of frequencies.</p>`]
+ ]
+};
+
+/* ---------- build walkthroughs ---------- */
+$$('.walk').forEach(w=>{
+  const steps=WALKS[w.id];let n=0,timer=null;
+  const kids=[...w.children];
+  let cv=null;
+  if(w.dataset.fig){cv=document.createElement('canvas');cv.className='wfig';cv.setAttribute('role','img');cv.setAttribute('aria-label',w.dataset.label||'');w.insertBefore(cv,w.firstChild);}
+  const st=document.createElement('div');st.className='wstep';st.innerHTML='<div class="wnum"></div><div class="wtitle"></div><div class="wbody"></div>';w.appendChild(st);
+  const nav=document.createElement('div');nav.className='wnav';nav.innerHTML='<button class="btn w-prev">← Back</button><button class="btn primary w-next">Next →</button><button class="btn w-play" aria-pressed="false">▶ Play</button><div class="dots"></div>';w.appendChild(nav);
+  const num=$('.wnum',w),ttl=$('.wtitle',w),body=$('.wbody',w),pv=$('.w-prev',w),nx=$('.w-next',w),pl=$('.w-play',w),dots=$('.dots',w);
+  dots.innerHTML=steps.map(()=>'<i></i>').join('');
+  function stop(){if(timer){clearInterval(timer);timer=null;}pl.setAttribute('aria-pressed','false');pl.textContent='▶ Play';}
+  function render(){num.textContent='Step '+(n+1)+' of '+steps.length;ttl.textContent=steps[n][0];body.innerHTML=steps[n][1];pv.disabled=n===0;nx.disabled=n===steps.length-1;
+    $$('i',dots).forEach((d,i)=>{d.classList.toggle('on',i<n);d.classList.toggle('cur',i===n);});typeset(body);kick();}
+  pv.addEventListener('click',()=>{stop();if(n>0){n--;render();}});
+  nx.addEventListener('click',()=>{stop();if(n<steps.length-1){n++;render();}});
+  pl.addEventListener('click',()=>{if(timer){stop();return;}if(n===steps.length-1){n=0;render();}pl.setAttribute('aria-pressed','true');pl.textContent='❚❚ Pause';
+    timer=setInterval(()=>{if(w.offsetParent===null||n>=steps.length-1){stop();return;}n++;render();if(n===steps.length-1)stop();},7000);});
+  if(cv)figs.push({cv,name:w.dataset.fig,ratio:parseFloat(w.dataset.ratio)||0.66,step:()=>n});
+  render();
+});
+
+/* sliders that feed figures */
+function bindOut(id,fmt){const el=$('#'+id),o=$('#'+id+'-o');const u=()=>{o.textContent=fmt(+el.value);kick();};el.addEventListener('input',u);u();return el;}
+
+
+const spTh=bindOut('sp-th',v=>v+'°'), spPh=bindOut('sp-ph',v=>v+'°');
+const trR=bindOut('tr-r',v=>{const x=Math.pow(10,v);return 'R = '+(x<1?x.toFixed(2):x.toFixed(1))+' λ';});
+const dnTh=bindOut('dn-th',v=>v+'°');
+
+/* ---------- FIG: spherical setup ---------- */
+FIG.sph=(ctx,w,h,step,t)=>{const S=Math.min(w*0.33,h*0.38),ox=w*0.44,oy=h*0.6;
+  const P3=(x,y,z)=>[ox+S*(y-0.5*x),oy-S*(z-0.38*x)];
+  const th=+spTh.value*RAD,ph=+spPh.value*RAD;
+  const ax=(p,lab,dx,dy)=>{const o=P3(0,0,0);arrow(ctx,o[0],o[1],p[0],p[1],C.muted,1.8,8);txt(ctx,lab,p[0]+dx,p[1]+dy,C.muted,'center',13.5,600);};
+  ax(P3(1.3,0,0),'x',-10,8);ax(P3(0,1.35,0),'y',11,0);ax(P3(0,0,1.3),'z',0,-12);
+  const o=P3(0,0,0),a=P3(0,0,-0.14),b=P3(0,0,0.14);
+  if(step===0){line(ctx,a[0],a[1],b[0],b[1],C.e,7);
+    const k=reduce?0:3*Math.sin(t*3);arrow(ctx,o[0]+14,o[1]+12-k,o[0]+14,o[1]-14-k,C.e,2.2,8);txt(ctx,'I_0',o[0]+30,o[1]-2,C.e,'left',13.5,700);
+    line(ctx,o[0]-12,a[1],o[0]-12,b[1],C.accent,1.8);line(ctx,o[0]-16,a[1],o[0]-8,a[1],C.accent,1.8);line(ctx,o[0]-16,b[1],o[0]-8,b[1],C.accent,1.8);txt(ctx,'dl',o[0]-20,o[1],C.accent,'right',13.5,700);
+    txt(ctx,'a very short wire',o[0]+30,o[1]+18,C.muted,'left',12);return;}
+  const p=[Math.sin(th)*Math.cos(ph),Math.sin(th)*Math.sin(ph),Math.cos(th)];
+  const P=P3(p[0],p[1],p[2]),Q=P3(p[0],p[1],0);
+  line(ctx,o[0],o[1],Q[0],Q[1],C.muted,1.3,true);line(ctx,P[0],P[1],Q[0],Q[1],C.muted,1.3,true);
+  /* phi arc */
+  ctx.strokeStyle=C.h;ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=40;i++){const bb=ph*i/40,q=P3(0.42*Math.cos(bb),0.42*Math.sin(bb),0);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}ctx.stroke();
+  {const q=P3(0.6*Math.cos(ph/2),0.6*Math.sin(ph/2),0);txt(ctx,'φ',q[0],q[1]+2,C.h,'center',14,700);}
+  /* theta arc */
+  ctx.strokeStyle=C.e;ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=40;i++){const aa=th*i/40,q=P3(0.34*Math.sin(aa)*Math.cos(ph),0.34*Math.sin(aa)*Math.sin(ph),0.34*Math.cos(aa));i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}ctx.stroke();
+  {const aa=th/2,q=P3(0.5*Math.sin(aa)*Math.cos(ph),0.5*Math.sin(aa)*Math.sin(ph),0.5*Math.cos(aa));txt(ctx,'θ',q[0],q[1],C.e,'center',14,700);}
+  line(ctx,a[0],a[1],b[0],b[1],C.e,6);
+  line(ctx,o[0],o[1],P[0],P[1],C.ink,2.4);
+  {const m=P3(p[0]*0.78,p[1]*0.78,p[2]*0.78);txt(ctx,'R',m[0]+12,m[1]+11,C.ink,'center',13.5,700);}
+  if(step===2){const U=0.42;const uv=(v,col,lab)=>{const e=P3(p[0]+v[0]*U,p[1]+v[1]*U,p[2]+v[2]*U);arrow(ctx,P[0],P[1],e[0],e[1],col,3,10);const dx=e[0]-P[0],dy=e[1]-P[1],n=Math.hypot(dx,dy)||1;const lx=e[0]+dx/n*13,ly=e[1]+dy/n*13;txt(ctx,lab,lx,ly,col,'center',14,700);ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(lx-4,ly-9);ctx.lineTo(lx,ly-13);ctx.lineTo(lx+4,ly-9);ctx.stroke();};
+    uv(p,C.ink,'R');uv([Math.cos(th)*Math.cos(ph),Math.cos(th)*Math.sin(ph),-Math.sin(th)],C.e,'θ');uv([-Math.sin(ph),Math.cos(ph),0],C.h,'φ');}
+  dot(ctx,P[0],P[1],C.ink,6);if(step===1)txt(ctx,'P',P[0]+11,P[1]-9,C.ink,'left',14,700);
+};
+
+/* ---------- FIG: near/far bars ---------- */
+FIG.terms=(ctx,w,h,step)=>{const Rl=Math.pow(10,+trR.value),kR=2*Math.PI*Rl;
+  const vals=[1,1/kR,1/(kR*kR)],mx=Math.max.apply(null,vals);
+  const far=kR>=10,near=kR<1;
+  txt(ctx,'kR = 2π × '+(Rl<1?Rl.toFixed(2):Rl.toFixed(1))+' = '+(kR<10?kR.toFixed(2):kR.toFixed(1)),12,16,C.ink,'left',13.5,700);
+  txt(ctx,far?'far field':near?'near field':'in between',w-12,16,far?C.accent:near?C.e:C.muted,'right',13.5,700);
+  const names=['1','1/(kR)','1/(kR)²'],subs=['falls as 1/R','falls as 1/R²','falls as 1/R³'];
+  const x0=104,x1=w-66,top=40,rowH=(h-top-10)/3;
+  vals.forEach((v,i)=>{const y=top+rowH*i+rowH/2;const drop=step>=3&&i>0;
+    txt(ctx,names[i],12,y-8,C.ink,'left',13.5,700);txt(ctx,subs[i],12,y+9,C.muted,'left',11.5);
+    const len=Math.max(2,(x1-x0)*v/mx);ctx.globalAlpha=drop?0.3:1;ctx.fillStyle=i===0?C.accent:C.e;ctx.beginPath();ctx.roundRect?ctx.roundRect(x0,y-10,len,20,4):ctx.rect(x0,y-10,len,20);ctx.fill();ctx.globalAlpha=1;
+    const s=v>=100?v.toFixed(0):v>=1?v.toFixed(2):v>=0.01?v.toFixed(3):v.toExponential(1);
+    txt(ctx,drop?'dropped':s,Math.min(x0+len+8,w-60),y,drop?C.muted:C.ink,'left',12.5,600);});
+};
+
+/* ---------- FIG: the donut ---------- */
+FIG.donut=(ctx,w,h,step)=>{const cx=w/2,cy=h*0.54,Rm=Math.min(w*0.43,h*0.4),deg=+dnTh.value,th=deg*RAD;
+  const pw=step===0?1:2;const rad=a=>Rm*Math.pow(Math.sin(a),pw);
+  line(ctx,cx-Rm-14,cy,cx+Rm+14,cy,C.rule,1.5);arrow(ctx,cx,cy+Rm*0.78,cx,cy-Rm*0.84,C.muted,1.6,8);txt(ctx,'z',cx+10,cy-Rm*0.84+4,C.muted,'left',13,600);
+  if(step>=3){ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle=C.muted;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(cx,cy,Rm/1.5,0,Math.PI*2);ctx.stroke();ctx.restore();txt(ctx,step>=4?'isotropic: D = 1':'isotropic',cx,cy+Rm/1.5+14,C.muted,'center',12,600);}
+  if(step===6){ctx.globalAlpha=0.16;ctx.fillStyle=C.accent;ctx.beginPath();ctx.moveTo(cx,cy);for(let i=0;i<=60;i++){const a=(45+90*i/60)*RAD,r=rad(a);ctx.lineTo(cx+r*Math.sin(a),cy-r*Math.cos(a));}ctx.closePath();ctx.fill();ctx.globalAlpha=1;}
+  [1,-1].forEach(sg=>{ctx.strokeStyle=C.accent;ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<=180;i++){const a=i*RAD,r=rad(a);const x=cx+sg*r*Math.sin(a),y=cy-r*Math.cos(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();});
+  line(ctx,cx,cy-11,cx,cy+11,C.e,6);
+  if(step===6){[45,135].forEach(d=>{const a=d*RAD,r=rad(a),x=cx+r*Math.sin(a),y=cy-r*Math.cos(a);line(ctx,cx,cy,cx+Rm*1.02*Math.sin(a),cy-Rm*1.02*Math.cos(a),C.accent,1.6,true);dot(ctx,x,y,C.accent,5.5);txt(ctx,'0.75',x+9,y+(d===45?-10:10),C.accent,'left',12.5,700);});
+    ctx.strokeStyle=C.accent;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,30,-45*RAD,45*RAD,false);ctx.stroke();txt(ctx,'90°',cx+48,cy,C.accent,'center',13,700);
+    dot(ctx,cx+Rm,cy,C.ink,5);txt(ctx,'1.5',cx+Rm-8,cy-12,C.ink,'right',12.5,700);txt(ctx,'half-power beamwidth = 90°',12,16,C.accent,'left',13,700);return;}
+  /* probe */
+  const r=rad(th),px=cx+r*Math.sin(th),py=cy-r*Math.cos(th);
+  line(ctx,cx,cy,cx+Rm*1.04*Math.sin(th),cy-Rm*1.04*Math.cos(th),C.muted,1.2,true);line(ctx,cx,cy,px,py,C.ink,2.4);dot(ctx,px,py,C.ink,6);
+  if(deg>=8){ctx.strokeStyle=C.ink;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(cx,cy,24,-Math.PI/2,-Math.PI/2+th,false);ctx.stroke();}
+  const sv=Math.sin(th),D=1.5*sv*sv;
+  const lab=step===0?'field = '+sv.toFixed(2)+' of the peak':step<4?'power = '+(sv*sv).toFixed(2)+' of the peak':'D = '+D.toFixed(2)+(D>1.005?'  (beats isotropic)':D<0.995?'  (below isotropic)':'');
+  txt(ctx,'θ = '+deg+'°',12,16,C.ink,'left',13.5,700);txt(ctx,lab,12,35,C.ink,'left',13,600);
+  if(step>=4){dot(ctx,cx+Rm,cy,C.accent,4.5);txt(ctx,step===5?'peak 1.5 = 1.76 dBi':'peak D = 1.5',w-10,cy-Rm*0.56,C.accent,'right',12.5,700);}
+};
+
+/* ---------- start ---------- */
+readColors();
+let start=0;
+const hm=/^#ch(\d+)$/.exec(location.hash||''); if(hm) start=+hm[1];
+else { try{const s=localStorage.getItem(STORE_KEY); if(s!==null&&+s<chapters.length) start=+s;}catch(e){} }
+go(start,false);
+if(reduce)kick();else requestAnimationFrame(tick);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,579 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Dipole Impedance and Pattern</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: graph-paper lesson column; each chapter is one idea card plus a Next/Back/Play walkthrough with its figure on top. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+header.top .wrap{padding-block:28px 16px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 6px;max-width:58ch}
+a{color:var(--accent)}
+nav.chapters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.chapters .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.chapters .wrap::-webkit-scrollbar{display:none}
+.prog{height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip .n{font-family:var(--f-mono);margin-right:5px;opacity:.75}
+.chip.done{color:var(--ink)}
+.chip[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .wrap{padding-block:24px 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(27px,6vw,35px);line-height:1.12;margin:4px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:65ch}
+.muted{color:var(--muted)}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 16px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.35em 0 !important}
+.idea{background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:4px 0 20px}
+.idea .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.idea p{margin:0;font-size:18px;line-height:1.45;font-weight:500}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ch.enter{animation:fadeUp .4s ease-out both}
+.callout{border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout.bad{background:var(--bad-soft)}
+.callout.bad .label{color:var(--bad)}
+.callout ul{margin:0;padding-left:20px}
+.callout li{margin-bottom:5px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:20px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctrl input[type=number]{grid-column:1/-1;width:100%;font:500 16px/1.2 var(--f-mono);padding:7px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.btnrow .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* walkthrough */
+.walk{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;margin:18px 0}
+.walk .wstep{min-height:120px}
+.walk .wnum{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.walk .wtitle{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0 0 8px;line-height:1.25}
+.walk .wbody p{font-size:16px;margin-bottom:10px}
+.walk .wbody p:last-child{margin-bottom:0}
+.wnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.wnav .cnt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule);display:block}
+.dots i.on{background:var(--accent)}
+.dots i.cur{background:var(--ink)}
+.road{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.road button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;font:400 15.5px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.road .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:20px}
+.road .t{color:var(--muted);font-size:14px}
+.checks{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:15px}
+.checks input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin-top:3px}
+.checks li.on{opacity:.55;text-decoration:line-through}
+.tblwrap{overflow-x:auto;margin:12px 0 18px}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.pager .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:22px 44px;border-top:1px solid var(--rule)}
+.pager .btn{max-width:48%}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+.diagram{display:block;width:100%;max-width:520px;margin:12px auto}
+.diagram text{font-family:var(--f-body)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<style>
+/* Part Six additions: walkthrough figures, problem tabs, reveal answers */
+.walk canvas.wfig{display:block;width:100%;border-radius:8px;margin:0 0 12px}
+.walk .ctrls{margin:0 0 12px}
+.walk .wbody .eq{margin:4px 0 10px}
+.walk .wstep{min-height:150px}
+.given{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin:0 0 4px;max-width:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .btn{flex:none;white-space:nowrap}
+details.q{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:8px 0}
+details.q summary{cursor:pointer;font-weight:500}
+details.q p{margin:10px 0 0}
+details.q .eq{margin:10px 0 0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.pair .card b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:4px}
+.pair .card p{margin:0;font-size:15px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Wed Nov 18 lecture · Professor Prata</div>
+  <h1>Why Antennas Can't Be Small</h1>
+  <p class="lede">Monday was about where an antenna sends power. Wednesday asked a different question first: will the antenna even accept the power you feed it? Then it built a real, longer dipole out of Monday's tiny one.</p>
+  <p class="lede" style="font-size:14px">Before this: <a href="../hertzian-dipole/">Your First Antenna</a> (Monday's Hertzian dipole) · After this: <a href="../dipoles-effective-aperture/">Real Dipoles, and Catching a Wave</a> (Nov 23)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>A short antenna looks like a tiny resistor in series with a tiny capacitor, which makes it almost impossible to feed, so real antennas have to be about half a wavelength long.</p></div>
+  <p>Professor Prata taught this one, and he tied it to Lab 6 on purpose. The two formulas in the first half are equations 33 and 34 of the Lab 6 manual (he said page 10). The second half derives the radiation of a dipole of any length, which the lab does not cover.</p>
+  <div class="callout insight"><span class="label">His advice for when you meet "antenna people"</span><p>Everyone shows off the radiation pattern, which he called the easy part. The question to ask is "what is the impedance?", because that decides whether the antenna radiates at all.</p></div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>What the circuit sees<br><span class="t">Input impedance, and the "can" trick for finding it</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Why small fails<br><span class="t">A lab: shrink the dipole and watch it refuse the power</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Building a long dipole<br><span class="t">Chop it into Hertz dipoles and add them up</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>The pattern<br><span class="t">A lab: stretch the dipole and watch the donut change</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Wrap up<br><span class="t">Fixes for your notes and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Impedance" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>What the circuit sees</h2>
+  <div class="idea"><span class="label">The idea</span><p>From the circuit side, an antenna is just an impedance at two terminals. Its real part is the power that flies away. Its imaginary part is energy that stays stored around the wire.</p></div>
+  <div class="walk" id="w-zin" data-fig="feed" data-ratio="0.7" data-label="A two-wire line feeding a short dipole, with the surfaces used to track where the power goes"></div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Small fails" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Why small fails</h2>
+  <div class="idea"><span class="label">The idea</span><p>Shrink the dipole and the useful part of its impedance collapses while the useless part explodes. Almost all the power bounces back down the line.</p></div>
+  <p>His example was a dipole one eighth of a wavelength long, half the size of the antenna in your lab. On the board he wrote 3.3 Ω for its resistance. Running the formula gives 3.1 Ω. Either way it is tiny next to a 50 Ω line, and the reactance is far worse. The lab below starts on his example.</p>
+
+  <div class="lab" id="slab">
+    <div class="lab-head"><span class="kicker">Lab · feed a short dipole from a 50 Ω line</span></div>
+    <canvas id="sm-cv" role="img" aria-label="Bars comparing the dipole's resistance and reactance with the 50 ohm line, and how much power is accepted"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Total length l / λ₀</span> <output id="sm-l-o"></output><input type="range" id="sm-l" min="0.02" max="0.25" step="0.005" value="0.125"></label>
+      <label class="ctrl"><span>Wire: arm length ÷ radius (h / a)</span> <output id="sm-a-o"></output><input type="range" id="sm-a" min="1" max="3" step="0.02" value="1.5"></label>
+    </div>
+    <div class="readout">
+      <div><b style="text-transform:none">R_i (radiation)</b><span id="sm-r"></span></div>
+      <div><b style="text-transform:none">X_i (stored energy)</b><span id="sm-x"></span></div>
+      <div><b style="text-transform:none">|Γ| on a 50 Ω line</b><span id="sm-g"></span></div>
+      <div><b>Power accepted</b><span id="sm-p"></span></div>
+    </div>
+    <p class="muted" id="sm-say" style="font-size:14.5px;margin:12px 0 0"></p>
+  </div>
+  <p class="muted" style="font-size:14.5px">These formulas are for \(l \ll \lambda_0\). He said he likes to "push" them to see the trend, and that the trend stays true: past about a tenth of a wavelength the numbers drift, the direction does not. The wire-radius slider and the coil in the note under the lab are my additions to make his argument concrete.</p>
+
+  <h3>Why you can't just patch it</h3>
+  <p>You know the fix for a capacitive load from the matching unit: put an inductor in series with the same size reactance and they cancel. Here the reactance is hundreds of ohms, so the coil has to be big, and real coils come with resistance. That resistance is bigger than the antenna's few ohms, so most of the power heats the coil and never radiates.</p>
+
+  <h3>The real fix: make it longer</h3>
+  <ul>
+    <li><b>The resistance grows fast.</b> \(R_i\) goes as the length squared. Slide the length up and watch it.</li>
+    <li><b>The reactance cancels itself.</b> A longer wire has more inductance, and that eats into the capacitance. At one "magic length" they cancel exactly. That is resonance: no reactance left, and he said the resistance there is about 60 Ω if you do it right.</li>
+    <li><b>No coil needed.</b> In his words, "the antenna is the inductor." That magic length is close to half a wavelength in total, which is why the half-wave dipole (and the quarter-wave monopole in your lab) is the practical antenna.</li>
+  </ul>
+
+  <div class="callout"><span class="label">Why this can't be engineered away</span><p>People told him for years: we miniaturized the chips, the battery and the screen, so miniaturize the antenna. His answer: an antenna is a <b>transducer between the circuit and the air</b>. You can shrink the circuit side. You can't shrink the air, because the wavelength is whatever the frequency makes it. A phone antenna is a bent piece of metal about half a wavelength long at a few GHz (\(\lambda \approx 10\) cm), and he called it horrible. It works because the tower or Wi-Fi is close, and because the phone re-matches itself on the fly with switched capacitors as your hand moves.</p></div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Long dipole" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Building a long dipole</h2>
+  <div class="idea"><span class="label">The idea</span><p>A long wire is a stack of Hertz dipoles. You already have the field of one. Add up all of them, being careful that each is a slightly different distance from you.</p></div>
+  <div class="walk" id="w-long" data-fig="long" data-ratio="0.84" data-label="A long dipole chopped into pieces, with parallel rays from the pieces to a far point">
+    <div class="ctrls">
+      <label class="ctrl"><span>Total length 2h / λ₀</span> <output id="lg-len-o"></output><input type="range" id="lg-len" min="0.1" max="2" step="0.01" value="0.5"></label>
+      <label class="ctrl"><span>Look direction θ</span> <output id="lg-th-o"></output><input type="range" id="lg-th" min="15" max="165" step="1" value="55"></label>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Pattern" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>The pattern</h2>
+  <div class="idea"><span class="label">The idea</span><p>Everything about direction lives in one factor of the result. Plot it for different lengths and you see the donut thin out, then break into several lobes.</p></div>
+  <div class="eq">\[\Et = \th\,jI_m\frac{\eta_0}{2\pi}\,\frac{e^{-j\beta_0R}}{R}\;\times\]\[\underbrace{\frac{\cos(\beta_0h\cos\theta) - \cos(\beta_0h)}{\sin\theta}}_{\text{the pattern}}\]</div>
+  <p>He ran out of time right after writing this and said Professor Lazzi will go through the patterns when he is back. The lab plots that underbraced factor so you have seen it first. The numbers under it are computed from the same formula.</p>
+
+  <div class="lab" id="plab">
+    <div class="lab-head"><span class="kicker">Lab · stretch the dipole</span><span class="muted" style="font-size:13px">slice through the wire, power pattern</span></div>
+    <div class="btnrow">
+      <button class="btn small" data-pl="0.05">Tiny</button>
+      <button class="btn small" data-pl="0.5">Half-wave</button>
+      <button class="btn small" data-pl="1">Full-wave</button>
+      <button class="btn small" data-pl="1.5">1.5 λ</button>
+    </div>
+    <canvas id="pt-cv" role="img" aria-label="Polar plot of the power pattern of a dipole of the chosen length"></canvas>
+    <div class="ctrls"><label class="ctrl"><span>Total length 2h / λ₀</span> <output id="pt-len-o"></output><input type="range" id="pt-len" min="0.05" max="2" step="0.01" value="0.5"></label></div>
+    <div class="readout">
+      <div><b>Peak directivity</b><span id="pt-d"></span></div>
+      <div><b>Half-power beamwidth</b><span id="pt-bw"></span></div>
+      <div><b>Strongest direction</b><span id="pt-mx"></span></div>
+      <div><b>Lobes per side</b><span id="pt-lb"></span></div>
+    </div>
+    <p class="muted" id="pt-say" style="font-size:14.5px;margin:12px 0 0"></p>
+  </div>
+  <ul>
+    <li><b>Nothing along the wire, at any length.</b> At \(\theta = 0\) the formula looks like a divide by zero, but he pointed out the top goes to zero faster than the bottom, so the field is zero there.</li>
+    <li><b>Tiny gives Monday's donut back.</b> Directivity 1.5 and a 90° beam, the same numbers as the Hertzian dipole.</li>
+    <li><b>Longer is more directive, up to a point.</b> Then side lobes appear, the "flower" from Monday.</li>
+  </ul>
+  <p>And his closing point: in practice the length is not picked for the pattern. It ends up near half a wavelength because that is where the antenna matches. "If it doesn't radiate, not good."</p>
+  <p class="muted" style="font-size:14.5px">One caution he gave: the sine-shaped current this formula assumes stops being accurate for long antennas. It is good for the first resonance, which is the one you care about.</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these</span><p>Short dipole: R<sub>i</sub> = (l/λ₀)² η₀π/6, tiny, plus a big capacitive reactance. Long dipole: current is a sine that is zero at the tips, and the pattern factor is [cos(β₀h cos θ) − cos(β₀h)] / sin θ.</p></div>
+  <div class="tblwrap"><table class="sum">
+    <tr><th>Symbol</th><th>Meaning in this lecture</th></tr>
+    <tr><td>\(l\)</td><td>Total length of the short dipole (first half)</td></tr>
+    <tr><td>\(h\)</td><td>Length of <b>one arm</b>, so the total is \(2h\) (lab notation, second half)</td></tr>
+    <tr><td>\(a\)</td><td>Radius of the wire. The diameter is \(2a\)</td></tr>
+    <tr><td>\(I_i\)</td><td>Current at the feed terminals</td></tr>
+    <tr><td>\(I_m\)</td><td>Peak of the sine-shaped current. \(I_i = I_m\sin(\beta_0h)\)</td></tr>
+    <tr><td>\(\beta_0,\ \lambda_0,\ \eta_0\)</td><td>The free-space \(k\), wavelength and 377 Ω. \(\beta_0\) is Monday's \(k\)</td></tr>
+  </table></div>
+
+  <h3>Fixes for your notes</h3>
+  <div class="callout bad"><span class="label">Copying slips</span>
+    <ul>
+      <li><b>Page 1, box 1 and box 2.</b> The Poynting vector and the red far-zone integral need the conjugate: \(\tfrac12\Et\times\Ht^{*}\). Someone asked in class and he confirmed it. Also "conversation of complex power" is conservation.</li>
+      <li><b>Page 1, box 4.</b> The arithmetic gives 3.1 Ω, not 3.3 Ω: \(\left(\tfrac18\right)^2\times\dfrac{376.73\,\pi}{6} = 3.08\). He said 3.3 out loud, so this one is his.</li>
+      <li><b>Page 3.</b> The \(\Delta E\) line is missing \(\sin\theta\) at the end, and the note at the top right should read \(R_\Delta \approx R - z\cos\theta\) (the \(z\) is missing).</li>
+      <li><b>Page 4.</b> In the two exponents, "\(\beta_s(R - 2\cos\theta)\)" is \(\beta_0(R - z\cos\theta)\). The 2 is a \(z\).</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>You double the length of a short dipole. What happens to R<sub>i</sub>?</summary><p>It goes up four times, because \(R_i\) depends on \((l/\lambda_0)^2\).</p></details>
+  <details class="q"><summary>What is R<sub>i</sub> for a dipole one tenth of a wavelength long?</summary><div class="eq">\[R_i = (0.1)^2\times197.4 \approx 2\ \Omega\]</div><p>The 197.4 is \(\eta_0\pi/6\).</p></details>
+  <details class="q"><summary>Why can't the far-zone sphere tell you the reactance X<sub>i</sub>?</summary><p>The reactance comes from energy stored close to the wire. That energy never travels out to a far sphere, so integrating there only captures the real, radiated power. You need the snug "can" to catch both.</p></details>
+  <details class="q"><summary>In R<sub>Δ</sub> ≈ R − z cos θ, why keep the z cos θ in the exponent but drop it in the denominator?</summary><p>In the denominator it changes the size by a hair (his example: 1/1000 versus 1/1001). In the exponent it is a phase, and a path difference of half a wavelength flips the sign of that piece's contribution. Small length, big effect.</p></details>
+
+  <h3>Next</h3>
+  <p>Professor Lazzi is back for the next class and is expected to go through dipole patterns from small to large. Send me the notes after.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Nov 18 notes and the lecture recording.</div></footer>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=String.raw;
+const STORE_KEY='ant2-ch';
+const RAD=Math.PI/180;
+
+const C={};
+function readColors(){const cs=getComputedStyle(document.documentElement);['ink','muted','rule','e','h','accent','card','paper'].forEach(k=>C[k]=cs.getPropertyValue('--'+k).trim());kick();}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);}catch(e){}
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- drawing helpers ---------- */
+const FONT='"Spline Sans", system-ui, sans-serif';
+function runs(s){const out=[];let i=0,buf='';while(i<s.length){const c=s[i];if((c==='_'||c==='^')&&i+1<s.length){if(buf){out.push([buf,0]);buf='';}if(s[i+1]==='{'){const e=s.indexOf('}',i);out.push([s.slice(i+2,e),c==='_'?1:2]);i=e+1;}else{out.push([s[i+1],c==='_'?1:2]);i+=2;}}else{buf+=c;i++;}}if(buf)out.push([buf,0]);return out;}
+function txt(ctx,s,x,y,col,align,size,weight){align=align||'left';size=size||13;weight=weight||500;
+  const rs=runs(s);const f=m=>weight+' '+(m?size*0.72:size)+'px '+FONT;
+  let tw=0;rs.forEach(q=>{ctx.font=f(q[1]);q[2]=ctx.measureText(q[0]).width;tw+=q[2];});
+  let cx=align==='center'?x-tw/2:align==='right'?x-tw:x;
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';
+  rs.forEach(q=>{ctx.font=f(q[1]);const yy=y+(q[1]===1?size*0.3:q[1]===2?-size*0.36:0);ctx.strokeStyle=C.card;ctx.lineWidth=4;ctx.strokeText(q[0],cx,yy);ctx.fillStyle=col;ctx.fillText(q[0],cx,yy);cx+=q[2];});}
+function arrow(ctx,x1,y1,x2,y2,col,lw,head){lw=lw||2.5;head=head||9;const a=Math.atan2(y2-y1,x2-x1);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*head*0.7,y2-Math.sin(a)*head*0.7);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-0.42)*head,y2-Math.sin(a-0.42)*head);ctx.lineTo(x2-Math.cos(a+0.42)*head,y2-Math.sin(a+0.42)*head);ctx.closePath();ctx.fill();}
+function line(ctx,x1,y1,x2,y2,col,lw,dashed){ctx.save();if(dashed)ctx.setLineDash([5,4]);ctx.strokeStyle=col;ctx.lineWidth=lw||1.5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();}
+function dot(ctx,x,y,col,rad){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,rad||5,0,Math.PI*2);ctx.fill();}
+function dotOut(ctx,x,y,col){ctx.fillStyle=C.card;ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();ctx.stroke();dot(ctx,x,y,col,3);}
+function crossIn(ctx,x,y,col){ctx.fillStyle=C.card;ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();ctx.stroke();line(ctx,x-5,y-5,x+5,y+5,col,2);line(ctx,x-5,y+5,x+5,y-5,col,2);}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const loop=(t,period,hold)=>clamp((t%period)/(period-(hold||0)),0,1);
+
+/* ---------- figure registry and frame loop ---------- */
+const FIG={};const figs=[];
+function fit(f){const cv=f.cv;const w=cv.clientWidth;if(!w)return null;const h=Math.round(clamp(w*f.ratio,f.minH||230,f.maxH||380));const d=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';}
+  const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);return [w,h,ctx];}
+function drawAll(ts){figs.forEach(f=>{if(f.cv.offsetParent===null)return;const s=fit(f);if(!s)return;const [w,h,ctx]=s;ctx.clearRect(0,0,w,h);ctx.setLineDash([]);ctx.globalAlpha=1;try{FIG[f.name](ctx,w,h,f.step(),reduce?1e6:ts/1000);}catch(e){}});}
+function tick(ts){drawAll(ts);requestAnimationFrame(tick);}
+function kick(){if(reduce)requestAnimationFrame(()=>drawAll(0));}
+window.addEventListener('resize',kick);
+
+/* ---------- chapters ---------- */
+const chapters=$$('.ch'); const chipsEl=$('#chips'); let cur=0; const prog=$('#prog');
+const chips=chapters.map((c,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<span class="n">'+i+'</span>'+c.dataset.short;b.addEventListener('click',()=>go(i));chipsEl.appendChild(b);return b;});
+const prev=$('#prev'), next=$('#next');
+function typeset(el){if(typeof MathJax!=='undefined'&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});}
+function go(i,scroll){
+  if(scroll===undefined)scroll=true;
+  const from=cur;cur=clamp(i,0,chapters.length-1);
+  chapters.forEach((c,k)=>{c.hidden=k!==cur;});
+  if(scroll&&from!==cur){const c=chapters[cur];c.classList.add('enter');c.addEventListener('animationend',()=>c.classList.remove('enter'),{once:true});}
+  chips.forEach((b,k)=>{b.setAttribute('aria-current',k===cur?'step':'false');b.classList.toggle('done',k<cur);});
+  prog.style.width=((cur+1)/chapters.length*100)+'%';
+  prev.disabled=cur===0;next.disabled=cur===chapters.length-1;
+  next.textContent=cur===chapters.length-1?'Done':'Next: '+chapters[cur+1].dataset.short+' →';
+  const ch=chips[cur]; chipsEl.scrollLeft=ch.offsetLeft-chipsEl.clientWidth/2+ch.offsetWidth/2;
+  try{localStorage.setItem(STORE_KEY,String(cur));}catch(e){}
+  if(scroll){const navH=$('nav.chapters').offsetHeight;window.scrollTo({top:Math.max(0,$('#main').offsetTop-navH-4),behavior:'auto'});}
+  typeset(chapters[cur]);kick();
+}
+prev.addEventListener('click',()=>go(cur-1)); next.addEventListener('click',()=>go(cur+1));
+$$('#road button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+
+/* ---------- walkthrough text ---------- */
+const WALKS={
+ 'w-zin':[
+  ['Two terminals',r`<p>Connect a transmission line to the two arms of a dipole of total length \(l\). Looking into those terminals, the line sees an impedance \(Z_i = R_i + jX_i\) (the \(i\) is for input). That is all the circuit knows about the antenna.</p><p>It matters for the reason you learned with the Smith chart. If \(Z_i\) is nothing like the line's 50 Ω, there is a big reflection and, as he put it, the antenna refuses the power you are trying to put in. To match it you first have to know what \(Z_i\) is.</p>`],
+  ['A short dipole is not quite a Hertz dipole',r`<p>Monday's Hertz dipole had the same current everywhere along it. A real short dipole can't: at the tips the current has nowhere to go, so it must be zero there. It is largest at the feed, \(I_i\), and tapers down to zero at each end.</p><p>He connected this to Lab 6: the current is really the tip of a standing wave, a sine. When the wire is very short you only see the last little bit of that sine, which looks like a straight line. So the current is a triangle.</p>`],
+  ['Power going in',r`<p>From circuits, the power delivered at the terminals is \(P_t = \tfrac12 V_iI_i^{*}\). Since \(V_i = Z_iI_i\), that is \(P_t = \tfrac12 Z_i\,I_iI_i^{*}\).</p><p>This is a complex number, and both parts mean something. The <b>real</b> part is power that leaves for good, like power into a resistor. The <b>imaginary</b> part is reactive power: energy that is stored and handed back every cycle, like in a capacitor. He stressed that complex power is conserved too, so you can track both.</p>`],
+  ['Wrap the antenna in a can',r`<p>Assume the wire has no resistance, so nothing turns to heat. Then where does the power go? Draw a cylinder snug around the wire. He called it "the can," with surface \(S_A\). It is skin-tight on purpose, so no energy is stored inside it.</p><p>Then everything that enters at the terminals has to cross the can as a Poynting vector, \(P_t = P_r = \oint_{S_A}\tfrac12\left(\Et\times\Ht^{*}\right)\cdot d\mathbf{s}\). Set that equal to the circuit expression and solve:</p><div class="eq">\[Z_i = \frac{1}{I_iI_i^{*}}\oint_{S_A}\left(\Et\times\Ht^{*}\right)\cdot d\mathbf{s}_A\]</div><p>This is what your Lab 6 program computes.</p>`],
+  ['Why not use Monday\'s big sphere?',r`<p>Monday's power was found on a sphere far away. That catches the radiated power perfectly, because whatever leaves has to cross every sphere. But the stored energy stays close to the wire and never reaches a far sphere. So the far sphere gives you only the real part.</p><p>For the short dipole the far-sphere result is</p><div class="eq">\[P_r = \frac12 I_i^{2}\left(\frac{l}{\lambda_0}\right)^{2}\frac{\eta_0\pi}{6}\]</div><p>It is Monday's Hertz-dipole power divided by 4. The triangle current averages to half of \(I_i\), and power goes as current squared.</p>`],
+  ['The resistance',r`<p>The real part of the input power is \(\tfrac12 R_iI_i^{2}\), the usual resistor formula. Conservation says it equals the radiated power from the last step. The \(\tfrac12 I_i^2\) cancels on both sides:</p><div class="eq">\[R_i = \left(\frac{l}{\lambda_0}\right)^{2}\frac{\eta_0\pi}{6}\]</div><p>This is equation 33 in Lab 6. It is not a real resistor that gets hot. It is how the circuit experiences power leaving as radio waves. The number \(\eta_0\pi/6\) is about 197 Ω, so \(R_i \approx 197\,(l/\lambda_0)^2\).</p>`],
+  ['The reactance',r`<p>The imaginary part needs the can integral, which he said is lengthy, so he gave the answer (equation 34 in Lab 6):</p><div class="eq">\[Z_i \approx R_i - \frac{j}{\omega C_i}\qquad C_i = \frac{\epsilon_0\,\pi\,(2h)}{2\left[\ln\!\left(\dfrac{h}{a}\right) - 1\right]}\]</div><p>Here \(2h = l\) is the total length (the lab calls one arm \(h\)) and \(a\) is the wire's radius. So a short antenna looks like a small resistor in series with a small capacitor: two bits of metal with a gap, storing charge. He said \(C_i\) is only a few picofarads, and that is the trouble, because a tiny \(C\) means a huge \(1/\omega C\).</p>`]
+ ],
+ 'w-long':[
+  ['The setup',r`<p>Now let the dipole be any length. It lies along z, fed at the center. Each arm has length \(h\), so the whole thing is \(2h\) long. The wire's diameter is \(2a\), which won't matter for the pattern.</p><p>The length slider is in wavelengths. It starts at 0.5, the half-wave dipole.</p>`],
+  ['The current is a sine',r`<p>On a long wire the current is clearly different from point to point. The lab's model is a standing wave that is zero at both tips:</p><div class="eq">\[I(z) = I_m\sin\!\left[\beta_0\left(h - |z|\right)\right]\]</div><p>\(I_m\) is the peak of the sine. It is not always the current at the feed. Put \(z = 0\) to get the feed current: \(I_i = I_m\sin(\beta_0h)\). Drag the length past 1 and you will see the peak move away from the center.</p>`],
+  ['Chop it into Hertz dipoles',r`<p>Cut the wire into short pieces of length \(\Delta z\). Each piece is short enough that its current is about constant, so each one is a Hertz dipole. Take Monday's far-field formula and swap in this piece's length and current:</p><div class="eq">\[\Delta\Et = \th\,\eta_0\frac{j\beta_0}{4\pi}\,I(z)\,\Delta z\,\frac{e^{-j\beta_0R_\Delta}}{R_\Delta}\,\sin\theta\]</div><p>\(R_\Delta\) is the distance from that particular piece to the point P where you measure. A piece near the feed carries more current and so contributes more than a piece near the tip.</p>`],
+  ['Each piece is a different distance away',r`<p>If P is very far away, the lines from every piece to P are practically parallel. Drop a perpendicular from the piece onto the ray from the center. The piece at height \(z\) has a head start along that ray of \(z\cos\theta\), the orange segment.</p><div class="eq">\[R_\Delta \approx R - z\cos\theta\]</div><p>Slide \(\theta\) to 90°: the head start vanishes and every piece is the same distance from P, so all the contributions line up. At other angles they arrive slightly out of step.</p>`],
+  ['Use R two different ways',r`<p>\(R_\Delta\) shows up twice in the formula, and he treated the two places differently. In the <b>denominator</b>, just use \(R\). His example: 1/1000 versus 1/1001, "among friends, what's the difference?"</p><p>In the <b>exponent</b>, keep \(R - z\cos\theta\). That one is a phase. If the path changes by half a wavelength, that piece's contribution flips sign and cancels instead of adds. A small length makes a big difference there.</p>`],
+  ['Add them all up',r`<p>The total field is the sum over every piece, and a sum of tiny pieces is an integral from the bottom tip to the top tip. Everything without a \(z\) in it comes out front:</p><div class="eq">\[\Et = \th\,\eta_0\frac{j\beta_0}{4\pi}I_m\frac{e^{-j\beta_0R}}{R}\sin\theta\;\times\]\[\int_{-h}^{+h}\!\sin\!\left[\beta_0(h-|z|)\right]e^{\,j\beta_0z\cos\theta}\,dz\]</div><p>He gave the value of the integral (it is a homework-style exercise with Euler's identity): \(\;2\,\dfrac{\cos(\beta_0h\cos\theta) - \cos(\beta_0h)}{\beta_0\sin^{2}\theta}\).</p>`],
+  ['The result',r`<p>Multiply it out. One \(\sin\theta\) and the \(\beta_0\) cancel:</p><div class="eq">\[\Et = \th\,jI_m\frac{\eta_0}{2\pi}\,\frac{e^{-j\beta_0R}}{R}\,\frac{\cos(\beta_0h\cos\theta) - \cos(\beta_0h)}{\sin\theta}\]\[\Ht = \frac{1}{\eta_0}\,\Rh\times\Et\]</div><p>Same skeleton as Monday: along \(\th\), falling as \(1/R\), and H from E the plane-wave way. The only new thing is the last fraction, which replaces Monday's plain \(\sin\theta\). The picture shows that fraction, squared, for the length on the slider.</p>`]
+ ]
+};
+
+/* ---------- build walkthroughs ---------- */
+$$('.walk').forEach(w=>{
+  const steps=WALKS[w.id];let n=0,timer=null;
+  const kids=[...w.children];
+  let cv=null;
+  if(w.dataset.fig){cv=document.createElement('canvas');cv.className='wfig';cv.setAttribute('role','img');cv.setAttribute('aria-label',w.dataset.label||'');w.insertBefore(cv,w.firstChild);}
+  const st=document.createElement('div');st.className='wstep';st.innerHTML='<div class="wnum"></div><div class="wtitle"></div><div class="wbody"></div>';w.appendChild(st);
+  const nav=document.createElement('div');nav.className='wnav';nav.innerHTML='<button class="btn w-prev">← Back</button><button class="btn primary w-next">Next →</button><button class="btn w-play" aria-pressed="false">▶ Play</button><div class="dots"></div>';w.appendChild(nav);
+  const num=$('.wnum',w),ttl=$('.wtitle',w),body=$('.wbody',w),pv=$('.w-prev',w),nx=$('.w-next',w),pl=$('.w-play',w),dots=$('.dots',w);
+  dots.innerHTML=steps.map(()=>'<i></i>').join('');
+  function stop(){if(timer){clearInterval(timer);timer=null;}pl.setAttribute('aria-pressed','false');pl.textContent='▶ Play';}
+  function render(){num.textContent='Step '+(n+1)+' of '+steps.length;ttl.textContent=steps[n][0];body.innerHTML=steps[n][1];pv.disabled=n===0;nx.disabled=n===steps.length-1;
+    $$('i',dots).forEach((d,i)=>{d.classList.toggle('on',i<n);d.classList.toggle('cur',i===n);});typeset(body);kick();}
+  pv.addEventListener('click',()=>{stop();if(n>0){n--;render();}});
+  nx.addEventListener('click',()=>{stop();if(n<steps.length-1){n++;render();}});
+  pl.addEventListener('click',()=>{if(timer){stop();return;}if(n===steps.length-1){n=0;render();}pl.setAttribute('aria-pressed','true');pl.textContent='❚❚ Pause';
+    timer=setInterval(()=>{if(w.offsetParent===null||n>=steps.length-1){stop();return;}n++;render();if(n===steps.length-1)stop();},7000);});
+  if(cv)figs.push({cv,name:w.dataset.fig,ratio:parseFloat(w.dataset.ratio)||0.66,step:()=>n});
+  render();
+});
+
+/* sliders that feed figures */
+function bindOut(id,fmt){const el=$('#'+id),o=$('#'+id+'-o');const u=()=>{o.textContent=fmt(+el.value);kick();};el.addEventListener('input',u);u();return el;}
+
+
+const lgLen=bindOut('lg-len',v=>v.toFixed(2)+' λ₀'), lgTh=bindOut('lg-th',v=>v+'°');
+const ETA0=376.73;
+const patF=(th,bh)=>{const s=Math.sin(th);return s<1e-6?0:(Math.cos(bh*Math.cos(th))-Math.cos(bh))/s;};
+
+/* ---------- FIG: feeding a short dipole ---------- */
+FIG.feed=(ctx,w,h,step,t)=>{
+  if(step===6){const x1=w*0.16,x2=w*0.66,yT=h*0.3,yB=h*0.74,xr=(x1+x2)/2,yc=(yT+yB)/2;
+    ctx.strokeStyle=C.ink;ctx.lineWidth=2.5;ctx.lineJoin='round';
+    line(ctx,x1,yT,xr-32,yT,C.ink,2.5);line(ctx,xr+32,yT,x2,yT,C.ink,2.5);line(ctx,x2,yT,x2,yc-6,C.ink,2.5);line(ctx,x2,yc+6,x2,yB,C.ink,2.5);line(ctx,x2,yB,x1,yB,C.ink,2.5);
+    ctx.strokeStyle=C.e;ctx.lineWidth=3;ctx.fillStyle=C.card;ctx.beginPath();ctx.rect(xr-32,yT-12,64,24);ctx.fill();ctx.stroke();
+    line(ctx,x2-18,yc-6,x2+18,yc-6,C.h,4);line(ctx,x2-18,yc+6,x2+18,yc+6,C.h,4);
+    dot(ctx,x1,yT,C.ink,5);dot(ctx,x1,yB,C.ink,5);
+    txt(ctx,'R_i',xr,yT-27,C.e,'center',15,700);txt(ctx,'power that radiates',xr,yT+27,C.e,'center',12,600);
+    txt(ctx,'C_i',x2+28,yc-9,C.h,'left',15,700);txt(ctx,'energy stored',x2+28,yc+9,C.h,'left',12,600);
+    arrow(ctx,x1-2,yc,x1+30,yc,C.accent,2.5);txt(ctx,'Z_i',x1+36,yc,C.accent,'left',15,700);
+    txt(ctx,'what the line sees',w/2,16,C.muted,'center',12.5);return;}
+  const cx=w*0.6,cy=h*0.52,A=h*0.3,g=6,x0=12;
+  if(step>=4){const Rs=Math.min(w-cx-34,h*0.36);
+    ctx.globalAlpha=0.2;ctx.fillStyle=C.h;ctx.beginPath();const k=reduce?0:2.5*Math.sin(t*3);ctx.ellipse(cx,cy,28+k,A+16+k,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+    ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle=C.muted;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(cx,cy,Rs,0,Math.PI*2);ctx.stroke();ctx.restore();
+    const ph=reduce?0.5:(t*0.5)%1;
+    [35,62,90,118,145].forEach(d=>{[1,-1].forEach(sg=>{const a=d*RAD,sx=sg*Math.sin(a),sy=-Math.cos(a),len=10+16*Math.sin(a),r0=Rs-8+ph*10;if(sg===-1&&d===90)return;arrow(ctx,cx+sx*r0,cy+sy*r0,cx+sx*(r0+len),cy+sy*(r0+len),C.e,2.4,8);});});
+    txt(ctx,step===5?'radiated power: this is R_i':'radiated: crosses any sphere',10,15,C.e,'left',12.5,700);txt(ctx,'stored: stays by the wire',10,h-13,C.h,'left',12.5,700);}
+  line(ctx,x0,cy-g,cx,cy-g,C.ink,2.5);line(ctx,x0,cy+g,cx,cy+g,C.ink,2.5);
+  line(ctx,cx,cy-g,cx,cy-A,C.ink,5);line(ctx,cx,cy+g,cx,cy+A,C.ink,5);dot(ctx,cx,cy-g,C.ink,4);dot(ctx,cx,cy+g,C.ink,4);
+  if(step===0){txt(ctx,'line from the circuit',x0,cy-g-15,C.muted,'left',12);
+    arrow(ctx,cx-64,cy+30,cx-22,cy+30,C.accent,2.5);txt(ctx,'Z_i = R_i + jX_i',cx-70,cy+30,C.accent,'right',13,700);
+    const bx=cx+22;line(ctx,bx,cy-A,bx,cy+A,C.muted,1.6);line(ctx,bx-5,cy-A,bx+5,cy-A,C.muted,1.6);line(ctx,bx-5,cy+A,bx+5,cy+A,C.muted,1.6);txt(ctx,'l',bx+10,cy,C.ink,'left',15,700);txt(ctx,'much shorter',bx+10,cy+19,C.muted,'left',11.5);txt(ctx,'than λ_0',bx+10,cy+34,C.muted,'left',11.5);}
+  if(step===1){const T=52,bx=cx+10;ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle=C.muted;ctx.lineWidth=1.5;ctx.strokeRect(bx,cy-A,T,2*A);ctx.restore();
+    ctx.globalAlpha=0.25;ctx.fillStyle=C.h;ctx.beginPath();ctx.moveTo(bx,cy-A);ctx.lineTo(bx+T,cy);ctx.lineTo(bx,cy+A);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+    ctx.strokeStyle=C.h;ctx.lineWidth=2.8;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(bx,cy-A);ctx.lineTo(bx+T,cy);ctx.lineTo(bx,cy+A);ctx.stroke();
+    txt(ctx,'I_i',bx+T+8,cy,C.h,'left',14,700);txt(ctx,'0',bx+8,cy-A-10,C.h,'left',12.5,700);txt(ctx,'0',bx+8,cy+A+11,C.h,'left',12.5,700);
+    txt(ctx,'short dipole: triangle',10,15,C.h,'left',12.5,700);txt(ctx,'Hertz dipole: flat (dashed)',10,34,C.muted,'left',12.5,600);}
+  if(step===2){const k=reduce?0:((t*40)%30);arrow(ctx,x0+10+k,cy-g-16,x0+50+k,cy-g-16,C.accent,2.6);txt(ctx,'P_t = ½ V_i I_i^*',x0,cy-g-38,C.accent,'left',13.5,700);
+    txt(ctx,'V_i',cx-34,cy+g+16,C.ink,'center',13.5,700);txt(ctx,'I_i',cx-34,cy-g-14,C.ink,'center',13.5,700);arrow(ctx,cx-22,cy-g-14,cx-6,cy-g-14,C.ink,2,7);
+    txt(ctx,'real part: leaves for good',10,h-32,C.e,'left',12.5,600);txt(ctx,'imaginary part: stored, handed back',10,h-13,C.h,'left',12.5,600);}
+  if(step===3){ctx.save();ctx.setLineDash([6,4]);ctx.strokeStyle=C.accent;ctx.lineWidth=2.2;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(cx-10,cy-A-8,20,2*A+16,10);else ctx.rect(cx-10,cy-A-8,20,2*A+16);ctx.stroke();ctx.restore();
+    const ph=reduce?0.5:(t*0.6)%1;[-0.75,-0.4,0.4,0.75].forEach(u=>{const y=cy+u*A;arrow(ctx,cx+13+ph*6,y,cx+34+ph*6,y,C.e,2.2,7);arrow(ctx,cx-13-ph*6,y,cx-34-ph*6,y,C.e,2.2,7);});
+    txt(ctx,'"the can" S_A: skin-tight on the wire',10,15,C.accent,'left',12.5,700);
+    arrow(ctx,x0+10,cy-g-16,x0+50,cy-g-16,C.accent,2.6);txt(ctx,'P_t in',x0,cy-g-36,C.accent,'left',13,700);txt(ctx,'P_r out through the can',x0,h-14,C.e,'left',12.5,700);}
+};
+
+/* ---------- lab: why small fails ---------- */
+(function(){const Ls=$('#sm-l'),As=$('#sm-a');
+  function calc(lr,ha){const R=lr*lr*ETA0*Math.PI/6,X=-(Math.log(ha)-1)*ETA0/(Math.PI*Math.PI*lr);const g=Math.hypot(R-50,X)/Math.hypot(R+50,X);return {R,X,g,acc:1-g*g};}
+  window.__small=calc;
+  function upd(){const lr=+Ls.value,ha=Math.pow(10,+As.value),k=calc(lr,ha);
+    $('#sm-l-o').textContent=lr.toFixed(3);$('#sm-a-o').textContent=ha.toFixed(0);
+    $('#sm-r').textContent=k.R.toFixed(2)+' Ω';$('#sm-x').textContent='−j'+Math.abs(k.X).toFixed(0)+' Ω';$('#sm-g').textContent=k.g.toFixed(4);$('#sm-p').textContent=(k.acc*100).toFixed(k.acc<0.1?2:1)+' %';
+    const rl=Math.abs(k.X)/100,eff=k.R/(k.R+rl)*100;
+    $('#sm-say').textContent='Cancel that reactance with a series coil and a decent coil (Q = 100) brings about '+rl.toFixed(1)+' Ω of its own resistance. Then only '+eff.toFixed(0)+'% of the accepted power radiates. The rest heats the coil.';kick();}
+  [Ls,As].forEach(i=>i.addEventListener('input',upd));
+  FIG.small=(ctx,w,h)=>{const lr=+Ls.value,ha=Math.pow(10,+As.value),k=calc(lr,ha);
+    const rows=[['R_i',k.R,C.accent,k.R.toFixed(2)+' Ω'],['|X_i|',Math.abs(k.X),C.e,Math.abs(k.X).toFixed(0)+' Ω'],['the line',50,C.muted,'50 Ω']];
+    const mx=Math.max(Math.abs(k.X),50),x0=74,x1=w-70,top=14,rh=(h-top-64)/3;
+    rows.forEach((r_,i)=>{const y=top+rh*i+rh/2;txt(ctx,r_[0],12,y,C.ink,'left',13.5,700);const len=Math.max(2,(x1-x0)*r_[1]/mx);ctx.fillStyle=r_[2];ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x0,y-9,len,18,4);else ctx.rect(x0,y-9,len,18);ctx.fill();txt(ctx,r_[3],x0+len+8,y,C.ink,'left',12.5,600);});
+    const by=h-34,bw=w-24,acc=clamp(k.acc,0,1);ctx.fillStyle=C.e;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(12,by,bw,16,4);else ctx.rect(12,by,bw,16);ctx.fill();
+    ctx.fillStyle=C.accent;ctx.beginPath();const aw=Math.max(3,bw*acc);if(ctx.roundRect)ctx.roundRect(12,by,aw,16,4);else ctx.rect(12,by,aw,16);ctx.fill();
+    txt(ctx,'accepted '+(acc*100).toFixed(acc<0.1?2:1)+'%',12,by-12,C.accent,'left',12.5,700);txt(ctx,'reflected '+((1-acc)*100).toFixed(acc<0.1?2:1)+'%',w-12,by-12,C.e,'right',12.5,700);};
+  figs.push({cv:$('#sm-cv'),name:'small',ratio:0.56,minH:190,maxH:250,step:()=>0});
+  upd();})();
+
+/* ---------- FIG: long dipole from Hertz dipoles ---------- */
+FIG.long=(ctx,w,h,step,t)=>{const bl=+lgLen.value,bh=Math.PI*bl,deg=+lgTh.value,th=deg*RAD;
+  const xw=w*0.24,cy=h*0.58,Hp=h*0.33;
+  /* z axis */
+  arrow(ctx,xw,cy+Hp+16,xw,cy-Hp-18,C.rule,1.5,7);txt(ctx,'z',xw+9,cy-Hp-14,C.muted,'left',12.5,600);
+  const cur=u=>Math.sin(bh*(1-Math.abs(u)));const nrm=bh<=Math.PI/2?Math.max(0.05,Math.sin(bh)):1;
+  if(step===1||step===2||step>=5){const xb=xw-16,am=Math.min(34,xw-28);ctx.strokeStyle=C.h;ctx.fillStyle=C.h;ctx.lineWidth=2.5;ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(xb,cy-Hp);for(let i=0;i<=80;i++){const u=1-i/40;ctx.lineTo(xb-am*cur(u)/nrm,cy-u*Hp);}ctx.lineTo(xb,cy+Hp);ctx.globalAlpha=0.2;ctx.fill();ctx.globalAlpha=1;ctx.stroke();
+    line(ctx,xb,cy-Hp,xb,cy+Hp,C.h,1,true);
+    if(step===1){txt(ctx,'current I(z)',w*0.44,cy-Hp*0.55,C.h,'left',12.5,700);txt(ctx,'a sine, zero at both tips',w*0.44,cy-Hp*0.55+20,C.muted,'left',12);
+      const up=bh>Math.PI/2?1-Math.PI/(2*bh):0;txt(ctx,'I_m',xb-am-4,cy-up*Hp-12,C.h,'right',13,700);if(up>0.08)txt(ctx,'I_i',xb-am*cur(0)/nrm-5,cy+12,C.h,'right',13,700);}}
+  /* the wire */
+  line(ctx,xw,cy-5,xw,cy-Hp,C.ink,5);line(ctx,xw,cy+5,xw,cy+Hp,C.ink,5);dot(ctx,xw,cy-5,C.ink,3.5);dot(ctx,xw,cy+5,C.ink,3.5);
+  if(step===0){const bx=xw+18;[[-1,0],[0,1]].forEach(p=>{const y1=cy+p[0]*Hp+(p[0]===0?5:0),y2=cy+p[1]*Hp-(p[1]===0?5:0);line(ctx,bx,y1,bx,y2,C.accent,1.8);line(ctx,bx-5,y1,bx+5,y1,C.accent,1.8);line(ctx,bx-5,y2,bx+5,y2,C.accent,1.8);txt(ctx,'h',bx+10,(y1+y2)/2,C.accent,'left',14.5,700);});
+    txt(ctx,'feed',xw-12,cy,C.muted,'right',12);txt(ctx,'total length 2h = '+bl.toFixed(2)+' λ_0',w*0.44,cy-Hp*0.55,C.ink,'left',12.5,700);txt(ctx,'wire diameter 2a',w*0.44,cy-Hp*0.55+20,C.muted,'left',12);return;}
+  if(step===1)return;
+  const dx=Math.sin(th),dy=-Math.cos(th);
+  const rayLen=(x,y)=>{let m=1e9;if(dx>1e-6)m=Math.min(m,(w-14-x)/dx);if(dy<-1e-6)m=Math.min(m,(12-y)/dy);if(dy>1e-6)m=Math.min(m,(h-12-y)/dy);return Math.max(20,m);};
+  if(step===6){const px=w*0.66,Rm=Math.min(w*0.3,h*0.4);let mx=0;for(let i=1;i<180;i++){const v=Math.pow(patF(i*RAD,bh),2);if(v>mx)mx=v;}
+    line(ctx,px,cy-Rm-8,px,cy+Rm+8,C.rule,1.5);line(ctx,px-Rm-8,cy,px+Rm+8,cy,C.rule,1.2);
+    [1,-1].forEach(sg=>{ctx.strokeStyle=C.accent;ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<=360;i++){const a=i*RAD/2,r_=Rm*Math.pow(patF(a,bh),2)/mx;const x=px+sg*r_*Math.sin(a),y=cy-r_*Math.cos(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();});
+    const r_=Rm*Math.pow(patF(th,bh),2)/mx;line(ctx,px,cy,px+Rm*dx,cy+Rm*dy,C.muted,1.2,true);dot(ctx,px+r_*dx,cy+r_*dy,C.ink,5.5);
+    txt(ctx,'power pattern, 2h = '+bl.toFixed(2)+' λ_0',w-10,15,C.accent,'right',12.5,700);txt(ctx,'at θ = '+deg+'°: '+(Math.pow(patF(th,bh),2)/mx).toFixed(2)+' of the peak',w-10,34,C.ink,'right',12,600);return;}
+  /* pieces */
+  const N=7;for(let i=-N;i<=N;i++){const y=cy-i/N*Hp;line(ctx,xw-6,y,xw+6,y,C.card,2);}
+  const u0=step===2&&!reduce?0.6*Math.sin(t*0.9):0.58;const py=cy-u0*Hp;
+  line(ctx,xw,py-Hp/N/2,xw,py+Hp/N/2,C.e,7);
+  if(step===2){txt(ctx,'one piece: Δz, current I(z)',xw+16,py,C.e,'left',12.5,700);txt(ctx,'each piece = one Hertz dipole',w-10,15,C.ink,'right',12.5,700);
+    const xb=xw-16,am=Math.min(34,xw-28);dot(ctx,xb-am*cur(u0)/nrm,py,C.h,5);return;}
+  if(step===5){for(let i=-6;i<=6;i++){if(i===0)continue;const y=cy-i/7*Hp,L=rayLen(xw,y);ctx.globalAlpha=0.35+0.65*Math.min(1,Math.abs(cur(i/7))/nrm);arrow(ctx,xw,y,xw+dx*L,y+dy*L,C.accent,1.8,7);}ctx.globalAlpha=1;
+    txt(ctx,'add every piece: Σ becomes ∫',w-10,h-14,C.ink,'right',12.5,700);txt(ctx,'all rays parallel, toward P',w-10,15,C.accent,'right',12.5,700);return;}
+  /* steps 3,4: two rays and the head start */
+  const zp=u0*Hp,L0=rayLen(xw,cy),L1=rayLen(xw,py);
+  arrow(ctx,xw,cy,xw+dx*L0,cy+dy*L0,C.ink,2.2,9);arrow(ctx,xw,py,xw+dx*L1,py+dy*L1,C.ink,2.2,9);
+  const f=zp*Math.cos(th),fx=xw+dx*f,fy=cy+dy*f;
+  if(f<0)line(ctx,xw,cy,fx,fy,C.muted,1.3,true);
+  line(ctx,xw,py,fx,fy,C.muted,1.5,true);line(ctx,xw,cy,fx,fy,C.e,5);
+  ctx.strokeStyle=C.ink;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(xw,cy,22,-Math.PI/2,-Math.PI/2+th,false);ctx.stroke();txt(ctx,'θ',xw+32*Math.sin(th/2)+2,cy-32*Math.cos(th/2),C.ink,'center',13,700);
+  {const bx=xw-12;line(ctx,bx,cy,bx,py,C.e,1.8);line(ctx,bx-4,cy,bx+4,cy,C.e,1.8);line(ctx,bx-4,py,bx+4,py,C.e,1.8);txt(ctx,'z',bx-9,(cy+py)/2,C.e,'right',13.5,700);}
+  txt(ctx,'R',xw+dx*L0*0.72-dy*14,cy+dy*L0*0.72+dx*14,C.ink,'center',13.5,700);
+  txt(ctx,'R_Δ',xw+dx*L1*0.45+dy*16,py+dy*L1*0.45-dx*16,C.ink,'center',13.5,700);
+  txt(ctx,'z cos θ = '+(u0*0.5*bl*Math.cos(th)).toFixed(2)+' λ_0',w-10,h-14,C.e,'right',12.5,700);
+  txt(ctx,'both rays go to P, far away',w-10,15,C.muted,'right',12);
+  if(step===4){txt(ctx,'bottom of the fraction: use R',w-10,h-52,C.ink,'right',12,600);txt(ctx,'exponent: use R − z cos θ',w-10,h-33,C.ink,'right',12,600);}
+};
+
+/* ---------- lab: pattern vs length ---------- */
+(function(){const Ln=$('#pt-len');
+  function stats(bl){const bh=Math.PI*bl,N=3600,P=new Float64Array(N+1);let mx=0,im=0,integ=0;
+    for(let i=0;i<=N;i++){const a=Math.PI*i/N;P[i]=Math.pow(patF(a,bh),2);if(P[i]>mx*(1+1e-12)){mx=P[i];im=i;}}
+    for(let i=0;i<N;i++){const a0=Math.PI*i/N,a1=Math.PI*(i+1)/N;integ+=(P[i]*Math.sin(a0)+P[i+1]*Math.sin(a1))/2*(a1-a0);}
+    let lo=im,hi=im;while(lo>0&&P[lo]>=mx/2)lo--;while(hi<N&&P[hi]>=mx/2)hi++;
+    let lobes=0;for(let i=1;i<N;i++){if(P[i]>P[i-1]&&P[i]>=P[i+1]&&P[i]>mx*2e-3)lobes++;}
+    return {D:2*mx/integ,bw:(hi-lo)*180/N,peak:im*180/N,lobes,mx,bh};}
+  window.__pat=stats;
+  function upd(){const bl=+Ln.value,s=stats(bl);$('#pt-len-o').textContent=bl.toFixed(2)+' λ₀';
+    $('#pt-d').textContent=s.D.toFixed(2)+'  ('+(10*Math.log10(s.D)).toFixed(2)+' dBi)';$('#pt-bw').textContent=s.bw.toFixed(0)+'°';
+    $('#pt-mx').textContent='θ = '+s.peak.toFixed(0)+'°'+(Math.abs(s.peak-90)>1?' and '+(180-s.peak).toFixed(0)+'°':'');$('#pt-lb').textContent=String(s.lobes);
+    let say;if(bl<=0.12)say='Monday\'s donut. A short dipole has the Hertzian dipole\'s pattern: directivity 1.5, beamwidth 90°.';
+    else if(Math.abs(bl-0.5)<0.03)say='The half-wave dipole, the practical one. A slightly slimmer donut than Monday\'s.';
+    else if(s.lobes>1)say='More than one lobe per side now. This is the "flower" with side lobes from Monday\'s preview.';
+    else if(bl>0.9)say='One thin lobe: more directive than the half-wave, but this is not where the antenna matches.';
+    else say='Still one lobe per side, slowly getting slimmer as the wire grows.';
+    $('#pt-say').textContent=say;kick();}
+  Ln.addEventListener('input',upd);
+  $$('#plab [data-pl]').forEach(b=>b.addEventListener('click',()=>{Ln.value=b.dataset.pl;upd();}));
+  FIG.pat=(ctx,w,h)=>{const bl=+Ln.value,s=stats(bl),bh=s.bh,cx=w/2,cy=h*0.5,Rm=Math.min(w*0.44,h*0.44);
+    [0.5,1].forEach(f=>{ctx.strokeStyle=C.rule;ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,Rm*f,0,Math.PI*2);ctx.stroke();});
+    line(ctx,cx-Rm-10,cy,cx+Rm+10,cy,C.rule,1.2);arrow(ctx,cx,cy+Rm+8,cx,cy-Rm-12,C.muted,1.4,7);txt(ctx,'z',cx+9,cy-Rm-6,C.muted,'left',12.5,600);
+    [1,-1].forEach(sg=>{ctx.beginPath();for(let i=0;i<=720;i++){const a=i*RAD/4,r_=Rm*Math.pow(patF(a,bh),2)/s.mx;const x=cx+sg*r_*Math.sin(a),y=cy-r_*Math.cos(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.globalAlpha=0.14;ctx.fillStyle=C.accent;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=C.accent;ctx.lineWidth=3;ctx.lineJoin='round';ctx.stroke();});
+    const hl=clamp(Rm*0.42*bl/2,5,Rm*0.42);line(ctx,cx,cy-hl,cx,cy+hl,C.e,5);
+    const a=s.peak*RAD;line(ctx,cx,cy,cx+Rm*1.04*Math.sin(a),cy-Rm*1.04*Math.cos(a),C.ink,1.3,true);
+    txt(ctx,'the wire, to scale with the slider',10,h-12,C.e,'left',11.5,600);};
+  figs.push({cv:$('#pt-cv'),name:'pat',ratio:0.8,minH:240,maxH:340,step:()=>0});
+  upd();})();
+
+/* ---------- start ---------- */
+readColors();
+let start=0;
+const hm=/^#ch(\d+)$/.exec(location.hash||''); if(hm) start=+hm[1];
+else { try{const s=localStorage.getItem(STORE_KEY); if(s!==null&&+s<chapters.length) start=+s;}catch(e){} }
+go(start,false);
+if(reduce)kick();else requestAnimationFrame(tick);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
+})();
+</script>
+
+</body></html>

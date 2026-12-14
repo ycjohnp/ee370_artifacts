@@ -1,0 +1,860 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Plane Waves, Part Four</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same graph-paper lesson column as Parts One to Three; "the idea" card opens each chapter; beats reveal one at a time. E orange, H blue, power/S green, loss red-brown, medium 2 shaded */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --loss:#9c3d1f; --m2:rgba(43,91,208,.10);
+  --ok:#0f7d4c; --ok-soft:#e1f3e9; --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --loss:#ff9d7a; --m2:rgba(134,168,255,.12);
+    --ok:#4fd1a2; --ok-soft:#15332b; --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --loss:#ff9d7a; --m2:rgba(134,168,255,.12);
+  --ok:#4fd1a2; --ok-soft:#15332b; --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+header.top .wrap{padding-block:28px 16px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+h1 .e{color:var(--e)} h1 .h{color:var(--h)}
+.lede{color:var(--muted);margin:0 0 14px;max-width:56ch}
+a{color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;background:var(--card);padding:3px;gap:2px}
+.seg button{font:500 13px/1 var(--f-body);padding:7px 12px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+nav.chapters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.chapters .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.chapters .wrap::-webkit-scrollbar{display:none}
+.prog{height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip .n{font-family:var(--f-mono);margin-right:5px;opacity:.75}
+.chip.done{color:var(--ink)}
+.chip[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .wrap{padding-block:24px 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(27px,6vw,35px);line-height:1.12;margin:4px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:65ch}
+.big{font-size:19px;line-height:1.55}
+.muted{color:var(--muted)}
+.ce{color:var(--e);font-weight:600} .ch-{color:var(--h);font-weight:600} .cs{color:var(--accent);font-weight:600} .cl{color:var(--loss);font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 16px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.35em 0 !important}
+.idea{background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:4px 0 20px}
+.idea .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.idea p{margin:0;font-size:18px;line-height:1.45;font-weight:500}
+.beat{scroll-margin-top:72px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.beat.reveal,.ch.enter{animation:fadeUp .4s ease-out both}
+.cont{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;font:600 15px/1.2 var(--f-body);padding:13px 16px;border-radius:12px;border:1.5px dashed var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer;margin:6px 0 22px}
+.cont:hover{border-style:solid}
+.callout{border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout ul{margin:0;padding-left:20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:20px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px}
+.check input{accent-color:var(--accent);width:18px;height:18px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.btnrow .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.quiz{border:1.5px dashed var(--rule);border-radius:14px;padding:16px;margin:28px 0 8px}
+.quiz .kicker{color:var(--accent)}
+.quiz .q{font-weight:600;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:400 15px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-size:14.5px;margin:12px 0 0}
+.fb strong{font-weight:600}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;counter-reset:s}
+.step{counter-increment:s;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-width:0}
+.step::before{content:"Step " counter(s);display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step .why{color:var(--muted);font-size:14.5px;margin:0}
+.step.reveal{animation:fadeUp .35s ease-out both}
+.stepper-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.s-count{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.result{border:2px solid var(--ink);border-radius:12px;padding:6px 14px;background:var(--card);margin:18px 0}
+.road{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.road button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;font:400 15.5px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.road .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:20px}
+.road .t{color:var(--muted);font-size:14px}
+details{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:12px 0}
+details summary{cursor:pointer;font-weight:600}
+details summary .kicker{display:block;margin-bottom:2px}
+details[open] summary{margin-bottom:8px}
+details .sol{border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
+.diagram{display:block;width:100%;max-width:520px;margin:14px auto}
+.diagram text{font-family:var(--f-body)}
+.pager .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:22px 44px;border-top:1px solid var(--rule)}
+.pager .btn{max-width:48%}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+.split{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
+.split .card{min-width:0}
+.split h4{margin:0 0 6px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.split .card p{font-size:15.5px;margin:0}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
+.tblwrap{overflow-x:auto;margin:12px 0 18px}
+.dbbig{font-family:var(--f-mono);font-size:28px;font-weight:500;text-align:center;padding:10px;background:var(--paper);border-radius:10px;margin-top:10px}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Oct 26 lecture</div>
+  <h1>Plane <span class="e">W</span>a<span class="h">v</span>es, Part Four</h1>
+  <p class="lede">Today's lecture, with every diagram rebuilt and moving. Earlier parts: <a href="../plane-waves-from-zero/">One</a> · <a href="../plane-waves-2/">Two</a> · <a href="../plane-waves-3/">Three</a> · <a href="../crash-sheet/">Crash sheet</a></p>
+  <div class="seg" role="group" aria-label="Pacing"><button id="pace-on" aria-pressed="true">Step by step</button><button id="pace-off" aria-pressed="false">Show whole chapter</button></div>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Start">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in two sentences</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The whole lecture</span><p>First half: a wave carries power, and the amount is E times H (the Poynting vector). Second half: when a wave hits a wall between two materials, four rules decide what the fields do at the wall, and the setup is the "WTF" diagram.</p></div>
+  <p>That's genuinely all. Two ideas. Here's each in a picture:</p>
+  <svg class="diagram" viewBox="0 0 520 190" role="img" aria-label="Left: E up, H toward you, power S to the right. Right: a wave hits a boundary; part reflects, part transmits">
+    <style>.ot{fill:var(--ink);font-size:14px;font-weight:600}.ol{fill:var(--muted);font-size:12.5px}</style>
+    <text class="ot" x="125" y="20" text-anchor="middle">1. Power = E × H</text>
+    <line x1="60" y1="120" x2="60" y2="50" stroke="var(--e)" stroke-width="3.5"/><polygon points="60,42 54,54 66,54" fill="var(--e)"/><text class="ot" x="72" y="58" style="fill:var(--e)">E</text>
+    <circle cx="60" cy="120" r="9" fill="none" stroke="var(--h)" stroke-width="2.5"/><circle cx="60" cy="120" r="2.5" fill="var(--h)"/><text class="ot" x="36" y="142" style="fill:var(--h)">H</text>
+    <line x1="60" y1="120" x2="190" y2="120" stroke="var(--accent)" stroke-width="3.5"/><polygon points="200,120 188,113 188,127" fill="var(--accent)"/><text class="ot" x="150" y="110" style="fill:var(--accent)">S (power)</text>
+    <text class="ol" x="125" y="170" text-anchor="middle">points the way the wave goes</text>
+    <line x1="260" y1="30" x2="260" y2="180" stroke="var(--rule)" stroke-width="1.5"/>
+    <text class="ot" x="395" y="20" text-anchor="middle">2. Hitting a boundary</text>
+    <rect x="395" y="34" width="120" height="140" fill="var(--m2)" rx="6"/><line x1="395" y1="34" x2="395" y2="174" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M285 80 q 10 -14 20 0 t 20 0 t 20 0 t 20 0 t 20 0" fill="none" stroke="var(--e)" stroke-width="2.5"/><polygon points="392,80 382,74 382,86" fill="var(--e)"/>
+    <path d="M385 130 q -10 -10 -20 0 t -20 0 t -20 0" fill="none" stroke="var(--h)" stroke-width="2.5"/><polygon points="318,130 328,124 328,136" fill="var(--h)"/>
+    <path d="M400 105 q 8 -10 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0" fill="none" stroke="var(--accent)" stroke-width="2.5"/><polygon points="508,105 498,99 498,111" fill="var(--accent)"/>
+    <text class="ol" x="330" y="68" text-anchor="middle">incident</text><text class="ol" x="345" y="154" text-anchor="middle">reflected</text><text class="ol" x="455" y="92" text-anchor="middle">transmitted</text>
+  </svg>
+  <p>About the "WTF" diagrams: the first one (page 4) is the setup for idea 2. The second one (the photo on page 6) is what happens when there are <i>two</i> walls. Chapters 6 and 8 take them apart arrow by arrow.</p>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>The Poynting vector<br><span class="t">S = E × H. Power per square meter, pointing where the wave goes.</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Power through a window<br><span class="t">Why cos θ shows up</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Average power, the formula<br><span class="t">½ Re{Ẽ × H̃*}, worked out for a lossless wave</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Lossy media: the double whammy<br><span class="t">e<sup>−2αz</sup> and cos θ</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Decibels<br><span class="t">10 log for power, 20 log for fields</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>"WTF is this diagram" #1<br><span class="t">The normal-incidence setup, animated</span></span></button></li>
+    <li><button data-go="7"><span class="n">7</span><span>Boundary conditions<br><span class="t">The four rules at a wall, and where they come from</span></span></button></li>
+    <li><button data-go="8"><span class="n">8</span><span>"WTF is this" #2<br><span class="t">Who is E<sub>t1</sub>? And the bouncing slab</span></span></button></li>
+    <li><button data-go="9"><span class="n">9</span><span>Practice, cheat sheet, next time</span></button></li>
+  </ol>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Poynting" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>The Poynting vector</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>A wave carries energy. How much energy flows through each square meter, and which way, is one vector: S = E × H.</p></div>
+  <div class="result"><div class="eq">\[\mathbf{S} = \mathbf{E}\times\mathbf{H} \qquad \left[\frac{\text{V}}{\text{m}}\cdot\frac{\text{A}}{\text{m}} = \frac{\text{W}}{\text{m}^2}\right]\]</div></div>
+  <p>Three things to notice, and they're all in your notes:</p>
+  <ul class="facts">
+    <li><b>Units.</b> Volts times amps is watts. So (V/m)(A/m) = W/m². Power per unit area. That alone tells you S is about power.</li>
+    <li><b>Direction.</b> It's a cross product, so it's perpendicular to both E and H. From Part Two: E × H points the way the wave travels. So <b>S points where the power goes</b>.</li>
+    <li><b>It's time-domain.</b> This S uses the real E(t) and H(t), so S wiggles in time too. The <i>average</i> is what we usually want (chapter 3).</li>
+  </ul>
+  <div class="lab" id="pv">
+    <div class="lab-head"><span class="kicker">See it · E, H, and S at one point</span><button class="btn small play">Pause</button></div>
+    <canvas id="pv-cv" aria-label="Left: E along x, H along y, S along z, all pulsing. Right: E, H and S plotted over time, with the average of S marked"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>E</span><span><i class="sw" style="background:var(--h)"></i>H</span><span><i class="sw" style="background:var(--accent)"></i>S = E × H</span></div>
+    <div class="ctrls"><div class="ctrl"><label for="pv-E">E<sub>0</sub> (V/m), free space</label><output id="pv-Eo"></output><input type="range" id="pv-E" min="1" max="10" step="0.5" value="5"></div></div>
+    <div class="readout"><div><b>Peak S</b><span id="pv-pk"></span></div><div><b>Average S</b><span id="pv-av"></span></div><div><b>S never goes</b><span>negative here</span></div></div>
+  </div>
+  <p>Watch the green curve: it's cos², so it bounces between 0 and the peak and never goes negative. That's a lossless wave: power always flows forward. Its average is exactly half the peak. Hold onto "half," it's the ½ in the next formula.</p>
+  </div>
+  <div class="beat">
+  <div class="callout insight"><span class="label">The transmission-line memo in your notes</span><p>P(z,t) = v(z,t) · i(z,t). Same idea: voltage times current is power on a line, E times H is power in a wave. Every formula today has a transmission-line twin. If you remember the line version, you already know the wave version.</p></div>
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">E points along +x̂ and H points along +ŷ. Which way does the power flow?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">+x̂</button>
+      <button class="opt" data-opt="b">+ẑ</button>
+      <button class="opt" data-opt="c">−ẑ</button>
+    </div>
+    <p class="fb" data-for="a" hidden>S is perpendicular to E, so it can't point along x.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> x̂ × ŷ = ẑ (forward around the x→y→z cycle). Power goes the way the wave goes.</p>
+    <p class="fb" data-for="c" hidden>Check the cycle: x→y is forward, so it's +ẑ. You'd get −ẑ for H × E, the wrong order.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Window" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Power through a window</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>S is power per square meter. To get total watts through an opening, multiply by the area the wave actually "sees," which shrinks by cos θ when the opening is tilted.</p></div>
+  <div class="eq">\[P = \int_A \mathbf{S}\cdot\hat{\mathbf{n}}\,dA \qquad\text{for a uniform wave:}\qquad P = S\,A\cos\theta \quad [\text{W}]\]</div>
+  <p>n̂ is the direction perpendicular to the opening. θ is the angle between S and n̂. The dot product S·n̂ keeps only the part of S that goes <i>through</i> the opening, not along it.</p>
+  <div class="lab" id="ap">
+    <div class="lab-head"><span class="kicker">Try it · tilt the window</span><button class="btn small play">Pause</button></div>
+    <canvas id="ap-cv" aria-label="Power flows left to right as arrows; a window tilts; the number of arrows that pass through it shrinks as cos theta"></canvas>
+    <div class="ctrls"><div class="ctrl"><label for="ap-th">Tilt θ</label><output id="ap-tho"></output><input type="range" id="ap-th" min="0" max="90" step="1" value="0"></div></div>
+    <div class="readout"><div><b>cos θ</b><span id="ap-c"></span></div><div><b>Power through (S = 1, A = 1)</b><span id="ap-p"></span></div></div>
+  </div>
+  <p>Your professor's water analogy: a hole in a wall facing the flow catches the most water. Turn the hole edge-on to the flow and nothing goes through. Same here. At θ = 90° the window is edge-on and P = 0.</p>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="c">
+    <div class="kicker">Quick check</div>
+    <p class="q">S = 2 W/m², the opening is 3 m², tilted 60° from facing the wave. Power through?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">6 W</button>
+      <button class="opt" data-opt="b">5.2 W</button>
+      <button class="opt" data-opt="c">3 W</button>
+    </div>
+    <p class="fb" data-for="a" hidden>That's S·A with no tilt. The window is tilted, so multiply by cos 60°.</p>
+    <p class="fb" data-for="b" hidden>That's using sin 60°. The factor is cos θ, which is 0.5 at 60°.</p>
+    <p class="fb" data-for="c" hidden><strong>Right.</strong> 2 × 3 × cos 60° = 6 × 0.5 = 3 W.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Average" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Average power, the formula</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>Nobody cares about the instant-by-instant wiggle of S. The useful number is its average, and there's a phasor shortcut for it: half the real part of Ẽ × H̃*.</p></div>
+  <div class="result"><div class="eq">\[\mathbf{S}_{av} = \tfrac{1}{2}\,\text{Re}\left\{\Et\times\Ht^{*}\right\}\]</div></div>
+  <ul class="facts">
+    <li>The <b>*</b> means complex conjugate: flip the sign of every j. (Same reason as V·I* in circuits.)</li>
+    <li>The <b>½</b> is the "average of cos² is one half" from chapter 1.</li>
+    <li>Transmission-line twin (your second memo): P<sub>av</sub> = ½ Re{Ṽ Ĩ*}.</li>
+  </ul>
+  </div>
+  <div class="beat">
+  <h3>Worked out for a lossless wave</h3>
+  <p>This is pages 2 and 3 of your notes. Take a +z wave with both an x piece and a y piece, so the answer covers any polarization.</p>
+  <div class="stepper">
+    <ol class="steps">
+      <li class="step"><div class="eq">\[\Et = \left(\xh\,E_{x0} + \yh\,E_{y0}\right)e^{-jkz}\]</div><p class="why">E has two pieces. E<sub>x0</sub> and E<sub>y0</sub> can be complex (that's how polarization gets in, Part Three).</p></li>
+      <li class="step"><div class="eq">\[\Ht = \frac{1}{\eta}\,\zh\times\Et = \frac{1}{\eta}\left(\yh\,E_{x0} - \xh\,E_{y0}\right)e^{-jkz}\]</div><p class="why">H from E, Part Two's formula. ẑ × x̂ = ŷ and ẑ × ŷ = −x̂.</p></li>
+      <li class="step"><div class="eq">\[\Ht^{*} = \frac{1}{\eta}\left(\yh\,E_{x0}^{*} - \xh\,E_{y0}^{*}\right)e^{+jkz}\]</div><p class="why">Conjugate everything: the amplitudes get stars, and e<sup>−jkz</sup> becomes e<sup>+jkz</sup>. η is real in a lossless medium, so it stays.</p></li>
+      <li class="step"><div class="eq">\[\Et\times\Ht^{*} = \frac{1}{\eta}\Big[(\xh\times\yh)\,E_{x0}E_{x0}^{*} + (\yh\times(-\xh))\,E_{y0}E_{y0}^{*} + (\xh\times(-\xh))(\ldots) + (\yh\times\yh)(\ldots)\Big]\]</div><p class="why">Multiply out, four terms. The e<sup>−jkz</sup>e<sup>+jkz</sup> = 1 and disappears. Two of the four terms are a hat crossed with itself, which is zero.</p></li>
+      <li class="step"><div class="eq">\[= \frac{1}{\eta}\Big[\zh\,|E_{x0}|^2 + \zh\,|E_{y0}|^2\Big] = \zh\,\frac{|E_{x0}|^2 + |E_{y0}|^2}{\eta}\]</div><p class="why">x̂ × ŷ = ẑ. And ŷ × (−x̂) = −(ŷ × x̂) = −(−ẑ) = +ẑ, "still ẑ" in your notes. A number times its conjugate is its size squared.</p></li>
+      <li class="step"><div class="eq">\[\boxed{\ \mathbf{S}_{av} = \zh\,\frac{|E_{x0}|^2 + |E_{y0}|^2}{2\eta}\ \ \text{W/m}^2\ }\]</div><p class="why">Take half the real part. It was already real, so just the ½. This is the orange box on page 3. Note: polarization doesn't matter for power, only the sizes of the two pieces.</p></li>
+    </ol>
+    <div class="stepper-controls"><button class="btn primary s-next">Show next step</button><button class="btn s-reset">Start over</button><span class="s-count"></span></div>
+  </div>
+  <div class="callout insight"><span class="label">Its circuit cousin</span><p>P = V²/(2R) for a sinusoid. Here it's E²/(2η). Your professor said this is "where that expression is coming from, Maxwell's equations." η plays the part of R.</p></div>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="a">
+    <div class="kicker">Quick check</div>
+    <p class="q">In free space, Ẽ = x̂ 10 e<sup>−jkz</sup> V/m. Average power density?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">About 0.13 W/m², along +ẑ</button>
+      <button class="opt" data-opt="b">About 0.27 W/m², along +ẑ</button>
+      <button class="opt" data-opt="c">About 3770 W/m², along +ẑ</button>
+    </div>
+    <p class="fb" data-for="a" hidden><strong>Right.</strong> 10² / (2 × 377) = 100/754 ≈ 0.133 W/m².</p>
+    <p class="fb" data-for="b" hidden>You dropped the ½. It's E²/(2η), not E²/η.</p>
+    <p class="fb" data-for="c" hidden>That's E² × η / 2. η goes in the bottom.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Lossy" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Lossy media: the double whammy</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>In a lossy material, power drops twice as fast as the field (e<sup>−2αz</sup>), and on top of that E and H fall out of step, which wastes some of what's left (a cos θ factor).</p></div>
+  <p>Start from Part Three: in a lossy medium the wave shrinks with e<sup>−αz</sup>, and η becomes complex, η<sub>c</sub> = |η<sub>c</sub>| e<sup>jθ</sup>. Plug that into the same six steps:</p>
+  <div class="stepper">
+    <ol class="steps">
+      <li class="step"><div class="eq">\[\Et = \left(\xh\,E_{x0} + \yh\,E_{y0}\right)e^{-\alpha z}e^{-j\beta z} \qquad \Ht = \frac{1}{\eta_c}\left(\yh\,E_{x0} - \xh\,E_{y0}\right)e^{-\alpha z}e^{-j\beta z}\]</div><p class="why">Same shapes, two changes: the shrink factor, and η became η<sub>c</sub>. "If it's lossy, be wary: don't put η real."</p></li>
+      <li class="step"><div class="eq">\[\Et\times\Ht^{*} = \zh\,\big(|E_{x0}|^2 + |E_{y0}|^2\big)\,e^{-\alpha z}e^{-\alpha z}\,\frac{1}{\eta_c^{*}}\]</div><p class="why">Exactly the same cross products as before. The e<sup>−jβz</sup> cancels its conjugate. The e<sup>−αz</sup> does <b>not</b> cancel: it's real, so conjugating does nothing, and you get it twice.</p></li>
+      <li class="step"><div class="eq">\[e^{-\alpha z}e^{-\alpha z} = e^{-2\alpha z} \qquad\qquad \text{Re}\left\{\frac{1}{\eta_c^{*}}\right\} = \text{Re}\left\{\frac{e^{j\theta}}{|\eta_c|}\right\} = \frac{\cos\theta}{|\eta_c|}\]</div><p class="why">Two separate facts. The shrink doubles. And 1/η<sub>c</sub>* has size 1/|η<sub>c</sub>| and angle +θ, so its real part picks up cos θ.</p></li>
+      <li class="step"><div class="eq">\[\boxed{\ \mathbf{S}_{av} = \zh\,\frac{|E_{x0}|^2 + |E_{y0}|^2}{2|\eta_c|}\,e^{-2\alpha z}\cos\theta\ }\]</div><p class="why">Compare with the lossless box: |η<sub>c</sub>| instead of η, times e<sup>−2αz</sup>, times cos θ. Those last two are the double whammy.</p></li>
+    </ol>
+    <div class="stepper-controls"><button class="btn primary s-next">Show next step</button><button class="btn s-reset">Start over</button><span class="s-count"></span></div>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>See both whammies</h3>
+  <p>Top: the wave along z, with the field envelope and the power envelope. Bottom: at one spot, E and H over time and their product. Drag the loss up.</p>
+  <div class="lab" id="lp">
+    <div class="lab-head"><span class="kicker">Try it · turn up the loss</span><button class="btn small play">Pause</button></div>
+    <canvas id="lp-cv" aria-label="Top: E and H traveling and shrinking, with field and power envelopes. Bottom: E, H and their product over time at one point, with the average marked"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>E</span><span><i class="sw" style="background:var(--h)"></i>H (× |η<sub>c</sub>|)</span><span><i class="sw" style="background:var(--accent)"></i>E·H, the power</span><span><i class="sw" style="background:var(--loss)"></i>envelopes</span></div>
+    <div class="ctrls"><div class="ctrl"><label for="lp-r">ε″/ε′ (how lossy)</label><output id="lp-ro"></output><input type="range" id="lp-r" min="-2" max="2.5" step="0.05" value="-2"></div></div>
+    <div class="readout"><div><b>H lags E by θ</b><span id="lp-th"></span></div><div><b>cos θ</b><span id="lp-c"></span></div><div><b>Field at 1 δ<sub>s</sub></b><span>37%</span></div><div><b>Power at 1 δ<sub>s</sub></b><span id="lp-p"></span></div></div>
+  </div>
+  <ul class="facts">
+    <li><b>Whammy 1:</b> the green envelope drops faster than the red one. At one skin depth the field is at e<sup>−1</sup> = 37%, but power is at e<sup>−2</sup> = 14%. That's the last two lines on page 3.</li>
+    <li><b>Whammy 2:</b> as loss goes up, the blue H curve slides behind the orange E curve. Their product then dips negative for part of each cycle (power sloshing backward), so the average drops. That's cos θ. In a good conductor θ hits 45° and cos θ = 0.71.</li>
+  </ul>
+  <div class="callout insight"><span class="label">Circuit twin</span><p>Voltage and current out of phase is the worst way to deliver power (power factor). Here the phase offset isn't a design choice you can fix; it's caused by the loss itself.</p></div>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">A wave goes one skin depth into a lossy material. Roughly what fraction of the <i>power</i> is left (ignore cos θ)?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">37%</button>
+      <button class="opt" data-opt="b">14%</button>
+      <button class="opt" data-opt="c">50%</button>
+    </div>
+    <p class="fb" data-for="a" hidden>37% is the <i>field</i>. Power goes like field squared, so square it.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> e<sup>−2</sup> ≈ 0.135. Power dies about twice as fast as the field.</p>
+    <p class="fb" data-for="c" hidden>Nothing here gives 50%. Field is e<sup>−1</sup>, power is e<sup>−2</sup>.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="dB" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Decibels</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>dB is just a log scale for ratios. Power ratios use 10 log. Voltage or field ratios use 20 log, because power goes like the square.</p></div>
+  <div class="eq">\[G_{\text{dB}} = 10\log_{10}\!\left(\frac{P_1}{P_2}\right) \qquad\text{and since } P = \frac{V^2}{R}:\qquad 10\log_{10}\!\left(\frac{V_1^2/R}{V_2^2/R}\right) = 20\log_{10}\!\left(\frac{V_1}{V_2}\right)\]</div>
+  <p>The 2 comes out of the square (log of x² is 2 log x). Same rule for E fields: a field ratio gets 20 log.</p>
+  <div class="lab" id="db">
+    <div class="lab-head"><span class="kicker">Try it · ratio to dB</span></div>
+    <div class="btnrow" id="db-kind"><span class="lbl">The ratio is of</span><button class="btn small" data-k="p" aria-pressed="true">power</button><button class="btn small" data-k="v" aria-pressed="false">voltage or field</button></div>
+    <div class="ctrls"><div class="ctrl"><label for="db-r">Ratio (thing 1 ÷ thing 2)</label><output id="db-ro"></output><input type="range" id="db-r" min="-3" max="3" step="0.05" value="0.301"></div></div>
+    <div class="dbbig" id="db-out"></div>
+    <div class="btnrow" style="margin-top:10px"><span class="lbl">Jump to</span><button class="btn small" data-r="2">×2</button><button class="btn small" data-r="10">×10</button><button class="btn small" data-r="100">×100</button><button class="btn small" data-r="0.5">÷2</button><button class="btn small" data-r="0.135">14% (power at δ<sub>s</sub>)</button><button class="btn small" data-r="0.368">37% (field at δ<sub>s</sub>)</button></div>
+  </div>
+  <p>Worth memorizing: doubling power is +3 dB, ×10 is +10 dB, ×100 is +20 dB. Negative dB means a loss. Try the last two buttons: 14% power and 37% field both give about −8.7 dB, because they're the same loss described two ways.</p>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="c">
+    <div class="kicker">Quick check</div>
+    <p class="q">A signal's <i>voltage</i> is 10 times bigger after an amplifier. The gain in dB is:</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">10 dB</button>
+      <button class="opt" data-opt="b">100 dB</button>
+      <button class="opt" data-opt="c">20 dB</button>
+    </div>
+    <p class="fb" data-for="a" hidden>10 dB would be a power ratio of 10. A voltage ratio of 10 is a power ratio of 100.</p>
+    <p class="fb" data-for="b" hidden>dB is a log, so it never gets that big for ×10. Use 20 log<sub>10</sub>(10).</p>
+    <p class="fb" data-for="c" hidden><strong>Right.</strong> 20 log<sub>10</sub>(10) = 20 dB. (Power went up 100×, and 10 log 100 = 20. Same answer, as it must be.)</p>
+  </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="WTF #1" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>"WTF is this diagram" #1</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>A wave in material 1 hits a flat wall into material 2, head-on. Three waves exist: the one coming in, the one bouncing back, and the one going through. The diagram just draws E, H, and travel direction for each of the three.</p></div>
+  <p>Your page 4 diagram uses these axes: <b>x up, z to the right, y toward you</b>. On a 2D board, "toward you" is drawn as ⊙ (an arrow tip) and "into the board" as ⊗ (an arrow tail). That's the entire trick to reading it.</p>
+  <div class="lab" id="ni">
+    <div class="lab-head"><span class="kicker">See it · the three waves</span><button class="btn small play">Pause</button></div>
+    <div class="btnrow"><span class="lbl">Show</span><label class="check"><input type="checkbox" id="ni-i" checked> incident</label><label class="check"><input type="checkbox" id="ni-r" checked> reflected</label><label class="check"><input type="checkbox" id="ni-t" checked> transmitted</label></div>
+    <div class="btnrow" id="ni-er"><span class="lbl">Assume reflected E points</span><button class="btn small" data-v="1" aria-pressed="true">+x̂ (up, as in class)</button><button class="btn small" data-v="-1" aria-pressed="false">−x̂ (down)</button></div>
+    <canvas id="ni-cv" aria-label="The normal incidence diagram animated: incident wave moving right in medium 1, reflected wave moving left, transmitted wave moving right in medium 2, each with its E arrow and H symbol"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>E (along ±x)</span><span><i class="sw" style="background:var(--h)"></i>H: ⊙ = +y toward you, ⊗ = −y into the page</span><span><i class="sw" style="background:var(--accent)"></i>k̂, travel direction</span></div>
+    <div class="tblwrap" style="margin:12px 0 0"><table class="sum">
+      <tr><th>Wave</th><th>k̂ (travel)</th><th>E</th><th>H = (1/η) k̂ × E</th><th>Check E × H</th></tr>
+      <tr><td>Incident (i)</td><td class="m">+ẑ</td><td class="m">+x̂</td><td class="m">ẑ × x̂ = +ŷ ⊙</td><td class="m">x̂ × ŷ = ẑ ✓</td></tr>
+      <tr><td>Transmitted (t)</td><td class="m">+ẑ</td><td class="m">+x̂</td><td class="m">ẑ × x̂ = +ŷ ⊙</td><td class="m">x̂ × ŷ = ẑ ✓</td></tr>
+      <tr><td>Reflected (r)</td><td class="m">−ẑ</td><td class="m" id="ni-te">+x̂ (assumed)</td><td class="m" id="ni-th">(−ẑ) × x̂ = −ŷ ⊗</td><td class="m" id="ni-tc">x̂ × (−ŷ) = −ẑ ✓</td></tr>
+    </table></div>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>Reading it line by line</h3>
+  <ul class="facts">
+    <li><b>Medium 1</b> (left) has ε<sub>1</sub>, μ<sub>1</sub>. <b>Medium 2</b> (right, hatched) has ε<sub>2</sub>, μ<sub>2</sub>. The vertical line is the wall, at z = 0.</li>
+    <li><b>Incident wave:</b> travels +ẑ, E chosen along +x̂ (up). Then H must be +ŷ, toward you: ⊙. The curly line is just "a wave" with an arrow for direction.</li>
+    <li><b>Transmitted wave:</b> keeps going +ẑ into medium 2 with the same directions. "Unless you're talking about really weird materials," nothing changes direction.</li>
+    <li><b>Reflected wave:</b> must travel −ẑ. We don't know yet whether its E comes out up or down, so we <i>assume</i> up (+x̂). Then H = (1/η)(−ẑ × x̂) = −ŷ, into the page: ⊗. That's the one that looks weird on the board. It isn't; it's just the cross product with a backward k̂, exactly like Part Two chapter 6.</li>
+    <li>If the assumption was wrong, the reflection coefficient comes out negative and flips E<sup>r</sup> (and H<sup>r</sup> with it). Press the "−x̂" button above to see that case. Next lecture finds that coefficient.</li>
+  </ul>
+  <div class="callout insight"><span class="label">Transmission-line twin</span><p>Two lines joined together, Z<sub>1</sub> on the left and Z<sub>2</sub> on the right. Part of the voltage wave reflects, part transmits. Same problem, with η in place of Z. That's the sketch at the top of page 5.</p></div>
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">Why is the reflected H drawn as ⊗ (into the page) when the incident H is ⊙?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">Because H always flips at a boundary</button>
+      <button class="opt" data-opt="b">Because the reflected wave travels −ẑ, and (−ẑ) × x̂ = −ŷ</button>
+      <button class="opt" data-opt="c">Because medium 2 is lossy</button>
+    </div>
+    <p class="fb" data-for="a" hidden>Not a rule. It's a consequence of the cross product with the new travel direction.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> Same E, reversed k̂, so H reverses. E × H has to point the way the wave goes, and the reflected wave goes backward.</p>
+    <p class="fb" data-for="c" hidden>Loss has nothing to do with it. This happens in a perfectly lossless setup too.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="ch" data-short="Boundary" hidden>
+  <div class="kicker">Chapter 7</div>
+  <h2>Boundary conditions</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>Right at the wall, the fields on the two sides have to agree in certain ways. There are four rules. For today's head-on problem, only one matters: the part of E running along the wall is the same on both sides.</p></div>
+  <p>Split any field at the wall into two parts: the part <b>along</b> the wall (tangential, t) and the part <b>straight through</b> it (normal, n). The four rules say which parts match:</p>
+  <div class="tblwrap"><table class="sum">
+    <tr><th>Rule</th><th>Says</th><th>Plain words</th></tr>
+    <tr><td class="m">D<sub>1n</sub> − D<sub>2n</sub> = ρ<sub>s</sub></td><td>Normal D jumps by the surface charge</td><td>No charge on the wall → normal D is the same on both sides. But D = εE, so normal <b>E</b> jumps: E<sub>2n</sub> = (ε<sub>1</sub>/ε<sub>2</sub>) E<sub>1n</sub>.</td></tr>
+    <tr><td class="m">E<sub>1t</sub> = E<sub>2t</sub></td><td>Tangential E is continuous</td><td><b>Always.</b> No exceptions. "The king" for today's problem.</td></tr>
+    <tr><td class="m">n̂ × (H<sub>1</sub> − H<sub>2</sub>) = J<sub>s</sub></td><td>Tangential H jumps by the surface current</td><td>No current on the wall → tangential H is the same on both sides.</td></tr>
+    <tr><td class="m">B<sub>1n</sub> = B<sub>2n</sub></td><td>Normal B is continuous</td><td>Always. (So normal H jumps by μ<sub>1</sub>/μ<sub>2</sub>.)</td></tr>
+  </table></div>
+  <p class="muted">n̂ is the unit vector perpendicular to the wall, pointing from medium 2 into medium 1 (that's the convention in your notes, with the "1" on top).</p>
+  </div>
+  <div class="beat">
+  <h3>Where rule 1 comes from: the pillbox</h3>
+  <p>Gauss's law in integral form says: the total D flowing out of any closed surface equals the charge inside. Draw a tiny flat can (a "pillbox") straddling the wall. Then squash it flat.</p>
+  <div class="lab" id="pb">
+    <div class="lab-head"><span class="kicker">See it · squash the pillbox</span></div>
+    <canvas id="pb-cv" aria-label="A small cylinder straddling the boundary. As its height shrinks, the flux through its sides vanishes, leaving only top and bottom"></canvas>
+    <div class="ctrls"><div class="ctrl"><label for="pb-h">Pillbox height</label><output id="pb-ho"></output><input type="range" id="pb-h" min="0.02" max="1" step="0.01" value="1"></div></div>
+    <p class="fb" id="pb-say" style="margin-bottom:0"></p>
+  </div>
+  <div class="eq">\[\int_{\text{top}}\mathbf{D}_1\cdot\hat{\mathbf{n}}_{\text{top}}\,dS + \int_{\text{bottom}}\mathbf{D}_2\cdot\hat{\mathbf{n}}_{\text{bottom}}\,dS = \rho_s\,\Delta S \quad\Rightarrow\quad \hat{\mathbf{n}}\cdot\mathbf{D}_1 - \hat{\mathbf{n}}\cdot\mathbf{D}_2 = \rho_s\]</div>
+  <p class="muted">The bottom's normal points the opposite way from the top's, which is where the minus sign comes from. The sides contribute nothing once the can is flat.</p>
+  </div>
+  <div class="beat">
+  <h3>Where rule 2 comes from: the loop</h3>
+  <p>Faraday's law for a static-ish field says E around any closed loop adds up to zero. Draw a thin rectangle straddling the wall (your page 6 sketch, a-b-c-d). Squash it flat, and the two short sides contribute nothing.</p>
+  <svg class="diagram" viewBox="0 0 520 170" role="img" aria-label="A thin rectangular loop straddling the boundary, with the top edge in medium 1 going left and the bottom edge in medium 2 going right">
+    <style>.bl{fill:var(--muted);font-size:12.5px}.bb{fill:var(--ink);font-size:14px;font-weight:600}</style>
+    <rect x="20" y="85" width="480" height="70" fill="var(--m2)"/>
+    <line x1="20" y1="85" x2="500" y2="85" stroke="var(--ink)" stroke-width="2"/>
+    <text class="bb" x="30" y="40">medium 1</text><text class="bb" x="30" y="140">medium 2</text>
+    <rect x="170" y="70" width="180" height="30" fill="none" stroke="var(--accent)" stroke-width="2" rx="2"/>
+    <line x1="340" y1="70" x2="190" y2="70" stroke="var(--accent)" stroke-width="3"/><polygon points="180,70 192,64 192,76" fill="var(--accent)"/>
+    <line x1="180" y1="100" x2="330" y2="100" stroke="var(--accent)" stroke-width="3"/><polygon points="340,100 328,94 328,106" fill="var(--accent)"/>
+    <text class="bl" x="350" y="66">a</text><text class="bl" x="160" y="66">b</text><text class="bl" x="160" y="114">c</text><text class="bl" x="350" y="114">d</text>
+    <text class="bl" x="260" y="58" text-anchor="middle">E₁ along the wall, going left (ℓ₁)</text>
+    <text class="bl" x="260" y="124" text-anchor="middle">E₂ along the wall, going right (ℓ₂ = −ℓ₁)</text>
+    <text class="bl" x="420" y="48" text-anchor="middle">short sides → 0</text>
+  </svg>
+  <div class="eq">\[\int_a^b \mathbf{E}_1\cdot\hat{\boldsymbol{\ell}}_1\,dl + \int_c^d \mathbf{E}_2\cdot\hat{\boldsymbol{\ell}}_2\,dl = 0 \quad\Rightarrow\quad (\mathbf{E}_1 - \mathbf{E}_2)\cdot\hat{\boldsymbol{\ell}}_1 = 0 \quad\Rightarrow\quad E_{1t} = E_{2t}\]</div>
+  <div class="callout insight"><span class="label">Transmission-line twin</span><p>Where two lines join, the voltage on the left equals the voltage on the right. Tangential E continuous is the field version of that.</p></div>
+  </div>
+  <div class="beat">
+  <h3>What the rules look like</h3>
+  <p>An E arrow crosses a boundary with no charge on it. Its along-the-wall part stays the same. Its through-the-wall part gets scaled by ε<sub>1</sub>/ε<sub>2</sub>. So the arrow bends. Play with it:</p>
+  <div class="lab" id="bc">
+    <div class="lab-head"><span class="kicker">Try it · E across a wall</span></div>
+    <canvas id="bc-cv" aria-label="E1 in medium 1 and E2 in medium 2 drawn across a horizontal boundary, with tangential and normal pieces shown; the tangential pieces match"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>E<sub>1</sub> and E<sub>2</sub></span><span><i class="sw" style="background:var(--accent)"></i>tangential piece (same both sides)</span><span><i class="sw" style="background:var(--h)"></i>normal piece (scaled by ε<sub>1</sub>/ε<sub>2</sub>)</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="bc-a">Angle of E<sub>1</sub> from the wall</label><output id="bc-ao"></output><input type="range" id="bc-a" min="5" max="85" step="1" value="50"></div>
+      <div class="ctrl"><label for="bc-e">ε<sub>2</sub> / ε<sub>1</sub></label><output id="bc-eo"></output><input type="range" id="bc-e" min="0.25" max="4" step="0.05" value="2"></div>
+    </div>
+    <div class="readout"><div><b>E<sub>1t</sub> = E<sub>2t</sub></b><span id="bc-t"></span></div><div><b>E<sub>2n</sub> = (ε<sub>1</sub>/ε<sub>2</sub>) E<sub>1n</sub></b><span id="bc-n"></span></div></div>
+  </div>
+  <p>For today's head-on wave, E is entirely along the wall (x̂ is parallel to the wall at z = 0). So there's no normal piece at all, and the only rule that does anything is E<sub>1t</sub> = E<sub>2t</sub>. The normal rules will matter later, with oblique incidence.</p>
+  <div class="quiz" data-answer="a">
+    <div class="kicker">Quick check</div>
+    <p class="q">A boundary has no surface charge. Which of these is the same on both sides?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">The tangential E and the normal D</button>
+      <button class="opt" data-opt="b">The whole E vector</button>
+      <button class="opt" data-opt="c">The normal E</button>
+    </div>
+    <p class="fb" data-for="a" hidden><strong>Right.</strong> Tangential E always; normal D when there's no surface charge. Normal E then jumps by ε<sub>1</sub>/ε<sub>2</sub>.</p>
+    <p class="fb" data-for="b" hidden>Only the tangential piece. The normal piece changes because D = εE and the ε's differ. Drag the ε slider above.</p>
+    <p class="fb" data-for="c" hidden>Normal E is the one that changes. It's normal D that stays, and D = εE with different ε's on each side.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="ch" data-short="WTF #2" hidden>
+  <div class="kicker">Chapter 8</div>
+  <h2>"WTF is this" #2</h2>
+  <div class="beat">
+  <div class="idea"><span class="label">The idea</span><p>When you apply "tangential E matches," you have to count every wave that exists on each side. On side 1 that's incident plus reflected. With two walls, waves bounce forever and you count all of them.</p></div>
+  <h3>The question he asked the class</h3>
+  <p>The rule is E<sub>t1</sub> = E<sub>t2</sub> right at the wall (z = 0). So: who is E<sub>t1</sub>?</p>
+  <div class="split">
+    <div class="card"><h4>Wrong answer (what someone said)</h4><p>"The incident wave."</p></div>
+    <div class="card"><h4>Right answer</h4><p>The <b>total</b> field on side 1: incident <b>plus</b> reflected. Both are there at the wall. And E<sub>t2</sub> is just the transmitted wave, because nothing comes back from medium 2 (it goes on forever).</p></div>
+  </div>
+  <div class="eq">\[\text{At } z = 0:\qquad E^{i} + E^{r} = E^{t}\]</div>
+  <p>That one line is the equation next lecture solves for the reflection coefficient.</p>
+  </div>
+  <div class="beat">
+  <h3>The photo: two walls</h3>
+  <p>Then he added a third material, making a slab (medium 2) between medium 1 and medium 3. Now a wave can bounce back and forth inside the slab. The letters on the board are the generations of bounces. Step through it:</p>
+  <div class="lab" id="sl">
+    <div class="lab-head"><span class="kicker">Step through · the bouncing slab</span><span><button class="btn small primary" id="sl-next">Next bounce</button> <button class="btn small" id="sl-reset">Reset</button></span></div>
+    <canvas id="sl-cv" aria-label="Three media side by side. Arrows appear one generation at a time: A hits the first wall and splits into B and E; B hits the second wall and splits into C and D; D comes back and splits into F and G"></canvas>
+    <p class="fb" id="sl-say" style="margin-bottom:0"></p>
+  </div>
+  <ul class="facts">
+    <li><b>A</b> comes in. At wall 1 it splits: <b>B</b> goes into the slab, <b>E</b> reflects back.</li>
+    <li><b>B</b> hits wall 2 and splits: <b>C</b> goes out into medium 3, <b>D</b> reflects back into the slab.</li>
+    <li><b>D</b> hits wall 1 from the inside and splits: <b>F</b> leaks back into medium 1, <b>G</b> reflects and heads for wall 2 again.</li>
+    <li>And so on, forever, each piece smaller. So E<sub>t1</sub> = A + E + F + … (a geometric series), and the transmitted field is C + (what G sends through) + ….</li>
+  </ul>
+  <p>You won't be asked to sum that series in this class. The point was why it matters:</p>
+  <div class="split">
+    <div class="card"><h4>Radome</h4><p>The dome over a big antenna. Pick its thickness so the bounces cancel on the way back and add up on the way through. Nothing reflects, everything gets to the antenna.</p></div>
+    <div class="card"><h4>Stealth paint</h4><p>Pick the thickness and the losses so the bounces cancel on the way <i>back</i> to the radar. Plus angled surfaces so nothing faces the radar head-on (chapter 2's cos θ, used on purpose).</p></div>
+  </div>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="c">
+    <div class="kicker">Quick check</div>
+    <p class="q">Single wall, wave coming from medium 1. At the wall, E<sub>t1</sub> equals:</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">E<sup>i</sup> only</button>
+      <button class="opt" data-opt="b">E<sup>i</sup> − E<sup>r</sup></button>
+      <button class="opt" data-opt="c">E<sup>i</sup> + E<sup>r</sup></button>
+    </div>
+    <p class="fb" data-for="a" hidden>The reflected wave is also in medium 1, right at the wall. It counts.</p>
+    <p class="fb" data-for="b" hidden>Fields add. The sign of E<sup>r</sup> is already inside E<sup>r</sup> (that's what the reflection coefficient will decide). You just add.</p>
+    <p class="fb" data-for="c" hidden><strong>Right.</strong> Total field on side 1 is incident plus reflected. Side 2 is transmitted only.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="ch" data-short="Practice" hidden>
+  <div class="kicker">Chapter 9</div>
+  <h2>Practice, cheat sheet, next time</h2>
+  <div class="beat">
+  <details><summary><span class="kicker">Problem 1</span>Free space, Ẽ = (x̂ 3 + ŷ 4j) e<sup>−jkz</sup> V/m. Find S<sub>av</sub>.</summary>
+    <div class="sol"><p>|E<sub>x0</sub>|² + |E<sub>y0</sub>|² = 9 + 16 = 25. S<sub>av</sub> = ẑ 25/(2·377) ≈ ẑ 0.033 W/m². The j (it's circularly polarized) changes nothing about the power.</p></div></details>
+  <details><summary><span class="kicker">Problem 2</span>That wave hits a 2 m² opening tilted 60° from facing it. Power through?</summary>
+    <div class="sol"><p>P = S A cos θ = 0.033 × 2 × 0.5 ≈ 0.033 W.</p></div></details>
+  <details><summary><span class="kicker">Problem 3</span>Lossy medium: α = 0.5 Np/m, |η<sub>c</sub>| = 100 Ω, θ = 30°, E<sub>x0</sub> = 10 V/m. Find S<sub>av</sub> at z = 2 m.</summary>
+    <div class="sol"><p>S<sub>av</sub> = (100/200) · e<sup>−2·0.5·2</sup> · cos 30° = 0.5 × e<sup>−2</sup> × 0.866 ≈ 0.5 × 0.135 × 0.866 ≈ 0.059 W/m².</p></div></details>
+  <details><summary><span class="kicker">Problem 4</span>Power drops to 14% over some distance. Express that in dB. Then the field drops to 37% over the same distance. Express that in dB.</summary>
+    <div class="sol"><p>Power: 10 log<sub>10</sub>(0.135) ≈ −8.7 dB. Field: 20 log<sub>10</sub>(0.368) ≈ −8.7 dB. Same number, as it must be: it's one loss, described with power (10 log) or with field (20 log).</p></div></details>
+  <details><summary><span class="kicker">Problem 5</span>In the normal-incidence setup, suppose you assume the reflected E points −x̂ instead. Which way is H<sup>r</sup>?</summary>
+    <div class="sol"><p>H<sup>r</sup> = (1/η<sub>1</sub>)(−ẑ) × (−x̂) = (1/η<sub>1</sub>)(ẑ × x̂) = +ŷ, toward you (⊙). Check: (−x̂) × (ŷ) = −ẑ ✓ backward.</p></div></details>
+  <details><summary><span class="kicker">Problem 6</span>E<sub>1</sub> makes a 45° angle with a charge-free wall, ε<sub>2</sub> = 4ε<sub>1</sub>. Describe E<sub>2</sub>.</summary>
+    <div class="sol"><p>Tangential piece: unchanged. Normal piece: multiplied by ε<sub>1</sub>/ε<sub>2</sub> = ¼. So E<sub>2</sub> leans much closer to the wall: angle = arctan(¼ · tan 45°) = arctan(0.25) ≈ 14° from the wall. Set the widget in chapter 7 to 45° and 4.</p></div></details>
+  </div>
+  <div class="beat">
+  <h3>Cheat sheet</h3>
+  <div class="card">
+    <p class="kicker" style="margin:0 0 4px">Power</p>
+    <div class="eq">\[\mathbf{S} = \mathbf{E}\times\mathbf{H}\ \ (\text{W/m}^2) \qquad P = \int_A \mathbf{S}\cdot\hat{\mathbf{n}}\,dA = SA\cos\theta \qquad \mathbf{S}_{av} = \tfrac{1}{2}\text{Re}\{\Et\times\Ht^{*}\}\]</div>
+    <div class="eq">\[\text{lossless: } \mathbf{S}_{av} = \zh\,\frac{|E_{x0}|^2 + |E_{y0}|^2}{2\eta} \qquad \text{lossy: } \mathbf{S}_{av} = \zh\,\frac{|E_{x0}|^2 + |E_{y0}|^2}{2|\eta_c|}\,e^{-2\alpha z}\cos\theta_\eta\]</div>
+    <div class="eq">\[\text{at } \delta_s:\ \text{field } e^{-1} \approx 37\%,\ \text{power } e^{-2} \approx 14\% \qquad \text{dB} = 10\log_{10}\frac{P_1}{P_2} = 20\log_{10}\frac{V_1}{V_2}\]</div>
+    <p class="kicker" style="margin:12px 0 4px">Boundary conditions (n̂ from 2 into 1)</p>
+    <div class="eq">\[D_{1n} - D_{2n} = \rho_s \qquad E_{1t} = E_{2t} \qquad \hat{\mathbf{n}}\times(\mathbf{H}_1 - \mathbf{H}_2) = \mathbf{J}_s \qquad B_{1n} = B_{2n}\]</div>
+    <div class="eq">\[\text{normal incidence at } z=0:\quad E^{i} + E^{r} = E^{t} \qquad \hat{\mathbf{k}}^{i} = \hat{\mathbf{k}}^{t} = +\zh,\ \ \hat{\mathbf{k}}^{r} = -\zh\]</div>
+  </div>
+  <h3>Next time (a preview, not from today)</h3>
+  <p>He'll solve E<sup>i</sup> + E<sup>r</sup> = E<sup>t</sup> together with the matching rule for H. The answer will be the reflection coefficient, and it'll look exactly like transmission lines with η in place of Z:</p>
+  <div class="eq">\[\Gamma = \frac{E^{r}}{E^{i}} = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1} \qquad \tau = \frac{E^{t}}{E^{i}} = 1 + \Gamma\]</div>
+  <p class="muted">If Γ comes out negative, the "assume E<sup>r</sup> points up" guess in chapter 6 was backward, and E<sup>r</sup> actually points down. That's all the sign means.</p>
+  <p style="margin-top:18px">Done here? <a href="../plane-waves-5/">Part Five</a> solves this for Γ and τ (the Oct 28 lecture).</p>
+  <p>Stuck on a chapter? Bring the chapter number back to chat.</p>
+  </div>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Oct 26 EE 370 notes and the lecture recording.</div></footer>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'{\\tilde{\\mathbf{E}}}', Ht:'{\\tilde{\\mathbf{H}}}', xh:'{\\hat{\\mathbf{x}}}', yh:'{\\hat{\\mathbf{y}}}', zh:'{\\hat{\\mathbf{z}}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MONO="'Spline Sans Mono', ui-monospace, Menlo, monospace";
+const BODY="'Spline Sans', system-ui, sans-serif";
+const ETA0=376.73;
+
+const colors={};
+function readColors(){const cs=getComputedStyle(document.documentElement);['ink','muted','rule','e','h','accent','card','paper','loss','m2'].forEach(k=>colors[k]=cs.getPropertyValue('--'+k).trim());}
+readColors();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);}catch(e){}
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* pacing */
+let paced=true; try{paced=localStorage.getItem('pw4-pace')!=='off';}catch(e){}
+const paceOn=$('#pace-on'),paceOff=$('#pace-off');
+function setPace(v){paced=v;paceOn.setAttribute('aria-pressed',String(v));paceOff.setAttribute('aria-pressed',String(!v));try{localStorage.setItem('pw4-pace',v?'on':'off');}catch(e){}renderBeats(chapters[cur],false);}
+paceOn.addEventListener('click',()=>setPace(true));paceOff.addEventListener('click',()=>setPace(false));
+const shown=new Map();
+function renderBeats(sec,scrollNew){
+  const beats=$$(':scope > .beat',sec);let n=shown.get(sec)||1;if(!paced)n=beats.length;
+  let btn=sec.querySelector(':scope > .cont');
+  beats.forEach((b,i)=>{const was=b.hidden;b.hidden=i>=n;if(was&&!b.hidden&&scrollNew){b.classList.add('reveal');b.addEventListener('animationend',()=>b.classList.remove('reveal'),{once:true});}});
+  if(n<beats.length){if(!btn){btn=document.createElement('button');btn.className='cont';btn.type='button';btn.addEventListener('click',()=>{shown.set(sec,(shown.get(sec)||1)+1);renderBeats(sec,true);});}
+    btn.textContent='Continue ↓';beats[n-1].after(btn);}
+  else if(btn)btn.remove();
+  if(scrollNew&&n>1&&n<=beats.length){beats[n-1].scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});}
+}
+
+/* chapters */
+const chapters=$$('.ch'); const chipsEl=$('#chips'); let cur=0; const prog=$('#prog');
+const chips=chapters.map((c,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<span class="n">'+i+'</span>'+c.dataset.short;b.addEventListener('click',()=>go(i));chipsEl.appendChild(b);return b;});
+const prev=$('#prev'), next=$('#next');
+function go(i,scroll=true){
+  const from=cur;cur=Math.max(0,Math.min(chapters.length-1,i));
+  chapters.forEach((c,k)=>{c.hidden=k!==cur;});
+  if(scroll&&from!==cur){const c=chapters[cur];c.classList.add('enter');c.addEventListener('animationend',()=>c.classList.remove('enter'),{once:true});}
+  renderBeats(chapters[cur],false);
+  chips.forEach((b,k)=>{b.setAttribute('aria-current',k===cur?'step':'false');b.classList.toggle('done',k<cur);});
+  prog.style.width=((cur+1)/chapters.length*100)+'%';
+  prev.disabled=cur===0;next.disabled=cur===chapters.length-1;
+  next.textContent=cur===chapters.length-1?'You made it':'Next: '+chapters[cur+1].dataset.short+' →';
+  const ch=chips[cur]; chipsEl.scrollLeft=ch.offsetLeft-chipsEl.clientWidth/2+ch.offsetWidth/2;
+  try{localStorage.setItem('pw4-ch',String(cur));}catch(e){}
+  if(scroll){const navH=$('nav.chapters').offsetHeight;window.scrollTo({top:Math.max(0,$('#main').offsetTop-navH-4),behavior:'auto'});}
+}
+prev.addEventListener('click',()=>go(cur-1)); next.addEventListener('click',()=>go(cur+1));
+$$('#road button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+let start=0;
+const hm=/^#ch(\d+)$/.exec(location.hash||''); if(hm) start=+hm[1];
+else { try{const s=localStorage.getItem('pw4-ch'); if(s!==null&&+s<chapters.length) start=+s;}catch(e){} }
+paceOn.setAttribute('aria-pressed',String(paced));paceOff.setAttribute('aria-pressed',String(!paced));
+go(start,false);
+
+/* quizzes */
+$$('.quiz').forEach(q=>{const ans=q.dataset.answer;const opts=$$('.opt',q);opts.forEach(b=>b.addEventListener('click',()=>{opts.forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.dataset.opt===ans?'right':'wrong');$$('.fb',q).forEach(f=>f.hidden=f.dataset.for!==b.dataset.opt);}));});
+
+/* steppers */
+$$('.stepper').forEach(s=>{const steps=$$('.step',s);let n=1;const nx=$('.s-next',s),rs=$('.s-reset',s),cnt=$('.s-count',s);
+  function render(anim){steps.forEach((st,i)=>{const was=st.hidden;st.hidden=i>=n;if(anim&&was&&!st.hidden){st.classList.add('reveal');st.addEventListener('animationend',()=>st.classList.remove('reveal'),{once:true});}});
+    cnt.textContent='Step '+n+' of '+steps.length;nx.disabled=n>=steps.length;nx.textContent=n>=steps.length?'All steps shown':'Show next step';}
+  nx.addEventListener('click',()=>{if(n<steps.length){n++;render(true);steps[n-1].scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});}});
+  rs.addEventListener('click',()=>{n=1;render(false);});render(false);});
+
+function group(sel,cb){const btns=$$(sel+' button');btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cb(b);}));}
+
+/* canvas helpers */
+function setupCanvas(cv,hOf){const ctx=cv.getContext('2d');const st={cv,ctx,w:0,h:0};
+  st.size=function(){const w=cv.parentElement.clientWidth;if(!w)return;const h=Math.round(hOf(w));const d=window.devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);st.w=w;st.h=h;};
+  st.size();return st;}
+function arrow(ctx,x1,y1,x2,y2,color,lw,head){lw=lw||2;head=head||8;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw;ctx.lineCap='round';const L=Math.hypot(x2-x1,y2-y1);if(L<1.5)return;const a=Math.atan2(y2-y1,x2-x1);const hh=Math.min(head,L*0.45);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-hh*0.6*Math.cos(a),y2-hh*0.6*Math.sin(a));ctx.stroke();ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-hh*Math.cos(a-0.42),y2-hh*Math.sin(a-0.42));ctx.lineTo(x2-hh*Math.cos(a+0.42),y2-hh*Math.sin(a+0.42));ctx.closePath();ctx.fill();}
+function line(ctx,x1,y1,x2,y2,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function label(ctx,txt,x,y,color,align,size,font){ctx.fillStyle=color;ctx.font=(size||12)+'px '+(font||MONO);ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(txt,x,y);}
+function dot(ctx,x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+function into(ctx,x,y,r,color){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();line(ctx,x-r*0.6,y-r*0.6,x+r*0.6,y+r*0.6,color,2);line(ctx,x-r*0.6,y+r*0.6,x+r*0.6,y-r*0.6,color,2);}
+function outof(ctx,x,y,r,color){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();dot(ctx,x,y,r*0.33,color);}
+function wave(ctx,x0,x1,y,amp,phase,k,color,lw,alpha){ctx.globalAlpha=alpha==null?1:alpha;ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.beginPath();const n=Math.max(2,Math.abs(x1-x0));for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;const yy=y-amp*Math.sin(phase+k*(x-x0));i?ctx.lineTo(x,yy):ctx.moveTo(x,yy);}ctx.stroke();ctx.globalAlpha=1;}
+
+const widgets=[];
+function addWidget(root,cv,hOf,draw){const w={st:setupCanvas(cv,hOf),t:0,playing:!reduce,draw};
+  const pb=root.querySelector('.play'); if(pb){const sync=()=>pb.textContent=w.playing?'Pause':'Play';sync();pb.addEventListener('click',()=>{w.playing=!w.playing;sync();});}
+  widgets.push(w);return w;}
+
+/* oblique 3D: z right, x up, y toward viewer */
+function proj(cx,cy,s){return (x,y,z)=>[cx+z*s-y*0.55*s*0.8, cy-x*s+y*0.4*s*0.8];}
+
+/* ---- Poynting (ch1) ---- */
+(function(){const root=$('#pv');const E=$('#pv-E');
+  function txt(){const e=+E.value;$('#pv-Eo').textContent=e.toFixed(1)+' V/m';$('#pv-pk').textContent=(e*e/ETA0).toFixed(3)+' W/m²';$('#pv-av').textContent=(e*e/(2*ETA0)).toFixed(3)+' W/m²';}
+  E.addEventListener('input',txt);txt();
+  const om=1.6;
+  addWidget(root,$('#pv-cv'),w=>w<520?Math.max(400,w*0.92):Math.max(230,Math.min(270,w*0.46)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const stacked=w<520;const pw=stacked?w:w*0.42,ph=stacked?h*0.5:h;
+    const s=Math.min(pw,ph)*0.3;const P=proj(pw*0.4,ph*0.55,s);const c=Math.cos(om*t);
+    const o=P(0,0,0);arrow(ctx,...o,...P(1.3,0,0),colors.muted,1.2,6);arrow(ctx,...o,...P(0,1.4,0),colors.muted,1.2,6);arrow(ctx,...o,...P(0,0,1.9),colors.muted,1.2,6);
+    label(ctx,'x',P(1.3,0,0)[0]+8,P(1.3,0,0)[1],colors.muted,'center',12,BODY);label(ctx,'y',P(0,1.4,0)[0]-8,P(0,1.4,0)[1]+6,colors.muted,'center',12,BODY);label(ctx,'z',P(0,0,1.9)[0]+8,P(0,0,1.9)[1]+8,colors.muted,'center',12,BODY);
+    arrow(ctx,...o,...P(c,0,0),colors.e,3.2,10);arrow(ctx,...o,...P(0,c,0),colors.h,3.2,10);arrow(ctx,...o,...P(0,0,1.7*c*c),colors.accent,3.6,11);
+    label(ctx,'E',P(1.0,0,0)[0]+14,P(1.0,0,0)[1],colors.e,'center',14,BODY);label(ctx,'H',P(0,1.0,0)[0]-14,P(0,1.0,0)[1],colors.h,'center',14,BODY);label(ctx,'S',P(0,0,1.7)[0]-4,P(0,0,1.7)[1]-16,colors.accent,'center',14,BODY);
+    const ox=stacked?16:pw+16,oy=stacked?ph+12:16,sw=stacked?w-32:w-pw-32,sh=stacked?h-ph-36:h-40;const mid=oy+sh*0.55,amp=sh*0.4;const X=u=>ox+u*sw;
+    line(ctx,ox,mid,ox+sw,mid,colors.rule,1);line(ctx,ox,mid-amp*0.5,ox+sw,mid-amp*0.5,colors.accent,1,[4,4]);label(ctx,'average = ½ peak',ox+sw,mid-amp*0.5-9,colors.accent,'right',11);
+    function plot(f,col,lw){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();for(let i=0;i<=200;i++){const u=i/200;const tt=t-(1-u)*7;const y=mid-f(tt)*amp;i?ctx.lineTo(X(u),y):ctx.moveTo(X(u),y);}ctx.stroke();}
+    plot(tt=>Math.cos(om*tt),colors.e,1.8);plot(tt=>Math.cos(om*tt),colors.h,1.4);plot(tt=>Math.cos(om*tt)**2,colors.accent,2.8);
+    label(ctx,'time →',ox+sw,oy+sh+14,colors.muted,'right',11);label(ctx,'S = E·H = cos², never below 0',ox,oy+sh+14,colors.muted,'left',11);
+  });})();
+
+/* ---- Aperture (ch2) ---- */
+(function(){const root=$('#ap');const TH=$('#ap-th');
+  function txt(){const th=+TH.value;$('#ap-tho').textContent=th+'°';const c=Math.cos(th*Math.PI/180);$('#ap-c').textContent=c.toFixed(2);$('#ap-p').textContent=c.toFixed(2)+' W';}
+  TH.addEventListener('input',txt);txt();
+  addWidget(root,$('#ap-cv'),w=>Math.max(220,Math.min(260,w*0.48)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const th=+TH.value*Math.PI/180;
+    const cx=w*0.6,cy=h/2,A=h*0.62;const hx=-(A/2)*Math.sin(th),hy=(A/2)*Math.cos(th);
+    const N=11;const spacing=A/N*1.3;
+    for(let i=0;i<N*1.6;i++){const y=cy+(i-N*0.8)*spacing+spacing/2;if(y<10||y>h-10)continue;const through=Math.abs(y-cy)<=(A/2)*Math.cos(th);const off=((t*60)%40);
+      for(let x=20+off;x<w-20;x+=40){arrow(ctx,x,y,x+22,y,through?colors.accent:colors.rule,through?2:1.2,through?7:5);}}
+    line(ctx,cx+hx,cy-hy,cx-hx,cy+hy,colors.ink,5);
+    arrow(ctx,cx,cy,cx+46*Math.cos(th),cy-46*Math.sin(th),colors.muted,1.6,7);label(ctx,'n̂',cx+58*Math.cos(th),cy-58*Math.sin(th),colors.muted,'center',13);
+    if(th>0.05){ctx.strokeStyle=colors.muted;ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,30,-th,0);ctx.stroke();label(ctx,'θ',cx+40,cy-10,colors.muted,'center',12);}
+    label(ctx,'S →',30,22,colors.accent,'left',13);label(ctx,'green arrows go through, grey ones miss',w/2,h-10,colors.muted,'center',11);
+  });})();
+
+/* ---- Lossy power (ch4) ---- */
+(function(){const root=$('#lp');const R=$('#lp-r');
+  function vals(){const r=10**(+R.value);const q=Math.sqrt(1+r*r);return {r,th:0.5*Math.atan(r),aOverB:Math.sqrt((q-1)/(q+1))};}
+  function txt(){const v=vals();$('#lp-ro').textContent=v.r<0.02?'~0 (lossless)':v.r.toFixed(2);$('#lp-th').textContent=(v.th*180/Math.PI).toFixed(1)+'°';$('#lp-c').textContent=Math.cos(v.th).toFixed(2);$('#lp-p').textContent=(13.5*Math.cos(v.th)).toFixed(1)+'%';}
+  R.addEventListener('input',txt);txt();
+  const om=2*Math.PI*0.3;
+  addWidget(root,$('#lp-cv'),w=>Math.max(340,Math.min(400,w*0.75)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const v=vals();const k=2*Math.PI;const a=v.aOverB*k*0.25;const zs=3;
+    /* top: along z */
+    const top=14,H1=h*0.48,mid=top+H1/2,amp=H1*0.4;const left=14,right=14;const X=z=>left+z/zs*(w-left-right),Y=y=>mid-y*amp;
+    line(ctx,left,mid,w-right,mid,colors.rule,1);
+    function plot(f,col,lw,dash){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();for(let i=0;i<=300;i++){const z=i/300*zs;i?ctx.lineTo(X(z),Y(f(z))):ctx.moveTo(X(z),Y(f(z)));}ctx.stroke();ctx.setLineDash([]);}
+    plot(z=>Math.exp(-a*z),colors.loss,1.3,[5,4]);plot(z=>Math.exp(-2*a*z)*Math.cos(v.th),colors.accent,1.3,[5,4]);
+    plot(z=>Math.exp(-a*z)*Math.cos(om*t-k*z-v.th),colors.h,1.8);plot(z=>Math.exp(-a*z)*Math.cos(om*t-k*z),colors.e,2.4);
+    label(ctx,'field envelope e⁻ᵅᶻ',w-right,top+8,colors.loss,'right',11);label(ctx,'power envelope e⁻²ᵅᶻ cos θ',w-right,top+22,colors.accent,'right',11);label(ctx,'z →',w-right,mid+amp+10,colors.muted,'right',11);
+    /* bottom: at one point over time */
+    const oy=top+H1+26,H2=h-oy-18,mid2=oy+H2/2,amp2=H2*0.42;
+    line(ctx,left,mid2,w-right,mid2,colors.rule,1);line(ctx,left,oy-8,w-right,oy-8,colors.rule,1);
+    const avg=0.5*Math.cos(v.th);line(ctx,left,mid2-avg*amp2,w-right,mid2-avg*amp2,colors.accent,1,[4,4]);label(ctx,'average = ½ cos θ = '+avg.toFixed(2),w-right,mid2-avg*amp2-9,colors.accent,'right',11);
+    function plt(f,col,lw){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();for(let i=0;i<=240;i++){const u=i/240;const tt=t-(1-u)*7;const y=mid2-f(tt)*amp2;i?ctx.lineTo(left+u*(w-left-right),y):ctx.moveTo(left+u*(w-left-right),y);}ctx.stroke();}
+    plt(tt=>Math.cos(om*tt),colors.e,1.8);plt(tt=>Math.cos(om*tt-v.th),colors.h,1.6);plt(tt=>Math.cos(om*tt)*Math.cos(om*tt-v.th),colors.accent,2.8);
+    label(ctx,'at one spot, over time →',left,oy+2,colors.muted,'left',11);label(ctx,v.th>0.05?'E·H dips below 0 when H lags':'E·H never below 0 when in step',left,h-8,colors.muted,'left',11);
+  });})();
+
+/* ---- dB (ch5) ---- */
+(function(){const R=$('#db-r');let kind='p';
+  function upd(){const r=10**(+R.value);$('#db-ro').textContent=r>=1?('×'+(r>=10?r.toFixed(0):r.toFixed(2))):('×'+r.toFixed(3));const db=(kind==='p'?10:20)*Math.log10(r);
+    $('#db-out').textContent=(kind==='p'?'10':'20')+' log₁₀('+(r>=10?r.toFixed(0):r.toFixed(3))+') = '+(db>=0?'+':'')+db.toFixed(1)+' dB';}
+  group('#db-kind',b=>{kind=b.dataset.k;upd();});R.addEventListener('input',upd);
+  $$('[data-r]').forEach(b=>b.addEventListener('click',()=>{R.value=Math.log10(+b.dataset.r);upd();}));upd();})();
+
+/* ---- Normal incidence (ch6) ---- */
+(function(){const root=$('#ni');const I=$('#ni-i'),Rr=$('#ni-r'),T=$('#ni-t');let er=1;
+  group('#ni-er',b=>{er=+b.dataset.v;$('#ni-te').textContent=(er>0?'+x̂':'−x̂')+' (assumed)';$('#ni-th').textContent=er>0?'(−ẑ) × x̂ = −ŷ ⊗':'(−ẑ) × (−x̂) = +ŷ ⊙';$('#ni-tc').textContent=er>0?'x̂ × (−ŷ) = −ẑ ✓':'(−x̂) × ŷ = −ẑ ✓';});
+  const om=2*Math.PI*0.3,k=2*Math.PI/70;
+  addWidget(root,$('#ni-cv'),w=>Math.max(300,Math.min(360,w*0.62)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const bx=w*0.55;
+    ctx.fillStyle=colors.m2;ctx.fillRect(bx,0,w-bx,h);ctx.strokeStyle=colors.muted;ctx.lineWidth=1;for(let y=-20;y<h+40;y+=22){line(ctx,bx+6,y,bx+30,y-24,colors.rule,1);}
+    line(ctx,bx,0,bx,h,colors.ink,2.5);
+    label(ctx,'① medium 1  ε₁ μ₁',16,18,colors.ink,'left',13,BODY);label(ctx,'② medium 2  ε₂ μ₂',bx+16,18,colors.ink,'left',13,BODY);
+    arrow(ctx,w-70,h-18,w-18,h-18,colors.muted,1.3,6);label(ctx,'z',w-14,h-30,colors.muted,'center',12,BODY);
+    arrow(ctx,22,h-18,22,h-64,colors.muted,1.3,6);label(ctx,'x',34,h-60,colors.muted,'center',12,BODY);outof(ctx,22,h-18,6,colors.muted);label(ctx,'y toward you',62,h-18,colors.muted,'left',11);
+    const amp=24;const yI=h*0.3,yR=h*0.62,yT=h*0.46;
+    function drawWave(x0,x1,y,dir,Esign,Hsign,name,alpha){const phase=dir>0?-om*t:om*t;const xa=Math.min(x0,x1),xb=Math.max(x0,x1);wave(ctx,xa,xb,y,amp*0.55,phase+k*0,k,colors.ink,1.5,alpha*0.8);
+      const xe=dir>0?xb-70:xa+70;arrow(ctx,xe,y,xe,y-Esign*amp*1.6,colors.e,3,9);label(ctx,'E'+name,xe+(Esign>0?14:14),y-Esign*amp*1.6-(Esign>0?8:-10),colors.e,'center',13,BODY);
+      if(Hsign>0)outof(ctx,xe,y,8,colors.h);else into(ctx,xe,y,8,colors.h);label(ctx,'H'+name,xe-20,y+16,colors.h,'center',13,BODY);
+      const ka=dir>0?xb:xa;arrow(ctx,dir>0?xb-28:xa+28,y,dir>0?xb+6:xa-6,y,colors.accent,2.6,9);label(ctx,'k̂'+name,dir>0?xb+22:xa-22,y-12,colors.accent,'center',12,BODY);}
+    if(I.checked)drawWave(40,bx-30,yI,1,1,1,'ⁱ',1);
+    if(Rr.checked)drawWave(bx-30,50,yR,-1,er,-er,'ʳ',0.85);
+    if(T.checked)drawWave(bx+30,w-40,yT,1,1,1,'ᵗ',1);
+  });})();
+
+/* ---- Pillbox (ch7) ---- */
+(function(){const root=$('#pb');const Hs=$('#pb-h');
+  function txt(){const v=+Hs.value;$('#pb-ho').textContent=v<0.05?'→ 0':v.toFixed(2);$('#pb-say').textContent=v<0.05?'Flat. Only the top (in medium 1) and bottom (in medium 2) are left. Their normals point opposite ways, so you get n̂·D₁ − n̂·D₂ = ρₛ.':'Flux leaves through the top, the bottom, and the sides. Shrink the height and watch the sides stop mattering.';}
+  Hs.addEventListener('input',txt);txt();
+  addWidget(root,$('#pb-cv'),w=>Math.max(220,Math.min(250,w*0.46)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const v=+Hs.value;const by=h*0.52;const cx=w/2;const rw=Math.min(w*0.22,90),rh=12;const hh=v*h*0.3;
+    ctx.fillStyle=colors.m2;ctx.fillRect(0,by,w,h-by);line(ctx,0,by,w,by,colors.ink,2);
+    label(ctx,'medium 1',16,22,colors.ink,'left',13,BODY);label(ctx,'medium 2',16,h-16,colors.ink,'left',13,BODY);
+    arrow(ctx,w-50,by,w-50,by-44,colors.muted,1.5,7);label(ctx,'n̂',w-36,by-40,colors.muted,'center',13);
+    const top=by-hh/2,bot=by+hh/2;
+    ctx.strokeStyle=colors.warn;ctx.lineWidth=2;ctx.fillStyle=colors.warn;ctx.globalAlpha=0.12;ctx.beginPath();ctx.ellipse(cx,top,rw,rh,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;ctx.beginPath();ctx.ellipse(cx,top,rw,rh,0,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(cx,bot,rw,rh,0,0,Math.PI);ctx.stroke();line(ctx,cx-rw,top,cx-rw,bot,colors.warn,2);line(ctx,cx+rw,top,cx+rw,bot,colors.warn,2);
+    arrow(ctx,cx+rw+6,top-4,cx+rw+6,top-34,colors.warn,1.5,6);label(ctx,'n̂ top',cx+rw+30,top-28,colors.warn,'left',11);
+    arrow(ctx,cx+rw+6,bot+4,cx+rw+6,bot+34,colors.warn,1.5,6);label(ctx,'n̂ bottom',cx+rw+30,bot+28,colors.warn,'left',11);
+    for(let i=-2;i<=2;i++){const x=cx+i*rw*0.4;arrow(ctx,x,top+6,x,top-26,colors.h,2,7);arrow(ctx,x,bot+30,x,bot-4,colors.h,2,7);}
+    label(ctx,'D₁',cx-rw-14,top-16,colors.h,'center',13,BODY);label(ctx,'D₂',cx-rw-14,bot+18,colors.h,'center',13,BODY);
+    if(v>0.12){const n=Math.round(v*4);for(let i=1;i<=n;i++){const y=top+(bot-top)*i/(n+1);arrow(ctx,cx+rw-4,y,cx+rw+22,y,colors.muted,1.4,6);arrow(ctx,cx-rw+4,y,cx-rw-22,y,colors.muted,1.4,6);}label(ctx,'sides',cx-rw-40,by,colors.muted,'right',11);}
+  });})();
+
+/* ---- Field bend (ch7) ---- */
+(function(){const root=$('#bc');const A=$('#bc-a'),Ee=$('#bc-e');
+  function txt(){const a=+A.value*Math.PI/180,r=+Ee.value;$('#bc-ao').textContent=A.value+'°';$('#bc-eo').textContent=r.toFixed(2);const Et=Math.cos(a),En=Math.sin(a);$('#bc-t').textContent=Et.toFixed(2)+' = '+Et.toFixed(2)+' ✓';$('#bc-n').textContent=(En/r).toFixed(2)+' = ('+(1/r).toFixed(2)+')·'+En.toFixed(2);}
+  [A,Ee].forEach(i=>i.addEventListener('input',txt));txt();
+  addWidget(root,$('#bc-cv'),w=>Math.max(250,Math.min(290,w*0.5)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const a=+A.value*Math.PI/180,r=+Ee.value;const by=h/2,cx=w/2;const s=Math.min(h*0.42,w*0.3);
+    ctx.fillStyle=colors.m2;ctx.fillRect(0,by,w,h-by);line(ctx,0,by,w,by,colors.ink,2);
+    label(ctx,'medium 1, ε₁',14,20,colors.ink,'left',13,BODY);label(ctx,'medium 2, ε₂',14,h-16,colors.ink,'left',13,BODY);
+    const Et=Math.cos(a),En=Math.sin(a);const E1=[Et*s,En*s],E2=[Et*s,En/r*s];
+    /* E1: arrives at the boundary point from above-left */
+    const p1=[cx-E1[0],by-E1[1]];arrow(ctx,p1[0],p1[1],cx,by,colors.e,3.2,11);label(ctx,'E₁',p1[0]-16,p1[1],colors.e,'center',14,BODY);
+    line(ctx,p1[0],p1[1],cx,p1[1],colors.accent,2,[4,3]);line(ctx,cx,p1[1],cx,by,colors.h,2,[4,3]);
+    label(ctx,'E₁ₜ',cx-E1[0]/2,p1[1]-12,colors.accent,'center',12);label(ctx,'E₁ₙ',cx+22,by-E1[1]/2,colors.h,'center',12);
+    /* E2 leaves below-right */
+    const p2=[cx+E2[0],by+E2[1]];arrow(ctx,cx,by,p2[0],p2[1],colors.e,3.2,11);label(ctx,'E₂',p2[0]+16,p2[1],colors.e,'center',14,BODY);
+    line(ctx,cx,by,p2[0],by,colors.accent,2,[4,3]);line(ctx,p2[0],by,p2[0],p2[1],colors.h,2,[4,3]);
+    label(ctx,'E₂ₜ',cx+E2[0]/2,by+14,colors.accent,'center',12);label(ctx,'E₂ₙ',p2[0]+24,by+E2[1]/2,colors.h,'center',12);
+    label(ctx,'same length',cx,by-E1[1]-28,colors.accent,'center',11);
+  });})();
+
+/* ---- Slab bounces (ch8) ---- */
+(function(){const root=$('#sl');let gen=0;const say=$('#sl-say');
+  const msgs=['A: the incident wave in medium 1, heading for wall 1.','At wall 1, A splits. B goes into the slab. E reflects back into medium 1.','B reaches wall 2 and splits. C goes out into medium 3. D reflects back into the slab.','D reaches wall 1 from inside and splits. F leaks back into medium 1. G reflects and heads for wall 2 again.','G reaches wall 2 and splits again (smaller each time). This goes on forever. E_t1 = A + E + F + …, and the transmitted field is C + … .'];
+  function upd(){say.textContent=msgs[gen];$('#sl-next').disabled=gen>=msgs.length-1;}
+  $('#sl-next').addEventListener('click',()=>{if(gen<msgs.length-1){gen++;upd();}});$('#sl-reset').addEventListener('click',()=>{gen=0;upd();});upd();
+  addWidget(root,$('#sl-cv'),w=>Math.max(260,Math.min(300,w*0.52)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const x1=w*0.36,x2=w*0.64;
+    ctx.fillStyle=colors.m2;ctx.fillRect(x1,0,x2-x1,h);line(ctx,x1,0,x1,h,colors.ink,2.5);line(ctx,x2,0,x2,h,colors.ink,2.5);
+    label(ctx,'①',x1/2,18,colors.ink,'center',14,BODY);label(ctx,'② slab',(x1+x2)/2,18,colors.ink,'center',14,BODY);label(ctx,'③',(x2+w)/2,18,colors.ink,'center',14,BODY);
+    const off=(t*50)%24;
+    function ray(xa,xb,y,name,col,lw,alpha){ctx.globalAlpha=alpha;const dir=xb>xa?1:-1;ctx.setLineDash([10,14]);ctx.lineDashOffset=-off*dir;line(ctx,xa,y,xb,y,col,lw);ctx.setLineDash([]);ctx.lineDashOffset=0;arrow(ctx,xb-dir*14,y,xb,y,col,lw,9);label(ctx,name,(xa+xb)/2,y-12,col,'center',14,BODY);ctx.globalAlpha=1;}
+    const rows=[h*0.3,h*0.46,h*0.62,h*0.78];
+    if(gen>=0)ray(24,x1-6,rows[0],'A',colors.e,3,1);
+    if(gen>=1){ray(x1+6,x2-6,rows[0],'B',colors.accent,2.6,1);ray(x1-6,24,rows[1],'E',colors.h,2.4,0.9);}
+    if(gen>=2){ray(x2+6,w-24,rows[0],'C',colors.accent,2.4,1);ray(x2-6,x1+6,rows[1],'D',colors.h,2.2,0.85);}
+    if(gen>=3){ray(x1-6,24,rows[2],'F',colors.h,1.8,0.7);ray(x1+6,x2-6,rows[2],'G',colors.accent,1.9,0.75);}
+    if(gen>=4){ray(x2+6,w-24,rows[2],'…',colors.accent,1.5,0.6);ray(x2-6,x1+6,rows[3],'…',colors.h,1.4,0.5);label(ctx,'and on and on, smaller each time',w/2,h-12,colors.muted,'center',11);}
+  });})();
+
+/* animation loop */
+let last=performance.now();
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+  for(const w of widgets){const cv=w.st.cv;if(!cv.offsetParent)continue;const pw=cv.parentElement.clientWidth;if(pw&&pw!==w.st.w)w.st.size();if(!w.st.w)continue;if(w.playing)w.t+=dt;w.draw();}
+  requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

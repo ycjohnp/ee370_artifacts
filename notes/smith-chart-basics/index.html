@@ -1,0 +1,515 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Smith Chart Basics</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same graph-paper family as Bounce Diagrams and the Plane Waves lessons. One short piece on screen at a time, a pager on top, one shared Smith chart lab that moves into whichever piece needs it. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7; --chart:#c3cbd8;
+  --z:#cf5126; --y:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6; --px:#7a3fc4;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243; --chart:#38415a;
+    --z:#ff8a5e; --y:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15; --px:#c49bff;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243; --chart:#38415a;
+  --z:#ff8a5e; --y:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15; --px:#c49bff;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{padding-block:26px 12px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:6px 0 8px;text-wrap:balance}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+nav.pager{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.pager .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.pager .wrap::-webkit-scrollbar{display:none}
+nav.pager button{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.pager button[aria-current="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav.pager button.done{border-color:var(--accent)}
+.progress{height:3px;background:var(--rule)}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+main .wrap{padding-block:22px 40px}
+section.ch{display:flex;flex-direction:column;gap:14px}
+section.ch > *{margin:0}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,6vw,34px);line-height:1.1;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+p{max-width:64ch}
+.muted{color:var(--muted)}
+.idea{background:var(--accent-soft);border-radius:12px;padding:14px 16px}
+.idea b{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:4px}
+.idea p{margin:0;font-size:17.5px;font-weight:500;line-height:1.45}
+.warn{background:var(--warn-soft);border-radius:12px;padding:12px 16px}
+.warn b{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);font-weight:500;margin-bottom:4px}
+.warn p{margin:0}
+.warn p + p{margin-top:6px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;min-width:0}
+.eq{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.25em 0 !important}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+details{background:var(--card);border:1px solid var(--rule);border-radius:12px}
+details > summary{cursor:pointer;padding:11px 14px;font-weight:600;color:var(--accent);font-size:15px}
+details > div{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+details > div > *{margin:0}
+details.check > summary::before{content:"Check yourself · ";color:var(--muted);font-weight:500}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:460px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.n{font-family:var(--f-mono);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.btn{font:600 14px/1.2 var(--f-body);padding:10px 16px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* lab */
+#lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.lab-top{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 13px/1 var(--f-body);padding:7px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-size:13.5px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:0}
+.ctrl.dist output{color:var(--accent)}
+.ctrl input[type=number]{grid-column:1/-1;width:100%;font:500 14px var(--f-mono);padding:5px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
+.chartbox{display:flex;justify-content:center}
+#cv{display:block;width:100%;max-width:520px;aspect-ratio:1/1;touch-action:none;cursor:crosshair}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);justify-content:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:5px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.readout div{background:var(--paper);border-radius:8px;padding:6px 10px;min-width:0}
+.readout dt{font-size:11.5px;color:var(--muted);font-family:var(--f-mono);letter-spacing:.04em}
+.readout dd{margin:2px 0 0;font-family:var(--f-mono);font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.readout div.big{background:var(--accent-soft)}
+/* practice */
+.prob{display:flex;flex-direction:column;gap:10px}
+.prob .given{font-family:var(--f-mono);font-size:14px;background:var(--paper);border-radius:8px;padding:8px 10px}
+.prob ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.recipe{border:2px solid var(--ink)}
+footer .wrap{padding-block:10px 40px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" defer></script>
+
+<header><div class="wrap">
+  <div class="eyebrow">EE 370 · Midterm 2 · Smith chart, part 1</div>
+  <h1>Smith Chart Basics</h1>
+  <p class="lede">Seven short pieces. This is about plotting points without slips, and finishing every step.</p>
+</div></header>
+
+<nav class="pager" aria-label="Chapters"><div class="wrap" id="pager"></div><div class="progress"><i id="prog"></i></div></nav>
+
+<main><div class="wrap">
+
+<!-- 1 -->
+<section class="ch" id="ch1" data-name="Plot a load">
+  <div class="kicker">1 of 7</div>
+  <h2>Every point is a Γ</h2>
+  <div class="idea"><b>The idea</b><p>The Smith chart is a map of Γ. The center is Γ = 0, a perfect match. The outer edge is |Γ| = 1, where everything reflects. The circles and arcs just label each spot with the impedance that gives that Γ.</p></div>
+  <p>Step one, every time: <b>normalize.</b> Divide by the line's \(Z_0\).</p>
+  <div class="eq">\[z = \frac{Z_L}{Z_0} = r + jx\]</div>
+  <p>Then find the circle labeled \(r\) and the arc labeled \(x\). Your point is where they cross.</p>
+  <ul style="margin:0;padding-left:20px">
+    <li>The full circles are constant \(r\). The \(r = 1\) circle goes through the center.</li>
+    <li>The arcs coming off the right edge are constant \(x\).</li>
+    <li>The horizontal line through the middle is \(x = 0\): pure resistors.</li>
+  </ul>
+  <p>The lab is loaded with problem 2.47(b), \(z = 2 - j2\). Tap anywhere on the chart to move the load.</p>
+  <div class="slot" data-preset="p247b"></div>
+  <details class="check"><summary>\(Z_0 = 50\ \Omega\), \(Z_L = 100 - j50\ \Omega\). What is \(z\), and is the point above or below the middle line?</summary><div><p>\(z = 2 - j1\). Below, because \(x\) is negative.</p></div></details>
+</section>
+
+<!-- 2 -->
+<section class="ch" id="ch2" data-name="Signs" hidden>
+  <div class="kicker">2 of 7</div>
+  <h2>Reading Γ, and the sign rule</h2>
+  <div class="idea"><b>The idea</b><p>Top half is +j. Bottom half is −j. Write the sign down the moment you read a point, before the number.</p></div>
+  <p>To read Γ off a point:</p>
+  <ul style="margin:0;padding-left:20px">
+    <li><b>|Γ|</b> is the distance from the center, measured with your ruler and compared to the radius. The bottom scale labeled "REFL. COEFF., E or I" does this for you.</li>
+    <li><b>The angle</b> is measured from the right side of the middle line. Counterclockwise is positive. Below the line, it's negative.</li>
+  </ul>
+  <div class="warn"><b>The most common slip</b>
+    <p>The method is right and the sign flips. In 2.47(b), writing 29° is wrong: the point is below the line, so it's −29.7°. In 2.53(c), reading 0.635 − j0.03 off the chart and then writing +j1.5 Ω drops the sign. In 2.63, \(z_B\) = 0.65 + j0.22 should be −j0.22.</p>
+    <p>Dropped minus signs cost points on exams too. Same habit, same fix.</p>
+  </div>
+  <p>Look at the point in the lab below. It's below the line, so the angle and \(x\) are both negative.</p>
+  <div class="slot" data-preset="p247b"></div>
+  <details class="check"><summary>\(z = 1 + j1\). Without the lab: which half, and is the angle of Γ positive or negative? Then check with the lab.</summary><div><p>Top half, so positive. The lab gives Γ = 0.447∠63.4°.</p></div></details>
+</section>
+
+<!-- 3 -->
+<section class="ch" id="ch3" data-name="Move" hidden>
+  <div class="kicker">3 of 7</div>
+  <h2>Moving down the line</h2>
+  <div class="idea"><b>The idea</b><p>Walking along a lossless line doesn't change |Γ|, only its angle. So you stay on the same circle and slide around it. Toward the generator is clockwise.</p></div>
+  <div class="eq">\[\Gamma(d) = \Gamma_L\, e^{-j4\pi d/\lambda}\]</div>
+  <p>That's why one full turn is λ/2, not λ: the angle changes twice as fast as the distance.</p>
+  <h3>On paper</h3>
+  <ol class="steps">
+    <li>Plot \(z_L\). Use your compass to draw its circle, centered at the middle of the chart.</li>
+    <li>Draw a line from the center through \(z_L\) out to the "wavelengths toward generator" ring. Read the mark there.</li>
+    <li>Add \(d/\lambda\). If you pass 0.5, keep going around (0.5 is the same spot as 0).</li>
+    <li>Draw a line from the center to the new mark. Where it crosses your circle is \(z(d)\).</li>
+    <li>Multiply by \(Z_0\) to get ohms. Carry the sign.</li>
+  </ol>
+  <div class="card">
+    <h3>Worked: HW 2.53(c)</h3>
+    <p style="margin:6px 0 0">\(z_L = 1 + j0.5\) sits at the 0.144λ mark. Add 0.35λ to get 0.494λ, which is nearly all the way around to the left side. Crossing the circle there gives \(z = 0.61 - j0.02\), below the line, so</p>
+    <div class="eq">\[Z_{in} = 50(0.61 - j0.02) = 30.5 - j1.1\ \Omega\]</div>
+  </div>
+  <p>Drag the distance slider in the lab and watch the point travel clockwise.</p>
+  <div class="slot" data-preset="p253"></div>
+  <details class="check"><summary>\(z_L = 2\) (on the right side of the middle line). Move 0.25λ toward the generator. Where do you land?</summary><div><p>A quarter wavelength is half a turn, so you land straight across on the left side: \(z = 0.5\). A λ/4 line flips \(z\) to \(1/z\). Hold onto that, it's the next piece.</p></div></details>
+</section>
+
+<!-- 4 -->
+<section class="ch" id="ch4" data-name="SWR" hidden>
+  <div class="kicker">4 of 7</div>
+  <h2>SWR, Vmax, and Vmin</h2>
+  <div class="idea"><b>The idea</b><p>The circle you're riding tells you the standing wave. Where it crosses the middle line on the right is the voltage max. On the left is the voltage min.</p></div>
+  <div class="tbl"><table>
+    <tr><th>You want</th><th>Read it here</th></tr>
+    <tr><td>SWR</td><td>The \(r\) value where your circle crosses the right half of the middle line.</td></tr>
+    <tr><td>First \(V_{max}\)</td><td>Go clockwise from the load until you hit the right side. That distance is \(d_{max}\).</td></tr>
+    <tr><td>First \(V_{min}\)</td><td>Go clockwise until you hit the left side. Always \(d_{max} \pm λ/4\).</td></tr>
+    <tr><td>Shortest line with a purely resistive \(Z_{in}\)</td><td>The first time you hit the middle line, either side.</td></tr>
+  </table></div>
+  <p>With the angle of \(\Gamma_L\) in degrees (positive), the formula version is \(d_{max} = \theta/720°\) in wavelengths.</p>
+  <div class="card">
+    <h3>Worked: HW 2.53(b), (e), (f)</h3>
+    <p style="margin:6px 0 0">Γ = 0.24∠76°. SWR = 1.64. Going clockwise 76° reaches the right side, so \(d_{max} = 76/720 = 0.106λ\). That's also the shortest resistive length. \(d_{min} = 0.106 + 0.25 = 0.356λ\). You had these right.</p>
+  </div>
+  <div class="slot" data-preset="p253max"></div>
+  <details class="check"><summary>A load sits right on the left side of the middle line, \(z = 0.5\). Where is the first \(V_{min}\)? What's the SWR?</summary><div><p>At the load, \(d = 0\). Its circle crosses the right side at \(r = 2\), so SWR = 2.</p></div></details>
+</section>
+
+<!-- 5 -->
+<section class="ch" id="ch5" data-name="Admittance" hidden>
+  <div class="kicker">5 of 7</div>
+  <h2>Admittance: flip through the center</h2>
+  <div class="idea"><b>The idea</b><p>\(y = 1/z\) is the point straight across the center from \(z\), on the same circle. Same chart, same labels, now read as \(g\) and \(b\).</p></div>
+  <p>Why you need it: things connected <b>in parallel</b> add as admittances, not impedances. The resistor in 2.63 and every stub tomorrow are in parallel.</p>
+  <ol class="steps">
+    <li>Draw a straight line from \(z\) through the center to the other side of its circle.</li>
+    <li>That point is \(y = g + jb\).</li>
+    <li>To get siemens, divide by \(Z_0\): \(Y = y/Z_0\).</li>
+  </ol>
+  <p>Flipping through the center is the same as a λ/4 move. That's the check from piece 3.</p>
+  <div class="card">
+    <h3>Worked: HW 2.53(d)</h3>
+    <p style="margin:6px 0 0">\(z_{in} = 0.61 - j0.02\). Straight across: \(y_{in} = 1.64 + j0.06\). Then</p>
+    <div class="eq">\[Y_{in} = \frac{1.64 + j0.06}{50} = 0.0327 + j0.0012\ \text{S}\]</div>
+    <p style="margin:0">Notice the sign flipped. Below the line for \(z\) means above the line for \(y\). That's expected, not a mistake.</p>
+  </div>
+  <p>The blue diamond in the lab is \(y\).</p>
+  <div class="slot" data-preset="p253y"></div>
+  <details class="check"><summary>A 25 Ω resistor is in parallel on a 50 Ω line. What is its normalized admittance?</summary><div><p>\(y = Z_0/R = 50/25 = 2\). (Normalized admittance is \(Z_0 \times Y\).)</p></div></details>
+</section>
+
+<!-- 6 -->
+<section class="ch" id="ch6" data-name="Networks" hidden>
+  <div class="kicker">6 of 7</div>
+  <h2>Networks: move, flip, add, flip, move</h2>
+  <div class="idea"><b>The idea</b><p>Any circuit of lines and parts is just the last few pieces in a row. Work from the load toward the input, one step at a time.</p></div>
+  <div class="card">
+    <h3>Worked: HW 2.63</h3>
+    <p style="margin:6px 0 0" class="muted">50 Ω line, \(Z_L = 50 + j25\ \Omega\), 30 Ω resistor in parallel 0.3λ from the load, then 0.3λ more to the input.</p>
+    <div class="tbl" style="margin-top:8px"><table>
+      <tr><th>Step</th><th>Do</th><th>Get</th></tr>
+      <tr><td>1</td><td>Move 0.3λ clockwise</td><td class="n">z = 0.66 − j0.22</td></tr>
+      <tr><td>2</td><td>Flip to admittance</td><td class="n">y = 1.37 + j0.45</td></tr>
+      <tr><td>3</td><td>Add the resistor, 50/30</td><td class="n">y = 3.04 + j0.45</td></tr>
+      <tr><td>4</td><td>Flip back</td><td class="n">z = 0.32 − j0.05</td></tr>
+      <tr><td>5</td><td>Move 0.3λ clockwise</td><td class="n">z = 1.97 − j1.37</td></tr>
+      <tr><td></td><td>×50</td><td class="n"><b>Zin = 98.7 − j68.6 Ω</b></td></tr>
+    </table></div>
+  </div>
+  <div class="warn"><b>Finish every step</b><p>A common slip is stopping after step 4. The last move is where the answer is. A right plan that never finishes earns little.</p></div>
+  <p>Two more patterns from the homework:</p>
+  <ul style="margin:0;padding-left:20px">
+    <li><b>\(Z_0\) changes partway (2.50):</b> un-normalize with the old \(Z_0\), then normalize with the new one.</li>
+    <li><b>Two branches in parallel (2.72):</b> move each branch to the junction, flip both to admittance, add, flip back, move the rest.</li>
+  </ul>
+  <p>The lab shows step 1 and 2 of 2.63.</p>
+  <div class="slot" data-preset="p263"></div>
+  <details class="check"><summary>Steps 2 to 3: why do we add \(1.67\) and not \(30\)?</summary><div><p>The resistor is in parallel, so it adds as an admittance. And everything on the chart is normalized, so it's \(Z_0/R = 50/30 = 1.67\).</p></div></details>
+</section>
+
+<!-- 7 -->
+<section class="ch" id="ch7" data-name="Practice" hidden>
+  <div class="kicker">7 of 7</div>
+  <h2>Practice, cold</h2>
+  <div class="idea"><b>The rule</b><p>Blank Smith chart, compass, ruler. Paper first, answer second. Chart readings within a few percent count as right.</p></div>
+  <div class="card recipe">
+    <h3>The recipe</h3>
+    <ol class="steps" style="margin-top:6px">
+      <li>Normalize. Plot. Write the sign.</li>
+      <li>Compass circle through the point.</li>
+      <li>Move clockwise toward the generator, using the outer ring.</li>
+      <li>Parallel part? Flip to \(y\), add, flip back.</li>
+      <li>Multiply by \(Z_0\) at the end. Check the sign again.</li>
+    </ol>
+  </div>
+
+  <div class="card prob">
+    <h3>UR8 2.53 · Redo all of it</h3>
+    <div class="given">50 Ω line, ZL = 50 + j25 Ω</div>
+    <ol type="a"><li>Γ</li><li>SWR</li><li>\(Z_{in}\) at 0.35λ</li><li>\(Y_{in}\) at 0.35λ</li><li>Shortest length with purely resistive \(Z_{in}\)</li><li>First \(V_{max}\) from the load</li></ol>
+    <details><summary>Answer</summary><div>
+      <p>(a) 0.24∠76°. (b) 1.64. (c) 30.5 − j1.1 Ω. (d) 0.0327 + j0.0012 S. (e) 0.106λ. (f) 0.106λ.</p>
+    </div></details>
+  </div>
+
+  <div class="card prob">
+    <h3>UR8 2.63 · Finish it this time</h3>
+    <div class="given">50 Ω line 0.6λ long, ZL = 50 + j25 Ω, 30 Ω resistor in parallel at 0.3λ from the load</div>
+    <p style="margin:0">Find \(Z_{in}\). All five steps.</p>
+    <details><summary>Answer</summary><div><p>98.7 − j68.6 Ω. If you're off, compare your numbers to the table in piece 6 to find which step went wrong.</p></div></details>
+  </div>
+
+  <div class="card prob">
+    <h3>UR8 2.72 · Two branches</h3>
+    <div class="given">All lines 50 Ω. Z1 = 50 + j50 Ω on a 0.3λ branch. Z2 = 50 − j50 Ω on a 0.7λ branch. Junction to input: 0.3λ.</div>
+    <p style="margin:0">Find \(Z_{in}\).</p>
+    <details><summary>Answer</summary><div>
+      <p>Branch 1 at the junction: \(z = 0.40 - j0.21\), so \(y = 1.97 + j1.01\).</p>
+      <p>Branch 2 (0.7λ is a full turn plus 0.2λ): \(z = 0.40 + j0.21\), so \(y = 1.97 - j1.01\).</p>
+      <p>Add: \(y = 3.94\). The imaginary parts cancel because the two branches end up as mirror images. Flip: \(z = 0.254\).</p>
+      <p>Move 0.3λ: \(Z_{in} = 82.5 - j89.4\ \Omega\).</p>
+    </div></details>
+  </div>
+
+  <div class="card prob">
+    <h3>New numbers · Exam-style</h3>
+    <div class="given">Z0 = 75 Ω, ZL = 30 + j60 Ω</div>
+    <ol type="a"><li>\(z_L\) and Γ</li><li>SWR</li><li>\(Z_{in}\) at 0.2λ from the load</li><li>First \(V_{max}\) and first \(V_{min}\) from the load</li></ol>
+    <details><summary>Answer</summary><div>
+      <p>(a) \(z_L = 0.4 + j0.8\). Γ = 0.62∠97°.</p>
+      <p>(b) 4.27.</p>
+      <p>(c) 86.0 − j126.5 Ω.</p>
+      <p>(d) \(d_{max} = 97/720 = 0.135λ\). \(d_{min} = 0.385λ\).</p>
+    </div></details>
+  </div>
+  <p>Tomorrow is matching: the quarter-wave transformer and the shorted stub (HW 2.68). It's built on pieces 3 and 5, so make sure those feel solid tonight.</p>
+</section>
+
+<div class="navrow"><button class="btn" id="prev" type="button">Back</button><button class="btn primary" id="next" type="button">Next</button></div>
+
+<!-- shared lab -->
+<div id="labHome" hidden>
+<div id="lab" aria-label="Smith chart lab">
+  <div class="lab-top" id="presets">
+    <button class="chip" type="button" data-p="p247b">HW 2.47b</button>
+    <button class="chip" type="button" data-p="p253">HW 2.53</button>
+    <button class="chip" type="button" data-p="p263">HW 2.63</button>
+    <button class="chip" type="button" data-p="var">New numbers</button>
+    <button class="chip" type="button" id="yBtn" aria-pressed="false">Show y</button>
+  </div>
+  <div class="ctrls">
+    <label class="ctrl">r (load) <output id="or"></output><input id="sr" type="range" min="0" max="5" step="0.05"></label>
+    <label class="ctrl">x (load) <output id="ox"></output><input id="sx" type="range" min="-5" max="5" step="0.05"></label>
+    <label class="ctrl dist">Distance toward generator <output id="od"></output><input id="sd" type="range" min="0" max="0.5" step="0.001"></label>
+    <label class="ctrl">Z0 (Ω) <output></output><input id="sz0" type="number" min="1" max="1000" step="1"></label>
+  </div>
+  <div class="chartbox"><canvas id="cv" aria-label="Smith chart. Tap to place the load."></canvas></div>
+  <p class="hint">Tap the chart to move the load.</p>
+  <div class="legend"><span><i style="background:var(--z)"></i>z (hollow = load, solid = after moving)</span><span><i style="background:var(--y);border-radius:2px"></i>y</span><span><i style="background:var(--px)"></i>|Γ| circle</span></div>
+  <dl class="readout" id="read"></dl>
+</div>
+</div>
+
+</div></main>
+<footer><div class="wrap">Built from the HW4 problems. Every number here was checked by computer with the exact formulas; chart readings will land within a few percent.</div></footer>
+
+<script>
+(function(){
+  /* ---------- pager ---------- */
+  const chs=[...document.querySelectorAll('section.ch')];
+  const pager=document.getElementById('pager');
+  let cur=0; const seen=new Set();
+  chs.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+' · '+c.dataset.name;b.addEventListener('click',()=>go(i,true));pager.appendChild(b);});
+  const btns=[...pager.children];
+  const prev=document.getElementById('prev'), next=document.getElementById('next');
+  prev.addEventListener('click',()=>go(cur-1,true));
+  next.addEventListener('click',()=>go(cur+1,true));
+  const lab=document.getElementById('lab');
+  function go(i,scroll){
+    i=Math.max(0,Math.min(chs.length-1,i)); cur=i; seen.add(i);
+    chs.forEach((c,k)=>c.hidden=k!==i);
+    btns.forEach((b,k)=>{b.setAttribute('aria-current',k===i?'true':'false');b.classList.toggle('done',seen.has(k)&&k!==i);});
+    btns[i].scrollIntoView({block:'nearest',inline:'center'});
+    document.getElementById('prog').style.width=((i+1)/chs.length*100)+'%';
+    prev.disabled=i===0; next.disabled=i===chs.length-1;
+    next.textContent=i===chs.length-1?'Done':'Next';
+    const slot=chs[i].querySelector('.slot');
+    if(slot){ slot.appendChild(lab); preset(slot.dataset.preset); requestAnimationFrame(draw); }
+    if(location.hash!=='#ch'+(i+1)){ try{history.replaceState(null,'','#ch'+(i+1));}catch(e){} }
+    if(scroll) window.scrollTo({top:document.querySelector('main').offsetTop-60,behavior:'smooth'});
+  }
+
+  /* ---------- complex helpers ---------- */
+  const C=(re,im)=>({re,im});
+  const add=(a,b)=>C(a.re+b.re,a.im+b.im), sub=(a,b)=>C(a.re-b.re,a.im-b.im);
+  const mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);
+  const div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return C((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d);};
+  const abs=a=>Math.hypot(a.re,a.im), ang=a=>Math.atan2(a.im,a.re);
+  const ONE=C(1,0);
+  const gOf=z=>div(sub(z,ONE),add(z,ONE));
+  const zOf=g=>div(add(ONE,g),sub(ONE,g));
+
+  /* ---------- state ---------- */
+  const S={r:2,x:-2,d:0,z0:50,showY:false};
+  const $=id=>document.getElementById(id);
+  const sr=$('sr'),sx=$('sx'),sd=$('sd'),sz0=$('sz0'),yBtn=$('yBtn');
+  const P={
+    p247b:{r:2,x:-2,d:0,z0:50,showY:false},
+    p253:{r:1,x:0.5,d:0.35,z0:50,showY:false},
+    p253max:{r:1,x:0.5,d:0.106,z0:50,showY:false},
+    p253y:{r:1,x:0.5,d:0.35,z0:50,showY:true},
+    p263:{r:1,x:0.5,d:0.3,z0:50,showY:true},
+    var:{r:0.4,x:0.8,d:0.2,z0:75,showY:false}
+  };
+  function preset(p){ if(!P[p])return; Object.assign(S,P[p]); sync(); }
+  function sync(){ sr.value=S.r; sx.value=S.x; sd.value=S.d; sz0.value=S.z0; yBtn.setAttribute('aria-pressed',S.showY); draw(); }
+  sr.addEventListener('input',()=>{S.r=+sr.value;draw();});
+  sx.addEventListener('input',()=>{S.x=+sx.value;draw();});
+  sd.addEventListener('input',()=>{S.d=+sd.value;draw();});
+  sz0.addEventListener('input',()=>{const v=+sz0.value;if(v>0){S.z0=v;draw();}});
+  yBtn.addEventListener('click',()=>{S.showY=!S.showY;sync();});
+  document.querySelectorAll('#presets .chip[data-p]').forEach(b=>b.addEventListener('click',()=>preset(b.dataset.p)));
+
+  /* ---------- formatting ---------- */
+  const f=(v,n=3)=>{if(Math.abs(v)<5e-4)return '0';return (+v.toPrecision(n)).toString();};
+  const cx=(z,n=3)=>{const s=z.im<0?' − j':' + j';return f(z.re,n)+s+f(Math.abs(z.im),n);};
+  const deg=r=>r*180/Math.PI;
+  const wtg=g=>{let w=0.25-ang(g)/(4*Math.PI);w=((w%0.5)+0.5)%0.5;return w;};
+
+  /* ---------- drawing ---------- */
+  const cv=$('cv');
+  const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let geo=null;
+  function draw(){
+    if(!lab.isConnected||!lab.offsetParent)return;
+    const dpr=window.devicePixelRatio||1, w=cv.clientWidth; if(!w)return;
+    cv.width=Math.round(w*dpr); cv.height=Math.round(w*dpr);
+    const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,w,w);
+    const R=w/2-34, X0=w/2, Y0=w/2; geo={R,X0,Y0};
+    const P_=(u,v)=>[X0+u*R,Y0-v*R];
+    const ink=col('--ink'),mut=col('--muted'),grid=col('--chart'),card=col('--card');
+    const body=col('--f-body'), mono=col('--f-mono');
+    // disc
+    c.fillStyle=card;c.beginPath();c.arc(X0,Y0,R,0,Math.PI*2);c.fill();
+    c.save();c.beginPath();c.arc(X0,Y0,R,0,Math.PI*2);c.clip();
+    c.strokeStyle=grid;c.lineWidth=1;
+    [0.2,0.5,1,2,5].forEach(r=>{const cu=r/(1+r),rr=1/(1+r);const [a,b]=P_(cu,0);c.beginPath();c.arc(a,b,rr*R,0,Math.PI*2);c.stroke();});
+    [0.2,0.5,1,2,5].forEach(x=>[x,-x].forEach(xx=>{const [a,b]=P_(1,1/xx);c.beginPath();c.arc(a,b,Math.abs(1/xx)*R,0,Math.PI*2);c.stroke();}));
+    c.beginPath();c.moveTo(X0-R,Y0);c.lineTo(X0+R,Y0);c.stroke();
+    c.restore();
+    c.strokeStyle=ink;c.lineWidth=1.5;c.beginPath();c.arc(X0,Y0,R,0,Math.PI*2);c.stroke();
+    // r labels
+    c.font='10.5px '+mono;c.fillStyle=mut;c.textAlign='center';c.textBaseline='bottom';
+    [0.2,0.5,1,2,5].forEach(r=>{const u=(r-1)/(r+1);const [a,b]=P_(u,0);c.fillText(String(r),a+ (r===1?0:0),b-2);});
+    // x labels at rim
+    c.textBaseline='middle';
+    [0.2,0.5,1,2,5].forEach(x=>[x,-x].forEach(xx=>{const g=gOf(C(0,xx));const a=ang(g);const [p,q]=P_(Math.cos(a)*0.93,Math.sin(a)*0.93);c.fillText((xx>0?'+j':'−j')+x,p,q);}));
+    // half labels
+    c.font='600 11px '+body;c.fillStyle=mut;
+    c.fillText('+jx (inductive)',X0,Y0-R*0.55);c.fillText('−jx (capacitive)',X0,Y0+R*0.55);
+    // WTG ring
+    c.strokeStyle=mut;c.lineWidth=1;c.font='10px '+mono;c.fillStyle=mut;
+    for(let k=0;k<200;k++){const wv=k*0.0025;const th=(0.25-wv)*4*Math.PI;const L=(k%10===0)?8:(k%2===0?5:2.5);
+      const ca=Math.cos(th),sa=Math.sin(th);c.beginPath();c.moveTo(X0+ca*R,Y0-sa*R);c.lineTo(X0+ca*(R+L),Y0-sa*(R+L));c.stroke();}
+    [0,0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45].forEach(wv=>{const th=(0.25-wv)*4*Math.PI;c.fillText(String(wv),X0+Math.cos(th)*(R+19),Y0-Math.sin(th)*(R+19));});
+    c.font='600 10.5px '+body;c.textAlign='left';c.textBaseline='top';c.fillText('λ toward generator ↻',4,4);
+    // model
+    const zL=C(S.r,S.x), gL=gOf(zL), m=abs(gL);
+    const rot=C(Math.cos(-4*Math.PI*S.d),Math.sin(-4*Math.PI*S.d));
+    const gd=mul(gL,rot), zd=zOf(gd), yd=div(ONE,zd);
+    // SWR circle
+    c.setLineDash([5,4]);c.strokeStyle=col('--px');c.lineWidth=1.5;c.beginPath();c.arc(X0,Y0,m*R,0,Math.PI*2);c.stroke();c.setLineDash([]);
+    if(m>0.02&&m<0.995){const [a,b]=P_(m,0);c.fillStyle=col('--px');c.beginPath();c.arc(a,b,3,0,Math.PI*2);c.fill();
+      c.font='600 11px '+mono;c.textAlign='left';c.textBaseline='top';c.fillText('Vmax',a+4,b+3);
+      const [a2,b2]=P_(-m,0);c.beginPath();c.arc(a2,b2,3,0,Math.PI*2);c.fill();c.textAlign='right';c.fillText('Vmin',a2-4,b2+3);}
+    // path arc
+    const zc=col('--z');
+    if(S.d>0&&m>0.005){c.strokeStyle=col('--accent');c.lineWidth=3;c.beginPath();const a0=ang(gL),N=120;
+      for(let i=0;i<=N;i++){const a=a0-4*Math.PI*S.d*i/N;const [p,q]=P_(m*Math.cos(a),m*Math.sin(a));i?c.lineTo(p,q):c.moveTo(p,q);}c.stroke();}
+    // radial lines
+    const [pd,qd]=P_(gd.re,gd.im);
+    c.strokeStyle=zc;c.lineWidth=1;c.beginPath();c.moveTo(X0,Y0);
+    const ad=ang(gd);c.lineTo(X0+Math.cos(ad)*R,Y0-Math.sin(ad)*R);c.stroke();
+    if(S.showY){const [py,qy]=P_(-gd.re,-gd.im);c.setLineDash([3,3]);c.strokeStyle=col('--y');c.beginPath();c.moveTo(pd,qd);c.lineTo(py,qy);c.stroke();c.setLineDash([]);
+      c.fillStyle=col('--y');c.beginPath();c.moveTo(py,qy-7);c.lineTo(py+7,qy);c.lineTo(py,qy+7);c.lineTo(py-7,qy);c.closePath();c.fill();c.strokeStyle=card;c.lineWidth=1.5;c.stroke();}
+    // load ring
+    const [pl,ql]=P_(gL.re,gL.im);
+    c.strokeStyle=zc;c.lineWidth=2.5;c.fillStyle=card;c.beginPath();c.arc(pl,ql,6,0,Math.PI*2);c.fill();c.stroke();
+    // current
+    c.fillStyle=zc;c.beginPath();c.arc(pd,qd,5.5,0,Math.PI*2);c.fill();c.strokeStyle=card;c.lineWidth=1.5;c.stroke();
+    // center
+    c.fillStyle=ink;c.beginPath();c.arc(X0,Y0,2,0,Math.PI*2);c.fill();
+    // readouts
+    $('or').textContent=f(S.r); $('ox').textContent=(S.x<0?'−':'+')+f(Math.abs(S.x)); $('od').textContent=f(S.d)+'λ';
+    const swr=m<0.9999?(1+m)/(1-m):Infinity;
+    const thL=deg(ang(gL)); const dmax=m<1e-4?NaN:(((thL%360)+360)%360)/720;
+    const Zd=C(zd.re*S.z0,zd.im*S.z0), Yd=C(yd.re/S.z0,yd.im/S.z0);
+    const items=[
+      ['z_L',cx(zL)],
+      ['Γ_L',f(m)+' ∠ '+f(thL,3)+'°'],
+      ['SWR',isFinite(swr)?f(swr):'∞'],
+      ['Load mark (WTG)',f(wtg(gL))+'λ'],
+      ['First Vmax / Vmin',isNaN(dmax)?'no standing wave':f(dmax)+'λ / '+f(dmax<0.25?dmax+0.25:dmax-0.25)+'λ'],
+      ['z after '+f(S.d)+'λ',cx(zd),true],
+      ['Z after moving',cx(Zd,4)+' Ω',true],
+    ];
+    if(S.showY){items.push(['y = 1/z',cx(yd)]);items.push(['Y = y/Z0',cx(Yd,3)+' S']);}
+    $('read').innerHTML=items.map(([k,v,b])=>'<div'+(b?' class="big"':'')+'><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+  }
+  // tap to set load
+  function pick(e){
+    if(!geo)return; const r=cv.getBoundingClientRect();
+    const u=(e.clientX-r.left-geo.X0)/geo.R, v=-(e.clientY-r.top-geo.Y0)/geo.R;
+    if(u*u+v*v>=0.995)return;
+    const z=zOf(C(u,v));
+    S.r=Math.min(5,Math.max(0,Math.round(z.re*20)/20)); S.x=Math.min(5,Math.max(-5,Math.round(z.im*20)/20));
+    sync();
+  }
+  cv.addEventListener('pointerdown',e=>{pick(e);cv.setPointerCapture?.(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(e.buttons)pick(e);});
+  if(window.ResizeObserver) new ResizeObserver(()=>draw()).observe(lab);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+  /* ---------- start ---------- */
+  sync();
+  function fromHash(){const m=/^#ch(\d+)$/.exec(location.hash);go(m?(+m[1]-1):0,false);}
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
+
+</body></html>

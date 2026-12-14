@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE 370 Animated: Friis Link</title>
+<meta name="claude:search" content="An animated study page on the Friis transmission formula for an electromagnetics course. A ten-scene captioned player shows transmitted power spreading over a sphere, antenna gain, effective area, the Friis formula, the effect of distance and frequency, dB bookkeeping, and one worked homework link problem. Below the player are a short recipe, the three rearranged forms of the formula, a dB cheat strip, equation-sheet formulas and common traps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&family=Zilla+Slab:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="window.__tex&&window.__tex()"></script>
+<style>
+/* Plan: one 780px column. A video-like player card on top, then infographic cards. Transmit = --e, receive = --h, results = --accent. */
+:root{--paper:#f2f4f8;--grid:rgba(43,91,208,.07);--card:#ffffff;--ink:#17202e;--muted:#5a6579;--rule:#d7dde7;--e:#cf5126;--h:#2a5ad0;--accent:#0d7a59;--accent-soft:#e0f1ea;--warn:#8a5f00;--warn-soft:#fbf1d6;--bad:#b0352a;--bad-soft:#fbe6e3;
+--display:"Zilla Slab",Georgia,"Times New Roman",serif;--body:"Spline Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Spline Sans Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#10141c;--grid:rgba(134,168,255,.055);--card:#181e2a;--ink:#e7eaf1;--muted:#9aa4b7;--rule:#2a3243;--e:#ff8a5e;--h:#86a8ff;--accent:#4fd1a2;--accent-soft:#15332b;--warn:#f0c55a;--warn-soft:#352c15;--bad:#ff7d6e;--bad-soft:#3a1f1c}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#10141c;--grid:rgba(134,168,255,.055);--card:#181e2a;--ink:#e7eaf1;--muted:#9aa4b7;--rule:#2a3243;--e:#ff8a5e;--h:#86a8ff;--accent:#4fd1a2;--accent-soft:#15332b;--warn:#f0c55a;--warn-soft:#352c15;--bad:#ff7d6e;--bad-soft:#3a1f1c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:400 16px/1.55 var(--body)}
+.wrap{max-width:780px;margin:0 auto;padding:22px 16px 40px;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px}
+h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0}
+.k{font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.tex{overflow-wrap:anywhere}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--h);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<div class="wrap">
+
+<style>
+header.top{display:flex;flex-direction:column;gap:6px;padding:2px 2px 0}
+header.top h1{font-size:clamp(26px,6vw,36px);line-height:1.1}
+header.top p{margin:0;color:var(--muted);max-width:60ch}
+</style>
+<header class="top">
+  <div class="k">EE 370 · Watch first · HW8 9.25, 9.27, 9.29, 9.30(a)</div>
+  <h1>EE 370 Animated: Friis Link</h1>
+  <p>Press play and watch a transmitter's power spread out, get caught by a second antenna, and turn into the one formula your Friis problem needs. About two minutes.</p>
+</header>
+
+<style>
+.player{overflow:hidden}
+.stage-wrap{position:relative;background:var(--card);cursor:pointer;line-height:0}
+#stage{display:block;width:100%;height:auto;max-height:min(54vh,440px)}
+.stage-wrap.poster #stage{opacity:.42}
+#stage text{font-family:var(--body);font-variant-numeric:tabular-nums}
+#stage text.mono{font-family:var(--mono);letter-spacing:.05em}
+.bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:14px 26px 14px 20px;border:0;border-radius:999px;background:var(--accent);color:var(--card);font:600 19px/1 var(--body);cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+.bigplay svg{width:22px;height:22px;fill:currentColor}
+.bar{height:4px;background:var(--rule)}
+#prog{height:100%;width:0;background:var(--accent)}
+.below{padding:14px 18px 6px;min-height:14.2rem;display:flex;flex-direction:column;gap:8px}
+#capt{margin:0;font-size:18px;line-height:1.42;font-weight:500;max-width:62ch}
+.eqwrap{overflow-x:auto;overflow-y:hidden;padding:2px 0 4px}
+#eq{font-size:15.5px;color:var(--ink);white-space:nowrap}
+#eq:not(.done){font-family:var(--mono);font-size:14px;white-space:normal}
+.knob{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"l h o" "s s s";gap:2px 10px;align-items:baseline;padding:8px 12px 6px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
+.knob label{font-weight:600;grid-area:l}
+.knob output{font:500 14px/1.2 var(--mono);color:var(--accent);text-align:right;grid-area:o}
+.knob input{grid-area:s;width:100%;accent-color:var(--accent);height:28px;margin:0}
+.knob small{color:var(--muted);font-size:13px;grid-area:h;min-width:0}
+.ctrls{display:flex;gap:10px;padding:8px 18px 4px;align-items:stretch}
+.ctrls button{flex:1 1 0;min-height:52px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);font-weight:600;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.ctrls button svg{width:18px;height:18px;fill:currentColor}
+.ctrls button.primary{flex:1.7 1 0;background:var(--accent);border-color:var(--accent);color:var(--card);font-size:18px}
+.ctrls button:disabled{opacity:.4;cursor:default}
+.ctrls2{display:flex;flex-wrap:wrap;gap:8px 14px;padding:8px 18px 16px;align-items:center;justify-content:space-between}
+.ctrls2 .sm{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--card);font-size:14px;font-weight:500;cursor:pointer}
+.dotrow{display:flex;align-items:center;gap:8px;flex:1 1 auto;justify-content:center}
+.dots{display:flex;gap:0}
+.dots button{width:24px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dots button i{display:block;width:9px;height:9px;border-radius:99px;background:var(--rule)}
+.dots button.seen i{background:var(--muted)}
+.dots button[aria-current="true"] i{width:18px;background:var(--accent)}
+#count{font:500 13px/1 var(--mono);color:var(--muted);min-width:4.2em;text-align:right}
+.speed{display:flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.speed button{border:0;background:var(--card);min-height:36px;padding:0 10px;font:500 13px/1 var(--mono);cursor:pointer;color:var(--muted)}
+.speed button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.rm-note{margin:0;padding:0 18px 14px;color:var(--muted);font-size:14px}
+.reduced .no-rm{display:none!important}
+.hint{margin:0;padding:0 18px 14px;color:var(--muted);font-size:13px}
+@media (max-width:560px){.dotrow{order:-1;flex-basis:100%}.dots button{width:22px}}
+@media (max-width:480px){.knob{grid-template-columns:1fr auto;grid-template-areas:"l o" "s s"}.knob small{display:none}.below{padding:12px 14px 6px;min-height:16.5rem}#capt{font-size:16.5px}.ctrls,.ctrls2{padding-left:14px;padding-right:14px}#eq{font-size:13.5px}.hint{display:none}}
+</style>
+<section class="player card" aria-label="Animated lesson, ten scenes">
+  <div class="stage-wrap" id="stagewrap">
+    <svg id="stage" viewBox="0 0 360 236" role="img" aria-label="Animation stage"></svg>
+    <button class="bigplay no-rm" id="bigplay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Play</button>
+  </div>
+  <div class="bar" aria-hidden="true"><div id="prog"></div></div>
+  <div class="below">
+    <div class="k" id="capk">Scene 1 of 10</div>
+    <p id="capt" aria-live="polite"></p>
+    <div class="eqwrap"><div id="eq" class="tex blk"></div></div>
+    <div class="knob" id="knob" hidden>
+      <label for="ctl" id="ctl-l">Value</label><small id="ctl-h"></small><output id="ctl-o" for="ctl"></output>
+      <input type="range" id="ctl" min="0" max="1" step="1" value="0">
+    </div>
+  </div>
+  <div class="ctrls">
+    <button type="button" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4 7 12l8.5 8 1.6-1.7L10.4 12l6.7-6.3z"/></svg>Back</button>
+    <button type="button" id="play" class="primary no-rm"><span id="play-ic"></span><span id="play-tx">Play</span></button>
+    <button type="button" id="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4 17 12l-8.5 8-1.6-1.7 6.7-6.3-6.7-6.3z"/></svg></button>
+  </div>
+  <div class="ctrls2">
+    <button type="button" class="sm no-rm" id="replay">Replay scene</button>
+    <div class="dotrow"><div class="dots" id="dots" role="group" aria-label="Jump to a scene"></div><span id="count">1 / 10</span></div>
+    <div class="speed no-rm" role="group" aria-label="Playback speed">
+      <button type="button" data-s="0.75" aria-pressed="false">0.75x</button><button type="button" data-s="1" aria-pressed="true">1x</button><button type="button" data-s="1.5" aria-pressed="false">1.5x</button>
+    </div>
+  </div>
+  <p class="rm-note" id="rmnote" hidden>Your device asks for reduced motion, so each scene shows its final frame. Step through with Back and Next.</p>
+  <p class="hint no-rm">Keyboard: Space plays or pauses. Left and right arrows change scene.</p>
+</section>
+
+<style>
+.sum{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px}
+.sum h2{font-size:23px;line-height:1.15}
+.sum p{margin:0}
+.sum .lead{color:var(--muted)}
+ol.recipe{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:r}
+ol.recipe li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;align-items:start}
+ol.recipe li::before{content:counter(r);grid-row:1/span 2;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 18px/34px var(--display);text-align:center}
+ol.recipe b{font-weight:600}
+ol.recipe .f{grid-column:2;overflow-x:auto;padding:2px 0}
+.shapes{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+.shape{border:1px solid var(--rule);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--paper);min-width:0}
+.shape .q{font-weight:600;line-height:1.3}
+.shape .u{align-self:flex-start;font:500 12px/1 var(--mono);padding:5px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.shape .f{overflow-x:auto;padding:4px 0;font-size:15px}
+.shape small{color:var(--muted);font-size:13.5px;line-height:1.4}
+@media (max-width:640px){.shapes{grid-template-columns:1fr}}
+.dbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.dbs div{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;background:var(--paper);display:flex;flex-direction:column;gap:2px;min-width:0}
+.dbs b{font:600 17px/1.2 var(--body);font-variant-numeric:tabular-nums}
+.dbs span{color:var(--muted);font-size:13.5px;line-height:1.35}
+.sheet{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:0}
+.sheet>div{padding:9px 0;border-top:1px solid var(--rule);min-width:0}
+.sheet>div:nth-child(-n+2){border-top:0}
+.sheet .l{font:500 11.5px/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-right:14px;padding-top:12px}
+.sheet .v{overflow-x:auto}
+.sheet .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.sheet .facts{display:flex;flex-direction:column;gap:3px;font-size:15px}
+@media (max-width:480px){.sheet{grid-template-columns:1fr}.sheet .l{padding:10px 0 0;border-top:1px solid var(--rule)}.sheet .v{border-top:0;padding-top:2px}.sheet>div:nth-child(2){border-top:0}}
+.traps{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.traps li{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 10px 10px 0;padding:10px 12px}
+.traps b{color:var(--bad)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.cta p{flex:1 1 260px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;background:var(--accent);color:var(--card);font-weight:600;text-decoration:none;font-size:17px}
+footer{color:var(--muted);font-size:13.5px;padding:0 2px}
+.tex:not(.done){font-family:var(--mono);font-size:.9em}
+.tex .katex-display{margin:.15em 0;text-align:left}
+.tex .katex-display>.katex{text-align:left}
+.tex.blk{display:block}
+</style>
+
+<section class="card sum" aria-labelledby="h-recipe">
+  <div class="k">Every Friis problem, same order</div>
+  <h2 id="h-recipe">The recipe</h2>
+  <ol class="recipe">
+    <li><div><b>List five inputs in SI units.</b> Do this before any formula.</div>
+      <div class="f"><span class="tex blk" data-tex="P_t\,[\text{W}]\qquad \lambda,\ R\,[\text{m}]">P_t [W],  λ, R [m]</span><span class="tex blk" data-tex="G_t,\ G_r\,[\text{plain numbers}]">G_t, G_r [plain numbers]</span></div></li>
+    <li><div><b>Get the wavelength.</b> Every antenna formula has it.</div>
+      <div class="f"><span class="tex blk" data-tex="\lambda = \frac{c}{f},\qquad c = 3\times10^{8}\ \text{m/s}">λ = c / f,  c = 3 × 10^8 m/s</span></div></li>
+    <li><div><b>Fix the gains.</b> Turn dB into plain numbers. If an efficiency is given, gain is efficiency times directivity. Lossless means G = D.</div>
+      <div class="f"><span class="tex blk" data-tex="G = 10^{\,G_{dB}/10},\qquad G = \xi D">G = 10^(G_dB / 10),  G = ξD</span></div></li>
+    <li><div><b>If a part asks for S, go in two steps.</b> Power density at the receiver, then the receiver's window, then multiply.</div>
+      <div class="f"><span class="tex blk" data-tex="S = \frac{P_t\,G_t}{4\pi R^2},\qquad A_e = \frac{\lambda^2 G_r}{4\pi}">S = P_t G_t / (4πR²),  A_e = λ² G_r / (4π)</span><span class="tex blk" data-tex="P_{rec} = S\,A_e">P_rec = S A_e</span></div></li>
+    <li><div><b>If it only asks for received power, use Friis in one line.</b></div>
+      <div class="f"><span class="tex blk" data-tex="P_{rec} = P_t\,G_t\,G_r\left(\frac{\lambda}{4\pi R}\right)^2">P_rec = P_t G_t G_r (λ / 4πR)²</span></div></li>
+    <li><div><b>Check the size.</b> The whole 4πR is squared, and the answer is a tiny fraction of the transmit power. Nanowatts or microwatts over kilometers is normal.</div></li>
+  </ol>
+</section>
+
+<section class="card sum" aria-labelledby="h-shapes">
+  <div class="k">Same formula, different unknown</div>
+  <h2 id="h-shapes">Three shapes the question takes</h2>
+  <div class="shapes">
+    <div class="shape">
+      <span class="u">unknown: P<sub>rec</sub></span>
+      <div class="q">How much power arrives?</div>
+      <div class="f"><span class="tex blk" data-tex="P_{rec} = P_t\,G_t\,G_r\left(\frac{\lambda}{4\pi R}\right)^2">P_rec = P_t G_t G_r (λ / 4πR)²</span></div>
+      <small>Plug straight in. This is HW8 9.27.</small>
+    </div>
+    <div class="shape">
+      <span class="u">unknown: P<sub>t</sub> or a gain</span>
+      <div class="q">How much power or gain do you need?</div>
+      <div class="f"><span class="tex blk" data-tex="P_t = \frac{P_{rec}}{G_t\,G_r\left(\frac{\lambda}{4\pi R}\right)^2}">P_t = P_rec / [ G_t G_r (λ / 4πR)² ]</span></div>
+      <small>Divide the power you need by everything else. For a gain, swap it with P<sub>t</sub>.</small>
+    </div>
+    <div class="shape">
+      <span class="u">unknown: R</span>
+      <div class="q">How far can the receiver be?</div>
+      <div class="f"><span class="tex blk" data-tex="R = \frac{\lambda}{4\pi}\sqrt{\frac{P_t\,G_t\,G_r}{P_{rec}}}">R = (λ / 4π) √( P_t G_t G_r / P_rec )</span></div>
+      <small>Use the smallest received power that still works. R sits inside a square, so you end with a square root.</small>
+    </div>
+  </div>
+</section>
+
+<section class="card sum" aria-labelledby="h-db">
+  <div class="k">dB cheat strip</div>
+  <h2 id="h-db">Multiply plain numbers, add dB</h2>
+  <div class="dbs">
+    <div><b>3 dB ≈ ×2</b><span>and −3 dB is about half</span></div>
+    <div><b>10 dB = ×10</b><span>20 dB is ×100</span></div>
+    <div><b>23 dB ≈ ×200</b><span>20 dB plus 3 dB, so 100 times 2</span></div>
+    <div><b>2.15 dB = 1.64</b><span>a lossless half-wave dipole</span></div>
+    <div><b>dBm</b><span><span class="tex" data-tex="10\log_{10}(P/1\ \text{mW})">10 log10 (P / 1 mW)</span>. 1 mW is 0 dBm.</span></div>
+    <div><b>dBW</b><span><span class="tex" data-tex="10\log_{10}(P/1\ \text{W})">10 log10 (P / 1 W)</span>. Add 30 to get dBm.</span></div>
+    <div><b>10 log, not 20 log</b><span>Power ratios and gains use 10 log. 20 log is for field ratios.</span></div>
+    <div><b>Never mix</b><span>A dB value cannot go inside a product. Convert first.</span></div>
+  </div>
+</section>
+
+<section class="card sum" aria-labelledby="h-sheet">
+  <div class="k">Copy to your equation sheet</div>
+  <h2 id="h-sheet">The lines a link problem uses</h2>
+  <div class="sheet">
+    <div class="l">Wavelength</div><div class="v"><span class="tex blk" data-tex="\lambda = \frac{c}{f}">λ = c / f</span></div>
+    <div class="l">Gain</div><div class="v"><span class="tex blk" data-tex="G = \xi D,\qquad G_{dB} = 10\log_{10} G">G = ξD,  G_dB = 10 log10 G</span><span class="tex blk" data-tex="G = 10^{\,G_{dB}/10}">G = 10^(G_dB / 10)</span><small>One quoted number for D or G means the maximum.</small></div>
+    <div class="l">Power density</div><div class="v"><span class="tex blk" data-tex="S = \frac{P_t\,G_t}{4\pi R^2}">S = P_t G_t / (4πR²)</span></div>
+    <div class="l">Effective area</div><div class="v"><span class="tex blk" data-tex="A_e = \frac{\lambda^2 G_r}{4\pi},\qquad P_{rec} = S\,A_e">A_e = λ² G_r / (4π),  P_rec = S A_e</span></div>
+    <div class="l">Friis</div><div class="v"><span class="tex blk" data-tex="\frac{P_{rec}}{P_t} = G_t\,G_r\left(\frac{\lambda}{4\pi R}\right)^2">P_rec / P_t = G_t G_r (λ / 4πR)²</span><small>Gains as plain numbers, R and λ in meters, the whole 4πR is squared.</small></div>
+    <div class="l">From a current</div><div class="v"><span class="tex blk" data-tex="P_{rad} = \tfrac12 I_0^2 R_{rad},\qquad P_t = \frac{P_{rad}}{\xi}">P_rad = ½ I_0² R_rad,  P_t = P_rad / ξ</span><small>Lossless: the transmit power is the radiated power.</small></div>
+    <div class="l">Antenna facts</div><div class="v facts"><div>Half-wave dipole: R<sub>rad</sub> ≈ 73 Ω, D = 1.64 (2.15 dBi)</div><div>Short dipole: R<sub>rad</sub> = 80π²(l/λ)² Ω, D = 1.5 (1.76 dBi)</div><div>Quarter-wave monopole: R<sub>rad</sub> ≈ 36.5 Ω, D = 3.28 (5.2 dBi)</div></div>
+    <div class="l">Noise, if asked</div><div class="v"><span class="tex blk" data-tex="P_n = K\,T_{sys}\,B,\qquad \text{SNR} = \frac{P_{rec}}{P_n}">P_n = K T_sys B,  SNR = P_rec / P_n</span><span class="tex blk" data-tex="K = 1.38\times10^{-23}\ \text{J/K}">K = 1.38 × 10^-23 J/K</span></div>
+  </div>
+</section>
+
+<section class="card sum" aria-labelledby="h-traps">
+  <div class="k">Where the points go missing</div>
+  <h2 id="h-traps">Traps</h2>
+  <ul class="traps">
+    <li><b>dB inside a product.</b> Friis, G = ξD and A<sub>e</sub> all need plain numbers. Convert with <span class="tex" data-tex="G = 10^{G_{dB}/10}">G = 10^(G_dB / 10)</span> first.</li>
+    <li><b>4πR² where (4πR)² belongs.</b> The sphere area 4πR² goes in S. In the one-line Friis formula the bracket is <span class="tex" data-tex="\left(\lambda/4\pi R\right)^2">(λ / 4πR)²</span>, with the whole 4πR squared.</li>
+    <li><b>km and cm.</b> R and λ go in meters. 30 km is 3 × 10<sup>4</sup> m. Leave it as 30 and the answer is off by a factor of a million.</li>
+  </ul>
+</section>
+
+<section class="card sum" aria-labelledby="h-now">
+  <div class="k">Your turn</div>
+  <h2 id="h-now">Now do it</h2>
+  <div class="cta">
+    <p>You just watched HW8 9.27. Do 9.25, 9.29 and 9.30(a) cold in your Playbook, on paper first, then check each answer there.</p>
+    <a class="btn" href="../final-playbook/#antennas">Open the Playbook: Antennas</a>
+  </div>
+</section>
+
+<footer>Built from your EE 370 Final Playbook (Antennas tab) and the Learn the Homework unit on antenna links. The concept scenes use that unit's 50 W link, and the worked example is HW8 9.27.</footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var PI = Math.PI, C = 3e8;
+  var E = 'var(--e)', H = 'var(--h)', A = 'var(--accent)', INK = 'var(--ink)', MUT = 'var(--muted)', RULE = 'var(--rule)', CARD = 'var(--card)', BAD = 'var(--bad)', PAPER = 'var(--paper)';
+
+  /* ---------- physics (course formulas) ---------- */
+  function Sdens(Pt, Gt, R) { return Pt * Gt / (4 * PI * R * R); }            // S = Pt Gt / (4 pi R^2)
+  function Aeff(lam, G) { return lam * lam * G / (4 * PI); }                  // Ae = lambda^2 G / (4 pi)
+  function pathF(lam, R) { var x = lam / (4 * PI * R); return x * x; }        // (lambda / 4 pi R)^2
+  function friis(Pt, Gt, Gr, lam, R) { return Pt * Gt * Gr * pathF(lam, R); } // Prec = Pt Gt Gr (lambda / 4 pi R)^2
+  function dB(x) { return 10 * Math.log(x) / Math.LN10; }
+  function fromdB(d) { return Math.pow(10, d / 10); }
+  function dBm(P) { return dB(P / 1e-3); }
+  function Fhalf(th) { var s = Math.sin(th); if (Math.abs(s) < 1e-6) return 0; var c = Math.cos(PI / 2 * Math.cos(th)) / s; return c * c; } // half-wave dipole pattern
+
+  /* the running link from the Learn the Homework unit: 50 W, two lossless half-wave dipoles, 300 MHz, 4 km */
+  var LINK = { Pt: 50, Gt: 1.64, Gr: 1.64, lam: 1, R: 4000 };
+  /* the worked example: HW8 9.27 */
+  var HW = { Pt: 1e3, Gt: 1.64, Gr: 2, f: 50e6, R: 3e4 };
+
+  /* ---------- small helpers ---------- */
+  function clamp(x, a, b) { return x < a ? a : (x > b ? b : x); }
+  function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
+  function ease(x) { return x * x * (3 - 2 * x); }
+  function lerp(a, b, x) { return a + (b - a) * x; }
+  function n(x) { return String(Math.round(x * 100) / 100); }
+  function escx(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function sci(v, d) {
+    if (d == null) d = 2;
+    if (!isFinite(v) || v === 0) return '0';
+    var e = Math.floor(Math.log(Math.abs(v)) / Math.LN10 + 1e-12), m = v / Math.pow(10, e), ms = m.toFixed(d);
+    if (parseFloat(ms) >= 10) { e += 1; ms = (m / 10).toFixed(d); }
+    return ms + ' × 10^{' + (e < 0 ? '−' + (-e) : e) + '}';
+  }
+  function sig3(x) {
+    var a = Math.abs(x); if (a === 0) return '0';
+    var r = Number(a.toPrecision(3));
+    return r >= 100 ? r.toFixed(0) : r >= 10 ? r.toFixed(1) : r >= 1 ? r.toFixed(2) : a.toPrecision(3);
+  }
+  function eng(v, unit) {
+    var pre = [[1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p']];
+    if (!(v > 0)) return '0 n' + unit;
+    for (var i = 0; i < pre.length; i++) if (v >= pre[i][0] * 0.9995) return sig3(v / pre[i][0]) + ' ' + pre[i][1] + unit;
+    return sig3(v / 1e-12) + ' p' + unit;
+  }
+  function sdB(d, k) { if (k == null) k = 1; var s = Math.abs(d).toFixed(k); if (parseFloat(s) === 0) return s; return (d < 0 ? '−' : '+') + s; }
+  function fac(r) { return r >= 0.995 ? r.toFixed(2) : r.toPrecision(2); }
+
+  /* ---------- svg string builders ---------- */
+  // fmt: "_x" / "_{abc}" subscripts, "^{..}" superscripts, « » wraps a result in the accent colour
+  function fmt(s, size) {
+    var out = '', off = 0, last = 0, m, re = /([_^])(\{[^}]*\}|[A-Za-z0-9])|([«»])/g;
+    function plain(str) {
+      if (!str) return;
+      str = escx(str);
+      if (off !== 0) { out += '<tspan dy="' + n(-off) + '">' + str + '</tspan>'; off = 0; } else out += str;
+    }
+    while ((m = re.exec(s))) {
+      plain(s.slice(last, m.index)); last = re.lastIndex;
+      if (m[3]) { out += m[3] === '«' ? '<tspan fill="var(--accent)" font-weight="700">' : '</tspan>'; continue; }
+      var inner = m[2].charAt(0) === '{' ? m[2].slice(1, -1) : m[2];
+      var target = (m[1] === '_' ? 0.26 : -0.42) * size;
+      out += '<tspan dy="' + n(target - off) + '" font-size="' + n(size * 0.72) + '">' + escx(inner) + '</tspan>';
+      off = target;
+    }
+    plain(s.slice(last));
+    return out;
+  }
+  function T(x, y, s, o) {
+    o = o || {};
+    if (o.op != null && o.op <= 0.01) return '';
+    var size = o.size || 12;
+    return '<text x="' + n(x) + '" y="' + n(y) + '" font-size="' + size + '" fill="' + (o.fill || INK) + '"' +
+      (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + (o.w ? ' font-weight="' + o.w + '"' : '') + (o.mono ? ' class="mono"' : '') +
+      (o.op != null && o.op < 1 ? ' opacity="' + n(o.op) + '"' : '') +
+      (o.halo ? ' paint-order="stroke" stroke="var(--card)" stroke-width="3.5" stroke-linejoin="round"' : '') + '>' + fmt(s, size) + '</text>';
+  }
+  function tag(x, y, s, o) { o = o || {}; return T(x, y, s, { size: 10.5, fill: o.fill || MUT, mono: 1, anchor: o.anchor, op: o.op, halo: o.halo }); }
+  function ln(x1, y1, x2, y2, o) {
+    o = o || {};
+    if (o.op != null && o.op <= 0.01) return '';
+    return '<line x1="' + n(x1) + '" y1="' + n(y1) + '" x2="' + n(x2) + '" y2="' + n(y2) + '" stroke="' + (o.c || INK) + '" stroke-width="' + (o.w || 1.5) + '"' +
+      (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + (o.op != null && o.op < 1 ? ' opacity="' + n(o.op) + '"' : '') + ' stroke-linecap="round"/>';
+  }
+  function head(x2, y2, ang, c, sz) {
+    var p = function (a) { return n(x2 - sz * Math.cos(ang + a)) + ',' + n(y2 - sz * Math.sin(ang + a)); };
+    return '<polygon points="' + n(x2) + ',' + n(y2) + ' ' + p(0.42) + ' ' + p(-0.42) + '" fill="' + c + '"/>';
+  }
+  function arw(x1, y1, x2, y2, o) {
+    o = o || {};
+    if (o.op != null && o.op <= 0.01) return '';
+    var c = o.c || INK, ang = Math.atan2(y2 - y1, x2 - x1), sz = o.head || 6.5;
+    var s = ln(x1, y1, x2, y2, { c: c, w: o.w, dash: o.dash }) + head(x2, y2, ang, c, sz) + (o.both ? head(x1, y1, ang + PI, c, sz) : '');
+    return o.op != null && o.op < 1 ? '<g opacity="' + n(o.op) + '">' + s + '</g>' : s;
+  }
+  function rc(x, y, w, h, o) {
+    o = o || {};
+    if (o.op != null && o.op <= 0.01) return '';
+    return '<rect x="' + n(x) + '" y="' + n(y) + '" width="' + n(Math.max(w, 0)) + '" height="' + n(Math.max(h, 0)) + '" fill="' + (o.fill || 'none') + '"' +
+      (o.fop != null ? ' fill-opacity="' + o.fop + '"' : '') + (o.stroke ? ' stroke="' + o.stroke + '" stroke-width="' + (o.sw || 1.5) + '"' : '') +
+      (o.rx ? ' rx="' + o.rx + '"' : '') + (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + (o.op != null && o.op < 1 ? ' opacity="' + n(o.op) + '"' : '') + '/>';
+  }
+  function ci(cx, cy, r, o) {
+    o = o || {};
+    if (o.op != null && o.op <= 0.01) return '';
+    return '<circle cx="' + n(cx) + '" cy="' + n(cy) + '" r="' + n(Math.max(r, 0)) + '" fill="' + (o.fill || 'none') + '"' +
+      (o.fop != null ? ' fill-opacity="' + n(o.fop) + '"' : '') + (o.stroke ? ' stroke="' + o.stroke + '" stroke-width="' + (o.w || 1.5) + '"' : '') +
+      (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + (o.op != null && o.op < 1 ? ' opacity="' + n(o.op) + '"' : '') + '/>';
+  }
+  function dip(x, y, a, c, w) {
+    return ln(x, y - a, x, y - 2.2, { c: c, w: w || 3.2 }) + ln(x, y + 2.2, x, y + a, { c: c, w: w || 3.2 }) + '<circle cx="' + n(x) + '" cy="' + n(y) + '" r="1.7" fill="var(--ink)"/>';
+  }
+  // a wavefront arc of radius r centred on (cx,cy), opening toward +x, with half-height at most hh
+  function arc(cx, cy, r, hh, o) {
+    var a = Math.min(0.95, Math.asin(Math.min(1, hh / r)));
+    var x = cx + r * Math.cos(a), dy = r * Math.sin(a);
+    return '<path d="M' + n(x) + ' ' + n(cy - dy) + ' A' + n(r) + ' ' + n(r) + ' 0 0 1 ' + n(x) + ' ' + n(cy + dy) + '" fill="none" stroke="' + (o.c || E) + '" stroke-width="' + (o.w || 1.5) + '" opacity="' + n(o.op == null ? 1 : o.op) + '" stroke-linecap="round"/>';
+  }
+  function grp(k, inner) { if (k <= 0.01) return ''; return k >= 1 ? inner : '<g opacity="' + n(k) + '">' + inner + '</g>'; }
+
+  /* ---------- scenes ---------- */
+  var S_ISO = LINK.Pt / (4 * PI * LINK.R * LINK.R);
+  var S_LINK = Sdens(LINK.Pt, LINK.Gt, LINK.R);
+  var AE_LINK = Aeff(LINK.lam, LINK.Gr);
+  var P_LINK = friis(LINK.Pt, LINK.Gt, LINK.Gr, LINK.lam, LINK.R);
+
+  // 1. power spreads over a growing sphere
+  function s1(p, u, t) {
+    var cx = 104, cy = 106, K = 22, g = ease(seg(p, 0.05, 0.72)), R = lerp(0.3, 4, g), r = R * K;
+    var area = 4 * PI * R * R * 1e6, S = LINK.Pt / area, s = '', k;
+    s += ci(cx, cy, r, { fill: E, fop: clamp(0.05 + 0.5 * Math.pow(0.45 / R, 2), 0, 0.6) });
+    for (k = 0; k < 3; k++) { var fr = (t * 0.3 + k / 3) % 1; s += ci(cx, cy, fr * r, { stroke: E, w: 1, op: 0.45 * (1 - fr) }); }
+    s += ci(cx, cy, r, { stroke: E, w: 1.8 });
+    s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + n(r) + '" ry="' + n(r * 0.27) + '" fill="none" stroke="var(--e)" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>';
+    s += dip(cx, cy, 8, E);
+    if (r > 30) { s += arw(cx + 4, cy, cx + r - 1.5, cy, { c: INK, w: 1.3 }); s += T(cx + r / 2 + 2, cy - 6, 'R', { size: 12.5, w: 600, anchor: 'middle', halo: 1 }); }
+    s += T(cx, cy + 25, 'P_t = 50 W', { anchor: 'middle', fill: E, w: 600, size: 12, halo: 1 });
+    var fin = seg(p, 0.74, 0.84);
+    s += rc(cx + r - 2.5, cy - 8, 5, 16, { fill: H, op: fin });
+    var X = 214;
+    s += tag(X, 28, 'DISTANCE') + T(X, 47, 'R = ' + R.toFixed(2) + ' km', { size: 15, w: 600 });
+    s += tag(X, 76, 'SPHERE AREA 4πR²') + T(X, 95, sci(area) + ' m²', { size: 14, w: 600 });
+    s += tag(X, 124, 'POWER DENSITY') + T(X, 143, sci(S) + ' W/m²', { size: 14, w: 700, fill: E });
+    s += T(X, 160, 'S_{iso} = P_t / (4πR²)', { size: 11.5, fill: MUT });
+    s += T(X, 190, 'Each square meter', { size: 11.5, fill: H, op: fin }) + T(X, 205, 'out here gets this much.', { size: 11.5, fill: H, op: fin });
+    s += T(cx, 222, 'even spread, every direction', { anchor: 'middle', size: 11.5, fill: MUT });
+    return { svg: s };
+  }
+
+  // 2. gain concentrates the power toward the receiver (real half-wave dipole pattern)
+  function s2(p) {
+    var cx = 104, cy = 106, r4 = 88, r0 = 30, m = ease(seg(p, 0.18, 0.6)), G = 1 + (LINK.Gt - 1) * m, S = S_ISO * G, s = '', d;
+    s += ci(cx, cy, r4, { stroke: RULE, w: 1.5 });
+    s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + r4 + '" ry="' + n(r4 * 0.27) + '" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 4"/>';
+    s += T(cx, 12, 'sphere at R = 4 km', { anchor: 'middle', size: 11.5, fill: MUT });
+    var pts = '';
+    for (d = 0; d <= 360; d += 3) { var th = d * PI / 180, rr = r0 * (1 + m * (LINK.Gt * Fhalf(th) - 1)); pts += n(cx + rr * Math.sin(th)) + ',' + n(cy - rr * Math.cos(th)) + ' '; }
+    s += '<polygon points="' + pts + '" fill="var(--e)" fill-opacity="0.2" stroke="var(--e)" stroke-width="1.8" stroke-linejoin="round"/>';
+    s += ci(cx, cy, r0, { stroke: MUT, w: 1, dash: '3 3' });
+    s += ln(cx + r0 * G + 2, cy, cx + r4 - 5, cy, { c: E, w: 1.2, dash: '2 4', op: 0.8 });
+    s += arw(cx + 5, cy, cx + r0 * G, cy, { c: E, w: 2 });
+    s += dip(cx, cy, 8, E);
+    s += rc(cx + r4 - 2.5, cy - 8, 5, 16, { fill: H });
+    s += T(cx + r4 - 6, cy + 24, 'receiver', { anchor: 'end', size: 11.5, fill: H, halo: 1 });
+    s += T(cx, cy - r0 - 6 - 20 * m, m < 0.5 ? 'even spread' : 'dipole pattern', { anchor: 'middle', size: 11.5, fill: m < 0.5 ? MUT : E, halo: 1 });
+    var X = 214;
+    s += tag(X, 28, 'EVEN SPREAD') + T(X, 46, sci(S_ISO) + ' W/m²', { size: 12.5, fill: MUT });
+    s += tag(X, 76, 'TIMES GAIN G_t') + T(X, 98, '× ' + G.toFixed(2), { size: 18, w: 700, fill: E });
+    s += tag(X, 128, 'AT THE RECEIVER') + T(X, 148, 'S = ' + sci(S), { size: 14, w: 700, fill: A }) + T(X, 164, 'W/m²', { size: 12, fill: A });
+    var q = seg(p, 0.66, 0.78);
+    s += T(12, 214, 'Recap: G = ξD. Lossless means G = D.', { size: 11.5, op: q });
+    s += T(12, 230, 'A half-wave dipole has D = 1.64, which is 2.15 dB.', { size: 11.5, op: q });
+    return { svg: s };
+  }
+
+  // 3. the receiver catches an effective area's worth (drawn to scale, lambda = 1 m)
+  function s3(p, u, t) {
+    var sc = 120, rx = 150, cy = 96, s = '', k, side = Math.sqrt(AE_LINK) * sc;
+    for (k = -1; k < 4; k++) {
+      var x = ((t * 34) % 120) + k * 120;
+      if (x > 3 && x < 357) s += ln(x, 36, x, 152, { c: E, w: 2, op: 0.32 });
+      if (x + 60 > 3 && x + 60 < 357) s += ln(x + 60, 36, x + 60, 152, { c: E, w: 1, dash: '3 4', op: 0.28 });
+    }
+    s += T(12, 20, 'S = ' + sci(S_LINK) + ' W/m²', { size: 13, w: 700, fill: E });
+    s += T(348, 20, 'arriving wave, λ = 1 m', { size: 11.5, fill: MUT, anchor: 'end' });
+    var w = ease(seg(p, 0.18, 0.46)), pr = ease(seg(p, 0.5, 0.8)), sd = side * w;
+    if (w > 0) s += rc(rx - sd / 2, cy - sd / 2, sd, sd, { fill: H, fop: 0.16, stroke: H, sw: 1.6, dash: '5 3' });
+    s += dip(rx, cy, 30, H, 3);
+    s += T(rx, 170, 'A_e = λ²G_r / 4π', { anchor: 'middle', size: 12.5, w: 600, fill: H, halo: 1, op: w });
+    s += T(rx, 187, '= (1)²(1.64) / 4π = ' + sig3(AE_LINK * w * w) + ' m²', { anchor: 'middle', size: 12, fill: H, halo: 1, op: w });
+    var x0 = rx + side / 2 + 5;
+    if (pr > 0) s += arw(x0, cy, x0 + 36 * pr, cy, { c: A, w: 2.4 });
+    s += tag(232, 78, 'RECEIVED POWER', { op: pr, halo: 1 });
+    s += T(232, 97, 'P_{rec} = S · A_e', { size: 12.5, op: pr, halo: 1 });
+    s += T(232, 120, '= ' + eng(S_LINK * AE_LINK * pr, 'W'), { size: 18, w: 700, fill: A, op: pr, halo: 1 });
+    s += ln(12, 214, 72, 214, { c: INK, w: 1.3 }) + ln(12, 210, 12, 218, { c: INK, w: 1.3 }) + ln(72, 210, 72, 218, { c: INK, w: 1.3 });
+    s += T(80, 218, '0.5 m, drawn to scale', { size: 11.5, fill: MUT });
+    s += T(348, 218, 'thin wire, big window', { size: 11.5, fill: MUT, anchor: 'end', op: w });
+    return { svg: s };
+  }
+
+  // 4. S times Ae is the Friis formula
+  function s4(p) {
+    var s = '', a = ease(seg(p, 0.04, 0.18)), b = ease(seg(p, 0.2, 0.34)), c = ease(seg(p, 0.38, 0.54)), d = seg(p, 0.58, 0.66), e2 = seg(p, 0.7, 0.78), f = seg(p, 0.82, 0.9);
+    var x0 = LINK.lam / (4 * PI * LINK.R), pf = x0 * x0;
+    s += dip(24, 30, 11, E) + dip(336, 30, 11, H);
+    s += arc(24, 30, 12, 9, { op: 0.8 }) + arc(24, 30, 20, 11, { op: 0.55 }) + arc(24, 30, 28, 13, { op: 0.3 });
+    s += arw(58, 30, 322, 30, { c: MUT, w: 1.1, both: 1 });
+    s += T(190, 22, 'R = 4 km,  λ = 1 m', { anchor: 'middle', size: 11.5, fill: MUT });
+    s += T(12, 58, 'P_t = 50 W, G_t = 1.64', { size: 11.5, fill: E });
+    s += T(348, 58, 'G_r = 1.64', { size: 11.5, fill: H, anchor: 'end' });
+    s += grp(a, rc(12, 68, 160, 28, { fill: E, fop: 0.12, stroke: E, sw: 1.4, rx: 8 }) + T(92, 87, 'S = P_t G_t / (4πR²)', { anchor: 'middle', size: 12.5, w: 600, fill: E }));
+    s += T(180, 88, '×', { anchor: 'middle', size: 15, w: 600, op: b });
+    s += grp(b, rc(188, 68, 160, 28, { fill: H, fop: 0.12, stroke: H, sw: 1.4, rx: 8 }) + T(268, 87, 'A_e = λ² G_r / (4π)', { anchor: 'middle', size: 12.5, w: 600, fill: H }));
+    s += grp(c, ln(92, 98, 150, 112, { c: MUT, w: 1.2 }) + ln(268, 98, 210, 112, { c: MUT, w: 1.2 }) +
+      rc(30, 112, 300, 34, { fill: A, fop: 0.13, stroke: A, sw: 1.6, rx: 9 }) +
+      T(180, 134, 'P_{rec} = P_t G_t G_r (λ / 4πR)²', { anchor: 'middle', size: 15, w: 700, fill: A }));
+    s += T(180, 166, 'because 4πR² × 4π = (4πR)²', { anchor: 'middle', size: 12.5, w: 600, op: d });
+    s += T(180, 192, '(λ / 4πR)² = (' + sci(x0) + ')² = ' + sci(pf), { anchor: 'middle', size: 12, op: e2 });
+    s += T(180, 216, 'P_{rec} = (50)(1.64)(1.64)(' + sci(pf) + ') = «' + eng(P_LINK, 'W') + '»', { anchor: 'middle', size: 12, op: f });
+    return { svg: s };
+  }
+
+  // 5. distance (slider: R)
+  function s5(p, u, t) {
+    var R = u != null ? u : lerp(4, 8, ease(seg(p, 0.22, 0.68)));
+    var X = function (r) { return 28 + r * 19.5; }, Y = function (P) { return 206 - P / 220 * 98; };
+    var nW = function (r) { return friis(LINK.Pt, LINK.Gt, LINK.Gr, LINK.lam, r * 1000) * 1e9; };
+    var P = nW(R), P4 = nW(4), ratio = P / P4, s = '', k, xr = X(R);
+    s += dip(28, 50, 12, E);
+    for (k = 0; k < 14; k++) {
+      var rr = ((t * 22) % 26) + k * 26 + 8;
+      if (rr < xr - 28 - 7) s += arc(28, 50, rr, 15, { op: clamp(0.85 * Math.pow(34 / rr, 1.1), 0.1, 0.85) });
+    }
+    s += dip(xr, 50, 12, H);
+    s += T(clamp(xr, 66, 316), 26, 'R = ' + R.toFixed(1) + ' km', { anchor: 'middle', size: 13, w: 700, fill: H });
+    s += T(6, 84, 'P_t = 50 W', { size: 11.5, fill: E, w: 600 });
+    [100, 200].forEach(function (g) { s += ln(X(2) - 5, Y(g), 168, Y(g), { c: RULE, w: 1 }) + T(X(2) - 9, Y(g) + 4, g + ' nW', { anchor: 'end', size: 10.5, fill: MUT }); });
+    s += ln(X(2) - 5, 206, 346, 206, { c: INK, w: 1.3 });
+    [2, 4, 8, 16].forEach(function (r) { s += ln(X(r), 206, X(r), 210, { c: INK, w: 1.3 }) + T(X(r), 222, String(r), { anchor: 'middle', size: 11, fill: MUT }); });
+    s += T(318, 222, 'R in km', { anchor: 'end', size: 11, fill: MUT });
+    var d = '';
+    for (var r = 2; r <= 16.001; r += 0.25) d += (r === 2 ? 'M' : 'L') + n(X(r)) + ' ' + n(Y(nW(r)));
+    s += '<path d="' + d + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>';
+    s += ci(X(4), Y(P4), 4, { stroke: MUT, w: 1.5, fill: CARD });
+    if (Math.abs(R - 4) > 0.45) s += T(X(4) - 7, Y(P4) + 15, '4 km: ' + eng(P4 * 1e-9, 'W'), { anchor: 'end', size: 11, fill: MUT, halo: 1 });
+    s += ln(xr, 65, xr, Y(P) - 6, { c: H, w: 1, dash: '2 3', op: 0.75 });
+    s += ci(xr, Y(P), 5, { fill: A, stroke: CARD, w: 1.5 });
+    s += T(350, 116, 'P_{rec} = ' + eng(P * 1e-9, 'W'), { anchor: 'end', size: 16, w: 700, fill: A, halo: 1 });
+    s += T(350, 136, '× ' + fac(ratio) + ' of the 4 km value', { anchor: 'end', size: 11.5, halo: 1 });
+    s += T(350, 155, sdB(dB(ratio)) + ' dB', { anchor: 'end', size: 13.5, w: 700, halo: 1 });
+    return { svg: s, val: R };
+  }
+
+  // 6. frequency with the gains held fixed (slider: f)
+  function s6(p, u, t) {
+    var f = u != null ? u : lerp(300, 600, ease(seg(p, 0.22, 0.68)));
+    var l = 300 / f, sc = 100, Ae = Aeff(l, LINK.Gr), P = S_LINK * Ae, ratio = P / P_LINK, Pmax = S_LINK * Aeff(1.5, LINK.Gr), s = '', x;
+    s += T(20, 22, 'f = ' + Math.round(f) + ' MHz', { size: 14.5, w: 700 });
+    s += T(132, 22, 'gains stay 1.64', { size: 11.5, fill: MUT });
+    var d = '';
+    for (x = 20; x <= 224; x += 2) d += (x === 20 ? 'M' : 'L') + x + ' ' + n(56 - 13 * Math.sin(2 * PI * (x - 20) / (l * sc) - t * 2.4));
+    s += '<path d="' + d + '" fill="none" stroke="var(--e)" stroke-width="2" stroke-linejoin="round"/>';
+    var x2 = 20 + l * sc;
+    s += ln(20, 84, x2, 84, { c: INK, w: 1.3 }) + ln(20, 80, 20, 88, { c: INK, w: 1.3 }) + ln(x2, 80, x2, 88, { c: INK, w: 1.3 });
+    s += T(clamp((20 + x2) / 2, 52, 190), 102, 'λ = ' + l.toFixed(2) + ' m', { anchor: 'middle', size: 12.5, w: 600 });
+    var rcx = 296, rcy = 62, side = Math.sqrt(Ae) * sc, hl = Math.max(l / 4 * sc, 4);
+    s += rc(rcx - side / 2, rcy - side / 2, side, side, { fill: H, fop: 0.16, stroke: H, sw: 1.5, dash: '5 3' });
+    s += dip(rcx, rcy, hl, H, 2.6);
+    s += T(rcx, rcy + Math.max(hl, side / 2) + 16, 'window A_e', { anchor: 'middle', size: 11.5, fill: H });
+    s += ln(14, 138, 346, 138, { c: RULE, w: 1 });
+    s += T(20, 156, 'S at the receiver = ' + sci(S_LINK) + ' W/m²', { size: 11.5, fill: MUT }) + T(346, 156, 'no f in it', { anchor: 'end', size: 11.5, fill: MUT });
+    s += T(20, 176, 'A_e = λ²G_r / 4π = ' + sig3(Ae) + ' m²', { size: 12.5, fill: H, w: 600 });
+    s += T(20, 202, 'P_{rec} = ' + eng(P, 'W'), { size: 16, w: 700, fill: A });
+    s += T(346, 202, '× ' + fac(ratio) + ' of the 300 MHz value', { anchor: 'end', size: 11.5 });
+    s += rc(20, 212, 326, 8, { fill: RULE, rx: 4 }) + rc(20, 212, Math.max(326 * P / Pmax, 3), 8, { fill: A, rx: 4 });
+    var xm = 20 + 326 * P_LINK / Pmax; s += ln(xm, 209, xm, 223, { c: INK, w: 1.2 });
+    s += T(xm + 5, 232, '300 MHz', { size: 10.5, fill: MUT });
+    return { svg: s, val: f };
+  }
+
+  // 7. the same link in dB (slider: Gr in dB)
+  function s7(p, u) {
+    var gr = u != null ? u : 2.15, s = '';
+    var Y = function (d) { return 112 - d * 1.4; };
+    var pt = dBm(LINK.Pt), gt = dB(LINK.Gt), pf = dB(pathF(LINK.lam, LINK.R)), l1 = pt, l2 = l1 + gt, l3 = l2 + pf, l4 = l3 + gr;
+    var a = ease(seg(p, 0.04, 0.16)), b = ease(seg(p, 0.2, 0.3)), c = ease(seg(p, 0.34, 0.58)), d = ease(seg(p, 0.62, 0.72)), e2 = ease(seg(p, 0.76, 0.86));
+    [[60, '1 kW'], [30, '1 W'], [0, '1 mW'], [-30, '1 µW'], [-60, '1 nW']].forEach(function (g) {
+      s += ln(62, Y(g[0]), 352, Y(g[0]), { c: g[0] === 0 ? MUT : RULE, w: 1 });
+      s += T(28, Y(g[0]) + 4, (g[0] > 0 ? '+' : g[0] < 0 ? '−' : '') + Math.abs(g[0]), { anchor: 'end', size: 10.5, fill: MUT });
+      s += T(32, Y(g[0]) + 4, g[1], { size: 10.5, fill: MUT });
+    });
+    s += T(28, 13, 'dBm', { anchor: 'end', size: 10.5, fill: MUT });
+    var dg = gr - 2.15;
+    s += T(352, 13, Math.abs(dg) < 0.02 ? '+3 dB on G_r doubles P_{rec}' : 'G_r ' + sdB(dg, 2) + ' dB, so P_{rec} × ' + fac(fromdB(dg)), { anchor: 'end', size: 11.5, fill: MUT, op: seg(p, 0.88, 0.95) });
+    function bar(cx, from, to, color, k) { if (k <= 0) return ''; var y1 = Y(from), y2 = Y(lerp(from, to, k)); return rc(cx - 15, Math.min(y1, y2), 30, Math.max(Math.abs(y2 - y1), 2), { fill: color, rx: 2 }); }
+    function link(xa, xb, lvl, k) { return ln(xa + 15, Y(lvl), xb - 15, Y(lvl), { c: MUT, w: 1, dash: '2 3', op: k }); }
+    function L(x, y, str, fill, k) { return T(x, y, str, { anchor: 'middle', size: 11.5, w: 700, halo: 1, fill: fill, op: k }); }
+    var c1 = 92, c2 = 148, c3 = 204, c4 = 260, c5 = 316;
+    s += bar(c1, 0, l1, E, a) + L(c1, Y(l1) - 6, pt.toFixed(1) + ' dBm', E, seg(a, 0.7, 1));
+    s += link(c1, c2, l1, b) + bar(c2, l1, l2, E, b) + L(c2, Y(l1) + 15, sdB(gt, 2) + ' dB', E, seg(b, 0.7, 1));
+    s += link(c2, c3, l2, c > 0 ? 1 : 0) + bar(c3, l2, l3, BAD, c) + L(c3, Y(l3) + 15, sdB(pf) + ' dB', BAD, seg(c, 0.85, 1));
+    s += link(c3, c4, l3, d) + bar(c4, l3, l4, H, d) + L(c4, Y(l4) - 6, sdB(gr, 2) + ' dB', H, seg(d, 0.7, 1));
+    s += link(c4, c5, l4, e2) + bar(c5, 0, l4, A, e2) + L(c5, Y(l4) + 15, sdB(l4) + ' dBm', A, seg(e2, 0.7, 1));
+    s += T(c5, Y(l4) + 30, '= ' + eng(fromdB(l4) * 1e-3, 'W'), { anchor: 'middle', size: 12.5, w: 700, fill: A, halo: 1, op: seg(e2, 0.7, 1) });
+    s += T(c1, 230, 'P_t', { anchor: 'middle', size: 12, fill: E, w: 600 }) + T(c2, 230, '+ G_t', { anchor: 'middle', size: 12, fill: E, w: 600 }) +
+      T(c3, 230, '(λ/4πR)²', { anchor: 'middle', size: 12, fill: BAD, w: 600 }) + T(c4, 230, '+ G_r', { anchor: 'middle', size: 12, fill: H, w: 600 }) +
+      T(c5, 230, 'P_{rec}', { anchor: 'middle', size: 12, fill: A, w: 600 });
+    return { svg: s, val: gr };
+  }
+
+  // 8. solving for the unknown
+  function s8(p) {
+    var pf = pathF(LINK.lam, LINK.R), s = '';
+    var Pt = 100e-9 / (LINK.Gt * LINK.Gr * pf);
+    var Rmax = LINK.lam / (4 * PI) * Math.sqrt(LINK.Pt * LINK.Gt * LINK.Gr / 10e-9);
+    var rows = [
+      { tag: 'FIND THE RECEIVED POWER', f: '«P_{rec}» = P_t G_t G_r (λ / 4πR)²', note: '50 W, half-wave dipoles, 300 MHz, 4 km', res: eng(P_LINK, 'W') },
+      { tag: 'FIND THE POWER YOU NEED', f: '«P_t» = P_{rec} / [G_t G_r (λ / 4πR)²]', note: 'same link, but you need 100 nW', res: sig3(Pt) + ' W' },
+      { tag: 'FIND THE LONGEST DISTANCE', f: '«R» = (λ / 4π) √(P_t G_t G_r / P_{rec})', note: '50 W, and you need at least 10 nW', res: (Rmax / 1000).toFixed(2) + ' km' }
+    ];
+    rows.forEach(function (r, i) {
+      var k = ease(seg(p, 0.04 + i * 0.27, 0.16 + i * 0.27)), k2 = seg(p, 0.18 + i * 0.27, 0.26 + i * 0.27), y = 8 + i * 66;
+      s += grp(k, rc(10, y, 340, 58, { fill: PAPER, stroke: RULE, sw: 1, rx: 9 }) + tag(20, y + 16, r.tag) +
+        T(20, y + 36, r.f, { size: 12.5, w: 500 }) + T(20, y + 51, r.note, { size: 11.5, fill: MUT }));
+      s += T(340, y + 38, r.res, { anchor: 'end', size: 15.5, w: 700, fill: A, op: k * k2 });
+    });
+    s += T(180, 224, 'One formula. Solve for the letter you are missing.', { anchor: 'middle', size: 12, fill: MUT, op: seg(p, 0.84, 0.92) });
+    return { svg: s };
+  }
+
+  // 9. worked example HW8 9.27: the five inputs
+  function s9(p, u, t) {
+    var s = '', lam = C / HW.f, k;
+    s += T(8, 15, 'station: half-wave dipole, 1 kW', { size: 11.5, fill: E, w: 600 });
+    s += T(352, 15, 'home antenna, 3 dB', { anchor: 'end', size: 11.5, fill: H, w: 600 });
+    s += dip(20, 42, 11, E) + dip(340, 42, 11, H);
+    for (k = 0; k < 3; k++) { var rr = ((t * 9) % 9) + 10 + k * 9; s += arc(20, 42, rr, 10 + k, { op: 0.8 - k * 0.24 }); }
+    s += arw(54, 42, 326, 42, { c: MUT, w: 1.1, both: 1 });
+    s += T(190, 36, '30 km at 50 MHz', { anchor: 'middle', size: 12, w: 600 });
+    s += tag(52, 72, 'GIVEN') + tag(192, 72, 'USE IN FRIIS');
+    var rows = [
+      ['P_t', '1 kW', '«10^{3} W»'],
+      ['G_t', 'half-wave dipole', '«' + HW.Gt.toFixed(2) + '»  (lossless)'],
+      ['G_r', '3 dB', '10^{3/10} = «' + HW.Gr.toFixed(1) + '»'],
+      ['R', '30 km', '«3 × 10^{4} m»'],
+      ['λ', 'c / f at 50 MHz', '3×10^{8} / 50×10^{6} = «' + lam.toFixed(0) + ' m»']
+    ];
+    rows.forEach(function (r, i) {
+      var y = 94 + i * 26, k1 = seg(p, 0.08 + i * 0.15, 0.14 + i * 0.15), k2 = seg(p, 0.14 + i * 0.15, 0.2 + i * 0.15);
+      s += ln(12, y - 17, 348, y - 17, { c: RULE, w: 1 });
+      s += T(12, y, r[0], { size: 14, w: 700, op: k1 }) + T(52, y, r[1], { size: 12, op: k1 });
+      s += T(176, y, '→', { size: 12, fill: MUT, op: k2 }) + T(192, y, r[2], { size: 12.5, op: k2 });
+    });
+    s += T(180, 229, 'dB becomes a plain number. km becomes m.', { anchor: 'middle', size: 11.5, fill: MUT, op: seg(p, 0.84, 0.92) });
+    return { svg: s };
+  }
+
+  // 10. worked example HW8 9.27: path factor, Friis, answer, check
+  function s10(p) {
+    var lam = C / HW.f, x0 = lam / (4 * PI * HW.R), pf = x0 * x0, P = HW.Pt * HW.Gt * HW.Gr * pf, S = Sdens(HW.Pt, HW.Gt, HW.R), Ae = Aeff(lam, HW.Gr), s = '';
+    var k = function (i) { return seg(p, 0.04 + i * 0.115, 0.11 + i * 0.115); };
+    s += tag(14, 18, 'PATH FACTOR', { op: k(0) });
+    s += T(14, 38, '(λ / 4πR)² = (6 / (4π × 3×10^{4}))²', { size: 12.5, op: k(0) });
+    s += T(14, 58, '= (' + sci(x0) + ')² = «' + sci(pf) + '»', { size: 12.5, op: k(1) });
+    s += tag(14, 82, 'FRIIS', { op: k(2) });
+    s += T(14, 102, 'P_{rec} = P_t G_t G_r (λ / 4πR)²', { size: 12.5, op: k(2) });
+    s += T(14, 122, '= (10^{3})(1.64)(2)(' + sci(pf) + ')', { size: 12.5, op: k(3) });
+    s += grp(k(4), rc(14, 134, 332, 36, { fill: 'var(--accent-soft)', stroke: A, sw: 1.6, rx: 9 }) +
+      T(180, 157, 'P_{rec} = ' + sci(P, 1) + ' W = ' + (P * 1e6).toFixed(2) + ' µW', { anchor: 'middle', size: 15.5, w: 700, fill: A }));
+    s += tag(14, 190, 'CHECK WITH THE TWO-STEP ROUTE', { op: k(5) });
+    s += T(14, 208, 'S · A_e = (' + sci(S) + ')(' + Ae.toFixed(2) + ') = ' + sci(S * Ae, 1) + ' W. Same.', { size: 12, op: k(5) });
+    s += T(14, 228, 'A kilowatt goes out. Under a microwatt arrives.', { size: 11.5, fill: MUT, op: k(6) });
+    return { svg: s };
+  }
+
+  var scenes = [
+    { title: 'Power spreads over a sphere', dur: 11000, draw: s1,
+      cap: 'A transmitter\'s power spreads out over a sphere. The farther out you go, the bigger the sphere, so each square meter gets less.',
+      tex: 'S_{iso} = \\frac{P_t}{4\\pi R^2}\\quad\\left[\\frac{\\text{W}}{\\text{m}^2}\\right]', plain: 'S_iso = P_t / (4πR²)   [W/m²]' },
+    { title: 'Gain aims it', dur: 11000, draw: s2,
+      cap: 'A real antenna aims its power. The gain is how many times stronger it is toward the receiver than an even spread.',
+      tex: 'S = \\frac{P_t\\,G_t}{4\\pi R^2},\\qquad G = \\xi D', plain: 'S = P_t G_t / (4πR²),   G = ξD' },
+    { title: 'The receiver is a window', dur: 12000, draw: s3,
+      cap: 'The receiving antenna acts like a window of area A<sub>e</sub>. The power density passing through that window is the power you receive.',
+      tex: 'A_e = \\frac{\\lambda^2\\,G_r}{4\\pi},\\qquad P_{rec} = S\\,A_e', plain: 'A_e = λ² G_r / (4π),   P_rec = S A_e' },
+    { title: 'Friis in one line', dur: 13000, draw: s4,
+      cap: 'Multiply those two steps and you have the Friis formula. Notice the whole 4πR ends up squared.',
+      tex: '\\frac{P_{rec}}{P_t} = G_t\\,G_r\\left(\\frac{\\lambda}{4\\pi R}\\right)^2', plain: 'P_rec / P_t = G_t G_r (λ / 4πR)²' },
+    { title: 'Distance', dur: 12000, draw: s5,
+      cap: 'Distance is squared. Double R and the received power drops to a quarter, which is 6 dB less.',
+      tex: 'R \\to 2R \\quad\\Rightarrow\\quad P_{rec} \\to \\frac{P_{rec}}{4}\\quad(-6\\ \\text{dB})', plain: 'R → 2R   ⇒   P_rec → P_rec / 4   (−6 dB)',
+      ctl: { label: 'Distance R', min: 2, max: 16, step: 0.5, out: function (v) { return v.toFixed(1) + ' km'; }, hint: 'Drag it. Every doubling costs a factor of 4.' } },
+    { title: 'Frequency', dur: 12000, draw: s6,
+      cap: 'Same gains, higher frequency. The wavelength shrinks, so the receiver\'s window shrinks and less power arrives.',
+      tex: 'f \\to 2f\\ \\ (\\text{same gains}) \\quad\\Rightarrow\\quad P_{rec} \\to \\frac{P_{rec}}{4}', plain: 'f → 2f (same gains)   ⇒   P_rec → P_rec / 4',
+      ctl: { label: 'Frequency f', min: 200, max: 1200, step: 10, out: function (v) { return Math.round(v) + ' MHz'; }, hint: 'Drag it. S never changes. Only the window does.' } },
+    { title: 'The same link in dB', dur: 13000, draw: s7,
+      cap: 'In dB the multiplying turns into adding. The gains add a little, and the path factor takes away a lot.',
+      tex: '\\begin{aligned}P_{rec}[\\text{dBm}] &= P_t[\\text{dBm}] + G_t[\\text{dB}] + G_r[\\text{dB}]\\\\ &\\quad + 10\\log_{10}\\!\\left(\\tfrac{\\lambda}{4\\pi R}\\right)^{2}\\end{aligned}',
+      plain: 'P_rec [dBm] = P_t [dBm] + G_t [dB] + G_r [dB] + 10 log10 (λ / 4πR)²',
+      ctl: { label: 'Receive gain G<sub>r</sub>', min: 0, max: 20, step: 0.05, out: function (v) { return v.toFixed(2) + ' dB = × ' + sig3(fromdB(v)); }, hint: 'Add 3 dB and the received power doubles.' } },
+    { title: 'Solving for the unknown', dur: 13000, draw: s8,
+      cap: 'Every Friis question is this one formula. Find the letter you are missing and solve for it.',
+      tex: 'P_t = \\frac{P_{rec}}{G_t G_r\\left(\\frac{\\lambda}{4\\pi R}\\right)^2},\\qquad R = \\frac{\\lambda}{4\\pi}\\sqrt{\\frac{P_t G_t G_r}{P_{rec}}}',
+      plain: 'P_t = P_rec / [ G_t G_r (λ / 4πR)² ],   R = (λ / 4π) √( P_t G_t G_r / P_rec )' },
+    { title: 'Worked example, HW8 9.27: the inputs', dur: 13000, draw: s9,
+      cap: 'Now HW8 9.27 the way you would write it on the exam. First list the five inputs in SI units.',
+      tex: 'P_t\\,[\\text{W}]\\quad G_t,G_r\\,[\\text{plain}]\\quad \\lambda,R\\,[\\text{m}]', plain: 'P_t [W]   G_t, G_r [plain numbers]   λ, R [m]' },
+    { title: 'Worked example, HW8 9.27: the answer', dur: 14000, draw: s10,
+      cap: 'Compute the path factor on its own, then multiply the four pieces. The home antenna receives 0.83 µW.',
+      tex: 'P_{rec} = 8.3\\times10^{-7}\\ \\text{W} = 0.83\\ \\mu\\text{W}', plain: 'P_rec = 8.3 × 10^-7 W = 0.83 µW' }
+  ];
+
+  /* ---------- player ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), capk = $('capk'), capt = $('capt'), eq = $('eq'), prog = $('prog'), knob = $('knob'), ctl = $('ctl'), ctlL = $('ctl-l'), ctlO = $('ctl-o'), ctlH = $('ctl-h');
+  var playB = $('play'), playIc = $('play-ic'), playTx = $('play-tx'), bigplay = $('bigplay'), dots = $('dots'), count = $('count');
+  var IC_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>', IC_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
+  var st = { i: 0, t: scenes[0].dur, playing: false, speed: 1, user: null, started: false, finished: false, reduced: false, seen: {} };
+  var raf = 0, last = 0;
+
+  function typeset(root) {
+    if (!window.katex) return;
+    var els = (root || document).querySelectorAll('.tex[data-tex]:not(.done)');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      try {
+        var html = window.katex.renderToString(el.getAttribute('data-tex'), { displayMode: el.classList.contains('blk'), throwOnError: true });
+        el.innerHTML = html; el.classList.add('done');
+      } catch (err) { /* keep the plain text */ }
+    }
+  }
+  window.__tex = function () { typeset(document); };
+
+  function draw() {
+    var sc = scenes[st.i], p = clamp(st.t / sc.dur, 0, 1);
+    var res = sc.draw(p, st.user, st.t / 1000);
+    stage.innerHTML = res.svg;
+    prog.style.width = (p * 100).toFixed(1) + '%';
+    if (sc.ctl) {
+      var v = res.val;
+      if (document.activeElement !== ctl || st.user == null) ctl.value = String(v);
+      ctlO.textContent = sc.ctl.out(v);
+    }
+  }
+  function atEnd() { return st.t >= scenes[st.i].dur; }
+  function ui() {
+    var lastScene = st.i === scenes.length - 1;
+    playIc.innerHTML = st.playing ? IC_PAUSE : IC_PLAY;
+    playTx.textContent = st.playing ? 'Pause' : (st.finished ? 'Watch again' : 'Play');
+    playB.setAttribute('aria-label', st.playing ? 'Pause' : 'Play');
+    bigplay.hidden = st.started; $('stagewrap').classList.toggle('poster', !st.started && !st.reduced);
+    $('back').disabled = st.i === 0;
+    $('next').disabled = lastScene;
+    count.textContent = (st.i + 1) + ' / ' + scenes.length;
+    var bs = dots.children;
+    for (var k = 0; k < bs.length; k++) {
+      bs[k].setAttribute('aria-current', k === st.i ? 'true' : 'false');
+      bs[k].className = st.seen[k] ? 'seen' : '';
+    }
+  }
+  function showScene() {
+    var sc = scenes[st.i];
+    st.seen[st.i] = true;
+    capk.textContent = 'Scene ' + (st.i + 1) + ' of ' + scenes.length + ' · ' + sc.title;
+    capt.innerHTML = sc.cap;
+    stage.setAttribute('aria-label', sc.title + '. ' + capt.textContent);
+    eq.classList.remove('done'); eq.textContent = sc.plain; eq.setAttribute('data-tex', sc.tex); typeset(eq.parentNode);
+    if (sc.ctl) {
+      knob.hidden = false;
+      ctl.min = String(sc.ctl.min); ctl.max = String(sc.ctl.max); ctl.step = String(sc.ctl.step);
+      ctlL.innerHTML = sc.ctl.label; ctlH.textContent = sc.ctl.hint;
+    } else knob.hidden = true;
+    draw(); ui();
+  }
+  function setScene(i, t) {
+    st.i = clamp(i, 0, scenes.length - 1); st.user = null; st.finished = false;
+    st.t = t == null ? scenes[st.i].dur : t;
+    showScene();
+  }
+  function tick(now) {
+    raf = 0;
+    if (!st.playing) return;
+    var dt = Math.min(100, Math.max(0, now - last)); last = now;
+    st.t += dt * st.speed;
+    var sc = scenes[st.i];
+    if (st.t >= sc.dur) {
+      if (st.i < scenes.length - 1) { setScene(st.i + 1, 0); }
+      else { st.t = sc.dur; st.playing = false; st.finished = true; draw(); ui(); return; }
+    } else draw();
+    raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (st.reduced || st.playing) return;
+    if (atEnd()) {
+      if (st.finished) setScene(0, 0); else { st.user = null; st.t = 0; }
+    }
+    st.started = true; st.playing = true;
+    last = (window.performance && performance.now) ? performance.now() : Date.now();
+    draw(); ui();
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function pause() { if (!st.playing) return; st.playing = false; ui(); }
+  function toggle() { if (st.playing) pause(); else play(); }
+  function go(i) {
+    if (i < 0 || i > scenes.length - 1) return;
+    st.started = st.started || i !== st.i;
+    setScene(i, st.playing ? 0 : null);
+  }
+  function replay() { if (st.reduced) return; setScene(st.i, 0); st.playing = false; play(); }
+
+  // dots
+  scenes.forEach(function (sc, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', 'Scene ' + (i + 1) + ': ' + sc.title); b.title = sc.title;
+    b.appendChild(document.createElement('i'));
+    b.addEventListener('click', function () { go(i); });
+    dots.appendChild(b);
+  });
+
+  playB.addEventListener('click', toggle);
+  bigplay.addEventListener('click', function (ev) { ev.stopPropagation(); play(); });
+  $('stagewrap').addEventListener('click', toggle);
+  $('back').addEventListener('click', function () { go(st.i - 1); });
+  $('next').addEventListener('click', function () { go(st.i + 1); });
+  $('replay').addEventListener('click', replay);
+  var speedBs = document.querySelectorAll('.speed button');
+  Array.prototype.forEach.call(speedBs, function (b) {
+    b.addEventListener('click', function () {
+      st.speed = parseFloat(b.getAttribute('data-s')) || 1;
+      Array.prototype.forEach.call(speedBs, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
+  ctl.addEventListener('input', function () {
+    if (!scenes[st.i].ctl) return;
+    st.user = parseFloat(ctl.value); st.playing = false; st.started = true; st.t = scenes[st.i].dur;
+    draw(); ui();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var tg = ev.target, tn = tg && tg.tagName ? tg.tagName.toLowerCase() : '';
+    var isRange = tn === 'input';
+    if (ev.key === ' ' || ev.code === 'Space') {
+      if (tn === 'a') return;
+      ev.preventDefault(); toggle();
+    } else if (ev.key === 'ArrowRight' && !isRange) { ev.preventDefault(); go(st.i + 1); }
+    else if (ev.key === 'ArrowLeft' && !isRange) { ev.preventDefault(); go(st.i - 1); }
+  });
+  document.addEventListener('keyup', function (ev) {
+    // stop a focused button from also firing its click on Space
+    if ((ev.key === ' ' || ev.code === 'Space') && ev.target && ev.target.tagName && ev.target.tagName.toLowerCase() === 'button') ev.preventDefault();
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); });
+
+  // reduced motion: no autoplay, final frames only
+  function applyReduced(on) {
+    st.reduced = !!on;
+    document.body.classList.toggle('reduced', st.reduced);
+    $('rmnote').hidden = !st.reduced;
+    if (st.reduced) { st.playing = false; st.t = scenes[st.i].dur; draw(); ui(); }
+  }
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (mq) {
+    var onMq = function (e) { applyReduced(e.matches); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+  }
+
+  // test hook (read only helpers)
+  window.__friis = { scenes: scenes, state: st, play: play, pause: pause, go: go, replay: replay, setScene: setScene,
+    phys: { Sdens: Sdens, Aeff: Aeff, pathF: pathF, friis: friis, dB: dB, dBm: dBm, fromdB: fromdB }, fmt: { sci: sci, eng: eng, sig3: sig3, sdB: sdB } };
+
+  setScene(0, null);
+  applyReduced(mq ? mq.matches : false);
+  typeset(document);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1210 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Plane Waves from Zero</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow lesson column on engineering graph paper; each chapter unfolds in short beats, E in orange and H in blue throughout, matching the pen colors in the notes */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --ok:#0f7d4c; --ok-soft:#e1f3e9; --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --ok:#4fd1a2; --ok-soft:#15332b; --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --ok:#4fd1a2; --ok-soft:#15332b; --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+header.top .wrap{padding-block:28px 16px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+h1 .e{color:var(--e)} h1 .h{color:var(--h)}
+.lede{color:var(--muted);margin:0 0 14px;max-width:56ch}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;background:var(--card);padding:3px;gap:2px}
+.seg button{font:500 13px/1 var(--f-body);padding:7px 12px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+nav.chapters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.chapters .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.chapters .wrap::-webkit-scrollbar{display:none}
+.prog{height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip .n{font-family:var(--f-mono);margin-right:5px;opacity:.75}
+.chip.done{color:var(--ink)}
+.chip[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .wrap{padding-block:24px 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(27px,6vw,35px);line-height:1.12;margin:4px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:65ch}
+.big{font-size:19px;line-height:1.55}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+.ce{color:var(--e);font-weight:600} .ch-{color:var(--h);font-weight:600} .ca{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 16px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.35em 0 !important}
+.beat{scroll-margin-top:72px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.beat.reveal,.ch.enter{animation:fadeUp .4s ease-out both}
+.cont{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;font:600 15px/1.2 var(--f-body);padding:13px 16px;border-radius:12px;border:1.5px dashed var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer;margin:6px 0 22px}
+.cont:hover{border-style:solid}
+.callout{border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout ul{margin:0;padding-left:20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:20px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px}
+.check input{accent-color:var(--accent);width:18px;height:18px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.btnrow .lbl{font-size:13px;color:var(--muted);align-self:center;margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.syms{border-top:1px solid var(--rule);margin:8px 0 18px}
+.grp{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:16px 0 4px;border-bottom:1px solid var(--rule)}
+.sym{display:grid;grid-template-columns:46px 1fr auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.sym .s{font-family:var(--f-display);font-size:22px;font-weight:600;line-height:1}
+.sym .d{min-width:0}
+.sym .d b{display:block;font-weight:600;font-size:15.5px}
+.sym .d span{color:var(--muted);font-size:14.5px}
+.sym .u{font-family:var(--f-mono);font-size:13px;color:var(--ink);text-align:right;white-space:nowrap}
+.mx{display:grid;gap:12px;margin:16px 0}
+.mx .card .label{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mx .card p{margin:0;font-size:15.5px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:14px 0}
+.two .card{min-width:0}
+.two h4{margin:0 0 4px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.quiz{border:1.5px dashed var(--rule);border-radius:14px;padding:16px;margin:28px 0 8px}
+.quiz .kicker{color:var(--accent)}
+.quiz .q{font-weight:600;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:400 15px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-size:14.5px;margin:12px 0 0}
+.fb strong{font-weight:600}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;counter-reset:s}
+.step{counter-increment:s;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-width:0}
+.step::before{content:"Step " counter(s);display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step .why{color:var(--muted);font-size:14.5px;margin:0}
+.step.reveal{animation:fadeUp .35s ease-out both}
+.stepper-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.s-count{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.map{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}
+.map .node{font:500 13px/1.25 var(--f-body);padding:8px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--muted);transition:all .3s}
+.map .node.on{color:var(--ink);border-color:var(--ink)}
+.map .node.now{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.map .ar{color:var(--muted);font-size:13px}
+.result{border:2px solid var(--ink);border-radius:12px;padding:6px 14px;background:var(--card);margin:18px 0}
+.road{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.road button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;font:400 15.5px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.road .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:20px}
+.road .t{color:var(--muted);font-size:14px}
+details{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:12px 0}
+details summary{cursor:pointer;font-weight:600}
+details summary .kicker{display:block;margin-bottom:2px}
+details[open] summary{margin-bottom:8px}
+details .sol{border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
+.diagram{display:block;width:100%;max-width:480px;margin:14px auto}
+.diagram text{font-family:var(--f-body)}
+.flow{stroke-dasharray:7 6;animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-13}}
+.pager .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:22px 44px;border-top:1px solid var(--rule)}
+.pager .btn{max-width:48%}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Plane waves intro</div>
+  <h1>Plane <span class="e">W</span>a<span class="h">v</span>es from Zero</h1>
+  <p class="lede">Your lecture notes rebuilt as a lesson. Each chapter unfolds a few lines at a time, with something to see or play with at every step.</p>
+  <div class="seg" role="group" aria-label="Pacing"><button id="pace-on" aria-pressed="true">Step by step</button><button id="pace-off" aria-pressed="false">Show whole chapter</button></div>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Start">
+  <div class="kicker">Chapter 0</div>
+  <h2>What today was actually about</h2>
+  <div class="beat">
+  <p>Five pages of notes, one argument. Here is where it ends up:</p>
+  <p class="big">In empty space, Maxwell's equations force <span class="ce">E</span> and <span class="ch-">H</span> to travel together as a wave. The simplest version is a <b>uniform plane wave</b>: E points one way, H points perpendicular to it, both move forward together, and their sizes are locked in a fixed ratio called <b>η</b>.</p>
+  <svg class="diagram" viewBox="0 0 480 170" role="img" aria-label="Overview: E points up, H points sideways, the wave travels to the right, and E divided by H equals eta">
+    <style>.ot{fill:var(--ink);font-size:14px;font-weight:600}.ol{fill:var(--muted);font-size:12.5px}</style>
+    <line x1="60" y1="120" x2="420" y2="120" stroke="var(--rule)" stroke-width="1.5"/>
+    <path d="M60 120 C 90 60, 120 60, 150 120 S 210 180, 240 120 S 300 60, 330 120 S 390 180, 420 120" fill="none" stroke="var(--e)" stroke-width="2.5"/>
+    <path d="M60 120 C 90 90, 120 90, 150 120 S 210 150, 240 120 S 300 90, 330 120 S 390 150, 420 120" fill="none" stroke="var(--h)" stroke-width="2.5" opacity=".9"/>
+    <line x1="105" y1="120" x2="105" y2="76" stroke="var(--e)" stroke-width="3"/><polygon points="105,70 100,80 110,80" fill="var(--e)"/>
+    <text class="ot" x="112" y="78" style="fill:var(--e)">E</text>
+    <line x1="105" y1="120" x2="105" y2="98" stroke="var(--h)" stroke-width="3"/><polygon points="105,92 100,102 110,102" fill="var(--h)"/>
+    <text class="ot" x="86" y="104" style="fill:var(--h)">H</text>
+    <line x1="340" y1="40" x2="420" y2="40" stroke="var(--muted)" stroke-width="2"/><polygon points="428,40 418,35 418,45" fill="var(--muted)"/>
+    <text class="ol" x="380" y="30" text-anchor="middle">travels this way</text>
+    <text class="ot" x="240" y="160" text-anchor="middle">E ÷ H = η  (about 377 Ω in air)</text>
+  </svg>
+  <p>Everything in between is the proof. Tap any step to jump there, or just hit Next.</p>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>The symbols and units<br><span class="t">What every letter means, with a picture of each field</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Maxwell's four equations<br><span class="t">Divergence and curl you can drag around</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Phasors<br><span class="t">Why ∂/∂t turns into jω</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Two kinds of current<br><span class="t">A capacitor shows the difference</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Deriving the wave equation<br><span class="t">The curl-of-curl trick, step by step</span></span></button></li>
+    <li><button data-go="6"><span class="n">6</span><span>Lossless case and k<br><span class="t">Wavenumber, wavelength, speed of light</span></span></button></li>
+    <li><button data-go="7"><span class="n">7</span><span>Uniform plane waves<br><span class="t">What "uniform" buys you, and e<sup>−jkz</sup></span></span></button></li>
+    <li><button data-go="8"><span class="n">8</span><span>Getting H from E<br><span class="t">The determinant, the right-hand rule, and η</span></span></button></li>
+    <li><button data-go="9"><span class="n">9</span><span>Watch the wave<br><span class="t">The full picture, animated</span></span></button></li>
+    <li><button data-go="10"><span class="n">10</span><span>Practice and cheat sheet</span></button></li>
+  </ol>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="Symbols" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Meet the symbols</h2>
+  <div class="beat">
+  <p>Most confusion in this class is really "what does this letter mean?" confusion. So before any equations, here is what the four main fields actually look like. Tap each one.</p>
+  <div class="lab" id="fg">
+    <div class="lab-head"><span class="kicker">See it · the fields</span></div>
+    <div class="btnrow" id="fg-btns">
+      <button class="btn small" data-f="E" aria-pressed="true">E around a charge</button>
+      <button class="btn small" data-f="H" aria-pressed="false">H around a current</button>
+      <button class="btn small" data-f="J" aria-pressed="false">J in a wire</button>
+      <button class="btn small" data-f="DB" aria-pressed="false">D = εE and B = μH</button>
+    </div>
+    <canvas id="fg-cv" aria-label="Picture of the selected field"></canvas>
+    <p class="fb" id="fg-say" style="margin-bottom:0"></p>
+  </div>
+  </div>
+  <div class="beat">
+  <p>Now the full list from your notes, with units. Units are your best tool for catching mistakes.</p>
+  <div class="syms">
+    <div class="grp">Fields (things that exist at every point in space)</div>
+    <div class="sym"><span class="s ce">E</span><span class="d"><b>Electric field</b><span>Force per unit charge. Points the way a + charge would be pushed.</span></span><span class="u">V/m</span></div>
+    <div class="sym"><span class="s ch-">H</span><span class="d"><b>Magnetic field intensity</b><span>The magnetic field made by currents.</span></span><span class="u">A/m</span></div>
+    <div class="sym"><span class="s">D</span><span class="d"><b>Electric flux density</b><span>D = εE. The E field scaled by how the material responds.</span></span><span class="u">C/m²</span></div>
+    <div class="sym"><span class="s">B</span><span class="d"><b>Magnetic flux density</b><span>B = μH. 1 T = 1 Wb/m² = 10,000 gauss.</span></span><span class="u">T</span></div>
+    <div class="sym"><span class="s">J</span><span class="d"><b>Current density</b><span>Current through each square meter. In a conductor, J = σE.</span></span><span class="u">A/m²</span></div>
+    <div class="sym"><span class="s">ρ<sub>v</sub></span><span class="d"><b>Volume charge density</b><span>Charge packed into each cubic meter.</span></span><span class="u">C/m³</span></div>
+    <div class="grp">Material properties (constants for a given material)</div>
+    <div class="sym"><span class="s">ε</span><span class="d"><b>Permittivity</b><span>How strongly the material responds to E. ε = ε<sub>r</sub>ε<sub>0</sub>, with ε<sub>0</sub> = 8.85×10⁻¹² F/m.</span></span><span class="u">F/m</span></div>
+    <div class="sym"><span class="s">μ</span><span class="d"><b>Permeability</b><span>Same idea for magnetic fields. μ = μ<sub>r</sub>μ<sub>0</sub>, with μ<sub>0</sub> = 4π×10⁻⁷ H/m.</span></span><span class="u">H/m</span></div>
+    <div class="sym"><span class="s">σ</span><span class="d"><b>Conductivity</b><span>How easily charges flow. Copper is huge, glass is nearly zero.</span></span><span class="u">S/m</span></div>
+    <div class="grp">Wave quantities</div>
+    <div class="sym"><span class="s">ω</span><span class="d"><b>Angular frequency</b><span>ω = 2πf. Phase gained per second.</span></span><span class="u">rad/s</span></div>
+    <div class="sym"><span class="s">k</span><span class="d"><b>Wavenumber</b><span>Phase gained per meter. The "space version" of ω.</span></span><span class="u">rad/m</span></div>
+    <div class="sym"><span class="s">η</span><span class="d"><b>Intrinsic impedance</b> (eta)<span>The ratio E/H in a plane wave. About 377 Ω in free space.</span></span><span class="u">Ω</span></div>
+    <div class="sym"><span class="s">j</span><span class="d"><b>Imaginary unit</b><span>j = √−1. Engineers use j because i already means current.</span></span><span class="u">none</span></div>
+  </div>
+  </div>
+  <div class="beat">
+  <div class="callout">
+    <span class="label">Two fixes for your notes</span>
+    <ul>
+      <li><b>ρ<sub>v</sub> is C/m³, not C/m².</b> The v stands for volume. C/m² is surface charge, written ρ<sub>s</sub>.</li>
+      <li><b>ε in Ampère's law is the material's permittivity</b>, not "permittivity of free space." It only equals ε<sub>0</sub> when the wave is in vacuum (or air, close enough).</li>
+    </ul>
+  </div>
+  <div class="callout insight">
+    <span class="label">Watch out</span>
+    <p>The letter H shows up twice: the <b>H field</b> (units A/m) and the unit <b>henry</b> (H) inside μ's units, H/m. Different things.</p>
+  </div>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="a">
+    <div class="kicker">Quick check</div>
+    <p class="q">What are the units of E divided by H?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">Ω (ohms)</button>
+      <button class="opt" data-opt="b">A (amps)</button>
+      <button class="opt" data-opt="c">S/m</button>
+      <button class="opt" data-opt="d">No units</button>
+    </div>
+    <p class="fb" data-for="a" hidden><strong>Right.</strong> (V/m) ÷ (A/m) = V/A = Ω. Keep this in mind. By chapter 8 this ratio gets a name: η.</p>
+    <p class="fb" data-for="b" hidden>Not quite. Write it out: (V/m) ÷ (A/m). The meters cancel, leaving V/A. What is a volt per amp?</p>
+    <p class="fb" data-for="c" hidden>Not quite. S/m is conductivity. Write out (V/m) ÷ (A/m) and cancel the meters.</p>
+    <p class="fb" data-for="d" hidden>The meters cancel, but volts and amps don't. V/A is still a unit.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Maxwell" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Maxwell's four equations, in plain words</h2>
+  <div class="beat">
+  <p>Two pieces of notation come first, and they're both pictures. <b>∇·</b> (divergence) asks "how much does this field spread out from a point?" <b>∇×</b> (curl) asks "how much does this field swirl around a point?"</p>
+  <div class="lab" id="dc">
+    <div class="lab-head"><span class="kicker">Try it · drag the probe</span></div>
+    <div class="btnrow" id="dc-btns">
+      <button class="btn small" data-f="spread" aria-pressed="true">Spreading field</button>
+      <button class="btn small" data-f="swirl" aria-pressed="false">Swirling field</button>
+      <button class="btn small" data-f="uniform" aria-pressed="false">Uniform field</button>
+      <button class="btn small" data-f="mix" aria-pressed="false">Both at once</button>
+    </div>
+    <canvas id="dc-cv" aria-label="A vector field with a draggable circular probe; readouts show divergence and curl at the probe"></canvas>
+    <div class="readout">
+      <div><b>Divergence ∇· (spreading)</b><span id="dc-div"></span></div>
+      <div><b>Curl ∇× (swirling)</b><span id="dc-curl"></span></div>
+    </div>
+    <p class="fb" id="dc-say" style="margin-bottom:0"></p>
+  </div>
+  <p>Divergence is positive where arrows leave the probe circle more than they enter. Curl is nonzero where arrows run around the circle. A field can have one, both, or neither.</p>
+  </div>
+  <div class="beat">
+  <p>With those two ideas, each of Maxwell's equations is one sentence.</p>
+  <div class="mx">
+    <div class="card"><span class="label">Gauss's law</span>
+      <div class="eq">\[\nabla\cdot\Ev = \frac{\rho_v}{\epsilon}\]</div>
+      <p>E spreads out from charge. No charge at a point means no spreading there.</p></div>
+    <div class="card"><span class="label">Faraday's law</span>
+      <div class="eq">\[\nabla\times\Ev = -\mu\frac{\partial \Hv}{\partial t} = -\frac{\partial \Bv}{\partial t}\]</div>
+      <p>A magnetic field that changes in time makes E swirl around it. This is how generators and transformers work.</p></div>
+    <div class="card"><span class="label">No magnetic charge</span>
+      <div class="eq">\[\nabla\cdot\Hv = 0\]</div>
+      <p>Magnetic field lines never start or stop. They always close back on themselves.</p></div>
+    <div class="card"><span class="label">Ampère-Maxwell law</span>
+      <div class="eq">\[\nabla\times\Hv = \Jv + \epsilon\frac{\partial \Ev}{\partial t} = \Jv + \frac{\partial \Dv}{\partial t}\]</div>
+      <p>Two things make H swirl: real current J, and an E field that changes in time. That second term is called <b>displacement current</b>.</p></div>
+  </div>
+  </div>
+  <div class="beat">
+  <p>Look at the two curl equations side by side. Each one's left side is the other one's right side.</p>
+  <svg class="diagram" viewBox="0 0 480 220" role="img" aria-label="Loop: a changing H field creates a swirling E field through Faraday's law, and a changing E field creates a swirling H field through the Ampère-Maxwell law">
+    <style>.dn{fill:var(--card);stroke:var(--rule);stroke-width:1.5}.dt{fill:var(--ink);font-size:15px;font-weight:600}.dl{fill:var(--muted);font-size:12.5px}.ae{stroke:var(--e);fill:none;stroke-width:2.5}.ah{stroke:var(--h);fill:none;stroke-width:2.5}.he{fill:var(--e)}.hh{fill:var(--h)}</style>
+    <rect class="dn" x="20" y="80" width="150" height="60" rx="12"/>
+    <text class="dt" x="95" y="107" text-anchor="middle" style="fill:var(--h)">H changes</text>
+    <text class="dl" x="95" y="126" text-anchor="middle">in time</text>
+    <rect class="dn" x="310" y="80" width="150" height="60" rx="12"/>
+    <text class="dt" x="385" y="107" text-anchor="middle" style="fill:var(--e)">E changes</text>
+    <text class="dl" x="385" y="126" text-anchor="middle">in time</text>
+    <path class="ae flow" d="M110 76 C 160 10, 320 10, 368 70"/>
+    <polygon class="he" points="372,78 360,68 374,64"/>
+    <text class="dl" x="240" y="30" text-anchor="middle">Faraday: makes E swirl</text>
+    <path class="ah flow" d="M370 144 C 320 210, 160 210, 112 150"/>
+    <polygon class="hh" points="108,142 120,152 106,156"/>
+    <text class="dl" x="240" y="204" text-anchor="middle">Ampère-Maxwell: makes H swirl</text>
+  </svg>
+  <div class="callout insight">
+    <span class="label">The big idea</span>
+    <p>A changing H makes E. A changing E makes H. Each keeps regenerating the other, so they can travel through empty space with no charges or wires anywhere. That self-sustaining loop is an electromagnetic wave. The rest of the lecture is proving it with math.</p>
+  </div>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">Which term makes it possible for waves to exist in empty space, where there is no current at all?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">J, the conduction current</button>
+      <button class="opt" data-opt="b">ε ∂E/∂t, the displacement current</button>
+      <button class="opt" data-opt="c">ρ<sub>v</sub>/ε</button>
+      <button class="opt" data-opt="d">∇·H = 0</button>
+    </div>
+    <p class="fb" data-for="a" hidden>In empty space J = 0, so it can't be J doing the work.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> With J = 0, the only thing left to create H is a changing E. That term closes the loop in the diagram above.</p>
+    <p class="fb" data-for="c" hidden>Empty space has no charge, so ρ<sub>v</sub> = 0. It can't be this one.</p>
+    <p class="fb" data-for="d" hidden>That equation is true, but it only describes the shape of H. It doesn't create anything.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Phasors" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Phasors: why ∂/∂t becomes jω</h2>
+  <div class="beat">
+  <p>In this class every field oscillates at one single frequency ω. A field at some point might look like</p>
+  <div class="eq">\[E(t) = E_0\cos(\omega t + \phi)\]</div>
+  <p>ω is the same for everything. The only things that change from place to place are the <b>amplitude E<sub>0</sub></b> and the <b>phase φ</b>. So we store just those two numbers, packed into one complex number called the <b>phasor</b>:</p>
+  <div class="eq">\[\tilde{E} = E_0\, e^{j\phi} \qquad\text{and to get back:}\qquad E(t) = \text{Re}\{\tilde{E}\,e^{j\omega t}\}\]</div>
+  <p>The tilde (~) just means "this is a phasor." Picture it as an arrow. Multiplying by e<sup>jωt</sup> spins the arrow at speed ω, and the real signal is the arrow's shadow on the Re axis.</p>
+  <div class="lab" id="ph">
+    <div class="lab-head"><span class="kicker">Try it · the spinning arrow</span><button class="btn small play">Pause</button></div>
+    <canvas id="ph-cv" aria-label="Rotating phasor arrow with its real-part shadow traced over time below it"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>phasor and its real part E(t)</span><span><i class="sw" style="background:var(--accent)"></i>jω × phasor, which is dE/dt</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="ph-A">Amplitude E<sub>0</sub></label><output id="ph-Ao">0.80</output><input type="range" id="ph-A" min="0.3" max="1" step="0.01" value="0.8"></div>
+      <div class="ctrl"><label for="ph-phi">Phase φ</label><output id="ph-phio">30°</output><input type="range" id="ph-phi" min="-180" max="180" step="1" value="30"></div>
+      <div class="ctrl"><label for="ph-w">Frequency ω</label><output id="ph-wo">1.0</output><input type="range" id="ph-w" min="0.5" max="2.2" step="0.05" value="1"></div>
+      <label class="check"><input type="checkbox" id="ph-d"> Show the derivative (jω × phasor)</label>
+    </div>
+    <div class="readout">
+      <div><b>Phasor</b><span id="ph-r1">0.80∠30°</span></div>
+      <div><b>Time signal</b><span id="ph-r2">0.80 cos(ωt + 30°)</span></div>
+    </div>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>What multiplying by j does</h3>
+  <p>Before the trick, one picture to hold onto: <b>multiplying by j rotates an arrow by 90°</b>. Do it twice and you've turned 180°, which is the same as multiplying by −1. That's why j² = −1.</p>
+  <div class="lab" id="jr">
+    <div class="lab-head"><span class="kicker">Try it · keep multiplying by j</span><span><button class="btn small primary" id="jr-j">× j</button> <button class="btn small" id="jr-r">Reset</button></span></div>
+    <canvas id="jr-cv" aria-label="An arrow that rotates 90 degrees each time you multiply by j"></canvas>
+    <div class="readout"><div><b>So far</b><span id="jr-hist">1</span></div><div><b>Current value</b><span id="jr-val">j⁰ = 1</span></div></div>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>Here is the whole trick</h3>
+  <p>Take the time derivative of the spinning arrow:</p>
+  <div class="eq">\[\frac{\partial}{\partial t}\left(\tilde{E}\,e^{j\omega t}\right) = j\omega\,\tilde{E}\,e^{j\omega t}\]</div>
+  <p>So <b>taking ∂/∂t is the same as multiplying the phasor by jω</b>. The j rotates the arrow 90° ahead, and the ω stretches it. Scroll up and tick "show the derivative": the green arrow is always exactly 90° ahead, and its shadow is the slope of the orange curve.</p>
+  <p>Now apply that swap to every ∂/∂t in Maxwell's equations:</p>
+  <div class="two">
+    <div class="card"><h4>Time domain</h4>
+      <div class="eq">\[\begin{aligned}\nabla\cdot\Ev &amp;= \rho_v/\epsilon\\ \nabla\times\Ev &amp;= -\mu\,\partial\Hv/\partial t\\ \nabla\cdot\Hv &amp;= 0\\ \nabla\times\Hv &amp;= \Jv + \epsilon\,\partial\Ev/\partial t\end{aligned}\]</div></div>
+    <div class="card"><h4>Phasor domain</h4>
+      <div class="eq">\[\begin{aligned}\nabla\cdot\Et &amp;= \tilde{\rho}_v/\epsilon\\ \nabla\times\Et &amp;= -j\omega\mu\,\Ht\\ \nabla\cdot\Ht &amp;= 0\\ \nabla\times\Ht &amp;= \Jt + j\omega\epsilon\,\Et\end{aligned}\]</div></div>
+  </div>
+  <p>There is no t anywhere on the right. Calculus in time turned into plain multiplication. That's the only reason we use phasors.</p>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="a">
+    <div class="kicker">Quick check</div>
+    <p class="q">What is the phasor version of μ ∂H/∂t?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">jωμH̃</button>
+      <button class="opt" data-opt="b">μH̃ / (jω)</button>
+      <button class="opt" data-opt="c">−ω²μH̃</button>
+      <button class="opt" data-opt="d">μH̃</button>
+    </div>
+    <p class="fb" data-for="a" hidden><strong>Right.</strong> One time derivative means one factor of jω.</p>
+    <p class="fb" data-for="b" hidden>Dividing by jω would be integrating. A derivative multiplies by jω.</p>
+    <p class="fb" data-for="c" hidden>That's what two derivatives give: (jω)² = −ω². There is only one ∂/∂t here.</p>
+    <p class="fb" data-for="d" hidden>The derivative can't just disappear. It turns into a factor you multiply by.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Currents" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Two kinds of current, and complex ε</h2>
+  <div class="beat">
+  <p>Look at the phasor Ampère's law. The right side has two currents:</p>
+  <div class="eq">\[\nabla\times\Ht = \underbrace{\Jt}_{\text{conduction}} + \underbrace{j\omega\epsilon\Et}_{\text{displacement}}\]</div>
+  <p>The clearest place to see both is a capacitor on an AC source. Charges slosh back and forth in the wires, but nothing crosses the gap. Yet the circuit works, and H circles the gap just like it circles the wire.</p>
+  <div class="lab" id="cap">
+    <div class="lab-head"><span class="kicker">See it · a capacitor on AC</span><button class="btn small play">Pause</button></div>
+    <canvas id="cap-cv" aria-label="A capacitor circuit: charges move in the wires while the electric field in the gap grows and shrinks; H loops circle both"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--ink)"></i>moving charges (conduction current J)</span><span><i class="sw" style="background:var(--e)"></i>E in the gap</span><span><i class="sw" style="background:var(--h)"></i>H loops</span></div>
+    <div class="readout">
+      <div><b>In the wire</b><span>J = σE, charges move</span></div>
+      <div><b>In the gap</b><span>ε ∂E/∂t, nothing moves</span></div>
+      <div><b>H sees</b><span>the same thing either way</span></div>
+    </div>
+  </div>
+  <p><b>Conduction current</b> is charges physically moving. In a material with conductivity σ, it follows Ohm's law at every point: J̃ = σẼ. <b>Displacement current</b> is no charge moving at all. It's the E field changing in time, which acts like a current as far as H is concerned.</p>
+  </div>
+  <div class="beat">
+  <h3>Folding them into one term</h3>
+  <p>This is the line in your notes that probably went by fast. Here it is slowly.</p>
+  <div class="eq">\[\nabla\times\Ht = \sigma\Et + j\omega\epsilon\Et = (\sigma + j\omega\epsilon)\,\Et\]</div>
+  <p class="muted">Both terms have Ẽ in them, so factor it out.</p>
+  <div class="eq">\[= j\omega\left(\epsilon - j\frac{\sigma}{\omega}\right)\Et\]</div>
+  <p class="muted">Pull jω out of both terms. The second term is easy: jωε ÷ jω = ε. The first term is σ ÷ jω = (σ/ω)(1/j). And 1/j = −j, because j × (−j) = −j² = 1. So σ ÷ jω = −jσ/ω.</p>
+  <div class="eq">\[= j\omega\,\epsilon_c\,\Et \qquad\text{where}\qquad \epsilon_c = \epsilon - j\frac{\sigma}{\omega}\]</div>
+  <p>ε<sub>c</sub> is the <b>complex permittivity</b>. The real part ε is about storing energy in the field. The imaginary part σ/ω is about losing energy to heat.</p>
+  <div class="callout insight">
+    <span class="label">Why bother?</span>
+    <p>Now Ampère's law looks exactly like the version with no conductor, just with ε<sub>c</sub> where ε used to be. So we can derive everything once, and it automatically works for lossy materials too. That's exactly what the next chapter does.</p>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>Which current wins?</h3>
+  <p>Compare the size of the two terms: σ versus ωε. Their ratio tells you how a material behaves:</p>
+  <div class="eq">\[\frac{\text{conduction}}{\text{displacement}} = \frac{\sigma}{\omega\epsilon}\]</div>
+  <div class="lab" id="lx">
+    <div class="lab-head"><span class="kicker">Try it · materials vs. frequency</span></div>
+    <div class="btnrow" id="lx-mats">
+      <button class="btn small" data-m="sea" aria-pressed="true">Seawater</button>
+      <button class="btn small" data-m="wet" aria-pressed="false">Wet soil</button>
+      <button class="btn small" data-m="dry" aria-pressed="false">Dry soil</button>
+      <button class="btn small" data-m="glass" aria-pressed="false">Glass</button>
+      <button class="btn small" data-m="cu" aria-pressed="false">Copper</button>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="lx-f">Frequency f</label><output id="lx-fo">1 kHz</output><input type="range" id="lx-f" min="0" max="11" step="0.05" value="3"></div>
+    </div>
+    <svg viewBox="0 0 300 160" class="diagram" style="max-width:380px" role="img" aria-label="Complex permittivity drawn as an arrow; its angle below the real axis is the loss angle">
+      <style>.ax{stroke:var(--rule);stroke-width:1.5}.tl{fill:var(--muted);font-size:12px;font-family:var(--f-mono)}</style>
+      <line class="ax" x1="40" y1="30" x2="280" y2="30"/>
+      <line class="ax" x1="40" y1="14" x2="40" y2="152"/>
+      <text class="tl" x="282" y="26" text-anchor="end">real: ε</text>
+      <text class="tl" x="46" y="150">imag: −σ/ω</text>
+      <path id="lx-arc" fill="none" stroke="var(--muted)" stroke-width="1.2"/>
+      <text id="lx-ang" class="tl" x="80" y="48"></text>
+      <line id="lx-re" x1="40" y1="30" x2="150" y2="30" stroke="var(--h)" stroke-width="4" stroke-linecap="round"/>
+      <line id="lx-im" x1="150" y1="30" x2="150" y2="30" stroke="var(--e)" stroke-width="4" stroke-linecap="round"/>
+      <line id="lx-arrow" x1="40" y1="30" x2="150" y2="30" stroke="var(--ink)" stroke-width="2.5"/>
+      <circle id="lx-tip" cx="150" cy="30" r="4.5" fill="var(--ink)"/>
+    </svg>
+    <div class="legend" style="justify-content:center"><span><i class="sw" style="background:var(--h)"></i>displacement part (ε)</span><span><i class="sw" style="background:var(--e)"></i>conduction part (σ/ω)</span></div>
+    <div class="readout">
+      <div><b>σ / ωε</b><span id="lx-ratio"></span></div>
+      <div><b>Behaves like</b><span id="lx-class"></span></div>
+    </div>
+    <p class="fb" id="lx-say" style="margin-bottom:0"></p>
+    <p class="muted" style="font-size:13px;margin:8px 0 0">Typical textbook values. Real materials vary.</p>
+  </div>
+  <p>Rough rule most textbooks use: ratio above 100 is a <b>good conductor</b>, below 0.01 is a <b>low-loss dielectric</b>, anything in between is a <b>quasi-conductor</b>. Same material, different frequency, different behavior.</p>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">You raise the frequency. What happens to σ/(ωε)?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">It grows: conduction matters more</button>
+      <button class="opt" data-opt="b">It shrinks: displacement matters more</button>
+      <button class="opt" data-opt="c">Nothing, it's a material property</button>
+    </div>
+    <p class="fb" data-for="a" hidden>ω is in the denominator, so a bigger ω makes the ratio smaller. Drag the slider above to see it.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> ω is in the denominator. Fast-changing fields make a big displacement current, so at high frequency even "conductors" start acting more like dielectrics.</p>
+    <p class="fb" data-for="c" hidden>σ and ε are material properties, but ω is not. The ratio depends on frequency.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Wave eq." hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Deriving the wave equation</h2>
+  <div class="beat">
+  <p>Now assume a region with <b>no free charge</b> (ρ<sub>v</sub> = 0), and fold any conduction into ε<sub>c</sub> like last chapter. Maxwell's equations become the boxed set from your notes:</p>
+  <div class="result"><div class="eq">\[\begin{aligned}\nabla\cdot\Et &amp;= 0\\ \nabla\times\Et &amp;= -j\omega\mu\,\Ht\\ \nabla\cdot\Ht &amp;= 0\\ \nabla\times\Ht &amp;= j\omega\epsilon_c\,\Et\end{aligned}\]</div></div>
+  <p><b>The goal:</b> the two curl equations are tangled together (E's curl gives H, H's curl gives E). We want one equation with only Ẽ in it. The trick is to take the curl twice. Here's the route, then each step.</p>
+  <div class="map" id="map5">
+    <span class="node">Faraday</span><span class="ar">→</span><span class="node">curl both sides</span><span class="ar">→</span><span class="node">plug in Ampère</span><span class="ar">→</span><span class="node">curl-curl identity</span><span class="ar">→</span><span class="node">∇·Ẽ = 0</span><span class="ar">→</span><span class="node">wave equation</span>
+  </div>
+  <div class="stepper" data-map="map5">
+    <ol class="steps">
+      <li class="step"><div class="eq">\[\nabla\times\nabla\times\Et = \nabla\times\left(-j\omega\mu\,\Ht\right)\]</div><p class="why">Take the curl of both sides of Faraday's law. Why? Because the right side becomes ∇×H̃, and we already know what that is.</p></li>
+      <li class="step"><div class="eq">\[= -j\omega\mu\,\nabla\times\Ht\]</div><p class="why">j, ω, and μ are just constants (the material is the same everywhere), so they slide out of the curl.</p></li>
+      <li class="step"><div class="eq">\[= -j\omega\mu\,\left(j\omega\epsilon_c\Et\right) = \omega^2\mu\epsilon_c\,\Et\]</div><p class="why">Plug in Ampère's law for ∇×H̃. Then −j × j = −j² = +1, and ω × ω = ω². H is gone. Only Ẽ remains.</p></li>
+      <li class="step"><div class="eq">\[\nabla\times\nabla\times\Et = \nabla(\nabla\cdot\Et) - \nabla^2\Et\]</div><p class="why">This is a vector calculus identity. It's true for any vector field, like a formula sheet entry. You don't derive it here, you just use it.</p></li>
+      <li class="step"><div class="eq">\[\nabla(\underbrace{\nabla\cdot\Et}_{=\,0}) - \nabla^2\Et = \omega^2\mu\epsilon_c\,\Et \quad\Rightarrow\quad -\nabla^2\Et = \omega^2\mu\epsilon_c\,\Et\]</div><p class="why">Set step 3 equal to step 4. No charge means ∇·Ẽ = 0 (first boxed equation), so that whole first term vanishes.</p></li>
+      <li class="step"><div class="eq">\[\nabla^2\Et + \omega^2\mu\epsilon_c\,\Et = 0 \quad\Rightarrow\quad \boxed{\nabla^2\Et - \gamma^2\Et = 0}, \quad \gamma^2 = -\omega^2\mu\epsilon_c\]</div><p class="why">Move everything to one side. Giving the constant a name, γ² (gamma squared), makes it tidy. This is the wave equation. Doing the same steps starting from Ampère's law gives the identical equation for H̃.</p></li>
+    </ol>
+    <div class="stepper-controls"><button class="btn primary s-next">Show next step</button><button class="btn s-reset">Start over</button><span class="s-count"></span></div>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>Why is this called a wave equation?</h3>
+  <p>∇² (the Laplacian) is just second derivatives in every direction added up:</p>
+  <div class="eq">\[\nabla^2 = \frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}\]</div>
+  <p>A second derivative measures <b>curvature</b>: how hard the curve bends back toward the axis. So the equation says the field's curvature is a constant times the field itself. Watch what that looks like:</p>
+  <div class="lab" id="cu">
+    <div class="lab-head"><span class="kicker">See it · curvature pulls toward the axis</span></div>
+    <canvas id="cu-cv" aria-label="A cosine curve with arrows showing its second derivative pulling each point back toward the axis, proportional to height"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>the field f(z)</span><span><i class="sw" style="background:var(--accent)"></i>f″ = −k² f (pull toward the axis)</span></div>
+    <div class="ctrls"><div class="ctrl"><label for="cu-k">k (how tightly it wiggles)</label><output id="cu-ko"></output><input type="range" id="cu-k" min="1" max="3" step="0.05" value="1.5"></div></div>
+    <p class="fb" id="cu-say" style="margin-bottom:0"></p>
+  </div>
+  <p>The only curves whose "pull" is always proportional to their height are sines, cosines, and e<sup>jkz</sup>. That's why the solutions must be waves, and why a bigger k means a tighter wave.</p>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">In step 5, why did ∇(∇·Ẽ) disappear?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">That term is always zero for any field</button>
+      <button class="opt" data-opt="b">There's no charge, so ∇·Ẽ = 0</button>
+      <button class="opt" data-opt="c">Because the material is lossless</button>
+      <button class="opt" data-opt="d">Because we switched to phasors</button>
+    </div>
+    <p class="fb" data-for="a" hidden>Not for any field. Near a charge, ∇·E is definitely not zero (that's Gauss's law, and the spreading field in chapter 2).</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> Gauss's law says ∇·Ẽ = ρ<sub>v</sub>/ε, and we assumed ρ<sub>v</sub> = 0. This is the one place the "source-free" assumption gets used.</p>
+    <p class="fb" data-for="c" hidden>We haven't assumed lossless yet. ε<sub>c</sub> can still be complex here. The reason is about charge.</p>
+    <p class="fb" data-for="d" hidden>Phasors only changed ∂/∂t into jω. They didn't make any divergence zero.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-short="k" hidden>
+  <div class="kicker">Chapter 6</div>
+  <h2>The lossless case: meet k</h2>
+  <div class="beat">
+  <p>If the material doesn't conduct (σ = 0), then ε<sub>c</sub> is just ε, and</p>
+  <div class="eq">\[\gamma^2 = -\omega^2\mu\epsilon\]</div>
+  <p>That's a negative number, so γ is purely imaginary. Write γ = jk, where</p>
+  <div class="result"><div class="eq">\[k = \omega\sqrt{\mu\epsilon}\qquad\Rightarrow\qquad \nabla^2\Et + k^2\Et = 0\]</div></div>
+  <p class="muted">Check: −γ² = −(jk)² = −j²k² = +k². That's why the sign flips from minus to plus.</p>
+  </div>
+  <div class="beat">
+  <p><b>k is the wavenumber.</b> ω tells you how much phase the wave gains per second. k tells you how much phase it gains per meter. One full cycle is 2π radians, so</p>
+  <div class="eq">\[k = \frac{2\pi}{\lambda}, \qquad u_p = \frac{\omega}{k} = \frac{1}{\sqrt{\mu\epsilon}}\]</div>
+  <p>u<sub>p</sub> is the speed the wave moves. Plug in free space: 1/√(μ<sub>0</sub>ε<sub>0</sub>) = 3×10⁸ m/s. The speed of light falls straight out of Maxwell's equations. That was the discovery that showed light is an electromagnetic wave.</p>
+  <div class="lab" id="kc">
+    <div class="lab-head"><span class="kicker">Try it · same frequency, different material</span><button class="btn small play">Pause</button></div>
+    <canvas id="kc-cv" aria-label="Two traveling waves at the same frequency: a faint free-space wave and the wave in the chosen material, with its wavelength marked"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>wave in your material</span><span><i class="sw" style="background:var(--muted)"></i>same wave in free space, for comparison</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="kc-f">Frequency f</label><output id="kc-fo"></output><input type="range" id="kc-f" min="6" max="11" step="0.05" value="9"></div>
+      <div class="ctrl"><label for="kc-er">ε<sub>r</sub> (relative permittivity)</label><output id="kc-ero"></output><input type="range" id="kc-er" min="1" max="20" step="0.5" value="1"></div>
+      <div class="ctrl"><label for="kc-mr">μ<sub>r</sub> (relative permeability)</label><output id="kc-mro"></output><input type="range" id="kc-mr" min="1" max="5" step="0.1" value="1"></div>
+    </div>
+    <div class="readout">
+      <div><b>ω = 2πf</b><span id="kc-w"></span></div>
+      <div><b>k = ω√(με)</b><span id="kc-k"></span></div>
+      <div><b>λ = 2π/k</b><span id="kc-l"></span></div>
+      <div><b>u<sub>p</sub> = 1/√(με)</b><span id="kc-u"></span></div>
+    </div>
+    <p class="muted" style="font-size:13px;margin:10px 0 0">Try 2.45 GHz (about 9.39 on the slider) in free space: λ ≈ 12 cm, the wavelength inside your microwave oven. Then raise ε<sub>r</sub> and watch the wave bunch up and slow down.</p>
+  </div>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="c">
+    <div class="kicker">Quick check</div>
+    <p class="q">A wave goes from air into glass with ε<sub>r</sub> = 4, μ<sub>r</sub> = 1. Frequency stays the same. What happens to the wavelength?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">Stays the same</button>
+      <button class="opt" data-opt="b">Doubles</button>
+      <button class="opt" data-opt="c">Halves</button>
+      <button class="opt" data-opt="d">Becomes 1/4</button>
+    </div>
+    <p class="fb" data-for="a" hidden>k depends on ε, so it changes. Set ε<sub>r</sub> = 4 above and watch λ.</p>
+    <p class="fb" data-for="b" hidden>Other way around. A bigger ε makes k bigger, and λ = 2π/k gets smaller.</p>
+    <p class="fb" data-for="c" hidden><strong>Right.</strong> k ∝ √ε<sub>r</sub> = √4 = 2, so k doubles and λ halves. The wave also slows to half speed.</p>
+    <p class="fb" data-for="d" hidden>Close, but there's a square root: k = ω√(με). √4 = 2, not 4.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="ch" data-short="Plane wave" hidden>
+  <div class="kicker">Chapter 7</div>
+  <h2>Uniform plane waves</h2>
+  <div class="beat">
+  <p>The equation ∇²Ẽ + k²Ẽ = 0 is about a vector. In Cartesian coordinates the unit vectors x̂, ŷ, ẑ never change direction, so it splits cleanly into three ordinary equations, one per component:</p>
+  <div class="eq">\[\left(\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}\right)\tilde{E}_x + k^2\tilde{E}_x = 0\]</div>
+  <p class="muted">and the same thing for Ẽ<sub>y</sub> and Ẽ<sub>z</sub>.</p>
+  <p>Still hard in general. So we look at the simplest possible case:</p>
+  <div class="callout insight"><span class="label">Definition</span><p>A <b>uniform plane wave</b> has E and H that are identical at every point of an infinite flat plane. Here those planes are x-y planes (each one at a fixed z).</p></div>
+  <div class="lab" id="pl">
+    <div class="lab-head"><span class="kicker">Try it · slide the plane</span><button class="btn small play">Pause</button></div>
+    <canvas id="pl-cv" aria-label="A wave traveling along z, with one x-y plane highlighted; every arrow on the plane is identical"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>E (along x)</span><span><i class="sw" style="background:var(--h)"></i>H (along y)</span><span><i class="sw" style="background:var(--accent)"></i>one x-y plane</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="pl-z">Plane position z</label><output id="pl-zo"></output><input type="range" id="pl-z" min="0.1" max="1.9" step="0.01" value="0.6"></div>
+    </div>
+    <p class="fb" id="pl-say" style="margin-bottom:0"></p>
+  </div>
+  <p>Every arrow on the plane is the same, at every instant. Move the plane and the arrows change, because the field does vary with z. So the field depends <b>only on z</b>:</p>
+  <div class="eq">\[\frac{\partial}{\partial x} = 0,\quad \frac{\partial}{\partial y} = 0 \qquad\Rightarrow\qquad \frac{d^2\tilde{E}_x}{dz^2} + k^2\tilde{E}_x = 0\]</div>
+  <p class="muted">Same equation for Ẽ<sub>y</sub>, H̃<sub>x</sub>, and H̃<sub>y</sub>. A hard 3D problem just became a 1D ODE.</p>
+  </div>
+  <div class="beat">
+  <h3>Why there's no z-component</h3>
+  <p>Look at just the ẑ part of Ampère's law (the red line in your notes):</p>
+  <div class="eq">\[\underbrace{\frac{\partial\tilde H_y}{\partial x}}_{0} - \underbrace{\frac{\partial\tilde H_x}{\partial y}}_{0} = j\omega\epsilon\,\tilde E_z \quad\Rightarrow\quad \tilde E_z = 0\]</div>
+  <p>Both derivatives on the left are zero because nothing varies in x or y. So Ẽ<sub>z</sub> = 0. The same argument with Faraday's law gives H̃<sub>z</sub> = 0. The fields have <b>no component along the direction the wave travels</b>. They're purely sideways, which is called a transverse wave.</p>
+  <svg class="diagram" viewBox="0 0 480 150" role="img" aria-label="A transverse wave: the field points sideways, never along the travel direction">
+    <style>.tx{fill:var(--muted);font-size:12.5px}.tb{fill:var(--ink);font-size:13px;font-weight:600}</style>
+    <line x1="40" y1="90" x2="440" y2="90" stroke="var(--muted)" stroke-width="1.5"/><polygon points="448,90 438,85 438,95" fill="var(--muted)"/>
+    <text class="tx" x="446" y="112" text-anchor="end">z, the travel direction</text>
+    <g stroke="var(--e)" stroke-width="3" stroke-linecap="round">
+      <line x1="80" y1="90" x2="80" y2="40"/><line x1="130" y1="90" x2="130" y2="60"/><line x1="180" y1="90" x2="180" y2="90"/><line x1="230" y1="90" x2="230" y2="120"/><line x1="280" y1="90" x2="280" y2="140"/><line x1="330" y1="90" x2="330" y2="120"/><line x1="380" y1="90" x2="380" y2="90"/><line x1="430" y1="90" x2="430" y2="60"/>
+    </g>
+    <text class="tb" x="80" y="30" text-anchor="middle" style="fill:var(--e)">E is always ⟂ to z</text>
+    <text class="tx" x="280" y="30" text-anchor="middle">no E along z, ever</text>
+  </svg>
+  </div>
+  <div class="beat">
+  <h3>Solving the 1D equation</h3>
+  <div class="result"><div class="eq">\[\tilde E_x(z) = E_{x0}^{+}\,e^{-jkz} + E_{x0}^{-}\,e^{+jkz}\]</div></div>
+  <p>Check it: the second derivative of e<sup>−jkz</sup> is (−jk)² e<sup>−jkz</sup> = −k² e<sup>−jkz</sup>. Add k² times the original and you get 0. The constants E<sup>+</sup> and E<sup>−</sup> are amplitudes set by whatever created the wave.</p>
+  <p><b>Which way does each part travel?</b> Convert e<sup>−jkz</sup> back to time: Re{E<sup>+</sup>e<sup>−jkz</sup>e<sup>jωt</sup>} = E<sup>+</sup>cos(ωt − kz). Follow a crest, where ωt − kz = 0. That's at z = (ω/k)t, which grows as time goes on. So <b>e<sup>−jkz</sup> moves toward +z</b>, and e<sup>+jkz</sup> moves toward −z.</p>
+  <div class="lab" id="tw">
+    <div class="lab-head"><span class="kicker">Try it · forward, backward, both</span><button class="btn small play">Pause</button></div>
+    <canvas id="tw-cv" aria-label="E_x plotted along z, showing forward and backward traveling parts and their sum"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--accent)"></i>E⁺ e<sup>−jkz</sup> (forward)</span><span><i class="sw" style="background:var(--h)"></i>E⁻ e<sup>+jkz</sup> (backward)</span><span><i class="sw" style="background:var(--e)"></i>total Ẽ<sub>x</sub></span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="tw-p">Forward amplitude E⁺</label><output id="tw-po"></output><input type="range" id="tw-p" min="0" max="1" step="0.05" value="1"></div>
+      <div class="ctrl"><label for="tw-m">Backward amplitude E⁻</label><output id="tw-mo"></output><input type="range" id="tw-m" min="0" max="1" step="0.05" value="0"></div>
+    </div>
+    <p class="muted" style="font-size:13.5px;margin:10px 0 0">Set both to 1: the crests stop moving and you get a standing wave. The dashed line is its envelope. Your lecture keeps only the forward part from here on.</p>
+  </div>
+  </div>
+  <div class="beat">
+  <div class="quiz" data-answer="b">
+    <div class="kicker">Quick check</div>
+    <p class="q">Which way does Ẽ = x̂ 3e<sup>+j5z</sup> travel?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">+z</button>
+      <button class="opt" data-opt="b">−z</button>
+      <button class="opt" data-opt="c">+x, since it points along x̂</button>
+    </div>
+    <p class="fb" data-for="a" hidden>Check the sign. In time this is 3cos(ωt + 5z). A crest sits where ωt + 5z = 0, so z = −ωt/5, which gets more negative over time.</p>
+    <p class="fb" data-for="b" hidden><strong>Right.</strong> + sign in the exponent means −z. In time it's cos(ωt + 5z), and the crest at z = −ωt/5 moves backward.</p>
+    <p class="fb" data-for="c" hidden>x̂ is the direction the field <i>points</i>, not the direction the wave <i>moves</i>. Travel direction comes from the exponent. They are always perpendicular for a plane wave.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="ch" data-short="η" hidden>
+  <div class="kicker">Chapter 8</div>
+  <h2>Getting H from E, and what η is</h2>
+  <div class="beat">
+  <p>Simplify one more time, like the lecture did: assume Ẽ<sub>y</sub> = 0 and only a forward wave.</p>
+  <div class="eq">\[\Et(z) = \xh\,E_{x0}^{+}\,e^{-jkz}\]</div>
+  <p>We know E. Faraday's law, ∇×Ẽ = −jωμH̃, connects it to H. So compute the curl and solve for H̃.</p>
+  <div class="map" id="map8">
+    <span class="node">write the curl</span><span class="ar">→</span><span class="node">expand</span><span class="ar">→</span><span class="node">drop ∂/∂y</span><span class="ar">→</span><span class="node">= −jωμH̃</span><span class="ar">→</span><span class="node">differentiate</span><span class="ar">→</span><span class="node">name it η</span>
+  </div>
+  <div class="stepper" data-map="map8">
+    <ol class="steps">
+      <li class="step"><div class="eq">\[\nabla\times\Et = \begin{vmatrix}\xh &amp; \yh &amp; \zh\\ \dfrac{\partial}{\partial x} &amp; \dfrac{\partial}{\partial y} &amp; \dfrac{\partial}{\partial z}\\ \tilde E_x &amp; 0 &amp; 0\end{vmatrix}\]</div><p class="why">Set up the curl as a determinant. Ẽ<sub>y</sub> = 0 by assumption and Ẽ<sub>z</sub> = 0 from chapter 7. These are the crossed-out entries in your notes.</p></li>
+      <li class="step"><div class="eq">\[= \xh(0) + \yh\,\frac{\partial\tilde E_x}{\partial z} - \zh\,\frac{\partial\tilde E_x}{\partial y}\]</div><p class="why">Expand the determinant. The x̂ term only involves Ẽ<sub>y</sub> and Ẽ<sub>z</sub>, which are both 0.</p></li>
+      <li class="step"><div class="eq">\[\nabla\times\Et = \yh\,\frac{\partial\tilde E_x}{\partial z}\]</div><p class="why">Uniform plane wave means nothing changes with y, so ∂Ẽ<sub>x</sub>/∂y = 0 and the ẑ term goes away too.</p></li>
+      <li class="step"><div class="eq">\[\yh\,\frac{\partial\tilde E_x}{\partial z} = -j\omega\mu\,\yh\,\tilde H_y \quad\Rightarrow\quad \tilde H_y = -\frac{1}{j\omega\mu}\,\frac{\partial\tilde E_x}{\partial z}\]</div><p class="why">Set it equal to −jωμH̃. The left side only points along ŷ, so H̃ only has a y-component. E is along x, H is along y: they're perpendicular.</p></li>
+      <li class="step"><div class="eq">\[\frac{\partial}{\partial z}\left(E_{x0}^{+}e^{-jkz}\right) = -jk\,E_{x0}^{+}e^{-jkz} \quad\Rightarrow\quad \tilde H_y = \frac{jk}{j\omega\mu}\,E_{x0}^{+}e^{-jkz} = \frac{k}{\omega\mu}\,E_{x0}^{+}e^{-jkz}\]</div><p class="why">Take the derivative. The two minus signs multiply to plus, and the j on top cancels the j on the bottom.</p></li>
+      <li class="step"><div class="eq">\[\frac{\omega\mu}{k} = \frac{\omega\mu}{\omega\sqrt{\mu\epsilon}} = \sqrt{\frac{\mu}{\epsilon}} \equiv \eta\]</div><p class="why">Flip the fraction to see what H gets divided by. Plug in k = ω√(με) and cancel ω. Then μ/√μ = √μ, leaving √(μ/ε). This gets its own name, η.</p></li>
+    </ol>
+    <div class="stepper-controls"><button class="btn primary s-next">Show next step</button><button class="btn s-reset">Start over</button><span class="s-count"></span></div>
+  </div>
+  <div class="result"><div class="eq">\[\Et(z) = \xh\,E_{x0}^{+}\,e^{-jkz}\qquad\qquad \Ht(z) = \yh\,\frac{E_{x0}^{+}}{\eta}\,e^{-jkz}\]</div></div>
+  </div>
+  <div class="beat">
+  <h3>"What are these symbols?"</h3>
+  <p>You wrote this next to ωμ/k = √(μ/ε) Ω = η. Here's each one:</p>
+  <div class="syms">
+    <div class="sym"><span class="s">ω</span><span class="d"><b>Angular frequency</b><span>2πf, how fast the wave oscillates in time.</span></span><span class="u">rad/s</span></div>
+    <div class="sym"><span class="s">μ</span><span class="d"><b>Permeability</b><span>The material's magnetic property.</span></span><span class="u">H/m</span></div>
+    <div class="sym"><span class="s">k</span><span class="d"><b>Wavenumber</b><span>ω√(με), phase per meter.</span></span><span class="u">rad/m</span></div>
+    <div class="sym"><span class="s">ε</span><span class="d"><b>Permittivity</b><span>The material's electric property.</span></span><span class="u">F/m</span></div>
+    <div class="sym"><span class="s">Ω</span><span class="d"><b>Ohms</b><span>Just the unit. √(μ/ε) works out to ohms.</span></span><span class="u">unit</span></div>
+    <div class="sym"><span class="s">η</span><span class="d"><b>Eta, the intrinsic impedance</b><span>The ratio E/H that the material forces on any plane wave in it.</span></span><span class="u">Ω</span></div>
+  </div>
+  <p>In free space:</p>
+  <div class="eq">\[\eta_0 = \sqrt{\frac{\mu_0}{\epsilon_0}} = \sqrt{\frac{4\pi\times10^{-7}}{8.854\times10^{-12}}} \approx 377\ \Omega \approx 120\pi\ \Omega\]</div>
+  <div class="callout insight"><span class="label">How to think about η</span>
+    <p>It's like Ohm's law, V = IR, but for waves: E (V/m) ÷ H (A/m) = η (Ω). It is not a resistor though. In a lossless material nothing is being burned up. η is just the fixed ratio the material demands between E and H.</p></div>
+  </div>
+  <div class="beat">
+  <h3>The right-hand rule, so you never redo the determinant</h3>
+  <p>The determinant gave us a direction for H. There's a shortcut that always works: <b>E × H points the way the wave travels</b>. Equivalently, H points along (travel direction) × E. Try every combination:</p>
+  <div class="lab" id="rh">
+    <div class="lab-head"><span class="kicker">Try it · pick E and the travel direction</span></div>
+    <div class="btnrow" id="rh-e"><span class="lbl">E along</span><button class="btn small" data-v="+x" aria-pressed="true">+x̂</button><button class="btn small" data-v="-x" aria-pressed="false">−x̂</button><button class="btn small" data-v="+y" aria-pressed="false">+ŷ</button><button class="btn small" data-v="-y" aria-pressed="false">−ŷ</button></div>
+    <div class="btnrow" id="rh-k"><span class="lbl">Travels along</span><button class="btn small" data-v="+z" aria-pressed="true">+ẑ (e<sup>−jkz</sup>)</button><button class="btn small" data-v="-z" aria-pressed="false">−ẑ (e<sup>+jkz</sup>)</button></div>
+    <canvas id="rh-cv" aria-label="3D axes showing the chosen E direction, the travel direction, and the resulting H direction"></canvas>
+    <div class="readout">
+      <div><b>H points along</b><span id="rh-h"></span></div>
+      <div><b>Check: E × H</b><span id="rh-chk"></span></div>
+    </div>
+  </div>
+  </div>
+  <div class="beat">
+  <h3>Four facts to remember</h3>
+  <ul class="facts">
+    <li><b>Perpendicular:</b> E ⟂ H, and both are ⟂ to the travel direction.</li>
+    <li><b>In phase:</b> both have the same e<sup>−jkz</sup> and η is real, so their peaks line up exactly.</li>
+    <li><b>Fixed ratio:</b> |E| / |H| = η.</li>
+    <li><b>Right-hand rule:</b> E × H points the way the wave travels.</li>
+  </ul>
+  <div class="quiz" data-answer="c">
+    <div class="kicker">Quick check</div>
+    <p class="q">A plane wave in free space has an E amplitude of 377 V/m. What's the H amplitude?</p>
+    <div class="opts">
+      <button class="opt" data-opt="a">377 A/m</button>
+      <button class="opt" data-opt="b">142,000 A/m</button>
+      <button class="opt" data-opt="c">1 A/m</button>
+      <button class="opt" data-opt="d">0 A/m, H only exists near currents</button>
+    </div>
+    <p class="fb" data-for="a" hidden>That's the same number as E. But H = E/η, not E.</p>
+    <p class="fb" data-for="b" hidden>That's E × η. You want E ÷ η.</p>
+    <p class="fb" data-for="c" hidden><strong>Right.</strong> H = E/η<sub>0</sub> = 377/377 = 1 A/m.</p>
+    <p class="fb" data-for="d" hidden>A wave carries its own H, made by the changing E (chapter 2's loop). No wire needed.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="ch" data-short="Watch" hidden>
+  <div class="kicker">Chapter 9</div>
+  <h2>Watch the whole thing move</h2>
+  <div class="beat">
+  <p>This is the final boxed result from your notes, animated. E oscillates along x, H along y, and both travel along z, in phase.</p>
+  <div class="lab" id="fw">
+    <div class="lab-head"><span class="kicker">Try it · change the material</span><button class="btn small play">Pause</button></div>
+    <canvas id="fw-cv" aria-label="3D view of a plane wave: E along x and H along y traveling along z"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--e)"></i>E<sub>x</sub></span><span><i class="sw" style="background:var(--h)"></i>H<sub>y</sub>, drawn × η₀ so both match in free space</span><span><i class="sw" style="background:var(--accent)"></i>a wavefront (crest plane)</span></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="fw-er">ε<sub>r</sub></label><output id="fw-ero"></output><input type="range" id="fw-er" min="1" max="6" step="0.1" value="1"></div>
+      <div class="ctrl"><label for="fw-mr">μ<sub>r</sub></label><output id="fw-mro"></output><input type="range" id="fw-mr" min="1" max="3" step="0.1" value="1"></div>
+      <label class="check"><input type="checkbox" id="fw-pl" checked> Show a wavefront</label>
+    </div>
+    <div class="readout">
+      <div><b>η = η₀√(μr/εr)</b><span id="fw-eta"></span></div>
+      <div><b>H if E₀ = 1 V/m</b><span id="fw-h"></span></div>
+      <div><b>λ / λ₀</b><span id="fw-l"></span></div>
+      <div><b>Speed</b><span id="fw-u"></span></div>
+    </div>
+  </div>
+  </div>
+  <div class="beat">
+  <p><b>Things to notice:</b></p>
+  <ul class="facts">
+    <li>Raise ε<sub>r</sub>. The wave bunches up (shorter λ) and the wavefront moves slower. H gets bigger relative to E, because η = √(μ/ε) drops.</li>
+    <li>Raise μ<sub>r</sub> instead. The wave still slows down, but now H gets smaller relative to E, because η goes up.</li>
+    <li>Set ε<sub>r</sub> = μ<sub>r</sub>. The wave slows down but η stays at 377 Ω. The two effects cancel in η but not in k.</li>
+    <li>The E and H peaks always line up. That's "in phase."</li>
+  </ul>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="ch" data-short="Practice" hidden>
+  <div class="kicker">Chapter 10</div>
+  <h2>Practice and cheat sheet</h2>
+  <div class="beat">
+  <p>Try each one on paper before opening the solution.</p>
+  <details><summary><span class="kicker">Problem 1</span>A 1 GHz plane wave travels in a lossless material with ε<sub>r</sub> = 4, μ<sub>r</sub> = 1. E amplitude is 10 V/m. Find k, λ, u<sub>p</sub>, η, and the H amplitude.</summary>
+    <div class="sol">
+      <p>ω = 2π × 10⁹ rad/s. Since √(ε<sub>r</sub>μ<sub>r</sub>) = 2, everything is free space scaled by 2.</p>
+      <div class="eq">\[k = \frac{\omega\sqrt{\epsilon_r\mu_r}}{c} = \frac{2\pi\times10^9\times 2}{3\times10^8} \approx 41.9\ \text{rad/m}\]</div>
+      <p>λ = 2π/k = 0.15 m. u<sub>p</sub> = c/2 = 1.5×10⁸ m/s. η = 377/√4 ≈ 188.5 Ω. H = 10/188.5 ≈ 0.053 A/m.</p>
+    </div></details>
+  <details><summary><span class="kicker">Problem 2</span>In free space, Ẽ = x̂ 5e<sup>−j20z</sup> V/m. Which way does it travel? Find ω, f, H̃, and E(z,t).</summary>
+    <div class="sol">
+      <p>Minus sign in the exponent, so it travels toward +z. k = 20 rad/m, so ω = kc = 20 × 3×10⁸ = 6×10⁹ rad/s and f = ω/2π ≈ 955 MHz.</p>
+      <div class="eq">\[\Ht = \yh\,\frac{5}{377}\,e^{-j20z} \approx \yh\,0.0133\,e^{-j20z}\ \text{A/m}\]</div>
+      <div class="eq">\[\Ev(z,t) = \text{Re}\{\Et e^{j\omega t}\} = \xh\,5\cos(6\times10^{9}t - 20z)\ \text{V/m}\]</div>
+    </div></details>
+  <details><summary><span class="kicker">Problem 3</span>Ẽ = ŷ E<sub>0</sub>e<sup>−jkz</sup>. Which way does H point?</summary>
+    <div class="sol">
+      <p>Use E × H = travel direction: ŷ × (?) = ẑ. Since ŷ × (−x̂) = ẑ, H points along −x̂. (Set E to +ŷ in the chapter 8 widget to see it.)</p>
+      <div class="eq">\[\Ht = -\xh\,\frac{E_0}{\eta}\,e^{-jkz}\]</div>
+      <p class="muted">You can confirm it with the determinant: the x̂ entry is −∂Ẽ<sub>y</sub>/∂z = jkE<sub>0</sub>e<sup>−jkz</sup>, and setting that equal to −jωμH̃<sub>x</sub> gives H̃<sub>x</sub> = −(k/ωμ)E<sub>0</sub>e<sup>−jkz</sup>.</p>
+    </div></details>
+  <details><summary><span class="kicker">Problem 4</span>Seawater has σ = 4 S/m, ε<sub>r</sub> = 81. Classify it at 1 kHz and at 10 GHz.</summary>
+    <div class="sol">
+      <p>ε = 81 × 8.854×10⁻¹² ≈ 7.17×10⁻¹⁰ F/m.</p>
+      <p>At 1 kHz: ωε = 2π×10³ × 7.17×10⁻¹⁰ ≈ 4.5×10⁻⁶, so σ/ωε ≈ 8.9×10⁵. Way above 100: <b>good conductor</b>.</p>
+      <p>At 10 GHz: ωε ≈ 45, so σ/ωε ≈ 0.089. Between 0.01 and 100: <b>quasi-conductor</b>. Same water, very different behavior. Check it in the chapter 4 widget.</p>
+    </div></details>
+  <details><summary><span class="kicker">Problem 5</span>In one or two sentences: why is Ẽ<sub>z</sub> = 0 for a uniform plane wave traveling along z?</summary>
+    <div class="sol">
+      <p>The ẑ component of Ampère's law is ∂H̃<sub>y</sub>/∂x − ∂H̃<sub>x</sub>/∂y = jωεẼ<sub>z</sub>. A uniform plane wave doesn't vary in x or y, so the left side is zero, which forces Ẽ<sub>z</sub> = 0.</p>
+    </div></details>
+  </div>
+  <div class="beat">
+  <h3>Cheat sheet</h3>
+  <div class="card">
+    <div class="eq">\[\frac{\partial}{\partial t}\ \to\ j\omega \qquad \epsilon_c = \epsilon - j\frac{\sigma}{\omega} \qquad \frac{\sigma}{\omega\epsilon}:\ \text{conduction vs. displacement}\]</div>
+    <div class="eq">\[\nabla^2\Et - \gamma^2\Et = 0,\quad \gamma^2 = -\omega^2\mu\epsilon_c \qquad\text{lossless: } \nabla^2\Et + k^2\Et = 0\]</div>
+    <div class="eq">\[k = \omega\sqrt{\mu\epsilon} = \frac{2\pi}{\lambda} \qquad u_p = \frac{1}{\sqrt{\mu\epsilon}} \qquad \eta = \sqrt{\frac{\mu}{\epsilon}},\ \ \eta_0 \approx 377\,\Omega\]</div>
+    <div class="eq">\[\Et = \xh\,E_{x0}^{+}e^{-jkz} \qquad \Ht = \yh\,\frac{E_{x0}^{+}}{\eta}e^{-jkz} \qquad e^{-jkz}\to +z,\ \ e^{+jkz}\to -z\]</div>
+  </div>
+  <p style="margin-top:18px">Done here? <a href="../plane-waves-2/">Part Two</a> picks up with the Oct 19 lecture: cross products, the H-from-E formula, and polarization.</p>
+  <p>Stuck on any chapter? Bring the chapter number back to chat and we'll go through it.</p>
+  </div>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Oct 14 EE 370 notes on plane waves.</div></footer>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: {
+      Ev:'{\\mathbf{E}}', Hv:'{\\mathbf{H}}', Jv:'{\\mathbf{J}}', Dv:'{\\mathbf{D}}', Bv:'{\\mathbf{B}}',
+      Et:'{\\tilde{\\mathbf{E}}}', Ht:'{\\tilde{\\mathbf{H}}}', Jt:'{\\tilde{\\mathbf{J}}}',
+      xh:'{\\hat{\\mathbf{x}}}', yh:'{\\hat{\\mathbf{y}}}', zh:'{\\hat{\\mathbf{z}}}'
+    }
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EPS0=8.854e-12, MU0=4*Math.PI*1e-7, C=1/Math.sqrt(EPS0*MU0), ETA0=Math.sqrt(MU0/EPS0);
+const MONO="'Spline Sans Mono', ui-monospace, Menlo, monospace";
+const BODY="'Spline Sans', system-ui, sans-serif";
+
+/* colors from tokens */
+const colors={};
+function readColors(){const cs=getComputedStyle(document.documentElement);['ink','muted','rule','e','h','accent','card','paper'].forEach(k=>colors[k]=cs.getPropertyValue('--'+k).trim());}
+readColors();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);}catch(e){}
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* number formatting */
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function sci(v){const a=Math.abs(v);let e=Math.floor(Math.log10(a));let m=+(v/10**e).toFixed(2);if(Math.abs(m)>=10){m=+(m/10).toFixed(2);e++;}return m+' × 10'+String(e).split('').map(c=>SUP[c]).join('');}
+function fmt(v){if(v===0)return '0';const a=Math.abs(v);if(a>=0.01&&a<1e4)return String(Number(v.toPrecision(3)));return sci(v);}
+const PRE=[['T',1e12],['G',1e9],['M',1e6],['k',1e3],['',1],['m',1e-3],['µ',1e-6],['n',1e-9],['p',1e-12]];
+function si(v,u){for(const [p,s] of PRE){if(Math.abs(v)>=s*0.9995)return Number((v/s).toPrecision(3))+' '+p+u;}return fmt(v)+' '+u;}
+
+/* pacing */
+let paced=true; try{paced=localStorage.getItem('pw-pace')!=='off';}catch(e){}
+const paceOn=$('#pace-on'),paceOff=$('#pace-off');
+function setPace(v){paced=v;paceOn.setAttribute('aria-pressed',String(v));paceOff.setAttribute('aria-pressed',String(!v));try{localStorage.setItem('pw-pace',v?'on':'off');}catch(e){}renderBeats(chapters[cur],false);}
+paceOn.addEventListener('click',()=>setPace(true));paceOff.addEventListener('click',()=>setPace(false));
+
+const shown=new Map();
+function renderBeats(sec,scrollNew){
+  const beats=$$(':scope > .beat',sec);let n=shown.get(sec)||1;if(!paced)n=beats.length;
+  let btn=sec.querySelector(':scope > .cont');
+  beats.forEach((b,i)=>{const was=b.hidden;b.hidden=i>=n;if(was&&!b.hidden&&scrollNew){b.classList.add('reveal');b.addEventListener('animationend',()=>b.classList.remove('reveal'),{once:true});}});
+  if(n<beats.length){if(!btn){btn=document.createElement('button');btn.className='cont';btn.type='button';btn.addEventListener('click',()=>{shown.set(sec,(shown.get(sec)||1)+1);renderBeats(sec,true);});}
+    btn.textContent='Continue ↓';beats[n-1].after(btn);}
+  else if(btn)btn.remove();
+  if(scrollNew&&n>1&&n<=beats.length){const nb=beats[n-1];nb.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});}
+}
+
+/* chapters */
+const chapters=$$('.ch'); const chipsEl=$('#chips'); let cur=0; const prog=$('#prog');
+const chips=chapters.map((c,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<span class="n">'+i+'</span>'+c.dataset.short;b.addEventListener('click',()=>go(i));chipsEl.appendChild(b);return b;});
+const prev=$('#prev'), next=$('#next');
+function go(i,scroll=true){
+  const from=cur;cur=Math.max(0,Math.min(chapters.length-1,i));
+  chapters.forEach((c,k)=>{c.hidden=k!==cur;});
+  if(scroll&&from!==cur){const c=chapters[cur];c.classList.add('enter');c.addEventListener('animationend',()=>c.classList.remove('enter'),{once:true});}
+  renderBeats(chapters[cur],false);
+  chips.forEach((b,k)=>{b.setAttribute('aria-current',k===cur?'step':'false');b.classList.toggle('done',k<cur);});
+  prog.style.width=((cur+1)/chapters.length*100)+'%';
+  prev.disabled=cur===0;
+  next.disabled=cur===chapters.length-1;
+  next.textContent=cur===chapters.length-1?'You made it':'Next: '+chapters[cur+1].dataset.short+' →';
+  const ch=chips[cur]; chipsEl.scrollLeft=ch.offsetLeft-chipsEl.clientWidth/2+ch.offsetWidth/2;
+  try{localStorage.setItem('pw-ch',String(cur));}catch(e){}
+  if(scroll){const navH=$('nav.chapters').offsetHeight;window.scrollTo({top:Math.max(0,$('#main').offsetTop-navH-4),behavior:'auto'});}
+}
+prev.addEventListener('click',()=>go(cur-1)); next.addEventListener('click',()=>go(cur+1));
+$$('#road button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+let start=0;
+const hm=/^#ch(\d+)$/.exec(location.hash||''); if(hm) start=+hm[1];
+else { try{const s=localStorage.getItem('pw-ch'); if(s!==null&&+s<chapters.length) start=+s;}catch(e){} }
+paceOn.setAttribute('aria-pressed',String(paced));paceOff.setAttribute('aria-pressed',String(!paced));
+go(start,false);
+
+/* quizzes */
+$$('.quiz').forEach(q=>{const ans=q.dataset.answer;const opts=$$('.opt',q);opts.forEach(b=>b.addEventListener('click',()=>{opts.forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.dataset.opt===ans?'right':'wrong');$$('.fb',q).forEach(f=>f.hidden=f.dataset.for!==b.dataset.opt);}));});
+
+/* steppers (with route map) */
+$$('.stepper').forEach(s=>{const steps=$$('.step',s);let n=1;const nx=$('.s-next',s),rs=$('.s-reset',s),cnt=$('.s-count',s);const map=s.dataset.map?$$('#'+s.dataset.map+' .node'):[];
+  function render(anim){steps.forEach((st,i)=>{const was=st.hidden;st.hidden=i>=n;if(anim&&was&&!st.hidden){st.classList.add('reveal');st.addEventListener('animationend',()=>st.classList.remove('reveal'),{once:true});}});
+    map.forEach((m,i)=>{m.classList.toggle('on',i<n-1);m.classList.toggle('now',i===n-1);});
+    cnt.textContent='Step '+n+' of '+steps.length;nx.disabled=n>=steps.length;nx.textContent=n>=steps.length?'All steps shown':'Show next step';}
+  nx.addEventListener('click',()=>{if(n<steps.length){n++;render(true);steps[n-1].scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});}});
+  rs.addEventListener('click',()=>{n=1;render(false);});render(false);});
+
+/* button groups */
+function group(sel,cb){const btns=$$(sel+' button');btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cb(b);}));}
+
+/* canvas helpers */
+function setupCanvas(cv,hOf){const ctx=cv.getContext('2d');const st={cv,ctx,w:0,h:0};
+  st.size=function(){const w=cv.parentElement.clientWidth;if(!w)return;const h=Math.round(hOf(w));const d=window.devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);st.w=w;st.h=h;};
+  st.size();return st;}
+function arrow(ctx,x1,y1,x2,y2,color,lw,head){lw=lw||2;head=head||8;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=lw;ctx.lineCap='round';const L=Math.hypot(x2-x1,y2-y1);if(L<1.5)return;const a=Math.atan2(y2-y1,x2-x1);const hh=Math.min(head,L*0.45);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-hh*0.6*Math.cos(a),y2-hh*0.6*Math.sin(a));ctx.stroke();ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-hh*Math.cos(a-0.42),y2-hh*Math.sin(a-0.42));ctx.lineTo(x2-hh*Math.cos(a+0.42),y2-hh*Math.sin(a+0.42));ctx.closePath();ctx.fill();}
+function line(ctx,x1,y1,x2,y2,color,lw,dash){ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function label(ctx,txt,x,y,color,align,size,font){ctx.fillStyle=color;ctx.font=(size||12)+'px '+(font||MONO);ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(txt,x,y);}
+function dot(ctx,x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+
+const widgets=[];
+function addWidget(root,cv,hOf,draw){const w={st:setupCanvas(cv,hOf),t:0,playing:!reduce,draw};
+  const pb=root.querySelector('.play'); if(pb){const sync=()=>pb.textContent=w.playing?'Pause':'Play';sync();pb.addEventListener('click',()=>{w.playing=!w.playing;sync();});}
+  widgets.push(w);return w;}
+
+/* 3D oblique projection: z right, x up, y toward viewer */
+function proj(w,h,zSpan,leftPad){const left=leftPad||58,right=22;const sz=(w-left-right)/zSpan;const sx=Math.min(h*0.33,95);const sy=Math.min(sx*0.85,72);const oy=h*0.5;return (x,y,z)=>[left+z*sz-y*0.55*sy, oy-x*sx+y*0.4*sy];}
+function axes3(ctx,P,zSpan){const o=P(0,0,0);
+  arrow(ctx,...o,...P(0,0,zSpan),colors.muted,1.3,7); label(ctx,'z',...P(0,0,zSpan).map((v,i)=>i?v-12:v-4),colors.muted,'right');
+  arrow(ctx,...o,...P(1.15,0,0),colors.muted,1.3,7); label(ctx,'x',P(1.15,0,0)[0]+8,P(1.15,0,0)[1],colors.muted);
+  arrow(ctx,...o,...P(0,1.4,0),colors.muted,1.3,7); label(ctx,'y',P(0,1.4,0)[0]-8,P(0,1.4,0)[1]+6,colors.muted,'right');}
+
+/* ---- Field gallery (ch1) ---- */
+(function(){const root=$('#fg');let mode='E';const say=$('#fg-say');
+  const msgs={E:'E points away from a + charge (toward a − charge) and gets weaker with distance. Units V/m: a +1 C test charge placed here feels this force.',
+    H:'A current makes H circle around it. Point your right thumb along the current and your fingers curl the way H goes. Units A/m.',
+    J:'J is current per square meter of cross-section. Charges drifting through a wire. In a conductor, J = σE.',
+    DB:'D and B are just E and H scaled by the material. Same direction, different size. The material "amplifies" how much flux you get for a given field.'};
+  group('#fg-btns',b=>{mode=b.dataset.f;say.textContent=msgs[mode];});say.textContent=msgs.E;
+  addWidget(root,$('#fg-cv'),w=>Math.max(230,Math.min(290,w*0.52)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const cx=w/2,cy=h/2-6;
+    if(mode==='E'){
+      for(let ring=0;ring<3;ring++){const r0=26+ring*40;const n=8+ring*4;const L=44/(ring+1)+6;for(let i=0;i<n;i++){const a=i/n*Math.PI*2+ring*0.25;arrow(ctx,cx+r0*Math.cos(a),cy+r0*Math.sin(a),cx+(r0+L)*Math.cos(a),cy+(r0+L)*Math.sin(a),colors.e,2,7);}}
+      dot(ctx,cx,cy,15,colors.e);label(ctx,'+',cx,cy+1,colors.card,'center',20,BODY);
+      label(ctx,'arrows shrink with distance',cx,h-12,colors.muted,'center');
+    } else if(mode==='H'){
+      for(let ring=0;ring<3;ring++){const r=44+ring*36;ctx.strokeStyle=colors.h;ctx.lineWidth=1.2;ctx.globalAlpha=0.5;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+        const n=6+ring*2,L=(16-ring*3);for(let i=0;i<n;i++){const a=i/n*Math.PI*2-t*0.9/(ring+1);const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);arrow(ctx,x-L*Math.sin(a),y+L*Math.cos(a),x+L*Math.sin(a),y-L*Math.cos(a),colors.h,2.2-ring*0.4,7);}}
+      ctx.strokeStyle=colors.ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,14,0,Math.PI*2);ctx.stroke();dot(ctx,cx,cy,4,colors.ink);
+      label(ctx,'current coming toward you',cx,h-12,colors.muted,'center');
+    } else if(mode==='J'){
+      const x0=40,x1=w-40,yh=34;ctx.fillStyle=colors.paper;ctx.strokeStyle=colors.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.rect(x0,cy-yh,x1-x0,2*yh);ctx.fill();ctx.stroke();
+      const L=x1-x0;for(let i=0;i<34;i++){const bx=(i*61.7)%L;const by=((i*37.3)%(2*yh-12))+6;const x=x0+((bx+t*45)%L);dot(ctx,x,cy-yh+by,3,colors.ink);}
+      const sx=cx-16;ctx.strokeStyle=colors.accent;ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();ctx.rect(sx,cy-yh,32,2*yh);ctx.stroke();ctx.setLineDash([]);
+      label(ctx,'1 m² slice',cx,cy+yh+14,colors.accent,'center');
+      arrow(ctx,cx-60,cy-yh-26,cx+60,cy-yh-26,colors.ink,3,10);label(ctx,'J',cx,cy-yh-40,colors.ink,'center',16,BODY);
+      label(ctx,'count the charges crossing the slice each second',cx,h-12,colors.muted,'center');
+    } else {
+      const col=(x,top,c1,c2,n1,n2,k)=>{arrow(ctx,x,top+40,x,top+40-50,c1,3,10);label(ctx,n1,x+10,top+16,c1,'left',15,BODY);
+        label(ctx,'× '+k,x,top+58,colors.muted,'center',13);
+        arrow(ctx,x,top+150,x,top+150-80,c2,3,10);label(ctx,n2,x+10,top+88,c2,'left',15,BODY);};
+      const top=18;col(w*0.28,top,colors.e,colors.e,'E (V/m)','D = εE (C/m²)','ε');col(w*0.72,top,colors.h,colors.h,'H (A/m)','B = μH (T)','μ');
+      label(ctx,'same direction, scaled by the material',cx,h-12,colors.muted,'center');
+    }
+  });})();
+
+/* ---- Divergence / curl probe (ch2) ---- */
+(function(){const root=$('#dc');const cv=$('#dc-cv');let field='spread';let px=0.45,py=-0.3,drag=false;
+  const F={spread:(x,y)=>[x,y],swirl:(x,y)=>[-y,x],uniform:()=>[0.9,0.15],mix:(x,y)=>[(x-y)*0.75,(x+y)*0.75]};
+  const say={spread:'Arrows leave the circle on every side. Divergence is positive, and the same everywhere here. This is what E looks like inside a blob of + charge.',
+    swirl:'Arrows run around the circle, nothing leaves. Zero divergence, nonzero curl. This is what H looks like around a current, and what E looks like around a changing H.',
+    uniform:'Whatever enters the circle leaves the other side, and nothing goes around. Both are zero. Move the probe anywhere; nothing changes.',
+    mix:'Arrows both spiral outward and circulate. Divergence and curl are independent. A field can have any mix.'};
+  group('#dc-btns',b=>{field=b.dataset.f;});
+  cv.style.touchAction='none';cv.style.cursor='grab';
+  const clamp=v=>Math.max(-0.95,Math.min(0.95,v));
+  function geom(st){const s=Math.min(st.w,st.h)/2-8;return {cx:st.w/2,cy:st.h/2,s};}
+  function toField(e){const r=cv.getBoundingClientRect();const g=geom(wg.st);return [(e.clientX-r.left-g.cx)/g.s,-(e.clientY-r.top-g.cy)/g.s];}
+  cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);const [x,y]=toField(e);px=clamp(x);py=clamp(y);cv.style.cursor='grabbing';});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=toField(e);px=clamp(x);py=clamp(y);});
+  const up=()=>{drag=false;cv.style.cursor='grab';};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  const wg=addWidget(root,cv,w=>Math.max(260,Math.min(320,w*0.62)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const g=geom(this.st);const f=F[field];
+    const X=x=>g.cx+x*g.s,Y=y=>g.cy-y*g.s;
+    for(let x=-0.9;x<=0.91;x+=0.2)for(let y=-0.9;y<=0.91;y+=0.2){const [vx,vy]=f(x,y);const inside=Math.hypot(x-px,y-py)<0.2;arrow(ctx,X(x),Y(y),X(x+vx*0.1),Y(y+vy*0.1),inside?colors.ink:colors.muted,inside?2.2:1.3,inside?7:5);}
+    ctx.strokeStyle=colors.accent;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(X(px),Y(py),0.2*g.s,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle=colors.accent;ctx.globalAlpha=0.1;ctx.fill();ctx.globalAlpha=1;
+    for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const x=px+0.2*Math.cos(a),y=py+0.2*Math.sin(a);const [vx,vy]=f(x,y);arrow(ctx,X(x),Y(y),X(x+vx*0.12),Y(y+vy*0.12),colors.accent,2.4,8);}
+    const hh=0.01;const d=((f(px+hh,py)[0]-f(px-hh,py)[0])+(f(px,py+hh)[1]-f(px,py-hh)[1]))/(2*hh);const c=((f(px+hh,py)[1]-f(px-hh,py)[1])-(f(px,py+hh)[0]-f(px,py-hh)[0]))/(2*hh);
+    $('#dc-div').textContent=(Math.abs(d)<0.005?'0':d.toFixed(2))+(d>0.05?'  (outflow)':d<-0.05?'  (inflow)':'');$('#dc-curl').textContent=(Math.abs(c)<0.005?'0':c.toFixed(2))+(Math.abs(c)>0.05?'  (circulates)':'');
+    const s=$('#dc-say');if(s.textContent!==say[field])s.textContent=say[field];
+  });})();
+
+/* ---- Phasor widget (ch3) ---- */
+(function(){const root=$('#ph');const A=$('#ph-A'),PHI=$('#ph-phi'),W=$('#ph-w'),D=$('#ph-d');
+  function txt(){const a=(+A.value).toFixed(2),p=+PHI.value;$('#ph-Ao').textContent=a;$('#ph-phio').textContent=p+'°';$('#ph-wo').textContent=(+W.value).toFixed(2);
+    $('#ph-r1').textContent=a+'∠'+p+'°';$('#ph-r2').textContent=a+' cos(ωt '+(p<0?'− '+(-p):'+ '+p)+'°)';}
+  [A,PHI,W].forEach(i=>i.addEventListener('input',txt));txt();
+  const Rof=w=>Math.min(w*0.3,96);
+  addWidget(root,$('#ph-cv'),w=>2*Rof(w)+44+170,function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);
+    const R=Rof(w),cx=w/2,cy=R+24;const a=+A.value,phi=+PHI.value*Math.PI/180,om=+W.value,showD=D.checked,t=this.t;
+    line(ctx,cx-R-16,cy,cx+R+16,cy,colors.rule,1);line(ctx,cx,cy-R-16,cx,cy+R+16,colors.rule,1);
+    ctx.strokeStyle=colors.rule;ctx.setLineDash([3,4]);ctx.beginPath();ctx.arc(cx,cy,R*a,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    label(ctx,'Re',cx+R+14,cy-11,colors.muted,'right');label(ctx,'Im',cx+8,cy-R-10,colors.muted);
+    const th=om*t+phi;const tx=cx+R*a*Math.cos(th),ty=cy-R*a*Math.sin(th);
+    const kd=0.45;
+    if(showD){const L=R*a*om*kd;const dx=cx+L*Math.cos(th+Math.PI/2),dy=cy-L*Math.sin(th+Math.PI/2);line(ctx,dx,dy,dx,cy,colors.accent,1,[3,3]);arrow(ctx,cx,cy,dx,dy,colors.accent,2.5,9);dot(ctx,dx,cy,3.5,colors.accent);}
+    line(ctx,tx,ty,tx,cy,colors.e,1,[3,3]);arrow(ctx,cx,cy,tx,ty,colors.e,3,10);dot(ctx,tx,cy,4.5,colors.e);
+    const top=cy+R+30,H=h-top-8,N=180,span=7;
+    line(ctx,cx,top,cx,top+H,colors.rule,1);line(ctx,cx,cy,cx,top,colors.rule,1,[2,4]);
+    label(ctx,'time ↓',8,top+6,colors.muted);label(ctx,'newest at top',8,top+22,colors.muted,'left',10.5);
+    function trace(amp,off,color,lw){ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.beginPath();for(let i=0;i<=N;i++){const s=t-i/N*span;const x=cx+R*amp*Math.cos(om*s+phi+off);const y=top+i/N*H;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
+    if(showD){line(ctx,cx+R*a*om*kd*Math.cos(th+Math.PI/2),cy,cx+R*a*om*kd*Math.cos(th+Math.PI/2),top,colors.accent,1,[2,4]);trace(a*om*kd,Math.PI/2,colors.accent,2);}
+    line(ctx,tx,cy,tx,top,colors.e,1,[2,4]);trace(a,0,colors.e,2.5);
+  });
+})();
+
+/* ---- Multiply by j (ch3) ---- */
+(function(){const root=$('#jr');let n=0,target=0,ang=0;const names=['1','j','−1','−j'];
+  function txt(){const h=[];for(let i=0;i<=n;i++)h.push(names[i%4]);$('#jr-hist').textContent=h.join(' → ');$('#jr-val').textContent='j'+(n<10?String(n).split('').map(c=>SUP[c]).join(''):n)+' = '+names[n%4];}
+  $('#jr-j').addEventListener('click',()=>{n++;target+=Math.PI/2;txt();});
+  $('#jr-r').addEventListener('click',()=>{n=0;target=0;ang=0;txt();});txt();
+  addWidget(root,$('#jr-cv'),w=>Math.max(200,Math.min(240,w*0.5)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const cx=w/2,cy=h/2,R=Math.min(h/2-26,110);
+    ang+=(target-ang)*(reduce?1:0.16);
+    line(ctx,cx-R-20,cy,cx+R+20,cy,colors.rule,1);line(ctx,cx,cy-R-16,cx,cy+R+16,colors.rule,1);
+    label(ctx,'Re',cx+R+18,cy-10,colors.muted,'right');label(ctx,'Im',cx+8,cy-R-8,colors.muted);
+    [['1',cx+R,cy,0],['j',cx,cy-R,1],['−1',cx-R,cy,2],['−j',cx,cy+R,3]].forEach(([s,x,y,i])=>{dot(ctx,x,y,3,i===n%4?colors.e:colors.rule);label(ctx,s,x+(i===0?12:i===2?-12:0),y+(i===1?-14:i===3?14:-14),i===n%4?colors.e:colors.muted,'center',13);});
+    ctx.strokeStyle=colors.e;ctx.globalAlpha=0.25;ctx.lineWidth=1.5;ctx.setLineDash([3,4]);ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+    if(Math.abs(target-ang)>0.02){ctx.strokeStyle=colors.accent;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,R*0.45,-(target-Math.PI/2),-ang,true);ctx.stroke();label(ctx,'+90°',cx+R*0.45*Math.cos(-(ang+target-Math.PI/2)/2)*1.35,cy+R*0.45*Math.sin(-(ang+target-Math.PI/2)/2)*1.35,colors.accent,'center',12);}
+    arrow(ctx,cx,cy,cx+R*Math.cos(ang),cy-R*Math.sin(ang),colors.e,3.5,11);
+  });})();
+
+/* ---- Capacitor (ch4) ---- */
+(function(){const root=$('#cap');const om=1.4;
+  addWidget(root,$('#cap-cv'),w=>Math.max(220,Math.min(260,w*0.5)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const s=Math.sin(om*t),c=Math.cos(om*t);
+    const mid=h*0.42,bot=h*0.42+78;const x0=44,pL=w*0.44,pR=w*0.56,x1=w-44;const ph=34;
+    ctx.strokeStyle=colors.ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,mid);ctx.lineTo(pL,mid);ctx.moveTo(pR,mid);ctx.lineTo(x1,mid);ctx.lineTo(x1,bot);ctx.lineTo(x0+16,bot);ctx.moveTo(x0-16,bot);ctx.lineTo(x0,bot);ctx.lineTo(x0,mid);ctx.stroke();
+    ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(pL,mid-ph);ctx.lineTo(pL,mid+ph);ctx.moveTo(pR,mid-ph);ctx.lineTo(pR,mid+ph);ctx.stroke();
+    ctx.strokeStyle=colors.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x0,bot,16,0,Math.PI*2);ctx.stroke();label(ctx,'~',x0,bot+1,colors.ink,'center',18,BODY);
+    const dx=13*s;const segs=[[x0+8,pL-8],[pR+8,x1-8]];segs.forEach(([a,b])=>{for(let x=a;x<=b;x+=22){dot(ctx,x+dx,mid,3.2,colors.ink);}});
+    const n=Math.round(4*Math.abs(s));for(let i=0;i<n;i++){const y=mid-ph+10+i*(2*ph-20)/3;label(ctx,s>0?'+':'−',pL-10,y,colors.e,'center',14,BODY);label(ctx,s>0?'−':'+',pR+10,y,colors.e,'center',14,BODY);}
+    const gap=pR-pL;for(let i=0;i<4;i++){const y=mid-ph+10+i*(2*ph-20)/3;const L=(gap-16)*Math.abs(s);if(L>3){const xa=s>0?pL+8:pR-8,xb=s>0?pL+8+L:pR-8-L;arrow(ctx,xa,y,xb,y,colors.e,2,7);}}
+    const al=0.25+0.7*Math.abs(c);ctx.strokeStyle=colors.h;ctx.globalAlpha=al;ctx.lineWidth=2;ctx.setLineDash([4,4]);
+    [(x0+pL)/2,(pL+pR)/2,(pR+x1)/2].forEach(x=>{ctx.beginPath();ctx.ellipse(x,mid,14+6*Math.abs(c),22+8*Math.abs(c),0,0,Math.PI*2);ctx.stroke();});ctx.setLineDash([]);ctx.globalAlpha=1;
+    label(ctx,'conduction J',(x0+pL)/2,mid-50,colors.ink,'center',12);label(ctx,'displacement ε∂E/∂t',(pL+pR)/2,mid-50,colors.e,'center',12);label(ctx,'conduction J',(pR+x1)/2,mid-50,colors.ink,'center',12);
+    label(ctx,'H loops glow when current flows',w/2,h-10,colors.h,'center',11.5);
+  });})();
+
+/* ---- Loss explorer (ch4) ---- */
+(function(){const mats={sea:{s:4,er:81,n:'Seawater'},wet:{s:1e-2,er:10,n:'Wet soil'},dry:{s:1e-4,er:3,n:'Dry soil'},cu:{s:5.8e7,er:1,n:'Copper'},glass:{s:1e-12,er:5,n:'Glass'}};
+  let m='sea';const F=$('#lx-f');
+  group('#lx-mats',b=>{m=b.dataset.m;upd();});
+  function upd(){const M=mats[m];const f=10**(+F.value);const r=M.s/(2*Math.PI*f*M.er*EPS0);
+    $('#lx-fo').textContent=si(f,'Hz');$('#lx-ratio').textContent=fmt(r);
+    const cls=r>=100?'Good conductor':(r<=0.01?'Low-loss dielectric':'Quasi-conductor');$('#lx-class').textContent=cls;
+    $('#lx-say').textContent=r>=1?(M.n+' at '+si(f,'Hz')+': conduction current is '+fmt(r)+'× the displacement current.'):(M.n+' at '+si(f,'Hz')+': displacement current is '+fmt(1/r)+'× the conduction current.');
+    const d=Math.atan(r),ox=40,oy=30,L=118;const ex=ox+L*Math.cos(d),ey=oy+L*Math.sin(d);
+    const set=(id,o)=>{const el=$('#'+id);for(const k in o)el.setAttribute(k,o[k]);};
+    set('lx-arrow',{x2:ex,y2:ey});set('lx-tip',{cx:ex,cy:ey});set('lx-re',{x2:ex});set('lx-im',{x1:ex,x2:ex,y2:ey});
+    const ar=30;set('lx-arc',{d:'M'+(ox+ar)+' '+oy+' A'+ar+' '+ar+' 0 0 1 '+(ox+ar*Math.cos(d))+' '+(oy+ar*Math.sin(d))});
+    const la=d/2;const at=$('#lx-ang');at.setAttribute('x',ox+ar+30*Math.cos(la)+6);at.setAttribute('y',oy+ar*Math.sin(la)+16*Math.sin(la)+6);at.textContent='loss angle '+(d*180/Math.PI).toFixed(1)+'°';}
+  F.addEventListener('input',upd);upd();})();
+
+/* ---- Curvature (ch5) ---- */
+(function(){const root=$('#cu');const K=$('#cu-k');
+  function txt(){const k=+K.value;$('#cu-ko').textContent=k.toFixed(2);$('#cu-say').textContent='f″ = −k² f. With k² = '+(k*k).toFixed(2)+', every point is pulled back toward the axis '+(k*k).toFixed(1)+'× as hard as its height. Bigger k, tighter wiggle.';}
+  K.addEventListener('input',txt);txt();
+  addWidget(root,$('#cu-cv'),w=>Math.max(190,Math.min(230,w*0.45)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const k=+K.value;const left=16,right=16,mid=h/2,amp=h*0.33;
+    const X=z=>left+z*(w-left-right),Y=v=>mid-v*amp;const f=z=>Math.cos(2*Math.PI*k*z);
+    line(ctx,left,mid,w-right,mid,colors.rule,1.2);label(ctx,'z →',w-right,mid+14,colors.muted,'right');
+    ctx.strokeStyle=colors.e;ctx.lineWidth=2.6;ctx.beginPath();for(let i=0;i<=300;i++){const z=i/300;i?ctx.lineTo(X(z),Y(f(z))):ctx.moveTo(X(z),Y(f(z)));}ctx.stroke();
+    const N=Math.round(14*k);for(let i=0;i<=N;i++){const z=(i+0.5)/(N+1);const v=f(z);const pull=-v*k*k/9;const L=pull*amp*0.9;if(Math.abs(L)>2)arrow(ctx,X(z),Y(v),X(z),Y(v)-L,colors.accent,2,7);}
+  });})();
+
+/* ---- k calculator + wave ruler (ch6) ---- */
+(function(){const root=$('#kc');const F=$('#kc-f'),ER=$('#kc-er'),MR=$('#kc-mr');let lam='';
+  function upd(){const f=10**(+F.value),er=+ER.value,mr=+MR.value;const w=2*Math.PI*f,mu=mr*MU0,ep=er*EPS0;const k=w*Math.sqrt(mu*ep);
+    $('#kc-fo').textContent=si(f,'Hz');$('#kc-ero').textContent=er.toFixed(1);$('#kc-mro').textContent=mr.toFixed(1);lam=si(2*Math.PI/k,'m');
+    $('#kc-w').textContent=fmt(w)+' rad/s';$('#kc-k').textContent=fmt(k)+' rad/m';$('#kc-l').textContent=lam;$('#kc-u').textContent=fmt(1/Math.sqrt(mu*ep))+' m/s';}
+  [F,ER,MR].forEach(i=>i.addEventListener('input',upd));upd();
+  const om=2*Math.PI*0.35;
+  addWidget(root,$('#kc-cv'),w=>Math.max(180,Math.min(220,w*0.42)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const t=this.t;const n=Math.sqrt(+ER.value*+MR.value);
+    const left=14,right=14,mid=h*0.56,amp=h*0.26;const L0=(w-left-right)/2.5;const X=z=>left+z,Y=v=>mid-v*amp;
+    line(ctx,left,mid,w-right,mid,colors.rule,1);
+    function plot(lam,color,lw,alpha){ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.beginPath();for(let i=0;i<=360;i++){const z=i/360*(w-left-right);const v=Math.cos(om*t-2*Math.PI*z/lam);i?ctx.lineTo(X(z),Y(v)):ctx.moveTo(X(z),Y(v));}ctx.stroke();ctx.globalAlpha=1;}
+    plot(L0,colors.muted,1.4,0.5);const lamPx=L0/n;plot(lamPx,colors.e,2.6,1);
+    const ph=((om*t/(2*Math.PI))%1+1)%1;let z1=ph*lamPx;while(z1<w*0.12)z1+=lamPx;const z2=z1+lamPx;
+    if(z2<w-right-4){const y=mid-amp-14;line(ctx,X(z1),y,X(z2),y,colors.e,1.5);line(ctx,X(z1),y-5,X(z1),y+5,colors.e,1.5);line(ctx,X(z2),y-5,X(z2),y+5,colors.e,1.5);label(ctx,'λ = '+lam,X((z1+z2)/2),y-12,colors.e,'center',12);}
+    label(ctx,'z →',w-right,h-10,colors.muted,'right');
+  });})();
+
+/* ---- Plane slice (ch7) ---- */
+(function(){const root=$('#pl');const Z=$('#pl-z');const say=$('#pl-say');let lastSay='';
+  const om=2*Math.PI*0.35,k=2*Math.PI,zSpan=2;
+  addWidget(root,$('#pl-cv'),w=>Math.max(250,Math.min(330,w*0.62)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);
+    const P=proj(w,h,zSpan,62);const z0=+Z.value,t=this.t;
+    $('#pl-zo').textContent=z0.toFixed(2)+' λ';
+    ctx.strokeStyle=colors.e;ctx.globalAlpha=0.35;ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=200;i++){const z=i/200*zSpan;const p=P(0.85*Math.cos(om*t-k*z),0,z);i?ctx.lineTo(...p):ctx.moveTo(...p);}ctx.stroke();ctx.globalAlpha=1;
+    axes3(ctx,P,zSpan);
+    const s=1.15;const cs=[P(s,-s,z0),P(s,s,z0),P(-s,s,z0),P(-s,-s,z0)];
+    ctx.fillStyle=colors.accent;ctx.globalAlpha=0.13;ctx.beginPath();cs.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fill();ctx.globalAlpha=0.7;ctx.strokeStyle=colors.accent;ctx.lineWidth=1.3;ctx.stroke();ctx.globalAlpha=1;
+    const v=Math.cos(om*t-k*z0);
+    const pts=[];[-0.55,0.55].forEach(x=>[-0.75,0,0.75].forEach(y=>pts.push([x,y])));
+    pts.forEach(([x,y])=>{arrow(ctx,...P(x,y,z0),...P(x,y+0.5*v,z0),colors.h,2,7);});
+    pts.forEach(([x,y])=>{arrow(ctx,...P(x,y,z0),...P(x+0.42*v,y,z0),colors.e,2.4,8);});
+    const msg='On this plane, every point has the same field right now: Eₓ = '+(v>=0?'+':'−')+Math.abs(v).toFixed(2)+' E₀.';
+    if(msg!==lastSay){say.textContent=msg;lastSay=msg;}
+  });})();
+
+/* ---- Traveling wave 1D (ch7) ---- */
+(function(){const root=$('#tw');const Pp=$('#tw-p'),Pm=$('#tw-m');
+  function txt(){$('#tw-po').textContent=(+Pp.value).toFixed(2);$('#tw-mo').textContent=(+Pm.value).toFixed(2);}[Pp,Pm].forEach(i=>i.addEventListener('input',txt));txt();
+  const om=2*Math.PI*0.4,k=2*Math.PI,zs=3;
+  addWidget(root,$('#tw-cv'),w=>Math.max(200,Math.min(260,w*0.5)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);
+    const left=14,right=14,top=14,bot=26;const X=z=>left+z/zs*(w-left-right);const mid=top+(h-top-bot)/2;const amp=(h-top-bot)/2/2.05;const Y=v=>mid-v*amp;
+    const ap=+Pp.value,am=+Pm.value,t=this.t;
+    line(ctx,left,mid,w-right,mid,colors.rule,1);
+    for(let n=1;n<zs;n++){line(ctx,X(n),mid-4,X(n),mid+4,colors.muted,1);label(ctx,n+'λ',X(n),h-10,colors.muted,'center');}
+    label(ctx,'z →',w-right,h-10,colors.muted,'right');
+    function plot(f,color,lw,alpha,dash){ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();for(let i=0;i<=300;i++){const z=i/300*zs;const p=[X(z),Y(f(z))];i?ctx.lineTo(...p):ctx.moveTo(...p);}ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
+    if(ap>0&&am>0){const env=z=>Math.sqrt(ap*ap+am*am+2*ap*am*Math.cos(2*k*z));plot(env,colors.muted,1.2,0.8,[4,4]);plot(z=>-env(z),colors.muted,1.2,0.8,[4,4]);}
+    if(ap>0)plot(z=>ap*Math.cos(om*t-k*z),colors.accent,1.6,0.55);
+    if(am>0)plot(z=>am*Math.cos(om*t+k*z),colors.h,1.6,0.55);
+    plot(z=>ap*Math.cos(om*t-k*z)+am*Math.cos(om*t+k*z),colors.e,2.6,1);
+    const ph=((om*t/k)%1+1)%1;
+    if(ap>0){for(let n=0;n<zs;n++){const z=ph+n;if(z<=zs)dot(ctx,X(z),Y(ap),4,colors.accent);}}
+    if(am>0){for(let n=0;n<=zs;n++){const z=n-ph;if(z>=0&&z<=zs)dot(ctx,X(z),Y(am),4,colors.h);}}
+  });})();
+
+/* ---- Right-hand rule (ch8) ---- */
+(function(){const root=$('#rh');let ev='+x',kv='+z';
+  const V={'+x':[1,0,0],'-x':[-1,0,0],'+y':[0,1,0],'-y':[0,-1,0],'+z':[0,0,1],'-z':[0,0,-1]};
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const name=v=>{const i=v.findIndex(c=>c!==0);return (v[i]<0?'−':'+')+['x̂','ŷ','ẑ'][i];};
+  group('#rh-e',b=>{ev=b.dataset.v;txt();});group('#rh-k',b=>{kv=b.dataset.v;txt();});
+  function txt(){const E=V[ev],K=V[kv],H=cross(K,E);$('#rh-h').textContent=name(H);$('#rh-chk').textContent=name(E)+' × '+name(H)+' = '+name(cross(E,H))+' ✓ travel';}txt();
+  addWidget(root,$('#rh-cv'),w=>Math.max(230,Math.min(290,w*0.55)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);const E=V[ev],K=V[kv],H=cross(K,E);
+    const P=(x,y,z)=>{const sx=Math.min(h*0.34,90),sy=sx*0.8;return [w/2+z*sx*1.1-y*0.55*sy, h/2-x*sx+y*0.4*sy];};
+    const o=P(0,0,0);[[1.3,0,0,'x'],[0,1.5,0,'y'],[0,0,1.3,'z']].forEach(([x,y,z,n])=>{line(ctx,...P(-x,-y,-z),...P(x,y,z),colors.rule,1.2);label(ctx,n,P(x,y,z)[0]+(n==='x'?10:n==='y'?-10:12),P(x,y,z)[1]+(n==='y'?8:0),colors.muted,'center');});
+    const draw=(v,col,n,lw)=>{const tip=P(v[0]*0.95,v[1]*1.1,v[2]*0.95);arrow(ctx,...o,...tip,col,lw,11);label(ctx,n,tip[0]+(v[0]?14:0)+(v[2]?0:0),tip[1]-(v[0]?0:14),col,'center',14,BODY);};
+    draw(K,colors.muted,'travel '+name(K),2.2);draw(E,colors.e,'E',3.2);draw(H,colors.h,'H',3.2);
+  });})();
+
+/* ---- Full wave (ch9) ---- */
+(function(){const root=$('#fw');const ER=$('#fw-er'),MR=$('#fw-mr'),PL=$('#fw-pl');
+  function txt(){const er=+ER.value,mr=+MR.value;const eta=ETA0*Math.sqrt(mr/er);$('#fw-ero').textContent=er.toFixed(1);$('#fw-mro').textContent=mr.toFixed(1);
+    $('#fw-eta').textContent=eta.toFixed(1)+' Ω';$('#fw-h').textContent=si(1/eta,'A/m');$('#fw-l').textContent=(1/Math.sqrt(er*mr)).toFixed(2);$('#fw-u').textContent=sci(C/Math.sqrt(er*mr))+' m/s';}
+  [ER,MR].forEach(i=>i.addEventListener('input',txt));txt();
+  const om=2*Math.PI*0.3,zSpan=2;
+  addWidget(root,$('#fw-cv'),w=>Math.max(260,Math.min(340,w*0.62)),function(){const {ctx,w,h}=this.st;ctx.clearRect(0,0,w,h);
+    const P=proj(w,h,zSpan,64);const er=+ER.value,mr=+MR.value,n=Math.sqrt(er*mr);const k=2*Math.PI*n;const r=1/Math.sqrt(mr/er);
+    const Ea=0.78,Ha=Math.min(1.85,0.78*r);const t=this.t;const N=240;
+    const ph=z=>Math.cos(om*t-k*z);
+    ctx.globalAlpha=0.45;for(let z=0;z<=zSpan+1e-9;z+=0.04){line(ctx,...P(0,0,z),...P(0,Ha*ph(z),z),colors.h,1);}ctx.globalAlpha=1;
+    ctx.strokeStyle=colors.h;ctx.lineWidth=2.2;ctx.beginPath();for(let i=0;i<=N;i++){const z=i/N*zSpan;const p=P(0,Ha*ph(z),z);i?ctx.lineTo(...p):ctx.moveTo(...p);}ctx.stroke();
+    axes3(ctx,P,zSpan);
+    ctx.globalAlpha=0.45;for(let z=0;z<=zSpan+1e-9;z+=0.04){line(ctx,...P(0,0,z),...P(Ea*ph(z),0,z),colors.e,1);}ctx.globalAlpha=1;
+    ctx.strokeStyle=colors.e;ctx.lineWidth=2.6;ctx.beginPath();for(let i=0;i<=N;i++){const z=i/N*zSpan;const p=P(Ea*ph(z),0,z);i?ctx.lineTo(...p):ctx.moveTo(...p);}ctx.stroke();
+    if(PL.checked){const lam=1/n;const zc=((om*t/k)%lam+lam)%lam+0.55;const s=1.0;const cs=[P(s,-s,zc),P(s,s,zc),P(-s,s,zc),P(-s,-s,zc)];
+      ctx.fillStyle=colors.accent;ctx.globalAlpha=0.12;ctx.beginPath();cs.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fill();ctx.globalAlpha=0.75;ctx.strokeStyle=colors.accent;ctx.lineWidth=1.3;ctx.stroke();ctx.globalAlpha=1;
+      arrow(ctx,...P(0,0,zc),...P(Ea,0,zc),colors.e,2.6,9);arrow(ctx,...P(0,0,zc),...P(0,Ha,zc),colors.h,2.6,9);}
+    const a1=P(-1.05,0,zSpan*0.62),a2=P(-1.05,0,zSpan*0.86);arrow(ctx,...a1,...a2,colors.muted,1.5,7);label(ctx,'travel',(a1[0]+a2[0])/2,a1[1]+12,colors.muted,'center');
+  });})();
+
+/* animation loop */
+let last=performance.now();
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+  for(const w of widgets){const cv=w.st.cv;if(!cv.offsetParent)continue;const pw=cv.parentElement.clientWidth;if(pw&&pw!==w.st.w)w.st.size();if(!w.st.w)continue;if(w.playing)w.t+=dt;w.draw();}
+  requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

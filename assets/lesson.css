@@ -1,0 +1,255 @@
+/* EE 370 lesson pages: shared house stylesheet.
+   Extracted from the lecture-lesson family (Friis and Antenna Arrays, Dipoles and Effective Aperture,
+   The Hertzian Dipole, Layers and Oblique Incidence). Class names are the originals' class names.
+   Do not restyle per lesson. If a lesson needs something new, add it here so every page gets it.
+   Layout: graph-paper lesson column; each chapter is one idea card plus a Next/Back/Play walkthrough
+   with its figure on top. */
+
+/* ---------- base (replaces the artifact host's preamble) ---------- */
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;padding:0}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+
+/* ---------- tokens: light ---------- */
+:root{
+  color-scheme:light;
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+/* ---------- tokens: dark (system setting, unless the page forces light) ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+/* ---------- tokens: dark (forced with <html data-theme="dark">) ---------- */
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+
+/* ---------- site link back to the index (same look as the ported pages) ---------- */
+.ee370-home{font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6}
+.ee370-home a{color:inherit;opacity:.72;text-decoration:none}
+.ee370-home a:hover{opacity:1;text-decoration:underline}
+
+/* ---------- header ---------- */
+header.top .wrap{padding-block:28px 16px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 6px;max-width:58ch}
+.lede.links{font-size:14px}
+a{color:var(--accent)}
+
+/* ---------- sticky chapter chips + progress bar ---------- */
+nav.chapters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.chapters .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.chapters .wrap::-webkit-scrollbar{display:none}
+.prog{height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip .n{font-family:var(--f-mono);margin-right:5px;opacity:.75}
+.chip.done{color:var(--ink)}
+.chip[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ---------- chapters and type ---------- */
+main .wrap{padding-block:24px 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(27px,6vw,35px);line-height:1.12;margin:4px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:65ch}
+.muted{color:var(--muted)}
+p.note{color:var(--muted);font-size:14.5px}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.big{font-family:var(--f-display);font-size:34px;line-height:1.1;margin:6px 0 2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ch.enter{animation:fadeUp .4s ease-out both}
+
+/* ---------- maths ---------- */
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 16px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.35em 0 !important}
+
+/* ---------- idea card ---------- */
+.idea{background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:4px 0 20px}
+.idea .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.idea p{margin:0;font-size:18px;line-height:1.45;font-weight:500;max-width:none}
+
+/* ---------- callouts: amber (default), green (.insight), red (.bad) ---------- */
+.callout{border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout.bad{background:var(--bad-soft)}
+.callout.bad .label{color:var(--bad)}
+.callout ul{margin:0;padding-left:20px}
+.callout li{margin-bottom:5px}
+
+/* ---------- cards, zoo grid, pair grid ---------- */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.zoo{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:14px 0}
+.zoo .card b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:6px}
+.zoo .card p{margin:0;font-size:15px}
+.zoo .card .spec{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+.zoo .card .spec b{display:inline;font-family:inherit;font-size:inherit;color:var(--ink);margin:0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.pair .card b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:4px}
+.pair .card p{margin:0;font-size:15px}
+.pair .card .eq{margin:6px 0 0}
+
+/* ---------- lab ---------- */
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:20px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.lab .say{color:var(--muted);font-size:14.5px;margin:12px 0 0}
+
+/* ---------- controls: sliders, number inputs, readouts ---------- */
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctrl input[type=number]{grid-column:1/-1;width:100%;font:500 16px/1.2 var(--f-mono);padding:7px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout b.f{text-transform:none}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+
+/* ---------- buttons ---------- */
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.btnrow .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- walkthrough (JS builds canvas.wfig, .wstep and .wnav) ---------- */
+.walk{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;margin:18px 0}
+.walk canvas.wfig{display:block;width:100%;border-radius:8px;margin:0 0 12px}
+.walk .ctrls{margin:0 0 12px}
+.walk .wstep{min-height:150px}
+.walk .wnum{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.walk .wtitle{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0 0 8px;line-height:1.25}
+.walk .wbody p{font-size:16px;margin-bottom:10px}
+.walk .wbody p:last-child{margin-bottom:0}
+.walk .wbody .eq{margin:4px 0 10px}
+.walk + .btnrow{margin-top:-6px}
+.wnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.wnav .cnt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto;display:none}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule);display:block}
+.dots i.on{background:var(--accent)}
+.dots i.cur{background:var(--ink)}
+
+/* ---------- chapter-0 road map ---------- */
+.road{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.road button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;font:400 15.5px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.road .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:20px}
+.road .t{color:var(--muted);font-size:14px}
+
+/* ---------- checklist (rare) ---------- */
+.checks{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:15px}
+.checks input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin-top:3px}
+.checks li.on{opacity:.55;text-decoration:line-through}
+
+/* ---------- tables ---------- */
+.tblwrap{overflow-x:auto;margin:12px 0 18px}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+/* ---------- problem tabs (exam-solutions chapters) ---------- */
+.given{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin:0 0 4px;max-width:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .btn{flex:none;white-space:nowrap}
+
+/* ---------- quick questions with reveal ---------- */
+details.q{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:8px 0}
+details.q summary{cursor:pointer;font-weight:500}
+details.q p{margin:10px 0 0}
+details.q .eq{margin:10px 0 0}
+.reveal-btn{margin-top:6px}
+
+/* ---------- pager and footer ---------- */
+.pager .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:22px 44px;border-top:1px solid var(--rule)}
+.pager .btn{max-width:48%}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+
+/* ---------- inline SVG diagrams (svg.diagram; svg.fig is the older wide variant) ---------- */
+.diagram{display:block;width:100%;max-width:520px;margin:12px auto;fill:var(--ink)}   /* inherited: unclassed <text> follows the theme; a fill="…" attribute still wins */
+.diagram text{font-family:var(--f-body)}
+svg.fig{display:block;width:100%;max-width:600px;height:auto;margin:12px auto}
+svg.fig text{font-family:var(--f-body);fill:var(--ink)}
+/* text classes for diagrams: sl = muted label, sb = bold ink label, tl = large ink label, ts = small muted */
+.diagram .sl,svg.fig .sl{fill:var(--muted);font-size:12.5px}
+.diagram .sb,svg.fig .sb{fill:var(--ink);font-size:13px;font-weight:600}
+.diagram .tl,svg.fig .tl{fill:var(--ink);font-size:14.5px;font-weight:600}
+.diagram .ts,svg.fig .ts{fill:var(--muted);font-size:12.5px}
+.diagram .te{fill:var(--e)} .diagram .th{fill:var(--h)} .diagram .ta{fill:var(--accent)}
+/* stroke classes for diagrams */
+.diagram .wire,svg.fig .wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.diagram .guide,svg.fig .guide{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4}
+.diagram .axis,svg.fig .axis{fill:none;stroke:var(--rule);stroke-width:1.5}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ---------- narrow screens (phones down to 360px) ---------- */
+@media (max-width:420px){
+  body{font-size:16px}
+  header.top .wrap{padding-block:22px 12px}
+  .idea p{font-size:17px}
+  .walk,.lab{padding:12px}
+  .walk .wtitle{font-size:19px}
+  .walk .wbody p{font-size:15.5px}
+  .wnav{gap:6px}
+  .wnav .btn{padding:8px 11px;font-size:13.5px}
+  .callout{padding:12px 14px}
+  .chip{padding:7px 10px;font-size:12.5px}
+  .road button{font-size:15px;gap:9px}
+  table.sum{font-size:13.5px}
+  table.sum th,table.sum td{padding:8px 7px}
+  .pager .btn{font-size:13.5px;padding:9px 11px}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* ---------- show every chapter: printing, or #all for review screenshots ---------- */
+html.show-all main .ch[hidden]{display:block!important}
+html.show-all main .ch + .ch{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff;font-size:12pt}
+  nav.chapters,nav.pager,.ee370-home,.wnav,.reveal-btn{display:none!important}
+  main .ch[hidden]{display:block!important}
+  main .ch + .ch{break-before:page}
+  .walk,.lab,.card,.callout,.idea,details.q,table.sum,.diagram,svg.fig{break-inside:avoid}
+  .idea{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .callout{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details.q > *{display:block}
+  .ch.enter{animation:none}
+  a{color:inherit}
+}

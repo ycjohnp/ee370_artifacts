@@ -1,0 +1,532 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Snell and Brewster</title></head><body>
+<div class="ee370-home" style="font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 16px 0;position:relative;z-index:6"><a href="../../" style="color:inherit;opacity:.72;text-decoration:none">&larr; All EE 370 notes</a></div>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: graph-paper lesson column; each chapter is one idea card plus a Next/Back/Play walkthrough with its figure on top. */
+:root{
+  --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
+  --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
+  --bad:#b0352a; --bad-soft:#fbe6e3;
+  --f-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --f-body:'Spline Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+    --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+    --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --grid:rgba(134,168,255,.055); --card:#181e2a; --ink:#e7eaf1; --muted:#9aa4b7; --rule:#2a3243;
+  --e:#ff8a5e; --h:#86a8ff; --accent:#4fd1a2; --accent-soft:#15332b; --warn:#f0c55a; --warn-soft:#352c15;
+  --bad:#ff7d6e; --bad-soft:#3a1f1c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16.5px; line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+header.top .wrap{padding-block:28px 16px}
+.eyebrow,.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,50px);line-height:1.03;margin:8px 0 10px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 6px;max-width:58ch}
+a{color:var(--accent)}
+nav.chapters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav.chapters .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px 9px;scrollbar-width:none}
+nav.chapters .wrap::-webkit-scrollbar{display:none}
+.prog{height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.chip{flex:none;font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip .n{font-family:var(--f-mono);margin-right:5px;opacity:.75}
+.chip.done{color:var(--ink)}
+.chip[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .wrap{padding-block:24px 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(27px,6vw,35px);line-height:1.12;margin:4px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:65ch}
+.muted{color:var(--muted)}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:8px 0 16px;max-width:100%}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.35em 0 !important}
+.idea{background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px;margin:4px 0 20px}
+.idea .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.idea p{margin:0;font-size:18px;line-height:1.45;font-weight:500}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ch.enter{animation:fadeUp .4s ease-out both}
+.callout{border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--warn-soft)}
+.callout .label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.insight{background:var(--accent-soft)}
+.callout.insight .label{color:var(--accent)}
+.callout.bad{background:var(--bad-soft)}
+.callout.bad .label{color:var(--bad)}
+.callout ul{margin:0;padding-left:20px}
+.callout li{margin-bottom:5px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.lab{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:20px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lab-head .kicker{color:var(--accent)}
+.lab canvas{display:block;width:100%;border-radius:8px}
+.ctrls{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:12px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;min-width:0}
+.ctrl output{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctrl input[type=number]{grid-column:1/-1;width:100%;font:500 16px/1.2 var(--f-mono);padding:7px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.readout div{background:var(--paper);border-radius:8px;padding:8px 10px;min-width:0}
+.readout b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.readout span{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.btn{font:600 14px/1.2 var(--f-body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.btnrow .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* walkthrough */
+.walk{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;margin:18px 0}
+.walk .wstep{min-height:120px}
+.walk .wnum{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.walk .wtitle{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0 0 8px;line-height:1.25}
+.walk .wbody p{font-size:16px;margin-bottom:10px}
+.walk .wbody p:last-child{margin-bottom:0}
+.wnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.wnav .cnt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule);display:block}
+.dots i.on{background:var(--accent)}
+.dots i.cur{background:var(--ink)}
+.road{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.road button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;font:400 15.5px/1.4 var(--f-body);padding:10px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.road .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:20px}
+.road .t{color:var(--muted);font-size:14px}
+.checks{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:15px}
+.checks input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin-top:3px}
+.checks li.on{opacity:.55;text-decoration:line-through}
+.tblwrap{overflow-x:auto;margin:12px 0 18px}
+table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.pager .wrap{display:flex;justify-content:space-between;gap:10px;padding-block:22px 44px;border-top:1px solid var(--rule)}
+.pager .btn{max-width:48%}
+footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
+ul.facts{padding-left:20px;margin:0 0 14px} ul.facts li{margin-bottom:6px}
+.diagram{display:block;width:100%;max-width:520px;margin:12px auto}
+.diagram text{font-family:var(--f-body)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<style>
+/* Part Six additions: walkthrough figures, problem tabs, reveal answers */
+.walk canvas.wfig{display:block;width:100%;border-radius:8px;margin:0 0 12px}
+.walk .ctrls{margin:0 0 12px}
+.walk .wbody .eq{margin:4px 0 10px}
+.walk .wstep{min-height:150px}
+.given{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin:0 0 4px;max-width:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .btn{flex:none;white-space:nowrap}
+details.q{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:8px 0}
+details.q summary{cursor:pointer;font-weight:500}
+details.q p{margin:10px 0 0}
+details.q .eq{margin:10px 0 0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.pair .card b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:4px}
+.pair .card p{margin:0;font-size:15px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">EE 370 · Mon Nov 16 lecture · first half</div>
+  <h1>Snell's Law, Then Brewster</h1>
+  <p class="lede">Last time ended with the incoming wave written down. Today it hits the boundary: where the reflected and transmitted waves go, how big they are, and the one angle where nothing reflects.</p>
+  <p class="lede" style="font-size:14px">Before this: <a href="../layers-oblique-incidence/">Three Layers, Then Oblique</a> · After this: <a href="../hertzian-dipole/">Your First Antenna</a> (second half of today)</p>
+</div></header>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main id="main"><div class="wrap">
+
+<!-- 0 -->
+<section class="ch" data-short="Today">
+  <div class="kicker">Chapter 0</div>
+  <h2>Today in one minute</h2>
+  <div class="idea"><span class="label">In one sentence</span><p>Force the three waves to agree along the boundary, and two things fall out: the angles (Snell's law) and the sizes (Γ and τ).</p></div>
+  <p>Everything on your three pages comes from that one move. It is the same boundary-condition recipe as normal incidence, with cosines riding along because the waves are tilted.</p>
+  <div class="callout"><span class="label">Where this lesson comes from</span><p>The first part of class is not covered here. This half is built from handwritten lecture notes, checked against the standard textbook derivation. Anything added beyond the notes is marked.</p></div>
+  <ol class="road" id="road">
+    <li><button data-go="1"><span class="n">1</span><span>Three waves<br><span class="t">Writing the reflected and transmitted fields, and why the signs change</span></span></button></li>
+    <li><button data-go="2"><span class="n">2</span><span>Snell's law<br><span class="t">Why the angles are forced, with moving wavefronts</span></span></button></li>
+    <li><button data-go="3"><span class="n">3</span><span>Γ and τ<br><span class="t">The four formulas on your page 3 and how to keep them straight</span></span></button></li>
+    <li><button data-go="4"><span class="n">4</span><span>Brewster's angle<br><span class="t">A lab: slide the angle and watch one reflection vanish</span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Wrap up<br><span class="t">Fixes for your notes and four quick questions</span></span></button></li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<section class="ch" data-short="3 waves" hidden>
+  <div class="kicker">Chapter 1</div>
+  <h2>Three waves</h2>
+  <div class="idea"><span class="label">The idea</span><p>The reflected and transmitted waves are written with the same recipe as the incoming one. Only the direction of travel changes, and that is what flips a sign.</p></div>
+  <p class="muted" style="font-size:14.5px">This is perpendicular polarization throughout: E out of the page (the dots), H in the page (the arrows).</p>
+  <div class="walk" id="w-three" data-fig="three" data-ratio="0.92" data-label="Incident, reflected and transmitted rays at a boundary, each with its E and H directions">
+    <div class="ctrls"><label class="ctrl"><span>Angle of incidence θ<sub>i</sub></span> <output id="t3-th-o"></output><input type="range" id="t3-th" min="15" max="65" step="1" value="40"></label></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-short="Snell" hidden>
+  <div class="kicker">Chapter 2</div>
+  <h2>Snell's law</h2>
+  <div class="idea"><span class="label">The idea</span><p>Wave crests slide along the boundary. The waves on both sides have to share those crests, and that pins down both angles.</p></div>
+  <div class="walk" id="w-snell" data-fig="snell" data-ratio="0.92" data-label="Wavefronts crossing a boundary and bending, with crests lining up along the boundary">
+    <div class="ctrls">
+      <label class="ctrl"><span>Angle of incidence θ<sub>i</sub></span> <output id="sn-th-o"></output><input type="range" id="sn-th" min="5" max="80" step="1" value="40"></label>
+      <label class="ctrl"><span>Index n<sub>1</sub> (left)</span> <output id="sn-n1-o"></output><input type="range" id="sn-n1" min="1" max="3" step="0.05" value="1"></label>
+      <label class="ctrl"><span>Index n<sub>2</sub> (right)</span> <output id="sn-n2-o"></output><input type="range" id="sn-n2" min="1" max="3" step="0.05" value="1.5"></label>
+    </div>
+  </div>
+  <div class="btnrow"><span class="lbl">The two sketches on your page 2:</span>
+    <button class="btn small" data-sn="dense">Into a denser material</button>
+    <button class="btn small" data-sn="thin">Into a thinner material</button>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-short="Γ and τ" hidden>
+  <div class="kicker">Chapter 3</div>
+  <h2>Γ and τ</h2>
+  <div class="idea"><span class="label">The idea</span><p>Once the angles are known, the two boundary conditions are two plain equations for the two unknown sizes. Each polarization gets its own pair of answers.</p></div>
+  <div class="walk" id="w-gam"></div>
+  <h3>All four, in one place</h3>
+  <div class="pair">
+    <div class="card"><b>Perpendicular (⊥)</b>
+      <div class="eq">\[\Gamma_\perp = \frac{\eta_2\cos\theta_i - \eta_1\cos\theta_t}{\eta_2\cos\theta_i + \eta_1\cos\theta_t}\]\[\tau_\perp = \frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_i + \eta_1\cos\theta_t}\]</div></div>
+    <div class="card"><b>Parallel (∥)</b>
+      <div class="eq">\[\Gamma_\parallel = \frac{\eta_2\cos\theta_t - \eta_1\cos\theta_i}{\eta_2\cos\theta_t + \eta_1\cos\theta_i}\]\[\tau_\parallel = \frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_t + \eta_1\cos\theta_i}\]</div></div>
+  </div>
+  <div class="callout insight"><span class="label">A way to keep them straight (mine, not from lecture)</span><p>Start from the head-on formula \(\frac{\eta_2-\eta_1}{\eta_2+\eta_1}\) and attach a cosine to each \(\eta\). For <b>⊥</b>, each \(\eta\) takes the cosine from the <b>other</b> side (\(\eta_2\) with \(\theta_i\), \(\eta_1\) with \(\theta_t\)). For <b>∥</b>, each takes its <b>own</b> side (\(\eta_2\) with \(\theta_t\), \(\eta_1\) with \(\theta_i\)). Both \(\tau\) numerators are the same: \(2\eta_2\cos\theta_i\).</p></div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-short="Brewster" hidden>
+  <div class="kicker">Chapter 4</div>
+  <h2>Brewster's angle</h2>
+  <div class="idea"><span class="label">The idea</span><p>For parallel polarization there is one special angle where the reflection is exactly zero. All of the wave goes through.</p></div>
+  <p>Look at the top of \(\Gamma_\parallel\): it is a subtraction, \(\eta_2\cos\theta_t - \eta_1\cos\theta_i\). As you tilt the wave, the two pieces change, and at one angle they are equal. There \(\Gamma_\parallel = 0\). That angle is the Brewster angle, \(\theta_B\).</p>
+  <div class="eq">\[\sin\theta_{B\parallel} = \sqrt{\frac{1 - \dfrac{\epsilon_1\mu_2}{\epsilon_2\mu_1}}{1 - \left(\dfrac{\epsilon_1}{\epsilon_2}\right)^{2}}}\]</div>
+  <p>That is the general version from your notes. When \(\mu_1 = \mu_2\), which covers almost every material in this class, it collapses to one arctangent:</p>
+  <div class="eq">\[\theta_{B\parallel} = \arctan\sqrt{\frac{\epsilon_2}{\epsilon_1}}\]</div>
+  <p>That second form is the one to use. Example: air into a material with \(\epsilon_r = 4\) gives \(\theta_B = \arctan 2 = 63.4°\).</p>
+
+  <div class="lab" id="glab">
+    <div class="lab-head"><span class="kicker">Lab · reflection vs. angle</span><span class="muted" style="font-size:13px">non-magnetic materials</span></div>
+    <div class="btnrow">
+      <button class="btn small" data-g="brew">Jump to Brewster</button>
+      <button class="btn small" data-g="zero">Head-on (0°)</button>
+      <button class="btn small" data-g="graze">Grazing (90°)</button>
+    </div>
+    <canvas id="g-cv" role="img" aria-label="Size of the reflection coefficient versus angle of incidence for both polarizations"></canvas>
+    <div class="ctrls">
+      <label class="ctrl"><span>Angle of incidence θ<sub>i</sub></span> <output id="g-th-o"></output><input type="range" id="g-th" min="0" max="90" step="0.5" value="30"></label>
+      <label class="ctrl"><span>Left material ε<sub>r1</sub></span> <output id="g-e1-o"></output><input type="range" id="g-e1" min="1" max="10" step="0.1" value="1"></label>
+      <label class="ctrl"><span>Right material ε<sub>r2</sub></span> <output id="g-e2-o"></output><input type="range" id="g-e2" min="1" max="10" step="0.1" value="4"></label>
+    </div>
+    <div class="readout">
+      <div><b style="text-transform:none">θ_t (from Snell)</b><span id="g-tt"></span></div>
+      <div><b style="text-transform:none">Γ⊥ and τ⊥</b><span id="g-perp"></span></div>
+      <div><b style="text-transform:none">Γ∥ and τ∥</b><span id="g-par"></span></div>
+      <div><b>Brewster angle</b><span id="g-b"></span></div>
+    </div>
+    <p class="muted" id="g-say" style="font-size:14.5px;margin:12px 0 0"></p>
+  </div>
+
+  <p>Three things your notes point out, all visible in the lab:</p>
+  <ul>
+    <li><b>At 0° the two curves start at the same point.</b> Head-on there is no plane of incidence to be parallel or perpendicular to, so \(\Gamma_\perp = \Gamma_\parallel = \frac{\eta_2-\eta_1}{\eta_2+\eta_1}\), last week's formula.</li>
+    <li><b>At 90° both reach 1.</b> A wave skimming along the surface reflects completely, whatever the materials are. That is why even a dull tabletop looks shiny when you look along it from a very low angle.</li>
+    <li><b>Only the ∥ curve touches zero.</b> For non-magnetic materials the ⊥ reflection never vanishes.</li>
+  </ul>
+  <p class="muted" style="font-size:14.5px">Not in your notes, but it is the reason this angle has a second name, the polarizing angle: shine a mix of both polarizations at \(\theta_B\) and the reflection contains only the ⊥ part.</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-short="Wrap" hidden>
+  <div class="kicker">Chapter 5</div>
+  <h2>Wrap up</h2>
+  <div class="idea"><span class="label">Keep these three</span><p>θ<sub>r</sub> = θ<sub>i</sub>. n₁ sin θ<sub>i</sub> = n₂ sin θ<sub>t</sub>. And for ∥ only, the reflection vanishes at tan θ<sub>B</sub> = √(ε₂/ε₁).</p></div>
+
+  <h3>Fixes for today's notes</h3>
+  <div class="callout bad"><span class="label">Copying slips</span>
+    <ul>
+      <li><b>Page 1.</b> The reflected angle is written \(\theta_2\) in the gray boxes and \(\theta_r\) later. Same angle. In the boxed boundary equation the middle exponent is missing its \(x\): it is \(e^{-jk_1 x\sin\theta_r}\).</li>
+      <li><b>Page 2, top.</b> The three exponents are written \(e^{+jk\ldots}\). They are \(e^{-jk\ldots}\), the same ones as on page 1. The result doesn't change.</li>
+      <li><b>Page 2, Snell's law.</b> The last ratio is \(n_1/n_2\) with \(n\) the index of refraction, not \(\eta\) the impedance. They look alike in handwriting and they run opposite ways: a bigger \(n\) means a smaller \(\eta\). Also the index is \(n = \sqrt{\mu_r\epsilon_r}\), with \(\epsilon_r\) where your notes have \(\epsilon_1\).</li>
+      <li><b>Page 3.</b> The bottom of \(\Gamma_\perp\) needs a plus sign between its two terms. The top of \(\tau_\parallel\) is \(2\eta_2\cos\theta_i\) (the 2 on \(\eta\) is missing). In the Brewster formula the bottom is \(1 - (\epsilon_1/\epsilon_2)^2\).</li>
+    </ul>
+  </div>
+
+  <h3>Four quick questions</h3>
+  <details class="q"><summary>Air into glass with n = 1.5 at θ<sub>i</sub> = 30°. What is θ<sub>t</sub>?</summary><p>\(\sin\theta_t = \dfrac{n_1}{n_2}\sin\theta_i = \dfrac{0.5}{1.5} = 0.333\), so \(\theta_t = 19.5°\). Smaller than 30°, as it should be going into the denser material.</p></details>
+  <details class="q"><summary>Why does the reflected wave's exponent have −z cos θ where the incident one has +z cos θ?</summary><p>The reflected wave travels back toward −z. Its direction vector is \(\xh\sin\theta_r - \zh\cos\theta_r\), and the exponent is always \(k\) times the position projected on the direction of travel.</p></details>
+  <details class="q"><summary>Air into a material with ε<sub>r</sub> = 9. What is the Brewster angle, and for which polarization?</summary><p>\(\theta_B = \arctan\sqrt{9} = \arctan 3 = 71.6°\), for parallel polarization only.</p></details>
+  <details class="q"><summary>At θ<sub>i</sub> = 0, what do Γ<sub>⊥</sub> and Γ<sub>∥</sub> become?</summary><p>All the cosines are 1, and both turn into \(\dfrac{\eta_2-\eta_1}{\eta_2+\eta_1}\), the normal-incidence formula.</p></details>
+
+  <h3>Next</h3>
+  <p>The second half of today's class started antennas. That is its own short lesson: <a href="../hertzian-dipole/">Your First Antenna</a>.</p>
+</section>
+
+</div></main>
+
+<nav class="pager" aria-label="Chapter navigation"><div class="wrap">
+  <button class="btn" id="prev">← Back</button>
+  <button class="btn primary" id="next">Next →</button>
+</div></nav>
+<footer><div class="wrap">Built from your Nov 16 notes. This half of class was not in the recording.</div></footer>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { Et:'\\tilde{\\mathbf{E}}', Ht:'\\tilde{\\mathbf{H}}', xh:'\\hat{\\mathbf{x}}', yh:'\\hat{\\mathbf{y}}', zh:'\\hat{\\mathbf{z}}', th:'\\hat{\\boldsymbol{\\theta}}', ph:'\\hat{\\boldsymbol{\\phi}}', Rh:'\\hat{\\mathbf{R}}' } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=String.raw;
+const STORE_KEY='pw7-ch';
+const RAD=Math.PI/180;
+
+const C={};
+function readColors(){const cs=getComputedStyle(document.documentElement);['ink','muted','rule','e','h','accent','card','paper'].forEach(k=>C[k]=cs.getPropertyValue('--'+k).trim());kick();}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);}catch(e){}
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- drawing helpers ---------- */
+const FONT='"Spline Sans", system-ui, sans-serif';
+function runs(s){const out=[];let i=0,buf='';while(i<s.length){const c=s[i];if((c==='_'||c==='^')&&i+1<s.length){if(buf){out.push([buf,0]);buf='';}if(s[i+1]==='{'){const e=s.indexOf('}',i);out.push([s.slice(i+2,e),c==='_'?1:2]);i=e+1;}else{out.push([s[i+1],c==='_'?1:2]);i+=2;}}else{buf+=c;i++;}}if(buf)out.push([buf,0]);return out;}
+function txt(ctx,s,x,y,col,align,size,weight){align=align||'left';size=size||13;weight=weight||500;
+  const rs=runs(s);const f=m=>weight+' '+(m?size*0.72:size)+'px '+FONT;
+  let tw=0;rs.forEach(q=>{ctx.font=f(q[1]);q[2]=ctx.measureText(q[0]).width;tw+=q[2];});
+  let cx=align==='center'?x-tw/2:align==='right'?x-tw:x;
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';
+  rs.forEach(q=>{ctx.font=f(q[1]);const yy=y+(q[1]===1?size*0.3:q[1]===2?-size*0.36:0);ctx.strokeStyle=C.card;ctx.lineWidth=4;ctx.strokeText(q[0],cx,yy);ctx.fillStyle=col;ctx.fillText(q[0],cx,yy);cx+=q[2];});}
+function arrow(ctx,x1,y1,x2,y2,col,lw,head){lw=lw||2.5;head=head||9;const a=Math.atan2(y2-y1,x2-x1);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*head*0.7,y2-Math.sin(a)*head*0.7);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-0.42)*head,y2-Math.sin(a-0.42)*head);ctx.lineTo(x2-Math.cos(a+0.42)*head,y2-Math.sin(a+0.42)*head);ctx.closePath();ctx.fill();}
+function line(ctx,x1,y1,x2,y2,col,lw,dashed){ctx.save();if(dashed)ctx.setLineDash([5,4]);ctx.strokeStyle=col;ctx.lineWidth=lw||1.5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();}
+function dot(ctx,x,y,col,rad){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,rad||5,0,Math.PI*2);ctx.fill();}
+function dotOut(ctx,x,y,col){ctx.fillStyle=C.card;ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();ctx.stroke();dot(ctx,x,y,col,3);}
+function crossIn(ctx,x,y,col){ctx.fillStyle=C.card;ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();ctx.stroke();line(ctx,x-5,y-5,x+5,y+5,col,2);line(ctx,x-5,y+5,x+5,y-5,col,2);}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const loop=(t,period,hold)=>clamp((t%period)/(period-(hold||0)),0,1);
+
+/* ---------- figure registry and frame loop ---------- */
+const FIG={};const figs=[];
+function fit(f){const cv=f.cv;const w=cv.clientWidth;if(!w)return null;const h=Math.round(clamp(w*f.ratio,f.minH||230,f.maxH||380));const d=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';}
+  const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);return [w,h,ctx];}
+function drawAll(ts){figs.forEach(f=>{if(f.cv.offsetParent===null)return;const s=fit(f);if(!s)return;const [w,h,ctx]=s;ctx.clearRect(0,0,w,h);ctx.setLineDash([]);ctx.globalAlpha=1;try{FIG[f.name](ctx,w,h,f.step(),reduce?1e6:ts/1000);}catch(e){}});}
+function tick(ts){drawAll(ts);requestAnimationFrame(tick);}
+function kick(){if(reduce)requestAnimationFrame(()=>drawAll(0));}
+window.addEventListener('resize',kick);
+
+/* ---------- chapters ---------- */
+const chapters=$$('.ch'); const chipsEl=$('#chips'); let cur=0; const prog=$('#prog');
+const chips=chapters.map((c,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<span class="n">'+i+'</span>'+c.dataset.short;b.addEventListener('click',()=>go(i));chipsEl.appendChild(b);return b;});
+const prev=$('#prev'), next=$('#next');
+function typeset(el){if(typeof MathJax!=='undefined'&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});}
+function go(i,scroll){
+  if(scroll===undefined)scroll=true;
+  const from=cur;cur=clamp(i,0,chapters.length-1);
+  chapters.forEach((c,k)=>{c.hidden=k!==cur;});
+  if(scroll&&from!==cur){const c=chapters[cur];c.classList.add('enter');c.addEventListener('animationend',()=>c.classList.remove('enter'),{once:true});}
+  chips.forEach((b,k)=>{b.setAttribute('aria-current',k===cur?'step':'false');b.classList.toggle('done',k<cur);});
+  prog.style.width=((cur+1)/chapters.length*100)+'%';
+  prev.disabled=cur===0;next.disabled=cur===chapters.length-1;
+  next.textContent=cur===chapters.length-1?'Done':'Next: '+chapters[cur+1].dataset.short+' →';
+  const ch=chips[cur]; chipsEl.scrollLeft=ch.offsetLeft-chipsEl.clientWidth/2+ch.offsetWidth/2;
+  try{localStorage.setItem(STORE_KEY,String(cur));}catch(e){}
+  if(scroll){const navH=$('nav.chapters').offsetHeight;window.scrollTo({top:Math.max(0,$('#main').offsetTop-navH-4),behavior:'auto'});}
+  typeset(chapters[cur]);kick();
+}
+prev.addEventListener('click',()=>go(cur-1)); next.addEventListener('click',()=>go(cur+1));
+$$('#road button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+
+/* ---------- walkthrough text ---------- */
+const WALKS={
+ 'w-three':[
+  ['Start with what you had',r`<p>This is the incoming wave from last time. E points out of the page along \(\yh\) (the dot). The direction of travel is \(\hat{k}^i = \xh\sin\theta_i + \zh\cos\theta_i\), and H came out as \(\left(-\xh\cos\theta_i + \zh\sin\theta_i\right)\dfrac{E^i_{\perp0}}{\eta_1}\).</p><p>In the picture that H arrow points down and to the right. "Down" is the \(-\xh\) piece. Keep an eye on it, because that piece is what changes next.</p>`],
+  ['The reflected wave heads back',r`<p>After bouncing, the wave is still climbing in x, but it is now moving backward in z. So its direction of travel is \(\hat{k}^r = \xh\sin\theta_r - \zh\cos\theta_r\). One sign changed.</p><p>The exponent is always \(k\) times the position projected on the direction of travel, so it becomes \(e^{-jk_1(x\sin\theta_r - z\cos\theta_r)}\). It still uses \(k_1\), because the reflected wave lives in material 1.</p>`],
+  ['Its H flips one piece',r`<p>E still points along \(\yh\). Get H from the usual rule, \(\Ht = \frac{1}{\eta_1}\hat{k}^r\times\Et\). Piece by piece: \(\xh\times\yh = \zh\) and \((-\zh)\times\yh = +\xh\).</p><div class="eq">\[\Ht^{\,r}_{\perp} = \left(\xh\cos\theta_r + \zh\sin\theta_r\right)\frac{E^{r}_{\perp0}}{\eta_1}\,e^{-jk_1(x\sin\theta_r - z\cos\theta_r)}\]</div><p>Compare with the incoming wave: the \(\xh\cos\) piece went from minus to plus. In the picture, \(H^i\) points down and \(H^r\) points up. That plus sign shows up again in chapter 3.</p>`],
+  ['The transmitted wave is a copy',r`<p>The transmitted wave keeps going forward in both x and z, like the incoming one. So it has exactly the same form, with every material-1 quantity swapped for material 2: \(k_2\), \(\eta_2\), and its own angle \(\theta_t\).</p><div class="eq">\[\Et^{\,t}_{\perp} = \yh\,E^{t}_{\perp0}\,e^{-jk_2(x\sin\theta_t + z\cos\theta_t)}\]\[\Ht^{\,t}_{\perp} = \left(-\xh\cos\theta_t + \zh\sin\theta_t\right)\frac{E^{t}_{\perp0}}{\eta_2}\,e^{-jk_2(\cdots)}\]</div>`],
+  ['Count the unknowns',r`<p>You know the incoming wave: its size \(E^i_{\perp0}\) and its angle \(\theta_i\). You don't know four things: the two sizes \(E^r_{\perp0}\) and \(E^t_{\perp0}\), and the two angles \(\theta_r\) and \(\theta_t\).</p><p>The boundary conditions at \(z = 0\) hand you all four. The angles come out first, in the next chapter. The sizes come after that.</p>`]
+ ],
+ 'w-snell':[
+  ['Set z = 0 and match E',r`<p>E is along \(\yh\), which lies flat in the boundary, so all of it is tangential. Tangential E must be the same on both sides. Put \(z = 0\) into the three waves:</p><div class="eq">\[E^{i}_{\perp0}e^{-jk_1x\sin\theta_i} + E^{r}_{\perp0}e^{-jk_1x\sin\theta_r} = E^{t}_{\perp0}e^{-jk_2x\sin\theta_t}\]</div><p>Left side: the two waves in material 1. Right side: the one wave in material 2. This is the boxed line at the bottom of your page 1.</p>`],
+  ['It has to work at every x',r`<p>That equation is not for one point. It has to hold all along the boundary. Each term wiggles along x at its own rate: \(k_1\sin\theta_i\), \(k_1\sin\theta_r\), \(k_2\sin\theta_t\). If the rates were different, you could balance the equation at one x and it would break at the next.</p><p>So the three rates must be equal: \(k_1\sin\theta_i = k_1\sin\theta_r = k_2\sin\theta_t\). In the picture, the green dots mark where crests cross the boundary. They slide upward, and the waves on both sides share the same dots.</p>`],
+  ['Reflection: same angle out as in',r`<p>Take the first equality, \(k_1\sin\theta_i = k_1\sin\theta_r\). The \(k_1\) cancels because both waves are in the same material.</p><p>What is left is \(\theta_r = \theta_i\). The wave bounces off like a ball off a wall. Your notes call this Snell's law of reflection.</p>`],
+  ['Refraction: Snell\'s law',r`<p>Now the other equality, \(k_1\sin\theta_i = k_2\sin\theta_t\). Rearranged:</p><div class="eq">\[\frac{\sin\theta_t}{\sin\theta_i} = \frac{k_1}{k_2} = \frac{\omega\sqrt{\mu_1\epsilon_1}}{\omega\sqrt{\mu_2\epsilon_2}} = \frac{n_1}{n_2}\]</div><p>Here \(n = \sqrt{\mu_r\epsilon_r}\) is the index of refraction: how many times slower the wave is than light in vacuum. The form to remember is \(n_1\sin\theta_i = n_2\sin\theta_t\). Move the sliders and the angle readout in the picture updates from this formula.</p>`],
+  ['The two cases',r`<p><b>Into a denser material</b> (\(n_2 > n_1\)): the wave slows down, the crests bunch together, and the ray bends toward the normal. \(\theta_t\) is smaller than \(\theta_i\).</p><p><b>Into a thinner material</b> (\(n_2 < n_1\)): the wave speeds up and the ray bends away from the normal. \(\theta_t\) is bigger than \(\theta_i\). The two buttons under the picture set up each case. They are the two little sketches at the bottom of your page 2.</p>`]
+ ],
+ 'w-gam':[
+  ['Two equations',r`<p>With Snell's law the three exponentials are identical, so they cancel. The E condition from before shrinks to:</p><div class="eq">\[E^i_{\perp0} + E^r_{\perp0} = E^t_{\perp0}\]</div><p>The second condition is tangential H. The part of H lying along the boundary is its \(\xh\) piece, and from chapter 1 those pieces carry cosines:</p><div class="eq">\[-\frac{E^{i}_{\perp0}}{\eta_1}\cos\theta_i + \frac{E^{r}_{\perp0}}{\eta_1}\cos\theta_r = -\frac{E^{t}_{\perp0}}{\eta_2}\cos\theta_t\]</div><p>The plus sign on the middle term is the flipped H from chapter 1.</p>`],
+  ['Solve for the perpendicular pair',r`<p>Divide both equations by \(E^i_{\perp0}\) and name the ratios: \(\Gamma_\perp = E^r_{\perp0}/E^i_{\perp0}\) and \(\tau_\perp = E^t_{\perp0}/E^i_{\perp0}\). Use \(\theta_r = \theta_i\). Two equations, two unknowns:</p><div class="eq">\[\Gamma_\perp = \frac{\eta_2\cos\theta_i - \eta_1\cos\theta_t}{\eta_2\cos\theta_i + \eta_1\cos\theta_t}\qquad \tau_\perp = \frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_i + \eta_1\cos\theta_t}\]</div><p>The first equation, divided through, says \(\tau_\perp = 1 + \Gamma_\perp\). Same relation as head-on.</p>`],
+  ['Parallel: same steps, different answer',r`<p>For parallel polarization E lies in the page and H is along \(\yh\). Now it is E that has an \(\xh\) piece with a cosine, so the cosines end up attached to different terms. Your notes go straight to the result:</p><div class="eq">\[\Gamma_\parallel = \frac{\eta_2\cos\theta_t - \eta_1\cos\theta_i}{\eta_2\cos\theta_t + \eta_1\cos\theta_i}\qquad \tau_\parallel = \frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_t + \eta_1\cos\theta_i}\]</div><p>One trap that is not in your notes: here \(\tau_\parallel\) is <b>not</b> \(1 + \Gamma_\parallel\). The textbook relation is \(\tau_\parallel = (1+\Gamma_\parallel)\dfrac{\cos\theta_i}{\cos\theta_t}\).</p>`],
+  ['Check: head-on',r`<p>Set \(\theta_i = 0\). Snell gives \(\theta_t = 0\) too, so every cosine is 1.</p><p>Both \(\Gamma_\perp\) and \(\Gamma_\parallel\) turn into \(\dfrac{\eta_2 - \eta_1}{\eta_2 + \eta_1}\), and both \(\tau\)s into \(\dfrac{2\eta_2}{\eta_2+\eta_1}\). Those are last week's normal-incidence formulas, as they must be. This is the line "\(\theta_i = 0 \rightarrow \Gamma_\perp = \Gamma_\parallel\)" on your page 3.</p>`],
+  ['Check: grazing',r`<p>Now set \(\theta_i = 90°\), the wave skimming along the surface. Then \(\cos\theta_i = 0\), and every term containing it disappears.</p><p>\(\Gamma_\perp = \dfrac{-\eta_1\cos\theta_t}{\eta_1\cos\theta_t} = -1\) and \(\Gamma_\parallel = \dfrac{\eta_2\cos\theta_t}{\eta_2\cos\theta_t} = +1\). Both have size 1, and both \(\tau\)s are zero: everything reflects. That is the line "\(|\Gamma_\perp| = |\Gamma_\parallel| = 1 \rightarrow \theta_i = 90°\)" in your notes.</p>`]
+ ]
+};
+
+/* ---------- build walkthroughs ---------- */
+$$('.walk').forEach(w=>{
+  const steps=WALKS[w.id];let n=0,timer=null;
+  const kids=[...w.children];
+  let cv=null;
+  if(w.dataset.fig){cv=document.createElement('canvas');cv.className='wfig';cv.setAttribute('role','img');cv.setAttribute('aria-label',w.dataset.label||'');w.insertBefore(cv,w.firstChild);}
+  const st=document.createElement('div');st.className='wstep';st.innerHTML='<div class="wnum"></div><div class="wtitle"></div><div class="wbody"></div>';w.appendChild(st);
+  const nav=document.createElement('div');nav.className='wnav';nav.innerHTML='<button class="btn w-prev">← Back</button><button class="btn primary w-next">Next →</button><button class="btn w-play" aria-pressed="false">▶ Play</button><div class="dots"></div>';w.appendChild(nav);
+  const num=$('.wnum',w),ttl=$('.wtitle',w),body=$('.wbody',w),pv=$('.w-prev',w),nx=$('.w-next',w),pl=$('.w-play',w),dots=$('.dots',w);
+  dots.innerHTML=steps.map(()=>'<i></i>').join('');
+  function stop(){if(timer){clearInterval(timer);timer=null;}pl.setAttribute('aria-pressed','false');pl.textContent='▶ Play';}
+  function render(){num.textContent='Step '+(n+1)+' of '+steps.length;ttl.textContent=steps[n][0];body.innerHTML=steps[n][1];pv.disabled=n===0;nx.disabled=n===steps.length-1;
+    $$('i',dots).forEach((d,i)=>{d.classList.toggle('on',i<n);d.classList.toggle('cur',i===n);});typeset(body);kick();}
+  pv.addEventListener('click',()=>{stop();if(n>0){n--;render();}});
+  nx.addEventListener('click',()=>{stop();if(n<steps.length-1){n++;render();}});
+  pl.addEventListener('click',()=>{if(timer){stop();return;}if(n===steps.length-1){n=0;render();}pl.setAttribute('aria-pressed','true');pl.textContent='❚❚ Pause';
+    timer=setInterval(()=>{if(w.offsetParent===null||n>=steps.length-1){stop();return;}n++;render();if(n===steps.length-1)stop();},7000);});
+  if(cv)figs.push({cv,name:w.dataset.fig,ratio:parseFloat(w.dataset.ratio)||0.66,step:()=>n});
+  render();
+});
+
+/* sliders that feed figures */
+function bindOut(id,fmt){const el=$('#'+id),o=$('#'+id+'-o');const u=()=>{o.textContent=fmt(+el.value);kick();};el.addEventListener('input',u);u();return el;}
+
+
+const t3Th=bindOut('t3-th',v=>v+'°');
+const snTh=bindOut('sn-th',v=>v+'°'), snN1=bindOut('sn-n1',v=>v.toFixed(2)), snN2=bindOut('sn-n2',v=>v.toFixed(2));
+$$('[data-sn]').forEach(b=>b.addEventListener('click',()=>{const d=b.dataset.sn==='dense';snN1.value=d?1:1.5;snN2.value=d?1.5:1;snTh.value=d?40:30;[snN1,snN2,snTh].forEach(e=>e.dispatchEvent(new Event('input')));}));
+
+/* shared base for the two ray pictures */
+function rayBase(ctx,w,h,cx,cy){
+  ctx.globalAlpha=0.09;ctx.fillStyle=C.h;ctx.fillRect(cx,0,w-cx,h);ctx.globalAlpha=1;
+  line(ctx,cx,8,cx,h-8,C.ink,2.5);line(ctx,8,cy,w-8,cy,C.muted,1.4,true);
+  txt(ctx,'material 1',10,16,C.muted,'left',12);txt(ctx,'material 2',w-10,16,C.muted,'right',12);txt(ctx,'x',cx+9,16,C.muted,'left',12.5);txt(ctx,'z (the normal)',w-10,cy+14,C.muted,'right',12);}
+function ray(ctx,x1,y1,x2,y2,col,lw){line(ctx,x1,y1,x2,y2,col,lw);arrow(ctx,x1+(x2-x1)*0.42,y1+(y2-y1)*0.42,x1+(x2-x1)*0.58,y1+(y2-y1)*0.58,col,lw,10);}
+
+/* ---------- FIG: three waves ---------- */
+FIG.three=(ctx,w,h,step,t)=>{const th=+t3Th.value*RAD,cx=w*0.5,cy=h*0.52,L=Math.min(w*0.44,h*0.44);
+  rayBase(ctx,w,h,cx,cy);
+  const tt=Math.asin(Math.sin(th)/1.5),s=Math.sin(th),c=Math.cos(th);
+  const S=[cx-L*c,cy+L*s],Rf=[cx-L*c,cy-L*s],T=[cx+L*Math.cos(tt),cy-L*Math.sin(tt)];
+  const on={i:step===0||step===2||step===4,r:step===1||step===2||step===4,t:step===3||step===4};
+  const show={i:true,r:step>=1,t:step>=3};
+  const q=step===4?' ?':'';
+  /* incident */
+  ray(ctx,S[0],S[1],cx,cy,on.i?C.ink:C.muted,on.i?2.6:1.8);
+  ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,34,Math.PI-th,Math.PI,false);ctx.stroke();txt(ctx,'θ_i',cx+50*Math.cos(Math.PI-th/2),cy+50*Math.sin(Math.PI-th/2),C.ink,'center',13,600);
+  if(show.r){ray(ctx,cx,cy,Rf[0],Rf[1],on.r?C.ink:C.muted,on.r?2.6:1.8);
+    ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,34,Math.PI,Math.PI+th,false);ctx.stroke();txt(ctx,'θ_r'+q,cx+52*Math.cos(Math.PI+th/2),cy+52*Math.sin(Math.PI+th/2),step===4?C.accent:C.ink,'center',13,600);}
+  if(show.t){ray(ctx,cx,cy,T[0],T[1],on.t?C.ink:C.muted,on.t?2.6:1.8);
+    ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,42,-tt,0,false);ctx.stroke();txt(ctx,'θ_t'+q,cx+50,cy-11,step===4?C.accent:C.ink,'left',13,600);}
+  const HL=36;
+  const glyph=(px,py,hx,hy,sup,qq,lx,ly,hl)=>{hl=hl||HL;arrow(ctx,px,py,px+hx*hl,py+hy*hl,C.h,3,10);txt(ctx,'H^'+sup,px+hx*(hl+12),py+hy*(hl+12),C.h,'center',13.5,700);dotOut(ctx,px,py,C.e);txt(ctx,'E^'+sup+(qq||''),px+lx,py+ly,qq?C.accent:C.e,'center',13.5,700);};
+  if(on.i){const px=S[0]+(cx-S[0])*0.22,py=S[1]+(cy-S[1])*0.22;glyph(px,py,s,c,'i','',-17,-12);}
+  if(on.r){const px=cx+(Rf[0]-cx)*0.78,py=cy+(Rf[1]-cy)*0.78;glyph(px,py,s,-c,'r',q,-19,10);
+    if(step===1){txt(ctx,'still going up (+x)',w-10,38,C.ink,'right',12.5,600);txt(ctx,'now going back (−z)',w-10,57,C.ink,'right',12.5,600);}
+    if(step===2){txt(ctx,'H^i points down',w-10,38,C.h,'right',12.5,600);txt(ctx,'H^r points up',w-10,57,C.h,'right',12.5,600);}}
+  if(on.t){const u=0.9,px=cx+(T[0]-cx)*u,py=cy+(T[1]-cy)*u;glyph(px,py,Math.sin(tt),Math.cos(tt),'t',q,-8,-18,24);
+    if(step===3)txt(ctx,'uses k_2 and η_2',w-10,38,C.ink,'right',12.5,600);}
+  if(step===4)txt(ctx,'4 unknowns: 2 sizes, 2 angles',w/2,h-15,C.accent,'center',12.5,700);
+};
+
+/* ---------- FIG: Snell wavefronts ---------- */
+FIG.snell=(ctx,w,h,step,t)=>{const deg=+snTh.value,th=deg*RAD,n1=+snN1.value,n2=+snN2.value,cx=w*0.5,cy=h*0.56,L=Math.min(w*0.46,h*0.42);
+  rayBase(ctx,w,h,cx,cy);
+  const s=Math.sin(th),c=Math.cos(th),st=n1*s/n2,tir=st>1,tt=tir?0:Math.asin(st);
+  const lam0=clamp(w*0.15,40,64),l1=lam0/n1,l2=lam0/n2,fr=reduce?0.3:(t*0.4)%1;
+  const fronts=(x0,ww,lam,sn,cs,col)=>{ctx.save();ctx.beginPath();ctx.rect(x0,0,ww,h);ctx.clip();ctx.globalAlpha=0.5;const M=Math.ceil((w+h)/lam);
+    for(let m=-M;m<=M;m++){const d=(m+fr)*lam,px=cx+d*cs,py=cy-d*sn;line(ctx,px-sn*2000,py-cs*2000,px+sn*2000,py+cs*2000,col,1.7);}ctx.restore();ctx.globalAlpha=1;};
+  fronts(0,cx,l1,s,c,C.accent);
+  if(!tir)fronts(cx,w-cx,l2,Math.sin(tt),Math.cos(tt),C.h);
+  /* crests on the boundary */
+  if(s>0.05){const sp=l1/s;const M=Math.ceil(h/sp)+1;for(let m=-M;m<=M;m++){const y=cy-(m+fr)*sp;if(y<10||y>h-10)continue;dot(ctx,cx,y,C.accent,step===1?6:4);}}
+  const S=[cx-L*c,cy+L*s];ray(ctx,S[0],S[1],cx,cy,C.ink,2.6);
+  ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,34,Math.PI-th,Math.PI,false);ctx.stroke();
+  if(step>=2){ray(ctx,cx,cy,cx-L*c,cy-L*s,C.e,2.4);ctx.strokeStyle=C.e;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,34,Math.PI,Math.PI+th,false);ctx.stroke();}
+  if(!tir){const T=[cx+L*Math.cos(tt),cy-L*Math.sin(tt)];ray(ctx,cx,cy,T[0],T[1],C.h,2.6);ctx.strokeStyle=C.h;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,42,-tt,0,false);ctx.stroke();}
+  txt(ctx,'θ_i = '+deg+'°',10,38,C.ink,'left',13,700);
+  if(step>=2)txt(ctx,'θ_r = '+deg+'°',10,58,C.e,'left',13,700);
+  if(tir){txt(ctx,'no transmitted ray',w-10,38,C.h,'right',12.5,700);txt(ctx,'(total reflection, not covered yet)',w-10,57,C.muted,'right',11.5);}
+  else txt(ctx,'θ_t = '+(tt/RAD).toFixed(1)+'°',w-10,38,C.h,'right',13,700);
+  if(step===1)txt(ctx,'shared crests',cx+10,h-16,C.accent,'left',12.5,700);
+  if(step>=3&&!tir)txt(ctx,n1.toFixed(2)+' × sin '+deg+'° = '+n2.toFixed(2)+' × sin '+(tt/RAD).toFixed(1)+'° = '+(n1*s).toFixed(3),w/2,h-15,C.ink,'center',12.5,600);
+};
+
+/* ---------- lab: reflection vs angle ---------- */
+(function(){const TH=$('#g-th'),E1=$('#g-e1'),E2=$('#g-e2');
+  function calc(e1,e2,deg){const n1=Math.sqrt(e1),n2=Math.sqrt(e2),h1=377/n1,h2=377/n2,ci=Math.cos(deg*RAD),st=n1*Math.sin(deg*RAD)/n2;
+    if(st>1)return {tir:true,gp:1,gl:1};
+    const ct=Math.sqrt(1-st*st);const dp=h2*ci+h1*ct,dl=h2*ct+h1*ci;
+    const gp=dp<1e-9?-1:(h2*ci-h1*ct)/dp,gl=dl<1e-9?1:(h2*ct-h1*ci)/dl;
+    return {tir:false,tt:Math.asin(st)/RAD,gp,gl,tp:1+gp,tl:ct<1e-9?0:(1+gl)*ci/ct};}
+  window.__gam=calc;
+  const sg=v=>(v<0?'−':'')+Math.abs(v).toFixed(3);
+  function upd(){const e1=+E1.value,e2=+E2.value,deg=+TH.value,k=calc(e1,e2,deg),tb=Math.atan(Math.sqrt(e2/e1))/RAD;
+    $('#g-th-o').textContent=deg.toFixed(1)+'°';$('#g-e1-o').textContent=e1.toFixed(1);$('#g-e2-o').textContent=e2.toFixed(1);
+    $('#g-tt').textContent=k.tir?'none':k.tt.toFixed(1)+'°';
+    $('#g-perp').textContent=k.tir?'|Γ| = 1':sg(k.gp)+' · '+k.tp.toFixed(3);
+    $('#g-par').textContent=k.tir?'|Γ| = 1':sg(k.gl)+' · '+k.tl.toFixed(3);
+    $('#g-b').textContent=Math.abs(e1-e2)<1e-6?'none':tb.toFixed(1)+'°';
+    let say;
+    if(Math.abs(e1-e2)<1e-6)say='Both materials are the same, so there is no boundary and nothing reflects at any angle.';
+    else if(k.tir)say='Past the critical angle there is no transmitted wave and everything reflects. He has not covered this case yet.';
+    else if(Math.abs(deg-tb)<0.6)say='You are at the Brewster angle. The ∥ reflection is zero: '+(k.gp*k.gp*100).toFixed(1)+'% of a ⊥ wave still reflects, but 0% of a ∥ wave does.';
+    else if(deg<0.3)say='Head-on. The two polarizations give the same Γ, because there is no tilt to tell them apart.';
+    else if(deg>89.7)say='Grazing. Both reflections have size 1 and nothing gets through.';
+    else say='Reflected power is |Γ|²: '+(k.gp*k.gp*100).toFixed(1)+'% for ⊥ and '+(k.gl*k.gl*100).toFixed(1)+'% for ∥.';
+    $('#g-say').textContent=say;kick();}
+  [TH,E1,E2].forEach(i=>i.addEventListener('input',upd));
+  $$('#glab [data-g]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.g;const tb=Math.atan(Math.sqrt(+E2.value/+E1.value))/RAD;TH.value=p==='brew'?(Math.round(tb*2)/2):p==='zero'?0:90;upd();}));
+  FIG.gam=(ctx,w,h)=>{const e1=+E1.value,e2=+E2.value,deg=+TH.value;const ml=40,mr=16,mt=24,mb=32;
+    const X=d=>ml+(w-ml-mr)*d/90,Y=v=>h-mb-(h-mt-mb)*v;
+    [0,0.5,1].forEach(v=>{line(ctx,X(0),Y(v),X(90),Y(v),C.rule,1);txt(ctx,String(v),ml-6,Y(v),C.muted,'right',11);});
+    [0,30,60,90].forEach(d=>{line(ctx,X(d),Y(0),X(d),Y(0)+4,C.muted,1);txt(ctx,d+'°',X(d),h-mb+14,C.muted,d===90?'right':d===0?'left':'center',11);});
+    txt(ctx,'size of Γ vs. angle of incidence',X(0),9,C.muted,'left',11.5);
+    const same=Math.abs(e1-e2)<1e-6;
+    if(!same){const tb=Math.atan(Math.sqrt(e2/e1))/RAD;line(ctx,X(tb),Y(0),X(tb),Y(1),C.e,1.3,true);txt(ctx,'θ_B',X(tb)+(tb>75?-6:6),Y(0.93),C.e,tb>75?'right':'left',12.5,700);}
+    if(e1>e2+1e-6){const tc=Math.asin(Math.sqrt(e2/e1))/RAD;ctx.globalAlpha=0.1;ctx.fillStyle=C.muted;ctx.fillRect(X(tc),Y(1),X(90)-X(tc),Y(0)-Y(1));ctx.globalAlpha=1;}
+    const curve=(key,col)=>{ctx.strokeStyle=col;ctx.lineWidth=2.8;ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<=360;i++){const d=i/4,v=Math.abs(calc(e1,e2,d)[key]);i?ctx.lineTo(X(d),Y(v)):ctx.moveTo(X(d),Y(v));}ctx.stroke();};
+    curve('gp',C.h);curve('gl',C.e);
+    const k=calc(e1,e2,deg);line(ctx,X(deg),Y(0),X(deg),Y(1),C.ink,1.2,true);
+    dot(ctx,X(deg),Y(Math.abs(k.gp)),C.h,6);dot(ctx,X(deg),Y(Math.abs(k.gl)),C.e,6);
+    /* direct labels on the curves */
+    const lp=Math.abs(calc(e1,e2,14).gp),ll=Math.abs(calc(e1,e2,14).gl);
+    txt(ctx,'⊥',X(14),Y(lp)-13,C.h,'center',14,700);txt(ctx,'∥',X(14),Y(ll)+14,C.e,'center',14,700);};
+  figs.push({cv:$('#g-cv'),name:'gam',ratio:0.56,minH:210,maxH:300,step:()=>0});
+  upd();})();
+
+/* ---------- start ---------- */
+readColors();
+let start=0;
+const hm=/^#ch(\d+)$/.exec(location.hash||''); if(hm) start=+hm[1];
+else { try{const s=localStorage.getItem(STORE_KEY); if(s!==null&&+s<chapters.length) start=+s;}catch(e){} }
+go(start,false);
+if(reduce)kick();else requestAnimationFrame(tick);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
+})();
+</script>
+
+</body></html>
