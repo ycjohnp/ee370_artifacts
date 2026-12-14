@@ -154,9 +154,9 @@ table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
 </style>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Oct 28 lecture</div>
+  <div class="eyebrow">EE 370 · Week 10 lecture</div>
   <h1>Plane <span class="e">W</span>a<span class="h">v</span>es, Part Five</h1>
-  <p class="lede">The payoff lecture: Monday's setup gets solved, and the answer is the reflection coefficient you already know from transmission lines. Earlier parts: <a href="../plane-waves-from-zero/">One</a> · <a href="../plane-waves-2/">Two</a> · <a href="../plane-waves-3/">Three</a> · <a href="../plane-waves-4/">Four</a> · <a href="../crash-sheet/">Crash sheet</a></p>
+  <p class="lede">The payoff lecture: the previous lecture's setup gets solved, and the answer is the reflection coefficient you already know from transmission lines. Earlier parts: <a href="../plane-waves-from-zero/">One</a> · <a href="../plane-waves-2/">Two</a> · <a href="../plane-waves-3/">Three</a> · <a href="../plane-waves-4/">Four</a> · <a href="../crash-sheet/">Crash sheet</a></p>
   <div class="seg" role="group" aria-label="Pacing"><button id="pace-on" aria-pressed="true">Step by step</button><button id="pace-off" aria-pressed="false">Show whole chapter</button></div>
 </div></header>
 
@@ -167,13 +167,12 @@ table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
 <!-- 0 -->
 <section class="ch" data-short="Start">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in two sentences</h2>
+  <h2>In two sentences</h2>
   <div class="beat">
   <div class="idea"><span class="label">The whole lecture</span><p>A wave hits a wall between two materials. How much bounces back is Γ = (η₂ − η₁)/(η₂ + η₁), how much goes through is τ = 1 + Γ, and the thing that's conserved is power, not field size.</p></div>
-  <p>If that Γ looks familiar, it should: it's the transmission-line formula with η in place of Z. Everything today is the wave version of something you did with transmission lines.</p>
+  <p>If that Γ looks familiar, it should: it's the transmission-line formula with η in place of Z. Everything here is the wave version of something you did with transmission lines.</p>
   <div class="callout"><span class="label">Midterm 2 notes from the start of class</span>
     <ul>
-      <li>He said "see you on Monday" and that he'll send an announcement with details. Watch for it.</li>
       <li><b>Bring a ruler and a compass.</b> Smith charts are "definitely" on it. Bounce diagrams are "good candidates."</li>
       <li>Plane waves: expect polarization questions (what makes it linear, circular, left or right hand).</li>
       <li>Cheat sheet: one page, front and back, handwritten. Plus his equation sheet, which is longer this time (it adds to the previous one).</li>
@@ -199,7 +198,7 @@ table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
   <h2>Write down the three waves</h2>
   <div class="beat">
   <div class="idea"><span class="label">The idea</span><p>Before solving anything, write each of the three waves as a formula. Each one uses the k and η of the material it lives in, and the reflected wave uses +jk₁z and a flipped H.</p></div>
-  <p>Monday's diagram (Part Four, chapter 6), now with formulas attached. Same axes: x up, z right, y toward you.</p>
+  <p>The previous lecture's diagram (Part Four, chapter 6), now with formulas attached. Same axes: x up, z right, y toward you.</p>
   <svg class="diagram" viewBox="0 0 520 220" role="img" aria-label="Medium 1 on the left with incident and reflected waves, medium 2 on the right with the transmitted wave; each labeled with its k and eta">
     <style>.ot{fill:var(--ink);font-size:13.5px;font-weight:600}.ol{fill:var(--muted);font-size:12px}.om{font-family:var(--f-mono);font-size:12px}</style>
     <rect x="280" y="20" width="230" height="180" fill="var(--m2)" rx="6"/><line x1="280" y1="20" x2="280" y2="200" stroke="var(--ink)" stroke-width="2.5"/>
@@ -258,7 +257,7 @@ table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
   </div>
   <div class="beat">
   <h3>Turning each rule into an equation</h3>
-  <p>At z = 0 every exponential is e⁰ = 1, so they all drop out. "Who is E<sub>t1</sub>?" was Monday's question: the total field on side 1, incident plus reflected.</p>
+  <p>At z = 0 every exponential is e⁰ = 1, so they all drop out. "Who is E<sub>t1</sub>?" was the previous lecture's question: the total field on side 1, incident plus reflected.</p>
   <div class="eq">\[\text{Rule 1:}\quad E_0^{i} + E_0^{r} = E_0^{t}\]</div>
   <p>Rule 2 is the same idea for H, with one catch. The reflected H points along −ŷ, so it enters with a <b>minus</b>:</p>
   <div class="eq">\[\text{Rule 2:}\quad \frac{E_0^{i}}{\eta_1} - \frac{E_0^{r}}{\eta_1} = \frac{E_0^{t}}{\eta_2}\]</div>
@@ -508,7 +507,7 @@ table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your Oct 28 EE 370 notes and the lecture recording.</div></footer>
+<footer><div class="wrap">Built from your Week 10 EE 370 notes and the lecture recording.</div></footer>
 
 <script>
 window.MathJax = {

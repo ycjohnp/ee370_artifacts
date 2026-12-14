@@ -92,14 +92,11 @@ table.sum th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;tex
 <style>
 header.top .wrap{padding-block:26px 14px}
 .lede{color:var(--muted);margin:0 0 6px;max-width:60ch}
-.countdown{display:inline-flex;gap:10px;align-items:baseline;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--rule);font-size:14.5px}
-.countdown b{font-family:var(--f-mono);font-size:17px;font-variant-numeric:tabular-nums}
 </style>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Lazzi section 015 · Final Fri Dec 11, 2 to 4 PM</div>
+  <div class="eyebrow">EE 370 · Final · finals week</div>
   <h1>Final Playbook</h1>
   <p class="lede">Four days, four likely problem types. Each tab is one type: the recipe, then problems to do cold on paper, then the walkthrough for whatever stopped you.</p>
-  <div class="countdown" id="countdown" aria-live="off"><b>Fri Dec 11</b><span>2:00 PM</span></div>
 </div></header>
 
 <style>
@@ -120,8 +117,6 @@ main .wrap{padding-block:22px 60px;min-height:60vh}
 .rules div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:15px}
 .rules b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:2px}
 .day{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:12px 0}
-.day.today{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
-.day.past{opacity:.72}
 .day-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
 .day-head .d{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .day-head .t{font-family:var(--f-display);font-weight:600;font-size:20px}
@@ -399,16 +394,16 @@ function problemCard(p, opts) {
 /* ---------- plan ---------- */
 var LESSONS = '../homework-lessons/';
 var WATCH = {
-  '2026-12-07': [['Straight-on reflection', '../animated-straight-on-reflection/'], ['Oblique incidence', '../animated-oblique-incidence/']],
-  '2026-12-08': [['Antenna basics', '../animated-antenna-basics/'], ['Friis link', '../animated-friis-link/']],
-  '2026-12-09': [['Bounce diagram', '../animated-bounce-diagram/']]
+  'day1': [['Straight-on reflection', '../animated-straight-on-reflection/'], ['Oblique incidence', '../animated-oblique-incidence/']],
+  'day2': [['Antenna basics', '../animated-antenna-basics/'], ['Friis link', '../animated-friis-link/']],
+  'day3': [['Bounce diagram', '../animated-bounce-diagram/']]
 };
 var DAYS = [
-  { date: '2026-12-07', d: 'Mon Dec 7', t: 'Reflection and oblique incidence', go: 'waves', items: [
+  { date: 'day1', d: 'Day 1', t: 'Reflection and oblique incidence', go: 'waves', items: [
     ['L1', 'Lessons: Straight-on reflection (five short lessons). After each lesson, do its homework problem here on paper: HW6 8.2, then HW7 8.9. Skip HW6 8.4 unless you are ahead.', '75 min'],
     ['L2', 'Lessons: Hitting at an angle (six short lessons). After each one: HW6 8.20, then HW7 8.29, 8.35 and 8.33.', '150 min'],
     ['L3', 'Start your equation sheet: copy the Plane waves and Oblique blocks by hand.', '20 min'] ] },
-  { date: '2026-12-08', d: 'Tue Dec 8', t: 'Antennas and Smith chart', go: 'antennas', items: [
+  { date: 'day2', d: 'Day 2', t: 'Antennas and Smith chart', go: 'antennas', items: [
     ['L4', 'Lessons: Antenna basics. After each one: HW7 9.1 and 9.3, then HW8 9.6 and 9.10.', '100 min'],
     ['L5', 'Lessons: Antenna links. After each one: HW8 9.25, 9.27, 9.29 and 9.30(a).', '100 min'],
     ['L7', 'Sheet: copy the Antennas block.', '15 min'],
@@ -416,31 +411,29 @@ var DAYS = [
     ['s1', 'The three Smith recipes.', '15 min'],
     ['s2', 'On paper charts: Midterm 2 P2 and P3. Validate each chart reading with the number checker.', '70 min'],
     ['s3', 'One made-up matching problem, 20 minutes on the clock.', '20 min'] ] },
-  { date: '2026-12-09', d: 'Wed Dec 9', t: 'Cold reps and bounce', go: 'bounce', items: [
+  { date: 'day3', d: 'Day 3', t: 'Cold reps and bounce', go: 'bounce', items: [
     ['C1', 'With every lesson closed: redo HW7 8.29 and 8.35, HW8 9.6 and 9.30(a) from a blank page.', '70 min'],
     ['b1', 'Bounce recipes, then Midterm 2 P1 and 2014 P1 cold.', '50 min'],
     ['b2', 'One made-up bounce problem. Do the current, not only the voltage.', '20 min'],
     ['C2', 'Two fresh-number problems, timed: the made-up parallel-polarization problem in Oblique, and one made-up antenna problem.', '50 min'],
     ['s4', 'Sheet: copy the Smith and Bounce blocks.', '15 min'],
-    ['w1', 'Catch-up: anything unchecked from Monday or Tuesday goes here. If you are caught up, do 2014 P4, 2018 P3 or 2019 P4 on a paper Smith chart.', ''] ] },
-  { date: '2026-12-10', d: 'Thu Dec 10', t: 'Mock, final sheets, pack', go: 'mock', items: [
+    ['w1', 'Catch-up: anything unchecked from Day 1 or Day 2 goes here. If you are caught up, do 2014 P4, 2018 P3 or 2019 P4 on a paper Smith chart.', ''] ] },
+  { date: 'day4', d: 'Day 4', t: 'Mock, final sheets, pack', go: 'mock', items: [
     ['m1', 'Mock exam, first thing. Two hours, four problems, your draft sheet, ruler and compass, no phone. Do not open the 2020 solutions before this.', '120 min'],
     ['m2', 'Grade it with the walkthroughs. Mark every miss as Redo later.', '30 min'],
     ['f1', 'Redo everything on your redo list, cold.', '60 min'],
     ['f3', 'Write the final equation sheet: handwritten, both sides, full size. A printout of tablet handwriting is not allowed.', '45 min'],
     ['f4', 'Pack: student ID, both sides of your equation sheet, scientific calculator with fresh batteries, ruler, compass, pencils, eraser, spare pen.', '10 min'] ] },
-  { date: '2026-12-11', d: 'Fri Dec 11', t: 'Exam day', go: 'sheet', items: [
-    ['x1', 'Read your 370 sheet and the trap lists once. Nothing new this morning.', '20 min'],
-    ['x3', 'EE 370 final, 2 to 4 PM. Start with the problem you can do blindfolded and bank it. Finish every part. Twenty-second sanity check before moving on.', ''] ] }
+  { date: 'exam', d: 'Exam day', t: 'Exam day', go: 'sheet', items: [
+    ['x1', 'Read your 370 sheet and the trap lists once. Nothing new on exam morning.', '20 min'],
+    ['x3', 'EE 370 final. Start with the problem you can do blindfolded and bank it. Finish every part. Twenty-second sanity check before moving on.', ''] ] }
 ];
-function todayStr() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
 function renderPlan() {
-  var t = todayStr();
   var w = el('div');
   w.appendChild(el('div', { class: 'kicker', text: 'Start here' }));
   w.appendChild(el('h2', { text: 'The plan, day by day' }));
-  w.appendChild(el('div', { class: 'callout insight', html: '<span class="label">How the week is laid out</span><p>The plan runs Monday to Thursday. Monday and Tuesday start with short lessons that teach just enough for HW7 and HW8, and each lesson sends you back here to do the matching problem. <a href="' + LESSONS + '">Open Learn the Homework</a>.</p><p><b>If you fall behind,</b> cut in this order: HW6 8.2, the made-up problems, then bounce down to one problem. Never cut the blank-page redo of HW7 and HW8 or the equation sheet. If Wednesday goes badly, do the mock open-sheet and untimed instead of skipping it.</p>' }));
+  w.appendChild(el('div', { class: 'callout insight', html: '<span class="label">How the plan is laid out</span><p>The plan runs four days plus exam day. Day 1 and Day 2 start with short lessons that teach just enough for HW7 and HW8, and each lesson sends you back here to do the matching problem. <a href="' + LESSONS + '">Open Learn the Homework</a>.</p><p><b>If you fall behind,</b> cut in this order: HW6 8.2, the made-up problems, then bounce down to one problem. Never cut the blank-page redo of HW7 and HW8 or the equation sheet. If Day 3 goes badly, do the mock open-sheet and untimed instead of skipping it.</p>' }));
   w.appendChild(el('div', { class: 'rules', html:
     '<div><b>Cold first</b>Open a problem, start the timer, work every part on paper. No peeking.</div>' +
     '<div><b>Then check</b>Compare final answers. If they match, mark it and move on.</div>' +
@@ -450,15 +443,14 @@ function renderPlan() {
     '<div class="tblwrap"><table class="sum"><thead><tr><th>Likely problem</th><th>Why I think so</th><th>Closest practice</th></tr></thead><tbody>' +
     '<tr><td>Smith chart, with matching</td><td>He said the chart follows you to the final. It likely takes the place of the waveguide problem he told you to skip.</td><td>Midterm 2 P2 and P3</td></tr>' +
     '<tr><td>Antennas and Friis</td><td>He called antennas prominent and said yes, Friis will be a problem.</td><td>2020 final P4, HW8</td></tr>' +
-    '<tr><td>Oblique incidence</td><td>On the 2020 final and on his Nov 9 list.</td><td>2020 final P2, HW7 8.29 and 8.35</td></tr>' +
+    '<tr><td>Oblique incidence</td><td>On the 2020 final and on his Week 12 list.</td><td>2020 final P2, HW7 8.29 and 8.35</td></tr>' +
     '<tr><td>Bounce diagram, or a normal-incidence plane wave</td><td>Bounce opened the 2020 final. Normal incidence has never been tested.</td><td>2020 final P1, HW6 8.2 and 8.4</td></tr>' +
     '</tbody></table></div><p class="small">If you fall behind, protect them in that order.</p>' }));
 
   DAYS.forEach(function (day) {
     var sec = S[day.go];
-    var box = el('section', { class: 'day' + (day.date === t ? ' today' : (day.date < t ? ' past' : '')) });
+    var box = el('section', { class: 'day' });
     var head = el('div', { class: 'day-head' }, [el('span', { class: 'd', text: day.d }), el('span', { class: 't', text: day.t })]);
-    if (day.date === t) head.appendChild(el('span', { class: 'pill go', text: 'Today' }));
     box.appendChild(head);
     var ul = el('ul', { class: 'checks' });
     day.items.forEach(function (it) {
@@ -470,9 +462,9 @@ function renderPlan() {
     });
     box.appendChild(ul);
     var links = el('div', { class: 'btnrow' });
-    var gos = day.date === '2026-12-07' ? ['waves', 'oblique'] : day.date === '2026-12-08' ? ['antennas', 'smith'] : day.date === '2026-12-09' ? ['oblique', 'antennas', 'bounce'] : day.date === '2026-12-10' ? ['mock', 'sheet'] : day.date === '2026-12-11' ? ['sheet'] : [day.go];
-    if (day.date === '2026-12-07') links.appendChild(el('a', { class: 'btn small primary', href: LESSONS + '#normal', text: 'Open the lessons' }));
-    if (day.date === '2026-12-08') links.appendChild(el('a', { class: 'btn small primary', href: LESSONS + '#radiate', text: 'Open the lessons' }));
+    var gos = day.date === 'day1' ? ['waves', 'oblique'] : day.date === 'day2' ? ['antennas', 'smith'] : day.date === 'day3' ? ['oblique', 'antennas', 'bounce'] : day.date === 'day4' ? ['mock', 'sheet'] : day.date === 'exam' ? ['sheet'] : [day.go];
+    if (day.date === 'day1') links.appendChild(el('a', { class: 'btn small primary', href: LESSONS + '#normal', text: 'Open the lessons' }));
+    if (day.date === 'day2') links.appendChild(el('a', { class: 'btn small primary', href: LESSONS + '#radiate', text: 'Open the lessons' }));
     (WATCH[day.date] || []).forEach(function (v) { links.appendChild(el('a', { class: 'btn small', href: v[1], text: 'Watch: ' + v[0] })); });
     gos.forEach(function (g) {
       var name = g === 'mock' ? 'Mock exam' : g === 'sheet' ? 'Equation sheet' : (S[g] ? S[g].title : g);
@@ -489,9 +481,8 @@ function renderPlan() {
   if (!redo.length) w.appendChild(el('p', { class: 'muted', text: 'Nothing yet. Problems you mark Redo later show up here.' }));
   else { var ul2 = el('ul', { class: 'linklist' }); redo.forEach(function (r) { ul2.appendChild(el('li', {}, [el('a', { href: '#' + r.sec.id, text: r.sec.title + ' · ' + r.p.source + ' · ' + r.p.title.replace(/<[^>]+>/g, '') })])); }); w.appendChild(ul2); }
 
-  w.appendChild(el('h3', { text: 'Exam rules, from his Dec 4 announcement' }));
+  w.appendChild(el('h3', { text: 'Exam rules, from his announcement' }));
   w.appendChild(el('ul', { class: 'facts', html:
-    '<li>Friday Dec 11, 2 to 4 PM, Lazzi section 015.</li>' +
     '<li>One two-sided 8.5 by 11 equation sheet that you prepare: handwritten, not reduced in size, not a printout of something written on a device.</li>' +
     '<li>Allowed: pencils or pens, erasers, compass, ruler, scientific calculator, your sheet. No other electronics. Bring your student ID.</li>' +
     '<li>Practice final: Spring 2020, on Brightspace. Skip Problem 3 (waveguides). Its Problem 2 key has a typo: the cosine should use ω = 18.96 × 10⁸ rad/s.</li>' }));
@@ -548,7 +539,7 @@ function renderSection(sec) {
 var MOCK_SECONDS = 120 * 60;
 function renderMock() {
   var w = el('div'), list = mockProblems(), m = state.mock;
-  w.appendChild(el('div', { class: 'kicker', text: 'Thursday' }));
+  w.appendChild(el('div', { class: 'kicker', text: 'Day 4' }));
   w.appendChild(el('h2', { text: 'Mock exam' }));
   if (!list.length) { w.appendChild(el('p', { text: 'The mock problems did not load.' })); return w; }
   if (!m.start) {
@@ -590,7 +581,7 @@ function renderMock() {
     inp.addEventListener('input', function () { var v = Math.max(0, Math.min(25, Number(inp.value) || 0)); m.scores[it.p.id] = inp.value === '' ? null : v; save(); sum(); });
     w.appendChild(el('div', { class: 'score' }, [el('label', { for: 'score-' + it.p.id, text: 'My score out of 25' }), inp]));
   });
-  w.appendChild(el('div', { class: 'callout insight' }, [el('span', { class: 'label', text: 'Total' }), el('p', {}, [total, ' out of 100. Anything under 20 on a problem goes on the redo list. Redo those today, before you write the final sheet.'])]));
+  w.appendChild(el('div', { class: 'callout insight' }, [el('span', { class: 'label', text: 'Total' }), el('p', {}, [total, ' out of 100. Anything under 20 on a problem goes on the redo list. Redo those now, before you write the final sheet.'])]));
   sum();
   var reset = el('button', { class: 'btn small', type: 'button', text: 'Reset the mock' }), ra = false;
   reset.addEventListener('click', function () { if (!ra) { ra = true; reset.textContent = 'Tap again to clear the clock and scores'; return; } state.mock = { start: null, end: null, scores: {} }; save(); route(); });
@@ -601,7 +592,7 @@ function renderMock() {
 /* ---------- equation sheet ---------- */
 function renderSheet() {
   var w = el('div');
-  w.appendChild(el('div', { class: 'kicker', text: 'Build it as you go, finalize Thursday' }));
+  w.appendChild(el('div', { class: 'kicker', text: 'Build it as you go, finalize on Day 4' }));
   w.appendChild(el('h2', { text: 'Your equation sheet' }));
   w.appendChild(el('p', { text: 'This is the list to copy by hand. The sheet has to be handwritten on paper, both sides, full size. Writing it is study time, so do each block the day you finish that topic and tick the lines as you copy them.' }));
   w.appendChild(el('p', { class: 'muted small', text: 'Suggested layout: front side for Smith chart, bounce and plane waves. Back side for oblique incidence and antennas. Leave a corner for the slips you want to remember.' }));
@@ -656,11 +647,6 @@ function route() {
 }
 window.addEventListener('hashchange', function () { route(); window.scrollTo(0, 0); });
 
-/* countdown line */
-(function () {
-  var exam = new Date(2026, 11, 11, 14, 0, 0).getTime(), left = exam - Date.now(), c = document.getElementById('countdown');
-  if (left > 0) { var d = Math.floor(left / 86400000), h = Math.floor((left % 86400000) / 3600000); c.innerHTML = '<b>' + (d > 0 ? d + ' d ' : '') + h + ' h</b><span>until the final, Fri Dec 11 at 2:00 PM</span>'; }
-})();
 route();
 })();
 </script>

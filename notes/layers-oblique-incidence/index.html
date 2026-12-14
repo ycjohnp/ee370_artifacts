@@ -146,9 +146,9 @@ details.q .eq{margin:10px 0 0}
 </style>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Mon Nov 9 lecture</div>
+  <div class="eyebrow">EE 370 · Week 12 lecture</div>
   <h1>Three Layers, Then Oblique</h1>
-  <p class="lede">Today had three parts: the midterm 2 solutions, a wave hitting a slab sandwiched between two materials, and the first look at waves arriving at an angle. Each chapter is one small idea you step through with the picture next to it.</p>
+  <p class="lede">This lecture had three parts: the midterm 2 solutions, a wave hitting a slab sandwiched between two materials, and the first look at waves arriving at an angle. Each chapter is one small idea you step through with the picture next to it.</p>
   <p class="lede" style="font-size:14px">Earlier lessons: <a href="../smith-chart-basics/">Smith Chart Basics</a> · <a href="../bounce-diagrams/">Bounce Diagrams</a> · <a href="../plane-waves-step-by-step/">Plane Waves, Step by Step</a></p>
 </div></header>
 
@@ -157,17 +157,17 @@ details.q .eq{margin:10px 0 0}
 <main id="main"><div class="wrap">
 
 <!-- 0 -->
-<section class="ch" data-short="Today">
+<section class="ch" data-short="Overview">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in one minute</h2>
+  <h2>The lecture in one minute</h2>
   <div class="idea"><span class="label">In one sentence</span><p>A slab between two materials behaves exactly like a transmission line with a load on the end, so everything you already know from the Smith chart unit carries over to waves.</p></div>
-  <p>That is the big idea of the day. The second half of class set up the next topic, oblique incidence, which only got as far as the vocabulary and one pair of field expressions.</p>
+  <p>That is the big idea of the lecture. The second half of class set up the next topic, oblique incidence, which only got as far as the vocabulary and one pair of field expressions.</p>
   <div class="callout insight"><span class="label">What he said is on the final</span>
     <ul>
       <li><b>Smith chart.</b> He said it will follow you "until the final exam," and that there is only a handful of question types.</li>
       <li><b>Bounce diagrams.</b> Voltage and current, as a function of time and as a function of position. Same handful.</li>
       <li><b>Plane waves.</b></li>
-      <li><b>Oblique incidence.</b> The topic that started today.</li>
+      <li><b>Oblique incidence.</b> The topic that starts in this lecture.</li>
       <li><b>Antennas.</b> He called these "prominent." Not covered yet.</li>
     </ul>
   </div>
@@ -287,7 +287,7 @@ details.q .eq{margin:10px 0 0}
 <section class="ch" data-short="Oblique" hidden>
   <div class="kicker">Chapter 4</div>
   <h2>Oblique incidence: the picture</h2>
-  <div class="idea"><span class="label">The idea</span><p>When the wave arrives tilted, there are two different ways E can point, and each one reflects differently. Today was only about naming them.</p></div>
+  <div class="idea"><span class="label">The idea</span><p>When the wave arrives tilted, there are two different ways E can point, and each one reflects differently. This lecture was only about naming them.</p></div>
   <div class="walk" id="w-ob" data-fig="ob" data-ratio="0.92" data-label="A ray hitting a boundary at an angle, with reflected and transmitted rays">
     <div class="ctrls"><label class="ctrl"><span>Angle of incidence θ<sub>i</sub></span> <output id="ob-th-o"></output><input type="range" id="ob-th" min="10" max="70" step="1" value="40"></label></div>
   </div>
@@ -318,7 +318,7 @@ details.q .eq{margin:10px 0 0}
   <h2>Wrap up</h2>
   <div class="idea"><span class="label">Keep these three</span><p>Slab = line of length d with Z₀ = η₂ and load η₃. Quarter-wave slab with η₂ = √(η₁η₃) reflects nothing. Perpendicular means E out of the page.</p></div>
 
-  <h3>Three fixes for today's notes</h3>
+  <h3>Three fixes for the notes</h3>
   <div class="callout bad"><span class="label">Copying slips</span>
     <ul>
       <li><b>Page 2, the H₂ line.</b> There is a comma where a minus sign belongs. It should read: <div class="eq">\[H_2 = \frac{1}{\eta_2}\left(E_2^{+}e^{-j\beta_2 z} - E_2^{-}e^{j\beta_2 z}\right)\]</div></li>
@@ -343,7 +343,7 @@ details.q .eq{margin:10px 0 0}
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your Nov 9 notes and the lecture recording.</div></footer>
+<footer><div class="wrap">Built from the lecture notes and the lecture recording.</div></footer>
 
 <script>
 window.MathJax = {
@@ -448,7 +448,7 @@ const WALKS={
   ['Then H, in time',r`<p>Use the same rule as always: \(\Ht = \dfrac{1}{\eta}\,\hat{k}\times\Et\). Do the cross product one piece at a time, then convert to time by turning the exponential into a cosine.</p><p>E is in the x-z plane, so the wave has to travel along y. I don't know from the recording whether it was +y or −y, so check your sheet. For +y the picture shows the result: \(\hat{y}\times\xh = -\zh\) and \(\hat{y}\times\zh = \xh\), giving \(\Ht = \dfrac{|E|}{\eta}\left(\xh\sin60° - \zh\cos60°\right)\). For −y, flip both signs.</p>`]
  ],
  'w-layers':[
-  ['The setup',r`<p>Last class had two materials and one boundary. Today there are three materials in a row: 1 on the left, 2 in the middle with thickness \(d\), and 3 on the right. The boundaries are at \(z = -d\) and \(z = 0\).</p><p>A wave comes in from the left and hits the slab head-on (normal incidence). Each material has its own \(\epsilon\), so each has its own \(\eta\) (the ratio of E to H in that material) and its own \(\beta\) (how fast the phase turns per meter).</p>`],
+  ['The setup',r`<p>The previous class had two materials and one boundary. Here there are three materials in a row: 1 on the left, 2 in the middle with thickness \(d\), and 3 on the right. The boundaries are at \(z = -d\) and \(z = 0\).</p><p>A wave comes in from the left and hits the slab head-on (normal incidence). Each material has its own \(\epsilon\), so each has its own \(\eta\) (the ratio of E to H in that material) and its own \(\beta\) (how fast the phase turns per meter).</p>`],
   ['Why it looks scary',r`<p>At the first boundary part of the wave reflects and part gets into the slab. The part inside hits the second boundary: some leaves into material 3, some bounces back. That bounce hits the first boundary from the inside: some escapes back into material 1, some bounces again. It never stops.</p><p>The picture draws each bounce slanted so you can tell them apart. In reality they all travel straight along z, on top of each other.</p>`],
   ['The trick: stop following bounces',r`<p>Every right-going piece inside one material has the same form, \(e^{-j\beta z}\), with just a different size. Add them all up and you get <b>one</b> right-going wave with one total amplitude. Same for all the left-going pieces.</p><p>So material 1 has two waves, \(E_1^{+}\) and \(E_1^{-}\). Material 2 has two, \(E_2^{+}\) and \(E_2^{-}\). Material 3 has only \(E_3^{+}\), because it goes on forever and nothing out there sends anything back.</p>`],
   ['Write the fields',r`<p>\(E_1 = E_1^{+}e^{-j\beta_1 z} + E_1^{-}e^{j\beta_1 z}\) and \(H_1 = \dfrac{1}{\eta_1}\left(E_1^{+}e^{-j\beta_1 z} - E_1^{-}e^{j\beta_1 z}\right)\). Material 2 is the same with every 1 changed to 2. Material 3 is \(E_3 = E_3^{+}e^{-j\beta_3 z}\) and \(H_3 = \dfrac{E_3^{+}}{\eta_3}e^{-j\beta_3 z}\).</p><p>E points along \(\xh\) and H along \(\yh\) everywhere; he left the unit vectors off to save writing. The <b>minus</b> in H is the right-hand rule: the backward wave travels the other way, E still points along x, so H has to flip. It is the same minus that backward current gets on a line.</p>`],
@@ -461,7 +461,7 @@ const WALKS={
   ['The plane of incidence',r`<p>The plane of incidence is the flat sheet that contains both the incoming ray and the normal. In every drawing of this topic, that sheet is the page itself: the x-z plane.</p><p>That leaves one direction sticking straight out of the page at you, the y axis. Everything in this topic is described as either "in the page" or "out of the page."</p>`],
   ['Three rays, three angles',r`<p>Part of the wave bounces off (reflected, angle \(\theta_r\)) and part goes through and bends (transmitted, angle \(\theta_t\)). All three angles are measured from the normal.</p><p>He drew the reflection like a mirror and said that is a good guess for now. The actual rules for \(\theta_r\) and \(\theta_t\) are Snell's law, next class. The transmitted ray here is drawn for a made-up material just to show the bend.</p>`],
   ['Choice one: perpendicular polarization',r`<p>E always has to be perpendicular to the direction of travel. With the ray lying in the page, there are two independent ways to do that.</p><p>The first: E points straight out of the page, along \(\yh\). It is perpendicular to the plane of incidence, hence the name. H must be perpendicular to both E and the ray, which puts it in the page, at a right angle to the ray. Move the slider and watch H turn with the ray while E stays put.</p>`],
-  ['Choice two: parallel polarization',r`<p>The other way: E lies in the page, at a right angle to the ray. It is parallel to the plane of incidence. Now H is the one pointing out of the page.</p><p>Any incoming wave can be split into a perpendicular part and a parallel part. They are handled separately because the boundary treats them differently: there will be a \(\Gamma_\perp\) and a different \(\Gamma_\parallel\). He only wrote equations for the perpendicular case today.</p>`]
+  ['Choice two: parallel polarization',r`<p>The other way: E lies in the page, at a right angle to the ray. It is parallel to the plane of incidence. Now H is the one pointing out of the page.</p><p>Any incoming wave can be split into a perpendicular part and a parallel part. They are handled separately because the boundary treats them differently: there will be a \(\Gamma_\perp\) and a different \(\Gamma_\parallel\). In this lecture he only wrote equations for the perpendicular case.</p>`]
  ],
  'w-pp':[
   ['Which way is it going?',r`<p>Start with a unit vector along the ray, \(\hat{k}^i\). The angle is measured from the z axis, so the z piece gets the cosine and the x piece gets the sine: \(\hat{k}^i = \xh\sin\theta_i + \zh\cos\theta_i\).</p><p>Check it with the slider at 0°: the sine piece vanishes and you get plain \(\zh\), the head-on wave from before.</p>`],

@@ -1,6 +1,6 @@
 # EE 370 Notes
 
-Visual, interactive lesson notes for EE 370 (Electromagnetics, Fall 2026), published with GitHub Pages.
+Visual, interactive lesson notes for EE 370 (Electromagnetics), published with GitHub Pages.
 
 - `index.html` is the course map: every page in learning order.
 - `notes/<slug>/index.html` is one page per lecture, review, animation or cheat sheet.

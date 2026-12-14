@@ -22,7 +22,7 @@ window.MathJax = {
 <div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Mid-September notes · Power</div>
+  <div class="eyebrow">EE 370 · Week 4 notes · Power</div>
   <h1>Power on a Line</h1>
   <p class="lede">One page of notes, one result. Start from ½&nbsp;Re[Ṽ&nbsp;Ĩ*], put in the standing-wave voltage and current, and watch the messy terms cancel. What is left is the incident power times (1&nbsp;−&nbsp;|&#8288;Γ&#8288;|&#8288;²), the same at every point of a lossless line.</p>
   <p class="lede links">Before this: <a href="../input-impedance/">Input Impedance and Special Lines</a> (where Ṽ, Ĩ and Z<sub>in</sub> are written in distance from the load, there called ℓ) · After this: <a href="../matching-admittance/">Matching by Hand</a> (how to make |Γ| zero) · Same bookkeeping for plane waves: <a href="../plane-waves-4/">Plane Waves, Part Four</a></p>
@@ -33,16 +33,16 @@ window.MathJax = {
 <main id="main"><div class="wrap">
 
 <!-- 0 -->
-<section class="ch" data-short="Today">
+<section class="ch" data-short="Summary">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in one minute</h2>
+  <h2>In one minute</h2>
   <div class="idea"><span class="label">In one sentence</span><p>On a lossless line the average power is the same everywhere: P<sub>av</sub> = |V<sub>0</sub><sup>+</sup>|²/(2Z<sub>0</sub>) · (1&nbsp;−&nbsp;|&#8288;Γ&#8288;|&#8288;²), the incident power minus the part that bounces back.</p></div>
   <p>Your page is one derivation, top to bottom, with no numbers in it. So this lesson follows it line by line, draws what each line means, and adds a worked example so every formula has a number next to it.</p>
   <div class="callout"><span class="label">Where this lesson comes from</span>
     <ul>
       <li><b>One handwritten page.</b> "Time average Power", the continuation of your "More lines + power" notes. Everything here is built from that page; nothing is quoted.</li>
       <li><b>The numbers are mine.</b> The running example (a 50 Ω line, |V<sub>0</sub><sup>+</sup>| = 10 V, a 100 Ω load) and the return-loss part at the end are additions, marked where they appear.</li>
-      <li><b>Which way d points.</b> \(d\) is measured from the load back toward the generator, so the load sits at \(d = 0\). It is the same distance your Sep 9 and Sep 14 pages call \(\ell\), and Ulaby calls \(d\). Likewise \(\Gamma\) here is the load's \(\Gamma_L\), and its angle is \(\theta_r\) (your page's name, and Ulaby's), the same angle <a href="../reflection-standing-waves/">Reflections, Then Standing Waves</a> calls \(\theta_L\).</li>
+      <li><b>Which way d points.</b> \(d\) is measured from the load back toward the generator, so the load sits at \(d = 0\). It is the same distance your Week 3 and Week 4 pages call \(\ell\), and Ulaby calls \(d\). Likewise \(\Gamma\) here is the load's \(\Gamma_L\), and its angle is \(\theta_r\) (your page's name, and Ulaby's), the same angle <a href="../reflection-standing-waves/">Reflections, Then Standing Waves</a> calls \(\theta_L\).</li>
     </ul>
   </div>
   <ol class="road" id="road">
@@ -176,7 +176,7 @@ window.MathJax = {
       <tr><td>1 (short or open)</td><td>0 dB</td><td>0%</td><td>∞</td><td>∞</td></tr>
     </tbody>
   </table></div>
-  <p class="muted" style="font-size:14.5px">Mismatch loss is \(-10\log_{10}(1-|\Gamma|^2)\): how many dB of the incident power never reach the load. Bigger return loss is better, which trips people up at first: it means the echo is further down. Your Sep 9 pages find the voltage maxima and minima; their ratio \(|V|_{max}/|V|_{min}\) is the VSWR \(S = (1+|\Gamma|)/(1-|\Gamma|)\) (Ulaby 2-7), which you first write down on the Smith chart pages (see <a href="../smith-chart-origins/">Where the Smith Chart Comes From</a>).</p>
+  <p class="muted" style="font-size:14.5px">Mismatch loss is \(-10\log_{10}(1-|\Gamma|^2)\): how many dB of the incident power never reach the load. Bigger return loss is better, which trips people up at first: it means the echo is further down. Your Week 3 pages find the voltage maxima and minima; their ratio \(|V|_{max}/|V|_{min}\) is the VSWR \(S = (1+|\Gamma|)/(1-|\Gamma|)\) (Ulaby 2-7), which you first write down on the Smith chart pages (see <a href="../smith-chart-origins/">Where the Smith Chart Comes From</a>).</p>
 </section>
 
 <!-- 5 -->
@@ -230,7 +230,7 @@ window.MathJax = {
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your mid-September power handwritten notes.</div></footer>
+<footer><div class="wrap">Built from your Week 4 power handwritten notes.</div></footer>
 
 <script>
 (function(){
@@ -430,7 +430,7 @@ Lesson.walk('w-sub', {
   minH: 300, maxH: 780,
   sliders: {d: {id: 'sb-d', fmt: v => v.toFixed(3) + ' λ'}},
   steps: [
-    {title: 'Measure d from the load', html: r`<p>Put the load at \(d = 0\) and count \(d\) backward, toward the generator, as your page does. The incident wave travels toward the load (orange). The reflected wave travels back (blue).</p><p>The line is lossless, so \(\beta\) and \(Z_0\) are real. Your page doesn't say so, but the result depends on it. This \(d\) is the same distance your Sep 14 pages call \(\ell\). The orange curve below the line is \(|\tilde V(d)|\): it goes up and down with \(d\), which is why it is not obvious that the power doesn't.</p>`},
+    {title: 'Measure d from the load', html: r`<p>Put the load at \(d = 0\) and count \(d\) backward, toward the generator, as your page does. The incident wave travels toward the load (orange). The reflected wave travels back (blue).</p><p>The line is lossless, so \(\beta\) and \(Z_0\) are real. Your page doesn't say so, but the result depends on it. This \(d\) is the same distance your Week 4 pages call \(\ell\). The orange curve below the line is \(|\tilde V(d)|\): it goes up and down with \(d\), which is why it is not obvious that the power doesn't.</p>`},
     {title: 'The voltage at d', html: r`<div class="eq">\[\tilde V(d) = V_0^+\left(e^{j\beta d} + \Gamma e^{-j\beta d}\right)\]</div><p>As \(d\) grows the incident part \(e^{j\beta d}\) turns counterclockwise and the reflected part \(\Gamma e^{-j\beta d}\) turns clockwise. Head to tail they make \(\tilde V\), in green.</p><p>Drag \(d\). Where the two arrows line up you are at a voltage maximum, \(1.5|V_0^+|\) here. Where they point opposite ways you are at a minimum, \(0.5|V_0^+|\).</p>`},
     {title: 'The current at d', html: r`<div class="eq">\[\tilde I(d) = \frac{V_0^+}{Z_0}\left(e^{j\beta d} - \Gamma e^{-j\beta d}\right)\]</div><p>Same two waves, but the reflected one comes in with a minus sign: a wave moving backward carries its current the other way. So in the second picture, the current, the blue arrow is flipped.</p><p>Drag \(d\) again. Where the voltage arrows line up, the current arrows oppose. Big voltage goes with small current.</p>`},
     {title: 'Conjugate the current', html: r`<div class="eq">\[\tilde I^*(d) = \frac{V_0^{+*}}{Z_0}\left(e^{-j\beta d} - \Gamma^* e^{j\beta d}\right)\]</div><p>Every \(j\) becomes \(-j\), and \(V_0^+\) gets a star too. In the second picture the whole current diagram mirrors across the real axis. The faint dashed arrow is where it was.</p><p>This is your second line. On the page the \(V_0^+\) has no star, and there is a dot where a minus belongs; the wrap-up has the fix. Your third line already uses the right version.</p>`},

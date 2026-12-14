@@ -337,7 +337,7 @@
 
     lookup: [
       { label: 'Plane Waves, Step by Step (reading a wave, phasors, H from E, polarization, loss)', url: '../plane-waves-step-by-step/' },
-      { label: 'Layers and Oblique Incidence (Nov 9 lesson: the three-layer slab)', url: '../layers-oblique-incidence/' },
+      { label: 'Layers and Oblique Incidence (Week 12 lesson: the three-layer slab)', url: '../layers-oblique-incidence/' },
       { label: 'Plane Waves, Part Five (normal incidence derivation. Dense: look up one step, do not reread)', url: '../plane-waves-5/' }
     ],
 

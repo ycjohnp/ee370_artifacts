@@ -22,10 +22,10 @@ window.MathJax = {
 <div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Fri Aug 28 and Mon Aug 31 lectures</div>
+  <div class="eyebrow">EE 370 · Weeks 1 and 2 lectures</div>
   <h1>Impedance, Then Resonance</h1>
-  <p class="lede">Two sets of notes. On Aug 28 you solved a series R, L, C circuit the long way, named the bottom of the answer the impedance, and found the one frequency where its imaginary part vanishes. On Aug 31 you started on the total impedance of any mix of parts.</p>
-  <p class="lede links">Before this: <a href="../phasors/">Phasors from Scratch</a> (Aug 26, where the spinning arrow came from) · After this: <a href="../transmission-lines-intro/">When a Wire Becomes a Line</a> (the next notes, where these impedances sit at the end of a line)</p>
+  <p class="lede">Two sets of notes. In Week 1 you solved a series R, L, C circuit the long way, named the bottom of the answer the impedance, and found the one frequency where its imaginary part vanishes. In Week 2 you started on the total impedance of any mix of parts.</p>
+  <p class="lede links">Before this: <a href="../phasors/">Phasors from Scratch</a> (Week 1, where the spinning arrow came from) · After this: <a href="../transmission-lines-intro/">When a Wire Becomes a Line</a> (the next notes, where these impedances sit at the end of a line)</p>
 </div></header>
 
 <nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
@@ -33,16 +33,16 @@ window.MathJax = {
 <main id="main"><div class="wrap">
 
 <!-- 0 -->
-<section class="ch" data-short="Today">
+<section class="ch" data-short="Summary">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in one minute</h2>
+  <h2>In one minute</h2>
   <div class="idea"><span class="label">In one sentence</span><p>With phasors every part becomes a complex number of ohms (R, jωL, 1/jωC), so a whole circuit collapses into one impedance Z, and a series R, L, C turns purely resistive at ω<sub>0</sub> = 1/√(LC).</p></div>
-  <p>Both sets of notes are circuit review, the last stop before transmission lines. Aug 28 is one long derivation over six pages. Aug 31 is a single page that sets up a problem and stops. I finish that problem here.</p>
+  <p>Both sets of notes are circuit review, the last stop before transmission lines. Week 1 is one long derivation over six pages. Week 2 is a single page that sets up a problem and stops. I finish that problem here.</p>
   <div class="callout"><span class="label">Where this lesson comes from</span>
     <ul>
       <li><b>Only your pages.</b> Everything here is built from your handwritten notes; nothing is quoted from the lecture.</li>
-      <li><b>Aug 28, six pages.</b> Page 5 has a photo of paper notes pasted in. It shows the same circuit and the same lines you copied next to it, so it adds nothing new.</li>
-      <li><b>Aug 31, one page.</b> It ends at "Here would be i<sub>R2</sub>." The finish in chapter 5, and every number in this lesson, are mine. Your notes are all symbols.</li>
+      <li><b>Week 1, six pages.</b> Page 5 has a photo of paper notes pasted in. It shows the same circuit and the same lines you copied next to it, so it adds nothing new.</li>
+      <li><b>Week 2, one page.</b> It ends at "Here would be i<sub>R2</sub>." The finish in chapter 5, and every number in this lesson, are mine. Your notes are all symbols.</li>
       <li><b>Later.</b> These ideas come back in the <a href="../midterm-1-review/">Midterm 1 Review</a>.</li>
     </ul>
   </div>
@@ -51,7 +51,7 @@ window.MathJax = {
     <li><button data-go="2"><span class="n">2</span><span>The series circuit, the long way<br><span class="t">Six steps from KVL to the current, with a spinning arrow and a closed arrow polygon</span></span></button></li>
     <li><button data-go="3"><span class="n">3</span><span>Impedance<br><span class="t">Swap the parts for boxes, then add R, jX<sub>L</sub> and −jX<sub>C</sub> head to tail</span></span></button></li>
     <li><button data-go="4"><span class="n">4</span><span>Resonance<br><span class="t">Where the two reactances cross, then a lab: sweep ω and watch Z slide and the current peak</span></span></button></li>
-    <li><button data-go="5"><span class="n">5</span><span>Total impedance of a combination<br><span class="t">Your Aug 31 circuit collapsing into one box, then the current divider for i<sub>R2</sub></span></span></button></li>
+    <li><button data-go="5"><span class="n">5</span><span>Total impedance of a combination<br><span class="t">Your Week 2 circuit collapsing into one box, then the current divider for i<sub>R2</sub></span></span></button></li>
     <li><button data-go="6"><span class="n">6</span><span>Wrap up<br><span class="t">Fixes for your notes and four quick questions</span></span></button></li>
   </ol>
 </section>
@@ -138,8 +138,8 @@ window.MathJax = {
   <div class="kicker">Chapter 5</div>
   <h2>Total impedance of a combination</h2>
   <div class="idea"><span class="label">The idea</span><p>Turn every part into its impedance, then collapse: in series impedances add, in parallel their reciprocals add. Shrink the circuit to one box, find the source current, then walk back out to the current you actually want.</p></div>
-  <p>This is your whole Aug 31 page. It draws two circuits, writes \(Z = j\omega L\) for the inductor and \(Z = 1/(j\omega C)\) for the capacitor, asks "What is the final ans. to be looking for?" and answers in red: \(i_{R_2}\). Then it stops. The walkthrough finishes it with my numbers: \(\tilde V_s = 10\) V at 0°, \(R_1 = 10\ \Omega\) (the series resistor your sketch leaves unnamed), \(R_2 = 20\ \Omega\), \(L = 10\) mH, \(\omega = 2000\) rad/s.</p>
-  <div class="walk" id="w-comb" data-label="Your Aug 31 circuit, a source with a series resistor feeding a resistor in parallel with an inductor, collapsing step by step into one impedance, then expanding back out to the current in R2, with a running list of results"></div>
+  <p>This is your whole Week 2 page. It draws two circuits, writes \(Z = j\omega L\) for the inductor and \(Z = 1/(j\omega C)\) for the capacitor, asks "What is the final ans. to be looking for?" and answers in red: \(i_{R_2}\). Then it stops. The walkthrough finishes it with my numbers: \(\tilde V_s = 10\) V at 0°, \(R_1 = 10\ \Omega\) (the series resistor your sketch leaves unnamed), \(R_2 = 20\ \Omega\), \(L = 10\) mH, \(\omega = 2000\) rad/s.</p>
+  <div class="walk" id="w-comb" data-label="Your Week 2 circuit, a source with a series resistor feeding a resistor in parallel with an inductor, collapsing step by step into one impedance, then expanding back out to the current in R2, with a running list of results"></div>
   <h3>The whole answer in one line</h3>
   <p>Put the steps together symbolically (this is the line your page was heading for):</p>
   <div class="eq">\[\tilde I_{R_2} = \frac{\tilde V_s}{R_1 + \dfrac{j\omega L\,R_2}{R_2 + j\omega L}}\cdot\frac{j\omega L}{R_2 + j\omega L}\]\[= \frac{j\omega L\,\tilde V_s}{R_1R_2 + j\omega L\,(R_1 + R_2)}\]</div>
@@ -166,18 +166,18 @@ window.MathJax = {
   <h3>Fixes for your notes</h3>
   <div class="callout bad"><span class="label">Copying slips</span>
     <ul>
-      <li><b>Aug 28, page 6, the resonance line.</b> This is the one that matters. It reads \(f_0 = \dfrac{1}{2\pi\sqrt{2C}}\); it is \(f_0 = \dfrac{1}{2\pi\sqrt{LC}}\), straight from \(\omega_0 L = 1/(\omega_0 C)\). The L came out looking like a 2. With 10 mH and 100 µF the slip gives 11.3 Hz instead of 159 Hz. Units catch it: \(\sqrt{LC}\) is in seconds, \(\sqrt{2C}\) is not.</li>
-      <li><b>Aug 28, page 2, Euler's identity.</b> It mixes two letters, \(e^{jx} = \cos\alpha + j\sin\alpha\). Use one: \(e^{jx} = \cos x + j\sin x\).</li>
-      <li><b>Aug 28, page 4, last line.</b> The source phase is written \(\phi_r\) (and on page 2 it looks like \(\phi_N\)). Both are the same \(\phi_v\), the phase in \(\tilde V_s = V_0e^{j\phi_v}\).</li>
-      <li><b>Aug 28, page 1, the integral forms.</b> Not wrong for sinusoids, but incomplete: \(v_C(t) = v_C(0) + \frac1C\int_0^t i_C\,dt'\) and \(i_L(t) = i_L(0) + \frac1L\int_0^t v_L\,dt'\). The starting values matter as soon as a switch is involved (transients, later in the course).</li>
+      <li><b>Week 1, page 6, the resonance line.</b> This is the one that matters. It reads \(f_0 = \dfrac{1}{2\pi\sqrt{2C}}\); it is \(f_0 = \dfrac{1}{2\pi\sqrt{LC}}\), straight from \(\omega_0 L = 1/(\omega_0 C)\). The L came out looking like a 2. With 10 mH and 100 µF the slip gives 11.3 Hz instead of 159 Hz. Units catch it: \(\sqrt{LC}\) is in seconds, \(\sqrt{2C}\) is not.</li>
+      <li><b>Week 1, page 2, Euler's identity.</b> It mixes two letters, \(e^{jx} = \cos\alpha + j\sin\alpha\). Use one: \(e^{jx} = \cos x + j\sin x\).</li>
+      <li><b>Week 1, page 4, last line.</b> The source phase is written \(\phi_r\) (and on page 2 it looks like \(\phi_N\)). Both are the same \(\phi_v\), the phase in \(\tilde V_s = V_0e^{j\phi_v}\).</li>
+      <li><b>Week 1, page 1, the integral forms.</b> Not wrong for sinusoids, but incomplete: \(v_C(t) = v_C(0) + \frac1C\int_0^t i_C\,dt'\) and \(i_L(t) = i_L(0) + \frac1L\int_0^t v_L\,dt'\). The starting values matter as soon as a switch is involved (transients, later in the course).</li>
     </ul>
   </div>
 
   <h3>Four quick questions</h3>
   <details class="q"><summary>A series R, L, C has L = 2 mH, C = 50 nF and R = 50 Ω. What is f<sub>0</sub>, and what impedance does the source see there?</summary><div class="eq">\[\omega_0 = 1/\sqrt{(2\times10^{-3})(50\times10^{-9})}\]\[= 1/\sqrt{10^{-10}} = 10^5\ \text{rad/s}\]</div><p>so \(f_0 = 10^5/2\pi = 15.9\) kHz. There \(X_L = X_C = 200\ \Omega\) cancel and \(Z = R = 50\ \Omega\), purely real.</p></details>
   <details class="q"><summary>Below resonance, is a series R, L, C inductive or capacitive, and does the current lead or lag the source?</summary><p>Capacitive. Below \(\omega_0\), \(X_C > X_L\), so \(\text{Im}\{Z\} < 0\) and \(\theta_Z\) is negative. Since \(\phi_i = \phi_v - \theta_Z\), the current <b>leads</b>. In the chapter 4 lab, press "ω = 500": \(Z = 10 - j15\ \Omega\) and the current leads by 56.3°, the mirror image of the ω = 2000 case.</p></details>
-  <details class="q"><summary>A source drives R, L and C all in parallel (the first sketch on your Aug 31 page). What impedance does it see at ω<sub>0</sub> = 1/√(LC)?</summary><p>Just \(R\). The admittances add: \(\frac{1}{j\omega_0 L} + j\omega_0 C = -\frac{j}{\omega_0 L} + j\omega_0 C\), and at \(\omega_0\) the two terms are equal and opposite, so they cancel and \(1/Z = 1/R\). The L and C still carry current, but it just circulates between them: the same cancellation as the parallel LC homework in <a href="../phasors/">Phasors from Scratch</a>.</p></details>
-  <details class="q"><summary>In the Aug 31 circuit with my numbers, the inductor is swapped for a 25 µF capacitor (still at 2000 rad/s). What is the total impedance?</summary><div class="eq">\[Z_C = \frac{1}{j\,2000\times25\times10^{-6}}\]\[= -j20\ \Omega\]</div><p>Then</p><div class="eq">\[Z_p = \frac{20(-j20)}{20 - j20}\]\[= \frac{-j400(20 + j20)}{800} = 10 - j10\ \Omega\]</div><p>and \(Z_{tot} = 20 - j10\ \Omega\). Same size as before, but now the arrow points below the real axis: the circuit is capacitive.</p></details>
+  <details class="q"><summary>A source drives R, L and C all in parallel (the first sketch on your Week 2 page). What impedance does it see at ω<sub>0</sub> = 1/√(LC)?</summary><p>Just \(R\). The admittances add: \(\frac{1}{j\omega_0 L} + j\omega_0 C = -\frac{j}{\omega_0 L} + j\omega_0 C\), and at \(\omega_0\) the two terms are equal and opposite, so they cancel and \(1/Z = 1/R\). The L and C still carry current, but it just circulates between them: the same cancellation as the parallel LC homework in <a href="../phasors/">Phasors from Scratch</a>.</p></details>
+  <details class="q"><summary>In the Week 2 circuit with my numbers, the inductor is swapped for a 25 µF capacitor (still at 2000 rad/s). What is the total impedance?</summary><div class="eq">\[Z_C = \frac{1}{j\,2000\times25\times10^{-6}}\]\[= -j20\ \Omega\]</div><p>Then</p><div class="eq">\[Z_p = \frac{20(-j20)}{20 - j20}\]\[= \frac{-j400(20 + j20)}{800} = 10 - j10\ \Omega\]</div><p>and \(Z_{tot} = 20 - j10\ \Omega\). Same size as before, but now the arrow points below the real axis: the circuit is capacitive.</p></details>
 
   <h3>Next</h3>
   <p>Your next notes start transmission lines: <a href="../transmission-lines-intro/">When a Wire Becomes a Line</a>. Everything here carries over. The load at the end of a line is an impedance like the ones in this lesson, and the line itself is built out of small series L's and shunt C's. For review, all of this feeds the <a href="../midterm-1-review/">Midterm 1 Review</a>.</p>
@@ -189,7 +189,7 @@ window.MathJax = {
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your Aug 28 and Aug 31 handwritten notes.</div></footer>
+<footer><div class="wrap">Built from your Week 1 and Week 2 handwritten notes.</div></footer>
 
 <script>
 (function(){
@@ -199,7 +199,7 @@ const {txt, line, dashed, arrow, dot, ring, path, phasor, angleArc, cplane, curv
        resistor, inductor, capacitor, source, wire, node, terminal, fmt, clamp, lerp, RAD} = D;
 
 /* ---------- shared helpers ---------- */
-/* an impedance box between two points (as on your Aug 28 page 5), label beside it */
+/* an impedance box between two points (as on your Week 1 page 5), label beside it */
 function zbox(ctx, x1, y1, x2, y2, o) {
   o = o || {};
   const C = Lesson.C, col = o.col || C.ink, Lh = Math.hypot(x2 - x1, y2 - y1), a = Math.atan2(y2 - y1, x2 - x1);
@@ -356,7 +356,7 @@ Lesson.walk('w-elem', {
   }
 });
 
-/* ---------- the series loop from your Aug 28 pages 2 and 5 (shared by chapters 2 and 3) ---------- */
+/* ---------- the series loop from your Week 1 pages 2 and 5 (shared by chapters 2 and 3) ---------- */
 /* box = {x0, x1, y0, y1}; o.mode 'time' (real parts) or 'box' (impedance boxes) */
 function drawSeries(ctx, env, L, b, o) {
   const C = env.C, W = b.x1 - b.x0;
@@ -812,7 +812,7 @@ Lesson.presets('#rlab', {
   broad: {'rs-w': 1000, 'rs-r': 40}
 });
 
-/* ---------- Chapter 5: collapse the Aug 31 circuit ---------- */
+/* ---------- Chapter 5: collapse the Week 2 circuit ---------- */
 const CB = (() => {
   const R1 = 10, R2 = 20, w = 2000, Lh = 0.01, Vs = cx(10, 0);
   const ZL = cx(0, w * Lh), Zp = cdiv(cmul(cx(R2, 0), ZL), cadd(cx(R2, 0), ZL)), Zt = cadd(cx(R1, 0), Zp);
@@ -865,7 +865,7 @@ Lesson.walk('w-comb', {
       L.txt(ctx, 'two in parallel: Z_1Z_2/(Z_1 + Z_2)', lx, ly + 78, C.muted, 'left', fs - 0.5, 600);
       return;
     }
-    /* the Aug 31 circuit */
+    /* the Week 2 circuit */
     const boxes = step >= 2;
     if (step <= 3 || step >= 5) {
       wire(ctx, [[xs, yB], [step === 3 ? (xn + xL) / 2 : xL, yB]]);

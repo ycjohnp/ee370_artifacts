@@ -22,10 +22,10 @@ window.MathJax = {
 <div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Mon Sep 21 notes</div>
+  <div class="eyebrow">EE 370 · Week 5 notes</div>
   <h1>Where the Smith Chart Comes From</h1>
-  <p class="lede">Last time a matching problem took a page of cosines. Today every impedance becomes a point in the plane of Γ, and the points with equal resistance, or equal reactance, turn out to lie on circles. Draw enough of those circles and you have the Smith chart.</p>
-  <p class="lede links">Before this: <a href="../matching-admittance/">Matching by Hand</a> (Sep 16, the shunt-matching example redone here) · After this: <a href="../smith-chart-swr-stubs/">Around the Smith Chart</a> (Sep 23 and 28, walking around the SWR circle)</p>
+  <p class="lede">Previously a matching problem took a page of cosines. In this lesson every impedance becomes a point in the plane of Γ, and the points with equal resistance, or equal reactance, turn out to lie on circles. Draw enough of those circles and you have the Smith chart.</p>
+  <p class="lede links">Before this: <a href="../matching-admittance/">Matching by Hand</a> (Week 4, the shunt-matching example redone here) · After this: <a href="../smith-chart-swr-stubs/">Around the Smith Chart</a> (Weeks 5 and 6, walking around the SWR circle)</p>
 </div></header>
 
 <nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
@@ -33,9 +33,9 @@ window.MathJax = {
 <main id="main"><div class="wrap">
 
 <!-- 0 -->
-<section class="ch" data-short="Today">
+<section class="ch" data-short="Overview">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in one minute</h2>
+  <h2>This lesson in one minute</h2>
   <div class="idea"><span class="label">In one sentence</span><p>Every normalized impedance z = r + jx has exactly one reflection coefficient Γ, and if you mark all the Γ's that share the same r, or the same x, you get circles: print enough of them on one disc and you have the Smith chart.</p></div>
   <p>Your notes do three things, in order. A quick look back at the matching example, five lines of algebra that turn r and x into circles, and a printed chart with one point plotted on it. Almost all of it is pictures, because the whole point of the chart is that you stop doing algebra.</p>
   <div class="callout"><span class="label">Where this lesson comes from</span>
@@ -59,10 +59,10 @@ window.MathJax = {
 <section class="ch" data-short="Recap" hidden>
   <div class="kicker">Chapter 1</div>
   <h2>Last time, by algebra</h2>
-  <div class="idea"><span class="label">The idea</span><p>On Sep 16 a load with y<sub>L</sub> = 0.4 + j0.8 was matched by a shunt −j1.57 placed 0.062λ from it (0.063λ and −j1.58 before rounding, the pair used in Matching by Hand). That took a page of cosines. In the plane of Γ the same search is just a dot turning around a circle.</p></div>
+  <div class="idea"><span class="label">The idea</span><p>In Week 4 a load with y<sub>L</sub> = 0.4 + j0.8 was matched by a shunt −j1.57 placed 0.062λ from it (0.063λ and −j1.58 before rounding, the pair used in Matching by Hand). That took a page of cosines. In the plane of Γ the same search is just a dot turning around a circle.</p></div>
   <div class="walk" id="w-recap" data-label="A transmission line with a load box at its right end, a shunt element added 0.062 wavelengths from the load, and beside it the reflection-coefficient plane where a dot turns clockwise on a circle of radius 0.62 as the reference point moves away from the load"></div>
-  <p>Your page 1 says it in one line: "Previously solved analytically. Now use smith charts." The chart is that Γ plane with the circles already printed on it, so the dashed target in step 4 can be read off instead of solved for. The rest of today builds those circles.</p>
-  <p class="muted" style="font-size:14.5px">The Γ-plane half of this figure is mine. Your Sep 16 notes did the same search with \(\cos(2\beta l + 1.44) = -0.61\) (exactly \(-|\Gamma_L| = -0.620\)); the picture shows what that equation was asking. The full matching method on the chart is in <a href="../stub-matching/">Stub Matching</a>.</p>
+  <p>Your page 1 says it in one line: "Previously solved analytically. Now use smith charts." The chart is that Γ plane with the circles already printed on it, so the dashed target in step 4 can be read off instead of solved for. The rest of this lesson builds those circles.</p>
+  <p class="muted" style="font-size:14.5px">The Γ-plane half of this figure is mine. Your Week 4 notes did the same search with \(\cos(2\beta l + 1.44) = -0.61\) (exactly \(-|\Gamma_L| = -0.620\)); the picture shows what that equation was asking. The full matching method on the chart is in <a href="../stub-matching/">Stub Matching</a>.</p>
 </section>
 
 <!-- 2 -->
@@ -162,7 +162,7 @@ window.MathJax = {
     <div class="lab-head"><span class="kicker">Lab · z in, Γ out</span><span class="muted" style="font-size:13px">every circle computed, not traced</span></div>
     <div class="btnrow" id="pl-try">
       <button class="btn small" data-preset="p5">Your page 5: 0.4 + j0.8</button>
-      <button class="btn small" data-preset="sep16">Sep 16 load: 0.5 − j1</button>
+      <button class="btn small" data-preset="sep16">Week 4 load: 0.5 − j1</button>
       <button class="btn small" data-preset="match">Matched: 1</button>
       <button class="btn small" data-preset="short">Short: 0</button>
       <button class="btn small" data-preset="ind">Pure inductor: j1</button>
@@ -226,7 +226,7 @@ window.MathJax = {
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your Sep 21 handwritten notes.</div></footer>
+<footer><div class="wrap">Built from your Week 5 handwritten notes.</div></footer>
 
 <script>
 (function(){
@@ -317,7 +317,7 @@ function box(ctx, x, yT, yB, col, label, C, L, side) {
   if (label && L) L.txt(ctx, label, x + (side < 0 ? -bw / 2 - 6 : bw / 2 + 6), ym, col, side < 0 ? 'right' : 'left', 13, 700);
 }
 
-/* ---------- Chapter 1: the Sep 16 matching example, and Γ turning as you walk back ---------- */
+/* ---------- Chapter 1: the Week 4 matching example, and Γ turning as you walk back ---------- */
 const GL = gOf(0.5, -1);                                   /* load Γ: 0.0769 − j0.615 = 0.620∠−82.9° */
 const GLm = Math.hypot(GL[0], GL[1]), GLa = Math.atan2(GL[1], GL[0]);
 const PHI_M = Math.acos(-GLm);                             /* |angle| where Re{y} = 1: 128.3° */
@@ -329,7 +329,7 @@ Lesson.walk('w-recap', {
   maxH: 430,
   freezeT: 3.2,
   steps: [
-    {title: 'The problem from Sep 16', html: r`<p>This is the left half of the board photo on your page 1. Behind it is the Sep 16 load: a 50 Ω line ending in \(Z_L = 25 - j50\ \Omega\). Divide by \(Z_0\): \(z_L = 0.5 - j1\). Its admittance is \(y_L = 1/z_L = 0.4 + j0.8\), the number in the photo.</p><p>The yellow "NORMALIZED" is why the letters are lowercase: divided by \(Z_0\) (or by \(Y_0\) for admittance), so no units. The line is not matched, because \(z_L \ne 1\).</p>`},
+    {title: 'The problem from Week 4', html: r`<p>This is the left half of the board photo on your page 1. Behind it is the Week 4 load: a 50 Ω line ending in \(Z_L = 25 - j50\ \Omega\). Divide by \(Z_0\): \(z_L = 0.5 - j1\). Its admittance is \(y_L = 1/z_L = 0.4 + j0.8\), the number in the photo.</p><p>The yellow "NORMALIZED" is why the letters are lowercase: divided by \(Z_0\) (or by \(Y_0\) for admittance), so no units. The line is not matched, because \(z_L \ne 1\).</p>`},
     {title: 'The answer from last time', html: r`<p>The right half of the photo. Go \(0.062\lambda\) back toward the generator. There the line looks like \(y_{in} = 1 + j1.57\): the right real part, plus a leftover susceptance.</p><p>Put a shunt element \(y_m = -j1.57\) (green) across the line at that spot. Parallel admittances add, so the total is \(1 + j1.57 - j1.57 = 1\). Matched.</p><p>These are the photo's rounded numbers. Carried one more digit they are 0.063λ and \(1 + j1.58\), the values in <a href="../matching-admittance/">Matching by Hand</a>; step 4 gets them again from this picture.</p>`},
     {title: 'Walking back turns Γ', html: r`<p>Now the picture on the right. The load's reflection coefficient is</p><div class="eq">\[\begin{aligned}\Gamma_L &= \frac{z_L-1}{z_L+1} = \frac{-0.5-j1}{1.5-j1}\\ &= 0.620\angle{-82.9°}\end{aligned}\]</div><p>A distance \(l\) back from the load, \(\Gamma(l) = \Gamma_L e^{-j2\beta l}\): same size, angle reduced by \(2\beta l = 720°\,l/\lambda\). So as the marker on the line moves left, the orange dot turns clockwise on a circle of radius 0.62. Half a wavelength is one full turn.</p>`},
     {title: 'Where the algebra was aiming', html: r`<p>Last time you solved \(\text{Re}\{y_{in}\} = 1\). In this plane, the \(\Gamma\)'s that give \(y = 1 + jb\) form the dashed green circle. The turning dot first reaches it after \(45.5°\), and again after \(148.8°\):</p><div class="eq">\[l_1 = \tfrac{45.5°}{720°}\lambda = 0.063\lambda\]\[l_2 = \tfrac{148.8°}{720°}\lambda = 0.207\lambda\]</div><p>At \(l_1\), \(y = 1 + j1.58\); at \(l_2\), \(y = 1 - j1.58\). Your 0.062λ and −j1.57 are the first one, rounded.</p>`},
@@ -589,7 +589,7 @@ Lesson.walk('w-rc', {
     {title: 'Try it with dots first', html: r`<p>Before any algebra (this step is mine): keep \(r = 1\) and work out \(\Gamma = (z-1)/(z+1)\) for \(z = 1 + jx\) with several values of \(x\).</p><p>\(x = 0\) gives \(\Gamma = 0\), the centre. \(x = 1\) gives \(\Gamma = \dfrac{j1}{2+j1} = 0.2 + j0.4\). \(x = 2\) gives \(0.5 + j0.5\). Look at the dots: they line up on a circle. Move the slider and the dots move, still on a circle.</p>`},
     {title: 'Complete the square', html: r`<p>Start from ① and clear the fraction, then gather the \(\Gamma_r\) and \(\Gamma_i\) terms:</p><div class="eq">\[(1+r)\Gamma_r^2 - 2r\,\Gamma_r + (1+r)\Gamma_i^2\]\[= 1-r\]</div><p>Divide by \(1+r\) and add \(\left(\tfrac{r}{1+r}\right)^2\) to both sides:</p><div class="eq">\[\left(\Gamma_r - \frac{r}{1+r}\right)^2 + \Gamma_i^2 = \left(\frac{1}{1+r}\right)^2\]</div><p>Your notes jump straight to this boxed line; the middle is mine. It has the shape of the black line on your page 2, \((x-x_0)^2+(y-y_0)^2 = \text{Radius}^2\).</p>`},
     {title: 'A: r = 0', html: r`<p>Centre \((0, 0)\), radius 1: the unit circle, the rim of the chart. Your magenta note says it: "BTW this is the outer most circle."</p><p>\(r = 0\) is a pure reactance (or a short circuit). It absorbs nothing, so \(|\Gamma| = 1\): everything that arrives is sent back.</p>`},
-    {title: 'B: r = 1', html: r`<p>Centre \((\tfrac12, 0)\), radius \(\tfrac12\). It passes through the centre of the chart, \(\Gamma = 0\), at \(x = 0\). That point is \(z = 1\): a matched load.</p><p>So B is the circle that matching aims for. On Sep 16 the target was \(\text{Re}\{y\} = 1\). In this same \(\Gamma\) plane that is B turned half around, centre \((-\tfrac12, 0)\) (the dashed circle in chapter 1). If you plot \(y\) instead of \(z\), as on an admittance chart, it lands on B itself (chapter 5).</p>`},
+    {title: 'B: r = 1', html: r`<p>Centre \((\tfrac12, 0)\), radius \(\tfrac12\). It passes through the centre of the chart, \(\Gamma = 0\), at \(x = 0\). That point is \(z = 1\): a matched load.</p><p>So B is the circle that matching aims for. In Week 4 the target was \(\text{Re}\{y\} = 1\). In this same \(\Gamma\) plane that is B turned half around, centre \((-\tfrac12, 0)\) (the dashed circle in chapter 1). If you plot \(y\) instead of \(z\), as on an admittance chart, it lands on B itself (chapter 5).</p>`},
     {title: 'C: r = 2', html: r`<p>Centre \((\tfrac23, 0)\), radius \(\dfrac{1}{1+2} = \tfrac13\). Your page 2 line gives the centre but not the radius.</p><p>It crosses the real axis at \(\Gamma_r = \tfrac13\), which is just \(\Gamma\) for a plain resistor twice \(Z_0\): \(\dfrac{2-1}{2+1} = \tfrac13\). The other crossing is at 1, like every r circle.</p>`},
     {title: 'Bigger r, smaller circle', html: r`<p>As \(r\) grows the circles shrink toward the right-hand end, and all of them touch at \(\Gamma = 1\). That point is \(z = \infty\), an open circuit: any \(r\) with a big enough \(x\) ends up there.</p><p>A fresh number for chapter 5: \(r = 0.4\) gives centre \(0.4/1.4 = 0.286\) and radius \(1/1.4 = 0.714\), crossing the axis at \(-0.429\). Drag the slider to try others.</p>`}
   ],
@@ -788,7 +788,7 @@ Lesson.walk('w-plot', {
     {title: 'Where they cross', html: r`<p>The red dot on your page 5 is where the two blue curves meet. The chart has done this division for you:</p><div class="eq">\[\Gamma = \frac{z-1}{z+1} = \frac{-0.6+j0.8}{1.4+j0.8}\]</div><p>Top: length 1 at \(126.9°\). Bottom: length \(\sqrt{2.6} = 1.612\) at \(29.7°\). So \(|\Gamma| = 1/1.612 = 0.620\) and the angle is \(126.9° - 29.7° = 97.1°\): the green arrow, 0.62 of the radius long and just past straight up.</p>`},
     {title: 'SWR from the ruler', html: r`<p>Every point 0.620 from the centre has the same SWR: the dashed circle. Your page 4 circles the SWR ruler under the chart and writes the formula it uses. Lay the distance from the centre along the ruler and read</p><div class="eq">\[\text{SWR} = \frac{1+|\Gamma_L|}{1-|\Gamma_L|}\]\[= \frac{1 + 0.6202}{1 - 0.6202} = 4.27\]</div><p>A check of my own: the dashed circle crosses the right half of the axis at \(r = 4.27\). There \(\Gamma\) is real and positive, and \(r = (1+\Gamma)/(1-\Gamma)\) is the same formula.</p>`},
     {title: 'Half a turn', html: r`<p>Your red line runs from the dot straight through the centre to the other side. Why that gives the admittance (the notes draw it without saying; this is my addition):</p><div class="eq">\[y = \frac1z = \frac{1-\Gamma}{1+\Gamma}\]</div><p>That is the formula for \(z\) with \(\Gamma\) replaced by \(-\Gamma\). And \(-\Gamma\) is the same distance from the centre on the opposite side. So the far end, read with the same labels, is \(y = 0.5 - j1.0\). Check: \(\dfrac{1}{0.4+j0.8} = \dfrac{0.4-j0.8}{0.8} = 0.5 - j1.0\).</p>`},
-    {title: 'Read it as an admittance', html: r`<p>Look at the pair: \(0.4 + j0.8\) and \(0.5 - j1\). They are the \(y_L\) and \(z_L\) of the Sep 16 load from chapter 1. So the picture also reads the other way: treat the chart as an admittance chart, plot \(y_L = 0.4 + j0.8\), and the labels mean \(g\) and \(b\) ("OR CONDUCTANCE COMPONENT (G/Yo)" on your printed chart). The blue grid printed there is the red grid turned half around.</p><p>Half a turn is also a quarter wavelength on the outer ring: from 0.115λ to 0.365λ, where your red line meets the scale. Walking around that ring is next lesson.</p>`}
+    {title: 'Read it as an admittance', html: r`<p>Look at the pair: \(0.4 + j0.8\) and \(0.5 - j1\). They are the \(y_L\) and \(z_L\) of the Week 4 load from chapter 1. So the picture also reads the other way: treat the chart as an admittance chart, plot \(y_L = 0.4 + j0.8\), and the labels mean \(g\) and \(b\) ("OR CONDUCTANCE COMPONENT (G/Yo)" on your printed chart). The blue grid printed there is the red grid turned half around.</p><p>Half a turn is also a quarter wavelength on the outer ring: from 0.115λ to 0.365λ, where your red line meets the scale. Walking around that ring is next lesson.</p>`}
   ],
   draw(ctx, env) {
     const {w, h, step, C, narrow} = env;
@@ -855,7 +855,7 @@ Lesson.walk('w-plot', {
         L.txt(ctx, step === 6 ? 'z_L = 0.5 − j1' : 'y = 0.5 − j1.0', py0[0], py0[1] + R * 0.2, C.h, 'center', 13, 700);   /* below the dot, between the dashed circle and the rim */
       }
       if (step === 5) panel.push(['straight through the centre:', C.ink, 600], ['Γ → −Γ, so z → 1/z', C.ink, 700], ['y = 1/z = 0.5 − j1.0', C.h, 700]);
-      else panel.push(['as an admittance chart:', C.ink, 600], ['y_L = 0.4 + j0.8  (Sep 16)', C.e, 700], ['z_L = 0.5 − j1  (Sep 16)', C.h, 700], ['0.115λ → 0.365λ: λ/4', C.muted, 600]);
+      else panel.push(['as an admittance chart:', C.ink, 600], ['y_L = 0.4 + j0.8  (Week 4)', C.e, 700], ['z_L = 0.5 − j1  (Week 4)', C.h, 700], ['0.115λ → 0.365λ: λ/4', C.muted, 600]);
       if (step === 6) {
         [[GZa, '0.115λ'], [GZa + Math.PI, '0.365λ']].forEach(([a, lab]) => {
           const c1 = Math.cos(a), s1 = Math.sin(a);
@@ -894,7 +894,7 @@ Lesson.fig('pl-cv', {
     const near = (a, b) => Math.abs(v.r - a) < 0.001 && Math.abs(v.x - b) < 0.001;
     if (s.m < 0.0005) say = 'Matched: the point is the centre of the chart. Nothing reflects, and the SWR is 1.';
     else if (near(0.4, 0.8)) say = 'Your page 5 point: |Γ| = 0.620 at 97.1°, SWR 4.27. Turn on the admittance point to see the other end of your red line, 0.5 − j1.0.';
-    else if (near(0.5, -1)) say = 'The Sep 16 load z_L. Its Γ is exactly minus the page 5 point\'s: same circle, opposite side. Its admittance is 0.4 + j0.8.';
+    else if (near(0.5, -1)) say = 'The Week 4 load z_L. Its Γ is exactly minus the page 5 point\'s: same circle, opposite side. Its admittance is 0.4 + j0.8.';
     else if (v.r === 0) say = 'r = 0 puts the point on the rim: a pure reactance' + (v.x === 0 ? ' (here a short, Γ = −1)' : '') + '. It absorbs nothing, so |Γ| = 1 and the SWR is infinite.';
     else if (v.x === 0) say = 'x = 0 puts the point on the real axis: a plain resistor with a real Γ = (r − 1)/(r + 1).' + (v.r > 1 ? ' On this right half the SWR equals r.' : ' On this left half the SWR equals 1/r.');
     else say = 'z = ' + cstr(v.r, v.x) + ' sits where the r = ' + fmt(v.r, 2) + ' circle meets the x = ' + fmt(v.x, 2) + ' arc, in the ' + (v.x > 0 ? 'upper (inductive)' : 'lower (capacitive)') + ' half, ' + fmt(s.m, 3) + ' of the way out to the rim.';

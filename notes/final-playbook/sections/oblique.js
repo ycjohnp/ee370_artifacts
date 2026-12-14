@@ -490,8 +490,8 @@
     ],
 
     lookup: [
-      { label: 'Three Layers, Then Oblique (Nov 9 lesson)', url: '../layers-oblique-incidence/' },
-      { label: "Snell's Law, Then Brewster (Nov 16 lesson)", url: '../snell-brewster/' }
+      { label: 'Three Layers, Then Oblique (Week 12 lesson)', url: '../layers-oblique-incidence/' },
+      { label: "Snell's Law, Then Brewster (Week 13 lesson)", url: '../snell-brewster/' }
     ],
 
     tools: [{ id: 'oblique-checker', title: 'Γ and τ checker', mount: mountChecker }],

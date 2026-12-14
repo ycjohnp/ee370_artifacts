@@ -400,7 +400,7 @@
             body: R`<p>Read the formula as a designer would. Distance is squared, so doubling $R$ cuts the received power to one quarter: at 16 km this link delivers 12.3 nW. Each gain multiplies directly, so 3 dB more on either antenna doubles the power. The wavelength is squared too, so with the gains held fixed a higher frequency means less received power.</p>`,
             tex: R`R \to 2R:\ \div 4 \qquad\quad G\ {+}3\ \text{dB}:\ \times 2 \qquad\quad f \to 2f\ (\text{same gains}):\ \div 4` },
           { title: 'Twenty-second check',
-            body: R`<p>Three things before you box the answer. The bracket is $(\lambda/4\pi R)^2$ with the whole $4\pi R$ squared. Your Nov 30 notes had $4\pi R^2$ there, which belongs only in the formula for $S$. Each gain is the value toward the other antenna, which is the maximum when they face each other. And the result should be a tiny fraction of $P_t$. Nanowatts or microwatts over kilometers is the normal size.</p>`,
+            body: R`<p>Three things before you box the answer. The bracket is $(\lambda/4\pi R)^2$ with the whole $4\pi R$ squared. Your Week 15 notes had $4\pi R^2$ there, which belongs only in the formula for $S$. Each gain is the value toward the other antenna, which is the maximum when they face each other. And the result should be a tiny fraction of $P_t$. Nanowatts or microwatts over kilometers is the normal size.</p>`,
             tex: R`\left(\frac{\lambda}{4\pi R}\right)^2 = \frac{\lambda^2}{(4\pi R)^2} \ \ne\ \frac{\lambda^2}{4\pi R^2}` }
         ],
         lab: {

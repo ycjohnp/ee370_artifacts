@@ -22,7 +22,7 @@ window.MathJax = {
 <div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Late September notes · Transients</div>
+  <div class="eyebrow">EE 370 · Week 6 notes · Transients</div>
   <h1>Transients: The First Bounces</h1>
   <p class="lede">Close a switch on a DC source and the line does not jump straight to its final voltage. A step runs down the line, bounces off the load, bounces off the generator, and the bounces add up. Their sum turns out to be the plain voltage divider you would have guessed.</p>
   <p class="lede links">Before this: <a href="../smith-chart-swr-stubs/">Around the Smith Chart</a> (the last of the sinusoidal steady state) · After this: <a href="../bounce-diagrams/">Bounce Diagrams</a> (the practice page: the recipe, current diagrams, special ends, pulses)</p>
@@ -33,11 +33,11 @@ window.MathJax = {
 <main id="main"><div class="wrap">
 
 <!-- 0 -->
-<section class="ch" data-short="Today">
+<section class="ch" data-short="Summary">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in one minute</h2>
+  <h2>In one minute</h2>
   <div class="idea"><span class="label">In one sentence</span><p>When the switch closes, the generator first sees only Z<sub>0</sub>, so a step V<sub>1</sub><sup>+</sup> = V<sub>g</sub>Z<sub>0</sub>/(R<sub>g</sub> + Z<sub>0</sub>) runs down the line; every time it hits an end it is multiplied by that end's Γ, and all the bounces add up to the plain divider V<sub>g</sub>R<sub>L</sub>/(R<sub>g</sub> + R<sub>L</sub>).</p></div>
-  <p>This lesson stitches together two sets of your notes. The four "Transients" pages (I call them pages 1 to 4) build the bounces one at a time with sketches of \(V(z)\). The long Sep 28 page with the board photos sums the bounces, draws the lattice diagram and has the midterm box. Everything quoted from class here is something written on those pages.</p>
+  <p>This lesson stitches together two sets of your notes. The four "Transients" pages (I call them pages 1 to 4) build the bounces one at a time with sketches of \(V(z)\). The long Week 6 page with the board photos sums the bounces, draws the lattice diagram and has the midterm box. Everything quoted from class here is something written on those pages.</p>
   <div class="callout insight"><span class="label">What your notes say about exams</span>
     <ul>
       <li><b>Not on Midterm 1.</b> Your boxed "Midterm Notes" say this content and the Smith chart are not on Midterm 1.</li>
@@ -62,9 +62,9 @@ window.MathJax = {
   <h2>The switch closes</h2>
   <div class="idea"><span class="label">The idea</span><p>The wave needs time to reach the load, so at first the generator cannot know R<sub>L</sub> is there. It sees only Z<sub>0</sub>, and the first step is the divider V<sub>1</sub><sup>+</sup> = V<sub>g</sub>Z<sub>0</sub>/(R<sub>g</sub> + Z<sub>0</sub>).</p></div>
   <div class="walk" id="w-first" data-label="Your page 1 circuit: a battery V_g, resistor R_g and a switch driving a transmission line of length l into a load R_L, with a voltage step running down the line and the voltage along the line plotted underneath"></div>
-  <p>The numbers are mine, so that every level in this lesson is a number you can check: \(V_g = 12\ \text{V}\), \(R_g = 100\ \Omega\), \(Z_0 = 50\ \Omega\), \(R_L = 150\ \Omega\), and a 1 m line with \(u_p = 2\times10^8\ \text{m/s}\). They make both reflections positive, which is what the sketches on your pages 2 and 3 assume.</p>
+  <p>The numbers are mine, so that every level in this lesson is a number you can check: \(V_g = 12\ \text{V}\), \(R_g = 100\ \Omega\), \(Z_0 = 50\ \Omega\), \(R_L = 150\ \Omega\), and a 1 m line with \(u_p = 2\times10^8\ \text{m/s}\). They make both reflections positive, which is what the sketches on your Week 4 pages 2 and 3 assume.</p>
   <h3>Why the step is flat</h3>
-  <p>Behind the front the line is charged to \(V_1^+\) and carries \(I_1^+\); ahead of it nothing has happened yet. The front itself is the only place where anything changes, and it moves at \(u_p\). So a snapshot of \(V(z)\) is always made of flat pieces joined by vertical jumps, one jump per front on the line. Every sketch on your pages 2 and 3 is built that way.</p>
+  <p>Behind the front the line is charged to \(V_1^+\) and carries \(I_1^+\); ahead of it nothing has happened yet. The front itself is the only place where anything changes, and it moves at \(u_p\). So a snapshot of \(V(z)\) is always made of flat pieces joined by vertical jumps, one jump per front on the line. Every sketch on your Week 4 pages 2 and 3 is built that way.</p>
 </section>
 
 <!-- 2 -->
@@ -116,7 +116,7 @@ window.MathJax = {
     <p class="say" id="run-say"></p>
   </div>
   <p class="muted" style="font-size:14.5px">The presets are mine. Slide R<sub>L</sub> anywhere you like: the last two readouts never disagree. That is the whole point of this chapter, and the algebra below proves it.</p>
-  <h3>The algebra on your Sep 28 page</h3>
+  <h3>The algebra on your Week 6 page</h3>
   <div class="walk" id="w-alg"></div>
   <svg class="diagram" viewBox="0 0 360 170" role="img" aria-label="Your page 4 sketch, redrawn: the battery V_g, then R_g, then the place where the line was, now just two plain wires, then R_L. The load voltage V infinity and the current I infinity are marked">
     <defs>
@@ -153,7 +153,7 @@ window.MathJax = {
   <h2>The lattice diagram</h2>
   <div class="idea"><span class="label">The idea</span><p>Draw position across and time down, and each wave is a diagonal from one end to the other. A vertical line gives V(t) at one place, a horizontal line gives V(z) at one instant, and between crossings nothing changes.</p></div>
   <div class="walk" id="w-lat" data-label="A lattice diagram with position across and time downward, the wave zigzagging between generator and load, with the voltage at the midpoint and at the load drawn as staircases against time, and two horizontal cuts giving the voltage along the line at 2.25T and 2.5T"></div>
-  <p>This is the second half of your Sep 28 page: the two board photos and the two little snapshots under them. The board draws every level as if it were bigger than the last; with my numbers they really are, because both Γs are positive.</p>
+  <p>This is the second half of your Week 6 page: the two board photos and the two little snapshots under them. The board draws every level as if it were bigger than the last; with my numbers they really are, because both Γs are positive.</p>
   <h3>Probe it yourself</h3>
   <div class="lab" id="latlab">
     <div class="lab-head"><span class="kicker">Lab · a probe and a clock</span><span class="muted" style="font-size:13px">running example: 12 V, 100 Ω, 50 Ω, 150 Ω</span></div>
@@ -201,10 +201,10 @@ window.MathJax = {
       <li><b>Page 2, the bottom sketch.</b> It is the current, so its axis is \(I\), not \(V\), and its left level is \(I_1^+ = V_1^+/Z_0\) (80 mA in the running example), not \(V_1^+\). The right level is \(\frac{V_1^+}{Z_0}(1 - \Gamma_L)\); the + on \(V_1^+\) is missing. As drawn it reads as a voltage dropping, which is the opposite of what the voltage does.</li>
       <li><b>Page 2 top and page 4 sketch.</b> The \(B_g\) in the height label and the \(R_e\) on the resistor are both \(R_g\).</li>
       <li><b>Page 1, the last line.</b> In \(u_p = 1/\sqrt{LC}\), \(L\) and \(C\) are per meter, \(L'\) and \(C'\). With the whole line's \(L\) and \(C\) you would get \(1/\sqrt{LC} = 1/T\), which is in 1/s, not m/s.</li>
-      <li><b>Sep 28 page, the grey margin cards beside the board photos.</b> Two of them say the one-way delay is \(t_d = T/2\) and the round trip is \(T = 2t_d\). Not on this board: \(T\) is marked where the first leg hits the load, so \(T\) is the one-way time and the round trip is \(2T\). \(T/2\) is only the time to reach the midpoint. (If \(T\) were the round trip, the midpoint crossings would be at \(T/4, 3T/4, \dots\), not at \(T/2, 3T/2\).)</li>
-      <li><b>Sep 28 page, the card beside the divider result.</b> It calls the result \(V(0)\); it is \(V(\infty)\). It also says the line ends up looking "like a short". It looks like two plain wires: a short would put 0 V on the load, while the load actually gets the full divider voltage.</li>
-      <li><b>Small labels.</b> Page 1 "the is" → "there is"; page 2 middle sketch \(1+\Gamma\) → \(1+\Gamma_L\); page 3 both the \(V\) and the \(I\) line need a closing parenthesis; Sep 28 snapshots: \(\Gamma_1\) → \(\Gamma_L\) and "t = 2.25" → \(t = 2.25T\).</li>
-      <li><b>Sep 28 page, second line of the derivation.</b> The \(V_1^+\) in front drops off the right-hand fraction and comes back two lines later. Keep it on every line.</li>
+      <li><b>Week 6 page, the grey margin cards beside the board photos.</b> Two of them say the one-way delay is \(t_d = T/2\) and the round trip is \(T = 2t_d\). Not on this board: \(T\) is marked where the first leg hits the load, so \(T\) is the one-way time and the round trip is \(2T\). \(T/2\) is only the time to reach the midpoint. (If \(T\) were the round trip, the midpoint crossings would be at \(T/4, 3T/4, \dots\), not at \(T/2, 3T/2\).)</li>
+      <li><b>Week 6 page, the card beside the divider result.</b> It calls the result \(V(0)\); it is \(V(\infty)\). It also says the line ends up looking "like a short". It looks like two plain wires: a short would put 0 V on the load, while the load actually gets the full divider voltage.</li>
+      <li><b>Small labels.</b> Page 1 "the is" → "there is"; page 2 middle sketch \(1+\Gamma\) → \(1+\Gamma_L\); page 3 both the \(V\) and the \(I\) line need a closing parenthesis; Week 6 snapshots: \(\Gamma_1\) → \(\Gamma_L\) and "t = 2.25" → \(t = 2.25T\).</li>
+      <li><b>Week 6 page, second line of the derivation.</b> The \(V_1^+\) in front drops off the right-hand fraction and comes back two lines later. Keep it on every line.</li>
     </ul>
   </div>
 
@@ -224,7 +224,7 @@ window.MathJax = {
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your late September transients handwritten notes.</div></footer>
+<footer><div class="wrap">Built from your Week 6 transients handwritten notes.</div></footer>
 
 <script>
 (function(){
@@ -362,7 +362,7 @@ Lesson.walk('w-first', {
   minH: 300, maxH: 460,
   freezeT: 1.1,
   steps: [
-    {title: 'The circuit on your page 1', html: r`<p>A DC source \(V_g\) with its own resistance \(R_g\), a switch that closes at \(t = 0\), a lossless line of characteristic impedance \(Z_0\) and length \(\ell\), and a load \(R_L\) at the far end. The bottom conductor is the return.</p><p>Before the switch closes nothing is connected, so the whole line sits at zero volts. The plot under the line is \(V(z)\), the voltage between the two conductors at each position \(z\).</p><p>Note the change of convention from the Smith chart lessons: there, distance was measured back from the load (\(d\), or \(l\) on your Sep 16 pages). Here \(z\) runs forward from the generator, \(z = 0\), to the load, \(z = \ell\), and \(\ell\) is the whole line's length.</p>`},
+    {title: 'The circuit on your page 1', html: r`<p>A DC source \(V_g\) with its own resistance \(R_g\), a switch that closes at \(t = 0\), a lossless line of characteristic impedance \(Z_0\) and length \(\ell\), and a load \(R_L\) at the far end. The bottom conductor is the return.</p><p>Before the switch closes nothing is connected, so the whole line sits at zero volts. The plot under the line is \(V(z)\), the voltage between the two conductors at each position \(z\).</p><p>Note the change of convention from the Smith chart lessons: there, distance was measured back from the load (\(d\), or \(l\) on your Week 4 pages). Here \(z\) runs forward from the generator, \(z = 0\), to the load, \(z = \ell\), and \(\ell\) is the whole line's length.</p>`},
     {title: 'Close the switch', html: r`<p>At \(t = 0\) the switch closes and a voltage step starts down the line. Behind the front the line is charged; ahead of it, nothing yet.</p><p>Your page 1 puts it nicely: it takes a certain amount of time for the voltage to reach the load and realize "uh oh the[re] is a resistance". Until the front gets there, the load might as well not exist.</p>`},
     {title: 'What the generator sees', html: r`<p>So what does the generator see at \(t = 0^+\)? Only a wave going forward. And the ratio of voltage to current when only the forward wave is present is, by definition, \(Z_0\). That is the sentence at the top of your page 1.</p><p>So for now the line is just a resistor \(Z_0\). That is the board photo on page 1: the line becomes \(Z_0\), and the × marks cut off everything beyond it.</p>`},
     {title: 'A voltage divider gives the first wave', html: r`<p>\(R_g\) and \(Z_0\) in series across \(V_g\) make a divider:</p><div class="eq">\[V_1^+ = V_g\,\frac{Z_0}{R_g + Z_0},\]\[I_1^+ = \frac{V_g}{R_g + Z_0} = \frac{V_1^+}{Z_0}\]</div><p>With my numbers: \(V_1^+ = 12\times\frac{50}{150} = 4\ \text{V}\) and \(I_1^+ = \frac{12}{150} = 80\ \text{mA}\). Check: \(4\ \text{V}/80\ \text{mA} = 50\ \Omega = Z_0\).</p>`},
@@ -695,7 +695,7 @@ Lesson.presets('#runlab', {
 /* ---------- Chapter 4: the algebra, one move per step (text only; the lab above is the figure) ---------- */
 Lesson.walk('w-alg', {
   steps: [
-    {title: 'Start from the series result', html: r`<p>The top line of your Sep 28 page, with your note "result of geometric series":</p><div class="eq">\[V(\infty) = V_1^+(1 + \Gamma_L)\,\frac{1}{1 - \Gamma_L\Gamma_G}\]</div><p>Your Sep 28 page writes \(R_G\) and \(\Gamma_G\); your page 3 writes \(R_g\) and \(\Gamma_g\). Same thing.</p>`},
+    {title: 'Start from the series result', html: r`<p>The top line of your Week 6 page, with your note "result of geometric series":</p><div class="eq">\[V(\infty) = V_1^+(1 + \Gamma_L)\,\frac{1}{1 - \Gamma_L\Gamma_G}\]</div><p>Your Week 6 page writes \(R_G\) and \(\Gamma_G\); your page 3 writes \(R_g\) and \(\Gamma_g\). Same thing.</p>`},
     {title: 'Put in both Γs', html: r`<div class="eq">\[V(\infty) = V_1^+\;\times\]\[\frac{1 + \dfrac{R_L - Z_0}{R_L + Z_0}}{1 - \dfrac{R_G - Z_0}{R_G + Z_0}\cdot\dfrac{R_L - Z_0}{R_L + Z_0}}\]</div><p>Fractions inside fractions. The next move clears them all at once.</p>`},
     {title: 'Clear the fractions', html: r`<p>Multiply top and bottom by \((R_G + Z_0)(R_L + Z_0)\):</p><div class="eq">\[V(\infty) = V_1^+\;\times\]\[\frac{(R_L + Z_0 + R_L - Z_0)(R_G + Z_0)}{D}\]\[D = (R_G + Z_0)(R_L + Z_0)\]\[\qquad - (R_G - Z_0)(R_L - Z_0)\]</div><p>In the numerator, \(R_L + Z_0 + R_L - Z_0 = 2R_L\). (On your page the \(V_1^+\) slips off this line and comes back two lines later. It belongs on every line.)</p>`},
     {title: 'Expand and cross out', html: r`<p>Multiply out both products in the denominator \(D\):</p><div class="eq">\[D = (R_GR_L + R_GZ_0\]\[\qquad + R_LZ_0 + Z_0^2)\]\[\qquad - (R_GR_L - R_GZ_0\]\[\qquad - R_LZ_0 + Z_0^2)\]\[= 2R_GZ_0 + 2R_LZ_0\]\[= 2Z_0(R_G + R_L)\]</div><p>The \(R_GR_L\) and \(Z_0^2\) terms cancel in pairs: the yellow-green cross-outs in the board photo.</p>`},
@@ -871,7 +871,7 @@ Lesson.walk('w-lat', {
     {title: 'Stand in the middle', html: r`<p>Now draw the vertical line \(z = \ell/2\) (purple on the board). The zigzag crosses it at \(\tfrac{T}{2}, \tfrac32 T, \tfrac52 T, \tfrac72 T\): once on every leg, so once every \(T\).</p><p>Run a horizontal line from each crossing to a new plot on the right. Your note beside the photo says it: "In between purple lines there are no changes."</p>`},
     {title: 'The midpoint staircase', html: r`<p>At each crossing the voltage at \(\ell/2\) jumps by the size of that leg:</p><div class="eq">\[V_1^+,\quad V_1^+(1 + \Gamma_L),\]\[V_1^+(1 + \Gamma_L + \Gamma_L\Gamma_g),\]\[V_1^+(1 + \Gamma_L + \Gamma_L\Gamma_g + \Gamma_L^2\Gamma_g)\]</div><p>With numbers: 4, 6, 6.67, 7 V. That is the yellow staircase on the board's green axes (green here), levelling off toward \(7.2\ \text{V}\).</p>`},
     {title: 'Stand at the load', html: r`<p>At \(z = \ell\) each arriving leg and its reflection happen at the same instant, so the voltage jumps by both at once. Changes only at \(T, 3T, 5T, \dots\): zero until \(T\), then \(V_1^+(1 + \Gamma_L) = 6\ \text{V}\), then \(V_1^+(1 + \Gamma_L)(1 + \Gamma_L\Gamma_g) = 7\ \text{V}\) after \(3T\).</p><p>That is the plot on the left of your second board photo. It leaves the level after \(3T\) unlabelled; it is the 7 V one.</p>`},
-    {title: 'Cut across in time', html: r`<p>A horizontal line is one instant. At \(t = 2.25T\) it crosses the \(V_2^+\) leg at \(z = \ell/4\); at \(t = 2.5T\), at \(z = \ell/2\). Left of the crossing the line is at \(6.67\ \text{V}\), right of it at \(6\ \text{V}\).</p><p>Those are the two little snapshots at the bottom of your Sep 28 page, with the dashed \(\ell/4\) line they share. Your page puts \(2.5T\) on top; here they are in time order, and the voltage axis starts at 5 V so the \(0.67\ \text{V}\) step is easy to see. (Your \(2.5T\) sketch puts the step a touch short of \(\ell/2\); it belongs exactly at the middle.)</p>`}
+    {title: 'Cut across in time', html: r`<p>A horizontal line is one instant. At \(t = 2.25T\) it crosses the \(V_2^+\) leg at \(z = \ell/4\); at \(t = 2.5T\), at \(z = \ell/2\). Left of the crossing the line is at \(6.67\ \text{V}\), right of it at \(6\ \text{V}\).</p><p>Those are the two little snapshots at the bottom of your Week 6 page, with the dashed \(\ell/4\) line they share. Your page puts \(2.5T\) on top; here they are in time order, and the voltage axis starts at 5 V so the \(0.67\ \text{V}\) step is easy to see. (Your \(2.5T\) sketch puts the step a touch short of \(\ell/2\); it belongs exactly at the middle.)</p>`}
   ],
   draw(ctx, env) {
     const {w, h, step, C, narrow} = env;

@@ -22,10 +22,10 @@ window.MathJax = {
 <div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Wed Sep 16 notes</div>
+  <div class="eyebrow">EE 370 · Week 4 notes</div>
   <h1>Matching by Hand</h1>
   <p class="lede">One worked problem, start to finish. A 25 − j50 Ω load on a 50 Ω line is not matched. You walk back from the load to the spot where the line looks like 50 Ω in parallel with a reactance, then cancel that reactance with one part connected across the line.</p>
-  <p class="lede links">Before this: <a href="../line-power/">Power on a Line</a> (why the reflected power is wasted) · After this: <a href="../smith-chart-origins/">Where the Smith Chart Comes From</a> (Sep 21, the Smith chart, starting from this same load)</p>
+  <p class="lede links">Before this: <a href="../line-power/">Power on a Line</a> (why the reflected power is wasted) · After this: <a href="../smith-chart-origins/">Where the Smith Chart Comes From</a> (Week 5, the Smith chart, starting from this same load)</p>
 </div></header>
 
 <nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
@@ -33,16 +33,16 @@ window.MathJax = {
 <main id="main"><div class="wrap">
 
 <!-- 0 -->
-<section class="ch" data-short="Today">
+<section class="ch" data-short="Overview">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in one minute</h2>
+  <h2>This lesson in one minute</h2>
   <div class="idea"><span class="label">In one sentence</span><p>Walk back from the load until the normalized admittance looks like 1 + jb, put −jb across the line there, and from that point back the source sees exactly Z<sub>0</sub>.</p></div>
   <p>Your four pages are one long worked example with \(Z_0 = 50\ \Omega\) and \(Z_L = 25 - j50\ \Omega\). Page 1 switches from impedance to admittance, page 2 finds \(\Gamma_L\) and the formula for \(y_{in}(l)\), page 3 solves for the distance and the part, and page 4 is the finished circuit.</p>
   <div class="callout"><span class="label">Where this lesson comes from</span>
     <ul>
       <li><b>Only your notes.</b> Everything here comes from your four handwritten pages. Where I add something (the second answer, turning the normalized number into a real inductor, the two labs), I say so.</li>
       <li><b>The screenshot pasted on page 2</b> works the same \(\Gamma_L\) step in polar form. It agrees with your handwritten line.</li>
-      <li><b>Your numbers are rounded early.</b> You get 0.062λ and −j1.57. Carrying one more digit gives 0.063λ and −j1.58. It is the same answer; this page uses the more exact pair, and chapter 4 shows where the difference comes from. Your Sep 21 notes recap it as 0.062λ and −j1.57.</li>
+      <li><b>Your numbers are rounded early.</b> You get 0.062λ and −j1.57. Carrying one more digit gives 0.063λ and −j1.58. It is the same answer; this page uses the more exact pair, and chapter 4 shows where the difference comes from. Your Week 5 notes recap it as 0.062λ and −j1.57.</li>
     </ul>
   </div>
   <ol class="road" id="road">
@@ -192,7 +192,7 @@ window.MathJax = {
   <details class="q"><summary>In the chapter 5 lab, press "Wrong spot: 0.10λ" and slide b<sub>m</sub>. What is the smallest |Γ| you can reach on the feed line?</summary><p>There \(y_{in} = 2.35 + j2.01\). The best you can do is \(b_m = -2.01\), leaving \(y = 2.35\) and \(|\Gamma| = (2.35 - 1)/(2.35 + 1)\) \(= 0.40\). It never reaches zero: the shunt part moves the point straight up and down along Re = 2.35, and that line never passes through 1.</p></details>
 
   <h3>Next class</h3>
-  <p>Your Sep 21 notes open with this same example ("Previously solved analytically. Now use smith charts.") and start redoing it on the Smith chart: they derive the chart and plot this load on it. The turn of chapter 3 is what the chart is built to make easy. That is <a href="../smith-chart-origins/">Where the Smith Chart Comes From</a>. The chart versions of this method are in <a href="../smith-chart-basics/">Smith Chart Basics</a>, <a href="../smith-chart-moves/">Smith Chart Moves</a> and <a href="../stub-matching/">Stub Matching</a>.</p>
+  <p>Your Week 5 notes open with this same example ("Previously solved analytically. Now use smith charts.") and start redoing it on the Smith chart: they derive the chart and plot this load on it. The turn of chapter 3 is what the chart is built to make easy. That is <a href="../smith-chart-origins/">Where the Smith Chart Comes From</a>. The chart versions of this method are in <a href="../smith-chart-basics/">Smith Chart Basics</a>, <a href="../smith-chart-moves/">Smith Chart Moves</a> and <a href="../stub-matching/">Stub Matching</a>.</p>
 </section>
 
 </div></main>
@@ -201,7 +201,7 @@ window.MathJax = {
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your Sep 16 handwritten notes.</div></footer>
+<footer><div class="wrap">Built from your Week 4 handwritten notes.</div></footer>
 
 <script>
 (function(){

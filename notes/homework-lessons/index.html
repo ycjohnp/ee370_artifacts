@@ -188,7 +188,7 @@ footer .wrap{padding-block:0 30px;color:var(--muted);font-size:13px}
 'use strict';
 var PLAYBOOK = '../final-playbook/';
 var ORDER = ['normal', 'oblique', 'radiate', 'link'];
-var WHEN = { normal: 'Today, first', oblique: 'Today, second', radiate: 'Monday, first', link: 'Monday, second' };
+var WHEN = { normal: 'Lesson 1', oblique: 'Lesson 2', radiate: 'Lesson 3', link: 'Lesson 4' };
 var TABNAME = { waves: 'Plane waves', oblique: 'Oblique incidence', antennas: 'Antennas' };
 var U = LEARN.units, view = document.getElementById('view'), tabsEl = document.getElementById('tabs'), timers = [];
 
@@ -409,7 +409,7 @@ function renderStart() {
     box.appendChild(el('div', { class: 'btnrow' }, [el('a', { class: 'btn small' + (dc < u.lessons.length ? ' primary' : ''), href: '#' + id, text: dc === 0 ? 'Start ' + u.title : dc < u.lessons.length ? 'Continue ' + u.title : 'Review ' + u.title })]));
     w.appendChild(box);
   });
-  w.appendChild(el('div', { class: 'callout insight', html: '<span class="label">Where this fits</span><p>Today and Monday are this page plus the matching homework problems. Tuesday is Smith chart and bounce diagrams, which you already learned for midterm 2. Wednesday is fresh-number practice and the mock exam. The day-by-day list lives in the <a href="' + PLAYBOOK + '#plan">Final Playbook</a>.</p>' }));
+  w.appendChild(el('div', { class: 'callout insight', html: '<span class="label">Where this fits</span><p>Days 1 and 2 are this page plus the matching homework problems. Day 3 is Smith chart and bounce diagrams, which you already learned for midterm 2. Day 4 is fresh-number practice and the mock exam. The day-by-day list lives in the <a href="' + PLAYBOOK + '#plan">Final Playbook</a>.</p>' }));
   return w;
 }
 function renderUnit(u) {

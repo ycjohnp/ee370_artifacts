@@ -22,10 +22,10 @@ window.MathJax = {
 <div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Wed Aug 26 notes</div>
+  <div class="eyebrow">EE 370 · Week 1 notes</div>
   <h1>Phasors from Scratch</h1>
   <p class="lede">A circuits review that the whole course leans on. First a series RC circuit written the hard way, with an integral in it. Then the trick that removes the calculus: treat every sinusoid as the shadow of a spinning arrow, keep only the arrow, and solve with algebra.</p>
-  <p class="lede links">Before this: <a href="../vector-analysis/">Vectors, Dot, Cross, Del</a> (the other opening review) · After this: <a href="../impedance-resonance/">Impedance, Then Resonance</a> (Aug 28, the same method for R, L and C in one loop)</p>
+  <p class="lede links">Before this: <a href="../vector-analysis/">Vectors, Dot, Cross, Del</a> (the other opening review) · After this: <a href="../impedance-resonance/">Impedance, Then Resonance</a> (Week 1, the same method for R, L and C in one loop)</p>
 </div></header>
 
 <nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
@@ -33,9 +33,9 @@ window.MathJax = {
 <main id="main"><div class="wrap">
 
 <!-- 0 -->
-<section class="ch" data-short="Today">
+<section class="ch" data-short="Overview">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in one minute</h2>
+  <h2>In one minute</h2>
   <div class="idea"><span class="label">In one sentence</span><p>Write every sinusoid as v(t) = Re[Ṽ e<sup>jωt</sup>], and each derivative in a circuit becomes a multiplication by jω, so a differential equation turns into one line of complex algebra.</p></div>
   <p>Your four pages do one idea three times. Page 1 sets up a series RC circuit and builds the phasor along the way. Page 2 solves it. Page 3 and the top of page 4 repeat the job for a series RL circuit, and the rest of page 4, under the RL answer, is a parallel LC circuit marked DO AT HOME.</p>
   <div class="callout"><span class="label">Where this lesson comes from</span>
@@ -210,7 +210,7 @@ window.MathJax = {
   <details class="q"><summary>Same RC loop as chapter 4 (1 kΩ, 1 µF, 10 V), but at ω = 2000 rad/s. What are \(|\tilde I|\) and the lead over the source?</summary><p>\(\omega RC = 2\), so \(\phi_1 = \arctan 2 = 63.4°\) and \(|\tilde I| = \dfrac{10\times2000\times10^{-6}}{\sqrt{1 + 4}}\) \(= \dfrac{0.02}{2.236}\) \(= 8.94\ \text{mA}\). The current leads by \(90° - 63.4° = 26.6°\). Higher frequency: more current, closer to in step with the source. Set ω to 2.00×10³ in the lab to check.</p></details>
 
   <h3>Next</h3>
-  <p>Your Aug 28 notes run the same method on R, L and C together in one series loop, name each part's contribution its impedance, and find the frequency where the inductor and the capacitor cancel. That is <a href="../impedance-resonance/">Impedance, Then Resonance</a>. Later, the <a href="../midterm-1-review/">Midterm 1 Review</a> leans on the same sine-to-cosine step when it writes line voltages as phasors.</p>
+  <p>Your Week 1 notes (the next lecture) run the same method on R, L and C together in one series loop, name each part's contribution its impedance, and find the frequency where the inductor and the capacitor cancel. That is <a href="../impedance-resonance/">Impedance, Then Resonance</a>. Later, the <a href="../midterm-1-review/">Midterm 1 Review</a> leans on the same sine-to-cosine step when it writes line voltages as phasors.</p>
 </section>
 
 </div></main>
@@ -219,7 +219,7 @@ window.MathJax = {
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your Aug 26 handwritten notes.</div></footer>
+<footer><div class="wrap">Built from your Week 1 handwritten notes.</div></footer>
 
 <script>
 (function(){

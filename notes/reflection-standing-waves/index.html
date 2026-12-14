@@ -22,10 +22,10 @@ window.MathJax = {
 <div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Wed Sep 9 notes</div>
+  <div class="eyebrow">EE 370 · Week 3 notes</div>
   <h1>Reflections, Then Standing Waves</h1>
-  <p class="lede">Put a load at the end of a line and part of the incoming wave comes back. Today: how big that echo is, what the three simplest loads do with it, the pattern of peaks and dips the two waves make together, and the impedance you see looking into the line.</p>
-  <p class="lede links">Before this: <a href="../characteristic-impedance/">Z<sub>0</sub> and the Lossless Line</a> (where Z<sub>0</sub> and the first Γ<sub>L</sub> came from) · After this: <a href="../input-impedance/">Input Impedance and Special Lines</a> (Sep 14, finishes Z<sub>in</sub>)</p>
+  <p class="lede">Put a load at the end of a line and part of the incoming wave comes back. This lesson covers how big that echo is, what the three simplest loads do with it, the pattern of peaks and dips the two waves make together, and the impedance you see looking into the line.</p>
+  <p class="lede links">Before this: <a href="../characteristic-impedance/">Z<sub>0</sub> and the Lossless Line</a> (where Z<sub>0</sub> and the first Γ<sub>L</sub> came from) · After this: <a href="../input-impedance/">Input Impedance and Special Lines</a> (Week 4, finishes Z<sub>in</sub>)</p>
 </div></header>
 
 <nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
@@ -33,14 +33,14 @@ window.MathJax = {
 <main id="main"><div class="wrap">
 
 <!-- 0 -->
-<section class="ch" data-short="Today">
+<section class="ch" data-short="Summary">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in one minute</h2>
+  <h2>In one minute</h2>
   <div class="idea"><span class="label">In one sentence</span><p>A load at z = 0 sends back a copy of the incoming wave scaled by Γ<sub>L</sub> = (Z<sub>L</sub> − Z<sub>0</sub>)/(Z<sub>L</sub> + Z<sub>0</sub>), and the two waves add into a standing pattern whose peaks and dips sit at fixed places along the line.</p></div>
   <p>Your five pages are one long derivation with three small plots in it. There are no numbers in them, so every number on this page is my own example, picked so the arithmetic comes out clean.</p>
   <div class="callout"><span class="label">Where this lesson comes from</span>
     <ul>
-      <li><b>Only your notes.</b> There is no recording of this class, so nothing here is quoted from him. "Your page 3" means the third of the five handwritten pages from Sep 9.</li>
+      <li><b>Only your notes.</b> There is no recording of this class, so nothing here is quoted from him. "Your page 3" means the third of the five handwritten pages from Week 3.</li>
       <li><b>What you marked.</b> The circled minus sign on page 1, the three red stars around Γ<sub>L</sub> on page 2, and the red "!" on the page 4 photo. Each gets its own step below.</li>
       <li><b>Colours.</b> Your page 3 plots swap red and green between V and I from one plot to the next. Here incoming waves are orange, returning waves and current are blue, and the result (like the envelope |V|) is green, as on every other page of these notes.</li>
     </ul>
@@ -59,7 +59,7 @@ window.MathJax = {
   <div class="kicker">Chapter 1</div>
   <h2>Two waves meet a load</h2>
   <div class="idea"><span class="label">The idea</span><p>On a terminated line there are always two waves: one heading to the load and one coming back. The load can only fix their ratio, and that ratio is Γ<sub>L</sub>.</p></div>
-  <p>The end of <a href="../characteristic-impedance/">Z<sub>0</sub> and the Lossless Line</a> already reached \(\Gamma_L\) this way, with a 100 Ω load. Your Sep 9 page 1 redoes it, so it is kept here as a short recap with a different load (150 Ω); the new material starts in chapter 2.</p>
+  <p>The end of <a href="../characteristic-impedance/">Z<sub>0</sub> and the Lossless Line</a> already reached \(\Gamma_L\) this way, with a 100 Ω load. Your page 1 redoes it, so it is kept here as a short recap with a different load (150 Ω); the new material starts in chapter 2.</p>
   <div class="walk" id="w-setup" data-label="A lossless line ending in a load at z equals zero, with an incoming wave sliding toward the load and a smaller reflected wave sliding back, and the current arrows of the two waves pointing opposite ways"></div>
   <h3>Put numbers on it</h3>
   <p>Two loads on a 50 Ω line (my examples). First, a plain resistor, \(Z_L = 150\ \Omega\):</p>
@@ -138,7 +138,7 @@ window.MathJax = {
   <p>Take the 50 + j50 Ω load from chapter 1, so \(|\Gamma_L| = 0.447\) and \(\theta_L = 63.4°\):</p>
   <div class="eq">\[|\tilde V|_{max} = 1.447\,|V_0^+|,\]\[|\tilde V|_{min} = 0.553\,|V_0^+|,\]\[\frac{1.447}{0.553} = 2.62\]</div>
   <p>The first peak is where \(2\beta z + \theta_L = 0\). With \(\ell = -z\) (the distance back from the load) that is \(2\beta\ell = \theta_L\), so \(\ell_{max} = \dfrac{\theta_L}{2\beta} = \dfrac{63.4°}{720°}\lambda = 0.088\lambda\). The first dip is a quarter wave further, at \(0.338\lambda\). At 1 GHz on an air line (\(\lambda = 30\) cm) the peak is 2.6 cm from the load. Press "50 + j50 Ω" above and read the same numbers off the figure.</p>
-  <div class="callout"><span class="label">Which n? Mind the sign of z</span><p>Your page 4 conditions hold for every integer \(n\), but the line only exists at \(z \le 0\). So keep only the \(n\) that put the point on the line. For \(\theta_L = 0\) the peaks use \(n = 0, -1, -2, \dots\) and the dips \(n = -1, -2, \dots\). The ratio of max to min (2.62 above) gets a name later, the standing-wave ratio. That name is not in today's notes.</p></div>
+  <div class="callout"><span class="label">Which n? Mind the sign of z</span><p>Your page 4 conditions hold for every integer \(n\), but the line only exists at \(z \le 0\). So keep only the \(n\) that put the point on the line. For \(\theta_L = 0\) the peaks use \(n = 0, -1, -2, \dots\) and the dips \(n = -1, -2, \dots\). The ratio of max to min (2.62 above) gets a name later, the standing-wave ratio. That name is not in these notes.</p></div>
 </section>
 
 <!-- 4 -->
@@ -212,7 +212,7 @@ window.MathJax = {
   <details class="q"><summary>A 100 Ω load sits at the end of a quarter wavelength of 50 Ω line. What is \(Z_{in}\)?</summary><p>At \(\ell = \lambda/4\), \(\tan\beta\ell = \tan 90° \to \infty\). Divide top and bottom by \(\tan\beta\ell\) and only the tan terms survive: \(Z_{in} = Z_0\dfrac{jZ_0}{jZ_L} = \dfrac{Z_0^2}{Z_L}\) \(= \dfrac{2500}{100} = 25\ \Omega\). A quarter wave of line turns 100 Ω into 25 Ω. Press "λ/4" in chapter 4 to see the same thing for 150 Ω: 2500/150 = 16.7 Ω.</p></details>
 
   <h3>Next</h3>
-  <p>Next, the Sep 14 notes pick up \(Z_{in}\) exactly where page 5 stops: half-wave and quarter-wave lines, and shorted and open stubs (<a href="../input-impedance/">Input Impedance and Special Lines</a>). For revision, <a href="../midterm-1-review/">Midterm 1 Review</a> uses all of it.</p>
+  <p>Next, the Week 4 notes pick up \(Z_{in}\) exactly where page 5 stops: half-wave and quarter-wave lines, and shorted and open stubs (<a href="../input-impedance/">Input Impedance and Special Lines</a>). For revision, <a href="../midterm-1-review/">Midterm 1 Review</a> uses all of it.</p>
 </section>
 
 </div></main>
@@ -221,7 +221,7 @@ window.MathJax = {
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your Sep 9 handwritten notes.</div></footer>
+<footer><div class="wrap">Built from your Week 3 handwritten notes.</div></footer>
 
 <script>
 (function(){

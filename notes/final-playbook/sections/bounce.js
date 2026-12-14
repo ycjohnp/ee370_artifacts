@@ -463,7 +463,7 @@
         title: 'The midterm 2 bounce problem again',
         minutes: 15,
         priority: 'core',
-        statement: R`<p>The givens below are rebuilt from the answers the professor went over on Nov 9, so the exact wording on your exam may have been different. The numbers reproduce every one of his answers.</p>
+        statement: R`<p>The givens below are rebuilt from the answers the professor went over in class in Week 12, so the exact wording on your exam may have been different. The numbers reproduce every one of his answers.</p>
 <p>A $50$ V DC source with internal resistance $R_g = 5\ \Omega$ is switched onto a lossless $50\ \Omega$ line at $t = 0$. The line is $400$ m long, waves travel on it at $1\times10^{8}$ m/s, and it ends in a $200\ \Omega$ load.</p>
 <ol type="a"><li>Find $\Gamma_L$, $\Gamma_g$ and the first voltage wave $V_1^+$.</li><li>Sketch the voltage at $z = 100$ m for $0 \le t \le 10\ \mu$s, with values.</li><li>Sketch the current along the whole line at $t = 5\ \mu$s, with values.</li><li>Find the voltage and current on the line after a long time.</li></ol>`,
         fig: circ({ Vg: '50 V', Rg: '5 Ω', Z0: '50 Ω', ZL: '200 Ω', zl: 'z = 400 m', mid: 'wave speed 1×10⁸ m/s', label: 'Source of 50 volts with 5 ohms, a 50 ohm line 400 meters long, and a 200 ohm load' }),

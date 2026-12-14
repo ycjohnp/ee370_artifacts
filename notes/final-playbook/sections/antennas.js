@@ -193,7 +193,7 @@
           },
           {
             title: 'Check the three usual slips',
-            body: R`<p>First, the bracket is $(\lambda/4\pi R)^2$, so the whole $4\pi R$ is squared. Your Nov 30 notes had $4\pi R^2$ there, which is the sphere area from step 2 and is wrong inside Friis. Second, each gain is taken in the direction of the other antenna, which is the maximum when they point at each other. Third, the answer should be a tiny fraction of $P_t$: nanowatts or microwatts over kilometers is normal.</p>`,
+            body: R`<p>First, the bracket is $(\lambda/4\pi R)^2$, so the whole $4\pi R$ is squared. Your Week 15 notes had $4\pi R^2$ there, which is the sphere area from step 2 and is wrong inside Friis. Second, each gain is taken in the direction of the other antenna, which is the maximum when they point at each other. Third, the answer should be a tiny fraction of $P_t$: nanowatts or microwatts over kilometers is normal.</p>`,
             tex: R`\left(\frac{\lambda}{4\pi R}\right)^2 = \frac{\lambda^2}{(4\pi R)^2} \ne \frac{\lambda^2}{4\pi R^2}`
           }
         ]
@@ -231,10 +231,10 @@
     ],
 
     lookup: [
-      { label: 'Your First Antenna (Nov 16): Hertzian dipole fields, power, directivity', url: '../hertzian-dipole/' },
-      { label: 'Real Dipoles, and Catching a Wave (Nov 23): half-wave dipole, monopole, effective area', url: '../dipoles-effective-aperture/' },
-      { label: 'Friis, Then Arrays (Nov 30): Friis derivation and the array factor', url: '../friis-antenna-arrays/' },
-      { label: "Why Antennas Can't Be Small (Nov 18): input impedance and loss", url: '../dipole-impedance-pattern/' }
+      { label: 'Your First Antenna (Week 13): Hertzian dipole fields, power, directivity', url: '../hertzian-dipole/' },
+      { label: 'Real Dipoles, and Catching a Wave (Week 14): half-wave dipole, monopole, effective area', url: '../dipoles-effective-aperture/' },
+      { label: 'Friis, Then Arrays (Week 15): Friis derivation and the array factor', url: '../friis-antenna-arrays/' },
+      { label: "Why Antennas Can't Be Small (Week 13): input impedance and loss", url: '../dipole-impedance-pattern/' }
     ],
 
     tools: [
@@ -873,7 +873,7 @@
 
       /* ================= VARIANT 4 (arrays) ================= */
       {
-        id: 'ant-v4', kind: 'variant', source: 'Like the Nov 30 lecture (arrays)', title: 'Two dipoles, 1.5 wavelengths apart', minutes: 10, priority: 'extra',
+        id: 'ant-v4', kind: 'variant', source: 'Like the Week 15 lecture (arrays)', title: 'Two dipoles, 1.5 wavelengths apart', minutes: 10, priority: 'extra',
         statement: R`<p>Two identical Hertzian dipoles point along $z$ and sit on the $z$ axis a distance $s = 3\lambda/2$ apart. They are fed with the same amplitude and the same phase.</p><ol type="a"><li>Write the array factor.</li><li>Find every angle $\theta$ between 0° and 180° where the array factor is zero.</li><li>Find the angles where the array factor has its largest size.</li><li>Compared with one dipole alone at broadside, how much bigger is the total field at $\theta = 90^\circ$ and at the peak near 48°? How much bigger is the power density at 90°?</li></ol>`,
         fig: polarFig([
           { fn: AF15, color: 'var(--h)', dash: '5 4', label: '|AF| = |2 cos(1.5π cos θ)|', max: 2 },

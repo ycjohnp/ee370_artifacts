@@ -437,7 +437,7 @@
         title: 'Analyze a 75 Ω line',
         minutes: 15,
         priority: 'core',
-        statement: R`<p>The givens here are rebuilt from the answers he walked through in class on Nov 9, so the wording is mine. They reproduce his numbers.</p><p>A lossless line with $Z_0 = 75\ \Omega$ ends in a load $Z_L = 150 - j25\ \Omega$. Use the Smith chart.</p><ol type="a"><li>Find $z_L$ and plot it.</li><li>Find the SWR and $|\Gamma|$.</li><li>Find the normalized load admittance $y_L$.</li><li>Find $Z_{in}$ a distance $0.25\lambda$ from the load.</li><li>Find $\Gamma$ (magnitude and angle) at that same point.</li></ol>`,
+        statement: R`<p>The givens here are rebuilt from the answers he walked through in class in Week 12, so the wording is mine. They reproduce his numbers.</p><p>A lossless line with $Z_0 = 75\ \Omega$ ends in a load $Z_L = 150 - j25\ \Omega$. Use the Smith chart.</p><ol type="a"><li>Find $z_L$ and plot it.</li><li>Find the SWR and $|\Gamma|$.</li><li>Find the normalized load admittance $y_L$.</li><li>Find $Z_{in}$ a distance $0.25\lambda$ from the load.</li><li>Find $\Gamma$ (magnitude and angle) at that same point.</li></ol>`,
         steps: [
           {
             title: 'Normalize the load',
@@ -496,7 +496,7 @@
           { label: R`(d) $Z_{in}$ at $0.25\lambda$`, value: R`$36.5 + j6.1\ \Omega$ (chart reading in class: about $37.5 + j6\ \Omega$)` },
           { label: R`(e) $\Gamma$ there`, value: R`$0.349\angle 167.9^\circ$ (he read 0.33 at $168^\circ$)` }
         ],
-        yourWork: R`<p>These are the values from his Nov 9 walkthrough, so put your own attempt next to them and find which of the nine steps differs. Common slips on this type are a flipped sign on the reactance and a flipped sign on the $\Gamma$ angle.</p>`
+        yourWork: R`<p>These are the values from his Week 12 walkthrough, so put your own attempt next to them and find which of the nine steps differs. Common slips on this type are a flipped sign on the reactance and a flipped sign on the $\Gamma$ angle.</p>`
       },
 
       /* ---------------- Midterm 2 P3 ---------------- */
@@ -507,7 +507,7 @@
         title: 'Shunt stub match, plus the quarter-wave bonus',
         minutes: 20,
         priority: 'core',
-        statement: R`<p>Same line and load as the previous problem, rebuilt from his walkthrough answers: $Z_0 = 75\ \Omega$, $Z_L = 150 - j25\ \Omega$.</p><ol type="a"><li>Match the load with a short-circuited shunt stub. Find the distance $d$ from the load to the stub and the susceptance the stub must supply. Use the solution closest to the load.</li><li>Find the stub length $l$.</li><li>Bonus: match the same load with a quarter-wave transformer instead. Find where to put it and its $Z_1$.</li></ol>`,
+        statement: R`<p>Same line and load as the previous problem, rebuilt from his Week 12 walkthrough answers: $Z_0 = 75\ \Omega$, $Z_L = 150 - j25\ \Omega$.</p><ol type="a"><li>Match the load with a short-circuited shunt stub. Find the distance $d$ from the load to the stub and the susceptance the stub must supply. Use the solution closest to the load.</li><li>Find the stub length $l$.</li><li>Bonus: match the same load with a quarter-wave transformer instead. Find where to put it and its $Z_1$.</li></ol>`,
         steps: [
           {
             title: 'Start from y_L',

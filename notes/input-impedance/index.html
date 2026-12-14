@@ -22,10 +22,10 @@ window.MathJax = {
 <div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Mon Sep 14 notes</div>
+  <div class="eyebrow">EE 370 · Week 4 notes</div>
   <h1>Input Impedance and Special Lines</h1>
   <p class="lede">What a load looks like from further up the line. First the general formula, then the lengths and loads that make it do something useful: the half-wave line, the quarter-wave transformer, and shorted and open lines that act as inductors and capacitors. Last, the same formula with loss.</p>
-  <p class="lede links">Before this: <a href="../reflection-standing-waves/">Reflections, Then Standing Waves</a> (Sep 9, where Z<sub>in</sub> was first derived) · After this: <a href="../line-power/">Power on a Line</a> (mid-September, how much power reaches the load)</p>
+  <p class="lede links">Before this: <a href="../reflection-standing-waves/">Reflections, Then Standing Waves</a> (Week 3, where Z<sub>in</sub> was first derived) · After this: <a href="../line-power/">Power on a Line</a> (Week 4, how much power reaches the load)</p>
 </div></header>
 
 <nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
@@ -33,11 +33,11 @@ window.MathJax = {
 <main id="main"><div class="wrap">
 
 <!-- 0 -->
-<section class="ch" data-short="Today">
+<section class="ch" data-short="Summary">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in one minute</h2>
+  <h2>In one minute</h2>
   <div class="idea"><span class="label">In one sentence</span><p>The impedance you see looking into a line depends on how far you stand from the load: it repeats every half wavelength, turns into Z<sub>0</sub>²/Z<sub>L</sub> at a quarter wavelength, and with a shorted or open end it becomes a pure inductor or capacitor.</p></div>
-  <p>Your notes run six pages. Pages 1 and 2 redo the input impedance derivation from Sep 9 and try two special lengths. Pages 2 and 3 use the quarter-wave line to match a load. Page 4 plots a shorted and an open line, page 5 asks why you would want them, and pages 5 and 6 redo the whole thing for a line with loss.</p>
+  <p>Your notes run six pages. Pages 1 and 2 redo the input impedance derivation from Week 3 and try two special lengths. Pages 2 and 3 use the quarter-wave line to match a load. Page 4 plots a shorted and an open line, page 5 asks why you would want them, and pages 5 and 6 redo the whole thing for a line with loss.</p>
   <div class="callout"><span class="label">Where this lesson comes from</span>
     <ul>
       <li><b>No recording.</b> This lesson is built only from your six handwritten pages and the board photo pasted on page 6. Nothing here is quoted from the lecture.</li>
@@ -60,7 +60,7 @@ window.MathJax = {
   <div class="kicker">Chapter 1</div>
   <h2>Z<sub>in</sub> from V and I</h2>
   <div class="idea"><span class="label">The idea</span><p>At any point on the line, the input impedance is just the voltage there divided by the current there. Both are a forward wave plus a reflected wave, so the ratio changes as you move.</p></div>
-  <p>You derived this on Sep 9 and your pages 1 and 2 do it again, all the way to the tan form at the top of page 2. Here it is one move per step, with the two waves drawn as arrows so you can see why the answer depends on \(\ell\).</p>
+  <p>You derived this in Week 3 and your pages 1 and 2 do it again, all the way to the tan form at the top of page 2. Here it is one move per step, with the two waves drawn as arrows so you can see why the answer depends on \(\ell\).</p>
   <div class="walk" id="w-der" data-label="A transmission line ending in a 100 ohm load, a probe at distance l from the load, and two complex-plane diagrams that add the forward and reflected waves into the voltage and the current at the probe">
     <div class="ctrls">
       <label class="ctrl"><span>Distance from the load ℓ</span> <output id="der-l-o"></output><input type="range" id="der-l" min="0" max="0.5" step="0.005" value="0.125"></label>
@@ -220,7 +220,7 @@ window.MathJax = {
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your Sep 14 handwritten notes.</div></footer>
+<footer><div class="wrap">Built from your Week 4 handwritten notes.</div></footer>
 
 <script>
 (function(){
@@ -289,7 +289,7 @@ Lesson.walk('w-der', {
   maxH: 700,
   sliders: {l: {id: 'der-l', fmt: v => lamTxt(v)}},
   steps: [
-    {title: 'Measure from the load', html: r`<p>Your page 1 writes everything in \(\ell\), the distance from the load back toward the source (the page 4 plots draw it as an arrow pointing left, with the load at the right). So the load is at \(\ell = 0\), and \(\ell = -z\) in Sep 9's coordinate.</p><p>Cut the line at the green probe and look toward the load. Whatever is to the right (line plus load) behaves like one impedance, \(Z_{in}(\ell)\). Slide \(\ell\) and the probe moves.</p>`},
+    {title: 'Measure from the load', html: r`<p>Your page 1 writes everything in \(\ell\), the distance from the load back toward the source (the page 4 plots draw it as an arrow pointing left, with the load at the right). So the load is at \(\ell = 0\), and \(\ell = -z\) in Week 3's coordinate.</p><p>Cut the line at the green probe and look toward the load. Whatever is to the right (line plus load) behaves like one impedance, \(Z_{in}(\ell)\). Slide \(\ell\) and the probe moves.</p>`},
     {title: 'The voltage is two arrows added', html: r`<p>With \(z = -\ell\), the wave heading toward the load becomes \(V_0^+e^{j\beta\ell}\) (your blue "forward propagating" brace) and the reflected one becomes \(V_0^-e^{-j\beta\ell}\). Write \(V_0^- = \Gamma V_0^+\):</p><div class="eq">\[V(\ell) = V_0^+\left(e^{j\beta\ell} + \Gamma e^{-j\beta\ell}\right)\]</div><p>In the first plane (on the left; on a phone, the top one) the orange forward arrow turns one way as \(\ell\) grows and the blue reflected arrow turns the other way. Their sum is the green \(V\).</p>`},
     {title: 'The current subtracts them', html: r`<p>Each wave's current is its voltage over \(Z_0\), but the reflected wave's current flows the other way, so it enters with a minus sign:</p><div class="eq">\[I(\ell) = \frac{V_0^+}{Z_0}\left(e^{j\beta\ell} - \Gamma e^{-j\beta\ell}\right)\]</div><p>The second plane (right, or below on a phone) is the same orange arrow with the blue one flipped. So the green \(I\) points somewhere else than \(V\).</p>`},
     {title: 'Divide', html: r`<p>\(V_0^+\) cancels, which is why the answer cannot depend on how hard you drive the line:</p><div class="eq">\[Z_{in}(\ell) = \frac{V(\ell)}{I(\ell)}\]\[= Z_0\,\frac{e^{j\beta\ell} + \Gamma e^{-j\beta\ell}}{e^{j\beta\ell} - \Gamma e^{-j\beta\ell}}\]</div><p>Graphically: the second plane now lays the green \(V\) arrow over the green \(I\) arrow. The angle from \(I\) to \(V\) is the angle of \(Z_{in}\), and the ratio of their lengths, times \(Z_0\), is \(|Z_{in}|\). At \(\ell = \lambda/8\) the two are equally long and \(V\) lags \(I\) by 36.9°, so \(Z_{in} = 50\angle{-36.9°} = 40 - j30\ \Omega\). Slide \(\ell\): the two arrows turn by different amounts, so the angle and the ratio change.</p>`},

@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one scroll, no gating. Same graph-paper family as the Plane Waves lessons. Numbered cards for the 8 must-knows, a decoder table to keep open in lecture, recipes, then today's preview. */
+/* Layout: one scroll, no gating. Same graph-paper family as the Plane Waves lessons. Numbered cards for the 8 must-knows, a decoder table to keep open in lecture, recipes, then a preview of power and reflection. */
 :root{
   --paper:#f2f4f8; --grid:rgba(43,91,208,.07); --card:#ffffff; --ink:#17202e; --muted:#5a6579; --rule:#d7dde7;
   --e:#cf5126; --h:#2a5ad0; --accent:#0d7a59; --accent-soft:#e0f1ea; --warn:#8a5f00; --warn-soft:#fbf1d6;
@@ -114,13 +114,13 @@ footer .wrap{padding-block:24px 40px;color:var(--muted);font-size:13px;border-to
 </style>
 
 <header><div class="wrap">
-  <div class="eyebrow">EE 370 · Oct 14 through 28 in one page</div>
+  <div class="eyebrow">EE 370 · Weeks 8 to 10 in one page</div>
   <h1>EE 370 Crash Sheet</h1>
   <p class="lede">Read it top to bottom once (about 10 minutes), then keep it open in lecture. The decoder table is the part to glance at when the board stops making sense.</p>
 </div></header>
 
 <nav class="toc" aria-label="Sections"><div class="wrap">
-  <a href="#story">The story</a><a href="#know">11 things to know</a><a href="#decoder">Board decoder</a><a href="#recipes">Recipes</a><a href="#today" class="today">Reflection + midterm</a>
+  <a href="#story">The story</a><a href="#know">11 things to know</a><a href="#decoder">Board decoder</a><a href="#recipes">Recipes</a><a href="#today" class="today">Power + reflection</a>
 </div></nav>
 
 <main><div class="wrap">
@@ -137,9 +137,9 @@ footer .wrap{padding-block:24px 40px;color:var(--muted);font-size:13px;border-to
     <li><span class="n">4</span><div><b>One formula gets H from E.</b><span>H̃ = (1/η) k̂ × Ẽ. It's just the right-hand rule written as math.</span></div></li>
     <li><span class="n">5</span><div><b>Polarization: the shape the tip of E draws.</b><span>Split E into an x piece and a y piece. Their timing gap δ decides: line, circle, or ellipse.</span></div></li>
     <li><span class="n">6</span><div><b>In lossy material the wave shrinks.</b><span>An extra e<sup>−αz</sup> shows up. Skin depth δ<sub>s</sub> = 1/α is how far it gets before it's mostly gone.</span></div></li>
-    <li><span class="n">7</span><div><b>A wave carries power: S = E × H.</b><span>Average power is E²/(2η). In lossy stuff it drops as e<sup>−2αz</sup> and E and H fall out of step. (Oct 26.)</span></div></li>
-    <li><span class="n">8</span><div><b>At a wall between two materials, tangential E matches on both sides.</b><span>So incident + reflected = transmitted at the wall. Four boundary rules total. (Oct 26.)</span></div></li>
-    <li><span class="n">9</span><div><b>Solving it gives Γ = (η₂ − η₁)/(η₂ + η₁) and τ = 1 + Γ.</b><span>Same as transmission lines with η in place of Z. |Γ|² of the power reflects. Power is conserved, field size isn't. (Oct 28.)</span></div></li>
+    <li><span class="n">7</span><div><b>A wave carries power: S = E × H.</b><span>Average power is E²/(2η). In lossy stuff it drops as e<sup>−2αz</sup> and E and H fall out of step. (Week 10.)</span></div></li>
+    <li><span class="n">8</span><div><b>At a wall between two materials, tangential E matches on both sides.</b><span>So incident + reflected = transmitted at the wall. Four boundary rules total. (Week 10.)</span></div></li>
+    <li><span class="n">9</span><div><b>Solving it gives Γ = (η₂ − η₁)/(η₂ + η₁) and τ = 1 + Γ.</b><span>Same as transmission lines with η in place of Z. |Γ|² of the power reflects. Power is conserved, field size isn't. (Week 10.)</span></div></li>
     <li class="next"><span class="n">→</span><div><b>Next: oblique incidence (the wave hits at an angle), then antennas.</b><span>Midterm 2 is coming: see the last section.</span></div></li>
   </ol>
 </section>
@@ -356,23 +356,23 @@ footer .wrap{padding-block:24px 40px;color:var(--muted);font-size:13px;border-to
       <ol><li>Compute ε″/ε′ = σ/(ωε).</li><li>Pick: low-loss shortcut, good-conductor shortcut, or full formula.</li><li>Get α, β. Then δ<sub>s</sub> = 1/α.</li><li>Field at distance z: multiply by e<sup>−αz</sup>.</li></ol></div>
   </div>
   <div class="callout"><span class="label">Note fixes, so you don't study a typo</span>
-    <ul><li>ρ<sub>v</sub> is C/m³ (Oct 14 notes).</li><li>|E| for polarization uses cos²(ωt <b>−</b> kz + δ), both cosines squared (Oct 21, p.1).</li><li>β formula has <b>+1</b> inside (Oct 21, p.4).</li><li>η<sub>c</sub> exponent is <b>−½</b> (Oct 21, p.5).</li></ul></div>
+    <ul><li>ρ<sub>v</sub> is C/m³ (Week 8 notes).</li><li>|E| for polarization uses cos²(ωt <b>−</b> kz + δ), both cosines squared (Week 9, p.1).</li><li>β formula has <b>+1</b> inside (Week 9, p.4).</li><li>η<sub>c</sub> exponent is <b>−½</b> (Week 9, p.5).</li></ul></div>
 </section>
 
 <!-- TODAY -->
 <section id="today">
-  <div class="kicker">Oct 26 and 28, plus midterm 2</div>
+  <div class="kicker">Week 10, plus midterm 2</div>
   <h2>Power, reflection, and the midterm</h2>
   <div class="today-box">
-  <div class="callout" style="margin-top:0"><span class="label">Midterm 2, from the Oct 28 announcements</span><ul><li>He said "see you on Monday" and will email details. Watch for it.</li><li><b>Bring a ruler and a compass.</b> Smith charts are "definitely" on it; bounce diagrams are "good candidates."</li><li>Plane waves: polarization (linear vs circular, left vs right hand) and the field expressions.</li><li>One handwritten cheat sheet, front and back. His equation sheet is longer this time.</li><li>"All the problems are pretty much the same" as homework and class examples. "Practice, practice, practice."</li></ul></div>
-  <p>Oct 26 was part A (power) plus the setup for part B. Oct 28 solved part B. Full walkthroughs: <a href="../plane-waves-4/">Part Four</a> and <a href="../plane-waves-5/">Part Five</a>.</p>
+  <div class="callout" style="margin-top:0"><span class="label">Midterm 2 hints, from the Week 10 announcements</span><ul><li><b>Bring a ruler and a compass.</b> Smith charts are "definitely" on it; bounce diagrams are "good candidates."</li><li>Plane waves: polarization (linear vs circular, left vs right hand) and the field expressions.</li><li>One handwritten cheat sheet, front and back. His equation sheet is longer this time.</li><li>"All the problems are pretty much the same" as homework and class examples. "Practice, practice, practice."</li></ul></div>
+  <p>Part A (power) comes first, with the setup for part B; part B then solves reflection at a boundary. Full walkthroughs: <a href="../plane-waves-4/">Part Four</a> and <a href="../plane-waves-5/">Part Five</a>.</p>
 
-  <h3 style="margin-top:14px">A. Power carried by a wave (done Oct 26)</h3>
+  <h3 style="margin-top:14px">A. Power carried by a wave (Week 10)</h3>
   <p>A wave carries energy. The direction and amount come from the <b>Poynting vector</b>, which is just E × H (so it points the way the wave travels):</p>
   <div class="eq">\[\mathbf{S} = \mathbf{E}\times\mathbf{H} \qquad \mathbf{S}_{av} = \tfrac{1}{2}\text{Re}\{\Et\times\Ht^*\} = \zh\,\frac{|E_0|^2}{2\eta}\ \ \text{W/m}^2\ \text{(lossless)}\]</div>
   <p class="muted">In a lossy medium, power shrinks as e<sup>−2αz</sup> (twice as fast as the field, because power goes like E²). You may see this in decibels: loss in dB ≈ 8.686 αz.</p>
 
-  <h3 style="margin-top:14px">B. Reflection at a boundary (done Oct 28)</h3>
+  <h3 style="margin-top:14px">B. Reflection at a boundary (Week 10)</h3>
   <p>A wave in material 1 hits material 2 head-on. Some bounces back, some goes through. Two tangential boundary conditions at the wall (E and H) give two equations; solving them gives coefficients that depend only on the two η's:</p>
   <svg class="diagram" viewBox="0 0 640 170" role="img" aria-label="A wave in medium 1 hits a boundary with medium 2; a reflected wave goes back and a transmitted wave continues">
     <style>.mt{font-size:14px;font-weight:600;fill:var(--ink)}.ms{font-size:12.5px;fill:var(--muted)}</style>
@@ -407,7 +407,7 @@ footer .wrap{padding-block:24px 40px;color:var(--muted);font-size:13px;border-to
 
 </div></main>
 
-<footer><div class="wrap">Built from your Oct 14 through 28 EE 370 notes and lecture recordings. Full lessons: <a href="../plane-waves-from-zero/">Part One</a> · <a href="../plane-waves-2/">Part Two</a> · <a href="../plane-waves-3/">Part Three</a> · <a href="../plane-waves-4/">Part Four</a> · <a href="../plane-waves-5/">Part Five</a></div></footer>
+<footer><div class="wrap">Built from your Week 8 to 10 EE 370 notes and lecture recordings. Full lessons: <a href="../plane-waves-from-zero/">Part One</a> · <a href="../plane-waves-2/">Part Two</a> · <a href="../plane-waves-3/">Part Three</a> · <a href="../plane-waves-4/">Part Four</a> · <a href="../plane-waves-5/">Part Five</a></div></footer>
 
 <script>
 window.MathJax = {

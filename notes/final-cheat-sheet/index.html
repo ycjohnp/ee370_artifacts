@@ -71,7 +71,6 @@ ol.steps li::marker{font-family:var(--f-mono);font-size:.9em}
 <header class="top"><div class="wrap">
   <div class="eyebrow">EE 370 · Final exam · equation sheet</div>
   <h1>EE 370 Final Cheat Sheet</h1>
-  <p class="asof">Dec 8, 2026</p>
   <p class="lede">Every formula for your two-sided final sheet, Box A to Box J, with the step chains and worked lines from the layout page and the common traps from past exams.</p>
   <p class="lede links">Copy it from: <a href="../final-sheet-layout/">EE 370 Final Sheet Layout</a> (true-size layout of both sides) · Study plan: <a href="../final-playbook/">Final Playbook</a> · Earlier: <a href="../midterm-2-playbook/">Midterm 2 Playbook</a>, <a href="../smith-chart-basics/">Smith Chart Basics</a>, <a href="../stub-matching/">Stub Matching</a>, <a href="../bounce-diagrams/">Bounce Diagrams</a>, <a href="../friis-antenna-arrays/">Friis, Then Arrays</a></p>
 </div></header>
@@ -115,7 +114,7 @@ ol.steps li::marker{font-family:var(--f-mono);font-size:.9em}
 </section>
 <section class="box" id="chains" data-short="Chains">
 <div class="kicker">Layout page notes</div>
-<h2>Step chains on the layout page (Dec 9)</h2>
+<h2>Step chains on the layout page</h2>
 <p>The layout page groups each problem type into numbered steps and carries one worked line (marked ex) per problem type, with numbers from past exams and homework. The formulas are the same ones listed in the boxes below; only their order and headings differ. The share table above was measured before this change. Current shares: side 1 is 97.3% full (If you blank 2.5, A 8.0, B 28.1, C 20.1, D 15.6, I 12.4, J 9.6) and side 2 is 99.4% full (E 23.3, F 15.9, G 21.3, H 38.5).</p>
 <p>Box B is organized by what the question gives, taken from HW2, HW3 and exam 1: plain-word meanings of Z0, Zin, Γ, S, α and β; given R, L, G, C and f (HW 2.8), with the coax line (HW 2.18) and the Δz circuit result (exam 1 P3); given v(z,t) (exam 1 P2); given Z0 and ZL, steps 1 to 4; special lines and branches (exam 1 P4).</p>
 <div class="tblwrap"><table class="sum">
@@ -148,7 +147,7 @@ ol.steps li::marker{font-family:var(--f-mono);font-size:.9em}
 </tbody></table></div>
 <p>Box C also carries two worked lines from midterm 2 P3 (zL = 2 − j0.33, Z0 = 75 inferred from his answers). Shunt stub: zL at WTG 0.267, yL = 0.49 + j0.08 at 0.017, y<sub>d</sub> = 1 + j0.75 at WTG 0.153 so d = 0.136λ, y<sub>s</sub> = −j0.75 at WTG 0.398, shorted stub l = 0.148λ. Quarter-wave (S = 2.07): right crossing R = 155 Ω at d = 0.483λ with Z1 = 108 Ω, or left crossing R = 36 Ω at d = 0.233λ with Z1 = 52 Ω. These two lines took the place of the no-chart check on the layout page.</p>
 <p>Also on the layout page: a units line in Box A (Γ, τ, S, D, G have none; Z and η in Ω; E in V/m; H in A/m; S<sub>av</sub> in W/m²; α in Np/m; β and k in rad/m) and the antenna D values repeated at Friis step 2 (Hertzian 1.5, half-wave dipole 1.64, quarter-wave monopole 3.28). Side 1 is 99.2% full and side 2 is 99.4% full.</p>
-<p>Box A on the layout page ends with a phasor-to-time recipe (added Dec 10): 1 write each coefficient as size∠angle (j = 1∠90°, −j = 1∠−90°, −1 = 1∠180°); 2 A∠φ·e^(∓jkz) becomes A cos(ωt ∓ kz + φ), with k read as β on a line, e^(−αz) left in front, and vectors done one component at a time; 3 going back, turn sines into cosines with sin x = cos(x − 90°), then drop ωt. Worked line: \(\tilde{\mathbf{E}} = (\xh 3 + \yh j4)e^{-jkz}\) gives \(\mathbf{E} = \xh 3\cos(\omega t - kz) + \yh 4\cos(\omega t - kz + 90^\circ)\), and \(\cos(x + 90^\circ) = -\sin x\). The one-line phasor pairs, the unit-vector and dot-product lines, and three short notes came off the layout page to make room. Side 1 is 98.5% full.</p>
+<p>Box A on the layout page ends with a phasor-to-time recipe : 1 write each coefficient as size∠angle (j = 1∠90°, −j = 1∠−90°, −1 = 1∠180°); 2 A∠φ·e^(∓jkz) becomes A cos(ωt ∓ kz + φ), with k read as β on a line, e^(−αz) left in front, and vectors done one component at a time; 3 going back, turn sines into cosines with sin x = cos(x − 90°), then drop ωt. Worked line: \(\tilde{\mathbf{E}} = (\xh 3 + \yh j4)e^{-jkz}\) gives \(\mathbf{E} = \xh 3\cos(\omega t - kz) + \yh 4\cos(\omega t - kz + 90^\circ)\), and \(\cos(x + 90^\circ) = -\sin x\). The one-line phasor pairs, the unit-vector and dot-product lines, and three short notes came off the layout page to make room. Side 1 is 98.5% full.</p>
 <p>Not on the layout page: the vector analysis block and the cos(x ± y), sin(x ± y) identities (Box A); the telegrapher's equations as displayed derivatives, the second-order and time-domain forms, the current solution Ĩ(z), the lossy tanh input impedance, Z0 = √(Zsc·Zoc) and its tan βl partner (Box B; the Δz result is kept as one inline line); the pulse equation that repeated its own note (Box D); the Maxwell curl equations and the polarization-ellipse angles γ, χ and axial ratio (Box E; no homework problem used them; the εc and ε″/ε′ definitions sit in the lossy block); the textbook lines for directivity from beamwidths and the phased-array phase step; the first-nulls line and one beam note for arrays (Box I); three repeated equations and one repeated note in Box H; six traps in Box J that repeat a line now sitting inside a step chain; the blank area in Box J (side 1 ends with about 8% of its last column empty instead).</p>
 <ul>
 <li>Copy the formulas exactly. Shorten the word notes however you like.</li>
@@ -466,7 +465,7 @@ ol.steps li::marker{font-family:var(--f-mono);font-size:.9em}
 <div class="eq eqs"><span>\(\displaystyle R = |\Gamma|^2\)</span><span>\(\displaystyle T = |\tau|^2\frac{\eta_1\cos\theta_t}{\eta_2\cos\theta_i}\)</span><span>\(\displaystyle R + T = 1\)</span><span>\(\displaystyle S_{av} = \frac{|E_0|^2}{2\eta}\)</span></div>
 <ul>
 <li>A perpendicular wave has no Brewster angle in non-magnetic materials.</li>
-<li>Beyond the critical angle |Γ| = 1 and nothing is transmitted. The critical angle is textbook: there are no notes here from the Dec 2 lecture, so I can't confirm he covered it.</li>
+<li>Beyond the critical angle |Γ| = 1 and nothing is transmitted. The critical angle is textbook: there are no notes here from the Week 15 lecture, so I can't confirm he covered it.</li>
 </ul>
 </section>
 <section class="box" id="box-h" data-short="H">
@@ -638,12 +637,12 @@ ol.steps li::marker{font-family:var(--f-mono);font-size:.9em}
 </ul>
 <h3>After the mock</h3>
 <ul>
-<li>Leave this part of the box blank until you have graded Thursday's mock, then write in whatever it caught.</li>
+<li>Leave this part of the box blank until you have graded the mock, then write in whatever it caught.</li>
 </ul>
 </section>
 </div></main>
 
-<footer><div class="wrap">Built from your EE 370 Final Cheat Sheet document (Dec 8, 2026, with the Dec 9 and Dec 10 layout-page notes).</div></footer>
+<footer><div class="wrap">Built from your EE 370 Final Cheat Sheet document (with the layout-page notes).</div></footer>
 
 <script>
 (function(){

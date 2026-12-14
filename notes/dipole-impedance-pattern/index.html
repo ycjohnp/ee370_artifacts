@@ -145,10 +145,10 @@ details.q .eq{margin:10px 0 0}
 .pair .card p{margin:0;font-size:15px}
 </style>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Wed Nov 18 lecture · Professor Prata</div>
+  <div class="eyebrow">EE 370 · Week 13 lecture · Professor Prata</div>
   <h1>Why Antennas Can't Be Small</h1>
-  <p class="lede">Monday was about where an antenna sends power. Wednesday asked a different question first: will the antenna even accept the power you feed it? Then it built a real, longer dipole out of Monday's tiny one.</p>
-  <p class="lede" style="font-size:14px">Before this: <a href="../hertzian-dipole/">Your First Antenna</a> (Monday's Hertzian dipole) · After this: <a href="../dipoles-effective-aperture/">Real Dipoles, and Catching a Wave</a> (Nov 23)</p>
+  <p class="lede">The previous lecture was about where an antenna sends power. This one asks a different question first: will the antenna even accept the power you feed it? Then it built a real, longer dipole out of the previous lecture's tiny one.</p>
+  <p class="lede" style="font-size:14px">Before this: <a href="../hertzian-dipole/">Your First Antenna</a> (the Hertzian dipole lecture) · After this: <a href="../dipoles-effective-aperture/">Real Dipoles, and Catching a Wave</a> (Week 14)</p>
 </div></header>
 
 <nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
@@ -156,9 +156,9 @@ details.q .eq{margin:10px 0 0}
 <main id="main"><div class="wrap">
 
 <!-- 0 -->
-<section class="ch" data-short="Today">
+<section class="ch" data-short="Overview">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in one minute</h2>
+  <h2>The lecture in one minute</h2>
   <div class="idea"><span class="label">In one sentence</span><p>A short antenna looks like a tiny resistor in series with a tiny capacitor, which makes it almost impossible to feed, so real antennas have to be about half a wavelength long.</p></div>
   <p>Professor Prata taught this one, and he tied it to Lab 6 on purpose. The two formulas in the first half are equations 33 and 34 of the Lab 6 manual (he said page 10). The second half derives the radiation of a dipole of any length, which the lab does not cover.</p>
   <div class="callout insight"><span class="label">His advice for when you meet "antenna people"</span><p>Everyone shows off the radiation pattern, which he called the easy part. The question to ask is "what is the impedance?", because that decides whether the antenna radiates at all.</p></div>
@@ -257,8 +257,8 @@ details.q .eq{margin:10px 0 0}
   </div>
   <ul>
     <li><b>Nothing along the wire, at any length.</b> At \(\theta = 0\) the formula looks like a divide by zero, but he pointed out the top goes to zero faster than the bottom, so the field is zero there.</li>
-    <li><b>Tiny gives Monday's donut back.</b> Directivity 1.5 and a 90° beam, the same numbers as the Hertzian dipole.</li>
-    <li><b>Longer is more directive, up to a point.</b> Then side lobes appear, the "flower" from Monday.</li>
+    <li><b>Tiny gives the Hertzian donut back.</b> Directivity 1.5 and a 90° beam, the same numbers as the Hertzian dipole.</li>
+    <li><b>Longer is more directive, up to a point.</b> Then side lobes appear, the "flower" from the previous lecture.</li>
   </ul>
   <p>And his closing point: in practice the length is not picked for the pattern. It ends up near half a wavelength because that is where the antenna matches. "If it doesn't radiate, not good."</p>
   <p class="muted" style="font-size:14.5px">One caution he gave: the sine-shaped current this formula assumes stops being accurate for long antennas. It is good for the first resonance, which is the one you care about.</p>
@@ -276,7 +276,7 @@ details.q .eq{margin:10px 0 0}
     <tr><td>\(a\)</td><td>Radius of the wire. The diameter is \(2a\)</td></tr>
     <tr><td>\(I_i\)</td><td>Current at the feed terminals</td></tr>
     <tr><td>\(I_m\)</td><td>Peak of the sine-shaped current. \(I_i = I_m\sin(\beta_0h)\)</td></tr>
-    <tr><td>\(\beta_0,\ \lambda_0,\ \eta_0\)</td><td>The free-space \(k\), wavelength and 377 Ω. \(\beta_0\) is Monday's \(k\)</td></tr>
+    <tr><td>\(\beta_0,\ \lambda_0,\ \eta_0\)</td><td>The free-space \(k\), wavelength and 377 Ω. \(\beta_0\) is the previous lecture's \(k\)</td></tr>
   </table></div>
 
   <h3>Fixes for your notes</h3>
@@ -296,7 +296,7 @@ details.q .eq{margin:10px 0 0}
   <details class="q"><summary>In R<sub>Δ</sub> ≈ R − z cos θ, why keep the z cos θ in the exponent but drop it in the denominator?</summary><p>In the denominator it changes the size by a hair (his example: 1/1000 versus 1/1001). In the exponent it is a phase, and a path difference of half a wavelength flips the sign of that piece's contribution. Small length, big effect.</p></details>
 
   <h3>Next</h3>
-  <p>Professor Lazzi is back for the next class and is expected to go through dipole patterns from small to large. Send me the notes after.</p>
+  <p>The next lecture goes through dipole patterns from small to large.</p>
 </section>
 
 </div></main>
@@ -305,7 +305,7 @@ details.q .eq{margin:10px 0 0}
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your Nov 18 notes and the lecture recording.</div></footer>
+<footer><div class="wrap">Built from the lecture notes and the lecture recording.</div></footer>
 
 <script>
 window.MathJax = {
@@ -384,21 +384,21 @@ $$('#road button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)))
 const WALKS={
  'w-zin':[
   ['Two terminals',r`<p>Connect a transmission line to the two arms of a dipole of total length \(l\). Looking into those terminals, the line sees an impedance \(Z_i = R_i + jX_i\) (the \(i\) is for input). That is all the circuit knows about the antenna.</p><p>It matters for the reason you learned with the Smith chart. If \(Z_i\) is nothing like the line's 50 Ω, there is a big reflection and, as he put it, the antenna refuses the power you are trying to put in. To match it you first have to know what \(Z_i\) is.</p>`],
-  ['A short dipole is not quite a Hertz dipole',r`<p>Monday's Hertz dipole had the same current everywhere along it. A real short dipole can't: at the tips the current has nowhere to go, so it must be zero there. It is largest at the feed, \(I_i\), and tapers down to zero at each end.</p><p>He connected this to Lab 6: the current is really the tip of a standing wave, a sine. When the wire is very short you only see the last little bit of that sine, which looks like a straight line. So the current is a triangle.</p>`],
+  ['A short dipole is not quite a Hertz dipole',r`<p>The previous lecture's Hertz dipole had the same current everywhere along it. A real short dipole can't: at the tips the current has nowhere to go, so it must be zero there. It is largest at the feed, \(I_i\), and tapers down to zero at each end.</p><p>He connected this to Lab 6: the current is really the tip of a standing wave, a sine. When the wire is very short you only see the last little bit of that sine, which looks like a straight line. So the current is a triangle.</p>`],
   ['Power going in',r`<p>From circuits, the power delivered at the terminals is \(P_t = \tfrac12 V_iI_i^{*}\). Since \(V_i = Z_iI_i\), that is \(P_t = \tfrac12 Z_i\,I_iI_i^{*}\).</p><p>This is a complex number, and both parts mean something. The <b>real</b> part is power that leaves for good, like power into a resistor. The <b>imaginary</b> part is reactive power: energy that is stored and handed back every cycle, like in a capacitor. He stressed that complex power is conserved too, so you can track both.</p>`],
   ['Wrap the antenna in a can',r`<p>Assume the wire has no resistance, so nothing turns to heat. Then where does the power go? Draw a cylinder snug around the wire. He called it "the can," with surface \(S_A\). It is skin-tight on purpose, so no energy is stored inside it.</p><p>Then everything that enters at the terminals has to cross the can as a Poynting vector, \(P_t = P_r = \oint_{S_A}\tfrac12\left(\Et\times\Ht^{*}\right)\cdot d\mathbf{s}\). Set that equal to the circuit expression and solve:</p><div class="eq">\[Z_i = \frac{1}{I_iI_i^{*}}\oint_{S_A}\left(\Et\times\Ht^{*}\right)\cdot d\mathbf{s}_A\]</div><p>This is what your Lab 6 program computes.</p>`],
-  ['Why not use Monday\'s big sphere?',r`<p>Monday's power was found on a sphere far away. That catches the radiated power perfectly, because whatever leaves has to cross every sphere. But the stored energy stays close to the wire and never reaches a far sphere. So the far sphere gives you only the real part.</p><p>For the short dipole the far-sphere result is</p><div class="eq">\[P_r = \frac12 I_i^{2}\left(\frac{l}{\lambda_0}\right)^{2}\frac{\eta_0\pi}{6}\]</div><p>It is Monday's Hertz-dipole power divided by 4. The triangle current averages to half of \(I_i\), and power goes as current squared.</p>`],
+  ['Why not use the previous lecture\'s big sphere?',r`<p>The previous lecture's power was found on a sphere far away. That catches the radiated power perfectly, because whatever leaves has to cross every sphere. But the stored energy stays close to the wire and never reaches a far sphere. So the far sphere gives you only the real part.</p><p>For the short dipole the far-sphere result is</p><div class="eq">\[P_r = \frac12 I_i^{2}\left(\frac{l}{\lambda_0}\right)^{2}\frac{\eta_0\pi}{6}\]</div><p>It is The Hertz-dipole power divided by 4. The triangle current averages to half of \(I_i\), and power goes as current squared.</p>`],
   ['The resistance',r`<p>The real part of the input power is \(\tfrac12 R_iI_i^{2}\), the usual resistor formula. Conservation says it equals the radiated power from the last step. The \(\tfrac12 I_i^2\) cancels on both sides:</p><div class="eq">\[R_i = \left(\frac{l}{\lambda_0}\right)^{2}\frac{\eta_0\pi}{6}\]</div><p>This is equation 33 in Lab 6. It is not a real resistor that gets hot. It is how the circuit experiences power leaving as radio waves. The number \(\eta_0\pi/6\) is about 197 Ω, so \(R_i \approx 197\,(l/\lambda_0)^2\).</p>`],
   ['The reactance',r`<p>The imaginary part needs the can integral, which he said is lengthy, so he gave the answer (equation 34 in Lab 6):</p><div class="eq">\[Z_i \approx R_i - \frac{j}{\omega C_i}\qquad C_i = \frac{\epsilon_0\,\pi\,(2h)}{2\left[\ln\!\left(\dfrac{h}{a}\right) - 1\right]}\]</div><p>Here \(2h = l\) is the total length (the lab calls one arm \(h\)) and \(a\) is the wire's radius. So a short antenna looks like a small resistor in series with a small capacitor: two bits of metal with a gap, storing charge. He said \(C_i\) is only a few picofarads, and that is the trouble, because a tiny \(C\) means a huge \(1/\omega C\).</p>`]
  ],
  'w-long':[
   ['The setup',r`<p>Now let the dipole be any length. It lies along z, fed at the center. Each arm has length \(h\), so the whole thing is \(2h\) long. The wire's diameter is \(2a\), which won't matter for the pattern.</p><p>The length slider is in wavelengths. It starts at 0.5, the half-wave dipole.</p>`],
   ['The current is a sine',r`<p>On a long wire the current is clearly different from point to point. The lab's model is a standing wave that is zero at both tips:</p><div class="eq">\[I(z) = I_m\sin\!\left[\beta_0\left(h - |z|\right)\right]\]</div><p>\(I_m\) is the peak of the sine. It is not always the current at the feed. Put \(z = 0\) to get the feed current: \(I_i = I_m\sin(\beta_0h)\). Drag the length past 1 and you will see the peak move away from the center.</p>`],
-  ['Chop it into Hertz dipoles',r`<p>Cut the wire into short pieces of length \(\Delta z\). Each piece is short enough that its current is about constant, so each one is a Hertz dipole. Take Monday's far-field formula and swap in this piece's length and current:</p><div class="eq">\[\Delta\Et = \th\,\eta_0\frac{j\beta_0}{4\pi}\,I(z)\,\Delta z\,\frac{e^{-j\beta_0R_\Delta}}{R_\Delta}\,\sin\theta\]</div><p>\(R_\Delta\) is the distance from that particular piece to the point P where you measure. A piece near the feed carries more current and so contributes more than a piece near the tip.</p>`],
+  ['Chop it into Hertz dipoles',r`<p>Cut the wire into short pieces of length \(\Delta z\). Each piece is short enough that its current is about constant, so each one is a Hertz dipole. Take the Hertzian far-field formula and swap in this piece's length and current:</p><div class="eq">\[\Delta\Et = \th\,\eta_0\frac{j\beta_0}{4\pi}\,I(z)\,\Delta z\,\frac{e^{-j\beta_0R_\Delta}}{R_\Delta}\,\sin\theta\]</div><p>\(R_\Delta\) is the distance from that particular piece to the point P where you measure. A piece near the feed carries more current and so contributes more than a piece near the tip.</p>`],
   ['Each piece is a different distance away',r`<p>If P is very far away, the lines from every piece to P are practically parallel. Drop a perpendicular from the piece onto the ray from the center. The piece at height \(z\) has a head start along that ray of \(z\cos\theta\), the orange segment.</p><div class="eq">\[R_\Delta \approx R - z\cos\theta\]</div><p>Slide \(\theta\) to 90°: the head start vanishes and every piece is the same distance from P, so all the contributions line up. At other angles they arrive slightly out of step.</p>`],
   ['Use R two different ways',r`<p>\(R_\Delta\) shows up twice in the formula, and he treated the two places differently. In the <b>denominator</b>, just use \(R\). His example: 1/1000 versus 1/1001, "among friends, what's the difference?"</p><p>In the <b>exponent</b>, keep \(R - z\cos\theta\). That one is a phase. If the path changes by half a wavelength, that piece's contribution flips sign and cancels instead of adds. A small length makes a big difference there.</p>`],
   ['Add them all up',r`<p>The total field is the sum over every piece, and a sum of tiny pieces is an integral from the bottom tip to the top tip. Everything without a \(z\) in it comes out front:</p><div class="eq">\[\Et = \th\,\eta_0\frac{j\beta_0}{4\pi}I_m\frac{e^{-j\beta_0R}}{R}\sin\theta\;\times\]\[\int_{-h}^{+h}\!\sin\!\left[\beta_0(h-|z|)\right]e^{\,j\beta_0z\cos\theta}\,dz\]</div><p>He gave the value of the integral (it is a homework-style exercise with Euler's identity): \(\;2\,\dfrac{\cos(\beta_0h\cos\theta) - \cos(\beta_0h)}{\beta_0\sin^{2}\theta}\).</p>`],
-  ['The result',r`<p>Multiply it out. One \(\sin\theta\) and the \(\beta_0\) cancel:</p><div class="eq">\[\Et = \th\,jI_m\frac{\eta_0}{2\pi}\,\frac{e^{-j\beta_0R}}{R}\,\frac{\cos(\beta_0h\cos\theta) - \cos(\beta_0h)}{\sin\theta}\]\[\Ht = \frac{1}{\eta_0}\,\Rh\times\Et\]</div><p>Same skeleton as Monday: along \(\th\), falling as \(1/R\), and H from E the plane-wave way. The only new thing is the last fraction, which replaces Monday's plain \(\sin\theta\). The picture shows that fraction, squared, for the length on the slider.</p>`]
+  ['The result',r`<p>Multiply it out. One \(\sin\theta\) and the \(\beta_0\) cancel:</p><div class="eq">\[\Et = \th\,jI_m\frac{\eta_0}{2\pi}\,\frac{e^{-j\beta_0R}}{R}\,\frac{\cos(\beta_0h\cos\theta) - \cos(\beta_0h)}{\sin\theta}\]\[\Ht = \frac{1}{\eta_0}\,\Rh\times\Et\]</div><p>Same skeleton as the Hertzian dipole: along \(\th\), falling as \(1/R\), and H from E the plane-wave way. The only new thing is the last fraction, which replaces the Hertz dipole's plain \(\sin\theta\). The picture shows that fraction, squared, for the length on the slider.</p>`]
  ]
 };
 
@@ -547,9 +547,9 @@ FIG.long=(ctx,w,h,step,t)=>{const bl=+lgLen.value,bh=Math.PI*bl,deg=+lgTh.value,
   function upd(){const bl=+Ln.value,s=stats(bl);$('#pt-len-o').textContent=bl.toFixed(2)+' λ₀';
     $('#pt-d').textContent=s.D.toFixed(2)+'  ('+(10*Math.log10(s.D)).toFixed(2)+' dBi)';$('#pt-bw').textContent=s.bw.toFixed(0)+'°';
     $('#pt-mx').textContent='θ = '+s.peak.toFixed(0)+'°'+(Math.abs(s.peak-90)>1?' and '+(180-s.peak).toFixed(0)+'°':'');$('#pt-lb').textContent=String(s.lobes);
-    let say;if(bl<=0.12)say='Monday\'s donut. A short dipole has the Hertzian dipole\'s pattern: directivity 1.5, beamwidth 90°.';
-    else if(Math.abs(bl-0.5)<0.03)say='The half-wave dipole, the practical one. A slightly slimmer donut than Monday\'s.';
-    else if(s.lobes>1)say='More than one lobe per side now. This is the "flower" with side lobes from Monday\'s preview.';
+    let say;if(bl<=0.12)say='The Hertzian donut. A short dipole has the Hertzian dipole\'s pattern: directivity 1.5, beamwidth 90°.';
+    else if(Math.abs(bl-0.5)<0.03)say='The half-wave dipole, the practical one. A slightly slimmer donut than the Hertzian one.';
+    else if(s.lobes>1)say='More than one lobe per side now. This is the "flower" with side lobes from the previous lecture\'s preview.';
     else if(bl>0.9)say='One thin lobe: more directive than the half-wave, but this is not where the antenna matches.';
     else say='Still one lobe per side, slowly getting slimmer as the wire grows.';
     $('#pt-say').textContent=say;kick();}

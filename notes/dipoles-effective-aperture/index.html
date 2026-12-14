@@ -153,10 +153,10 @@ details.q .eq{margin:10px 0 0}
 .big{font-family:var(--f-display);font-size:34px;line-height:1.1;margin:6px 0 2px}
 </style>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Mon Nov 23 lecture</div>
+  <div class="eyebrow">EE 370 · Week 14 lecture</div>
   <h1>Real Dipoles, and Catching a Wave</h1>
-  <p class="lede">Today put numbers on the antennas people really use, showed what happens as a dipole gets longer, and then flipped the antenna around: how much power does it catch when it is receiving?</p>
-  <p class="lede" style="font-size:14px">Before this: <a href="../hertzian-dipole/">Your First Antenna</a> (Nov 16) · <a href="../dipole-impedance-pattern/">Why Antennas Can't Be Small</a> (Nov 18) · After this: <a href="../friis-antenna-arrays/">Friis, Then Arrays</a> (Nov 30)</p>
+  <p class="lede">This lecture puts numbers on the antennas people really use, showed what happens as a dipole gets longer, and then flipped the antenna around: how much power does it catch when it is receiving?</p>
+  <p class="lede" style="font-size:14px">Before this: <a href="../hertzian-dipole/">Your First Antenna</a> (Week 13) · <a href="../dipole-impedance-pattern/">Why Antennas Can't Be Small</a> (Week 13) · After this: <a href="../friis-antenna-arrays/">Friis, Then Arrays</a> (Week 15)</p>
 </div></header>
 
 <nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
@@ -164,9 +164,9 @@ details.q .eq{margin:10px 0 0}
 <main id="main"><div class="wrap">
 
 <!-- 0 -->
-<section class="ch" data-short="Today">
+<section class="ch" data-short="Overview">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in one minute</h2>
+  <h2>The lecture in one minute</h2>
   <div class="idea"><span class="label">In one sentence</span><p>Each practical antenna comes with a few spec-sheet numbers (peak gain, beamwidth, resistance), and a receiving antenna acts like a net whose area is \(\lambda^2 D/4\pi\).</p></div>
   <div class="callout insight"><span class="label">Two things he said about exams</span>
     <ul>
@@ -174,7 +174,7 @@ details.q .eq{margin:10px 0 0}
       <li>When someone says "the directivity is 1.5" they mean the <b>maximum</b>. Directivity and gain are really patterns that change with angle.</li>
     </ul>
   </div>
-  <div class="callout"><span class="label">Same formulas, different letters</span><p>Professor Lazzi re-did Wednesday's long-dipole result in his own notation. Nothing new, only renamed: his total length \(l\) is Prata's \(2h\), his \(k\) is \(\beta_0\), his \(I_0\) is \(I_m\), and his 60 is \(\eta_0/2\pi\). Chapter 2 has the side-by-side.</p></div>
+  <div class="callout"><span class="label">Same formulas, different letters</span><p>Professor Lazzi re-did the previous lecture's long-dipole result in his own notation. Nothing new, only renamed: his total length \(l\) is Prata's \(2h\), his \(k\) is \(\beta_0\), his \(I_0\) is \(I_m\), and his 60 is \(\eta_0/2\pi\). Chapter 2 has the side-by-side.</p></div>
   <ol class="road" id="road">
     <li><button data-go="1"><span class="n">1</span><span>The antenna family<br><span class="t">Four antennas, their numbers, and how to read a beamwidth off a plot</span></span></button></li>
     <li><button data-go="2"><span class="n">2</span><span>Longer and longer<br><span class="t">A lab: half-wave, full-wave, and where "the wheels come off"</span></span></button></li>
@@ -222,7 +222,7 @@ details.q .eq{margin:10px 0 0}
   <div class="kicker">Chapter 2</div>
   <h2>Longer and longer</h2>
   <div class="idea"><span class="label">The idea</span><p>Up to one wavelength, a longer dipole means more gain and a thinner beam. Past one wavelength, side lobes and dead directions appear.</p></div>
-  <p>He re-derived the field the same way as Wednesday (stack Hertzian dipoles, \(s \approx R\) in the size, \(s \approx R - z\cos\theta\) in the phase) and landed on the same answer in his notation. If you want the steps, they are in the <a href="../dipole-impedance-pattern/">Nov 18 lesson</a>, chapter 3.</p>
+  <p>He re-derived the field the same way as the previous lecture (stack Hertzian dipoles, \(s \approx R\) in the size, \(s \approx R - z\cos\theta\) in the phase) and landed on the same answer in his notation. If you want the steps, they are in the <a href="../dipole-impedance-pattern/">previous lesson</a>, chapter 3.</p>
   <div class="callout"><span class="label">Translating between the two lectures</span>
     <ul>
       <li>Total length: Lazzi's \(l\) is Prata's \(2h\).</li>
@@ -230,7 +230,7 @@ details.q .eq{margin:10px 0 0}
       <li>Peak current: \(I_0\) is \(I_m\).</li>
       <li>Front factor: \(j60\,I_0\) is \(jI_m\dfrac{\eta_0}{2\pi}\), since \(\dfrac{377}{2\pi} = 60\).</li>
     </ul>
-    <p>So today's current, \(I_0\sin\!\left[k\left(\tfrac{l}{2}-|z|\right)\right]\), is the same sine that is zero at the tips. Your page 4 writes it as two lines, one for each arm.</p>
+    <p>So this lecture's current, \(I_0\sin\!\left[k\left(\tfrac{l}{2}-|z|\right)\right]\), is the same sine that is zero at the tips. Your page 4 writes it as two lines, one for each arm.</p>
   </div>
   <div class="eq">\[\Et_\theta = j60\,I_0\,\frac{e^{-jkR}}{R}\;\times\]\[\left[\frac{\cos\!\left(\frac{kl}{2}\cos\theta\right) - \cos\!\left(\frac{kl}{2}\right)}{\sin\theta}\right]\]\[\Ht_\phi = \frac{\Et_\theta}{\eta}\]</div>
   <p>Put \(l = \lambda/2\) and \(\frac{kl}{2} = \frac{\pi}{2}\), whose cosine is zero. That leaves the half-wave formula at the bottom of your page 3: \(\cos\!\left(\frac{\pi}{2}\cos\theta\right)/\sin\theta\).</p>
@@ -321,7 +321,7 @@ details.q .eq{margin:10px 0 0}
 
   <h3>What Friis will be</h3>
   <p>Your last page says "tbd." He described it at the end: take two antennas, one transmitting and one receiving somewhere else, and the Friis formula gives the received power in terms of the transmitted power. Everything is already here: the transmitter's gain says how much power density reaches the receiver, and the receiver's effective aperture says how much of it gets caught. He called it ridiculously accurate for how simple it is.</p>
-  <p class="muted" style="font-size:14.5px">Schedule, as far as the recording goes: no class this Wednesday, Friis in the next lecture, and he mentioned the Wednesday after as the wrap-up.</p>
+  <p class="muted" style="font-size:14.5px">Friis comes in the next lecture.</p>
 
   <h3>Fixes for your notes</h3>
   <div class="callout bad"><span class="label">Copying slips</span>
@@ -346,7 +346,7 @@ details.q .eq{margin:10px 0 0}
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your Nov 23 notes and the lecture recording.</div></footer>
+<footer><div class="wrap">Built from the lecture notes and the lecture recording.</div></footer>
 
 <script>
 window.MathJax = {
@@ -431,7 +431,7 @@ const WALKS={
  ],
  'w-ae':[
   ['The antenna as a net',r`<p>So far the antenna was sending. Now a wave arrives from somewhere else and the antenna catches some of its power. The wave carries a power density \(S_i\), in watts per square meter.</p><p>The effective aperture is the power the antenna delivers at its terminals (when matched) divided by that density: \(A_e = \dfrac{P}{S_i}\). Watts over watts-per-square-meter is square meters. It is the area of the net.</p>`],
-  ['The receiving circuit',r`<p>From the terminals, a receiving antenna looks like a voltage source \(\tilde{V}_{oc}\), the voltage the wave induces with nothing connected (open circuit).</p><p>In series with it is the antenna's own impedance, \(Z_{in} = R_{rad} + jX_{in}\), the same input impedance from Wednesday. Then whatever you plug in, the load \(Z_L = R_L + jX_L\).</p>`],
+  ['The receiving circuit',r`<p>From the terminals, a receiving antenna looks like a voltage source \(\tilde{V}_{oc}\), the voltage the wave induces with nothing connected (open circuit).</p><p>In series with it is the antenna's own impedance, \(Z_{in} = R_{rad} + jX_{in}\), the same input impedance from the previous lecture. Then whatever you plug in, the load \(Z_L = R_L + jX_L\).</p>`],
   ['Match the load',r`<p>You get the most power into the load when it is the complex conjugate of the antenna's impedance: same resistance, opposite reactance.</p><p>\(R_L = R_{rad}\) and \(X_L = -X_{in}\). The two reactances cancel, and the source sees just \(2R_{rad}\).</p>`],
   ['Power into the load',r`<p>The current is the voltage over the total resistance, \(\tilde{I}_L = \dfrac{\tilde{V}_{oc}}{2R_{rad}}\). The load's resistance is \(R_{rad}\), so</p><div class="eq">\[P_L = \frac12|\tilde{I}_L|^{2}R_{rad} = \frac12\left|\frac{\tilde{V}_{oc}}{2R_{rad}}\right|^{2}R_{rad} = \frac{|\tilde{V}_{oc}|^{2}}{8R_{rad}}\]</div><p>That is the intercepted power, \(P_{int}\). (Losses in the antenna are ignored.)</p>`],
   ['Power density arriving',r`<p>The incoming wave is a plane wave, so its power density is the average Poynting vector from the plane-wave unit:</p><div class="eq">\[S_i = \frac{|\tilde{E}_i|^{2}}{2\eta_0} = \frac{|\tilde{E}_i|^{2}}{240\pi}\]</div><p>The \(240\pi\) is \(2\times120\pi\), since \(\eta_0 = 120\pi \approx 377\ \Omega\).</p>`],

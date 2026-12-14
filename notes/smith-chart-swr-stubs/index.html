@@ -22,10 +22,10 @@ window.MathJax = {
 <div class="ee370-home"><a href="../../index.html">&larr; All EE 370 notes</a></div>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Sep 23 and Sep 28 notes</div>
+  <div class="eyebrow">EE 370 · Weeks 5 and 6 notes</div>
   <h1>Around the Smith Chart</h1>
   <p class="lede">The same 25 − j50 Ω load again, this time matched with a series stub on the chart. First the plan: walk down the line until the resistance is 1, then cancel what is left. Then the moves that make the walk easy: the SWR circle, where the voltage dips and peaks, and the clockwise wavelength scale on the rim.</p>
-  <p class="lede links">Before this: <a href="../smith-chart-origins/">Where the Smith Chart Comes From</a> (Sep 21, how the circles are built) · After this: <a href="../transients/">Transients: The First Bounces</a> (what a line does in the first nanoseconds)</p>
+  <p class="lede links">Before this: <a href="../smith-chart-origins/">Where the Smith Chart Comes From</a> (Week 5, how the circles are built) · After this: <a href="../transients/">Transients: The First Bounces</a> (what a line does in the first nanoseconds)</p>
 </div></header>
 
 <nav class="chapters" aria-label="Chapters"><div class="wrap" id="chips"></div><div class="prog"><i id="prog"></i></div></nav>
@@ -33,20 +33,20 @@ window.MathJax = {
 <main id="main"><div class="wrap">
 
 <!-- 0 -->
-<section class="ch" data-short="Today">
+<section class="ch" data-short="Overview">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in one minute</h2>
+  <h2>This lesson in one minute</h2>
   <div class="idea"><span class="label">In one sentence</span><p>Moving along a lossless line only turns the load's point around a circle centred on the chart, clockwise toward the generator, half a wavelength per turn, so matching is just "turn until r = 1, then cancel the reactance."</p></div>
-  <p>Your two pages fit together like one lecture. The Sep 23 page sets up the problem and stops right after normalizing the load. The Sep 28 page is a photo of his slide with that same load, \(z_L = 0.5 - j1\), carried to the point \(1 + j1.6\), with your colour labels on top. So this lesson goes in date order: the plan first, then the moves on the chart, then the finish.</p>
+  <p>Your two pages fit together like one lecture. The Week 5 page sets up the problem and stops right after normalizing the load. The Week 6 page is a photo of his slide with that same load, \(z_L = 0.5 - j1\), carried to the point \(1 + j1.6\), with your colour labels on top. So this lesson goes in that order: the plan first, then the moves on the chart, then the finish.</p>
   <div class="callout"><span class="label">Where this lesson comes from</span>
     <ul>
-      <li><b>Two short pages, no recording.</b> Sep 23 is one page of handwriting. Sep 28 is a photo of the projected Smith chart, your labels on it, and a blank printed chart. Both second pages are empty.</li>
-      <li><b>Nothing invented from the lecture.</b> No quotes or exam remarks, because none are written down. Your normalization \(z_L = 0.5 - j1\) (Sep 23) and his slide arithmetic, \(l = [(0.5 - 0.365) + 0.178]\lambda\) \(= 0.313\lambda\) (Sep 28), are the only worked numbers in the notes, and both are right.</li>
+      <li><b>Two short pages, no recording.</b> Week 5 is one page of handwriting. Week 6 is a photo of the projected Smith chart, your labels on it, and a blank printed chart. Both second pages are empty.</li>
+      <li><b>Nothing invented from the lecture.</b> No quotes or exam remarks, because none are written down. Your normalization \(z_L = 0.5 - j1\) (Week 5) and his slide arithmetic, \(l = [(0.5 - 0.365) + 0.178]\lambda\) \(= 0.313\lambda\) (Week 6), are the only worked numbers in the notes, and both are right.</li>
       <li><b>The finish is mine.</b> Your notes never get to the stub. Chapter 5 finishes the example (both distances, both stub lengths, and the admittance route for comparison), marked as my completion.</li>
     </ul>
   </div>
   <ol class="road" id="road">
-    <li><button data-go="1"><span class="n">1</span><span>The plan, then normalize<br><span class="t">Your Sep 23 sketch redrawn, the three steps added one at a time, then the load on the chart</span></span></button></li>
+    <li><button data-go="1"><span class="n">1</span><span>The plan, then normalize<br><span class="t">Your Week 5 sketch redrawn, the three steps added one at a time, then the load on the chart</span></span></button></li>
     <li><button data-go="2"><span class="n">2</span><span>The constant-SWR circle<br><span class="t">Radius |Γ|, angle = phase of Γ, and a point that circles as you walk the line</span></span></button></li>
     <li><button data-go="3"><span class="n">3</span><span>Where the voltage dips and peaks<br><span class="t">Your red and blue dots, tied to a live standing wave drawn underneath</span></span></button></li>
     <li><button data-go="4"><span class="n">4</span><span>Clockwise, toward the generator<br><span class="t">His 0.313λ slide in six steps, then a lab: slide the length and read z live</span></span></button></li>
@@ -60,9 +60,9 @@ window.MathJax = {
   <div class="kicker">Chapter 1</div>
   <h2>The plan, then normalize</h2>
   <div class="idea"><span class="label">The idea</span><p>Single-stub matching is two moves. Walk back from the load to a spot where the real part is already 1, then cancel the leftover imaginary part with a stub. Step ① only decides whether "real part" means resistance (series stub) or conductance (shunt stub).</p></div>
-  <p>This is the numbered list at the top of your Sep 23 page, with the step it leaves out added at the end.</p>
+  <p>This is the numbered list at the top of your Week 5 page, with the step it leaves out added at the end.</p>
   <div class="walk" id="w-plan" data-label="A 50 ohm transmission line ending in the load 25 minus j50 ohms, with the matching steps added one at a time: series and shunt stub options, the distance d to the point where the real part is 1, the stub that cancels the reactance, the normalized values, and finally the load plotted on a Smith chart"></div>
-  <div class="callout"><span class="label">Why the page says "this time"</span><p>This is the third time you have seen this load. On Sep 16 you matched it by algebra with admittances and a shunt element (<a href="../matching-admittance/">Matching by Hand</a>). On Sep 21 the same admittance point went on the chart (<a href="../smith-chart-origins/">Where the Smith Chart Comes From</a>). Sep 23 switches to impedances and says "not analytically": read it off the chart instead of solving for \(\cos(2\beta l - \theta_r)\) (your \(\cos(2\beta l + 1.44)\), since \(\theta_r = -1.44\) rad).</p></div>
+  <div class="callout"><span class="label">Why the page says "this time"</span><p>This is the third time you have seen this load. In Week 4 you matched it by algebra with admittances and a shunt element (<a href="../matching-admittance/">Matching by Hand</a>). In Week 5 the same admittance point went on the chart (<a href="../smith-chart-origins/">Where the Smith Chart Comes From</a>). Week 5 switches to impedances and says "not analytically": read it off the chart instead of solving for \(\cos(2\beta l - \theta_r)\) (your \(\cos(2\beta l + 1.44)\), since \(\theta_r = -1.44\) rad).</p></div>
 </section>
 
 <!-- 2 -->
@@ -70,7 +70,7 @@ window.MathJax = {
   <div class="kicker">Chapter 2</div>
   <h2>The constant-SWR circle</h2>
   <div class="idea"><span class="label">The idea</span><p>On a lossless line the size of Γ never changes, only its angle. So every impedance the line can show you lies on one circle centred on the chart. Its radius is |Γ|, which fixes the SWR, and the angle around the centre is the phase of Γ.</p></div>
-  <p>"constant SWR circle" is the heading of your Sep 28 page, and two of your labels on the photo are about this circle: blue "const swr circle" and black "Phase reflect coefficient".</p>
+  <p>"constant SWR circle" is the heading of your Week 6 page, and two of your labels on the photo are about this circle: blue "const swr circle" and black "Phase reflect coefficient".</p>
   <div class="walk" id="w-swr" data-label="A Smith chart with the load 0.5 minus j1 plotted, the reflection coefficient drawn as an arrow from the centre, its length and angle marked, and the point moving clockwise around a circle of radius 0.62 while its impedance is read out"></div>
   <p class="muted" style="font-size:14.5px">The chart in these pictures prints r = 0.2, 0.5, 1, 2, 5 and x = ±0.2, ±0.5, ±1, ±2, ±5, all computed from the circle formulas of last lesson. Your printed chart has many more of the same circles.</p>
 </section>
@@ -90,7 +90,7 @@ window.MathJax = {
   <div class="kicker">Chapter 4</div>
   <h2>Clockwise, toward the generator</h2>
   <div class="idea"><span class="label">The idea</span><p>Moving from the load toward the generator turns the point clockwise, and one full turn is half a wavelength. The outer "wavelengths toward generator" ring reads the position directly: subtract the two readings, and add 0.5 if you pass the left end of the real axis.</p></div>
-  <p>This is the slide in your Sep 28 photo, worked one reading at a time.</p>
+  <p>This is the slide in your Week 6 photo, worked one reading at a time.</p>
   <div class="walk" id="w-wtg" data-label="A Smith chart with the wavelengths toward generator scale around the rim, the load at 0.365 wavelengths, the point 1 plus j1.58 at 0.178 wavelengths, and the clockwise path between them, first to the left end of the real axis and then on past zero"></div>
 
   <h3>Walk the line yourself</h3>
@@ -162,8 +162,8 @@ window.MathJax = {
     <text x="22" y="66" class="sb ta">looks like z = 1</text>
     <text x="22" y="124" class="sl">← generator</text>
   </svg>
-  <p>That is the circuit your Sep 23 page was heading toward. To the right of the stub the line still has standing waves; to the left of it, toward the generator, it is matched.</p>
-  <div class="callout"><span class="label">Which of the four to build</span><p>Usually the one with the shortest line and stub, which here is the shunt route (0.063λ). Your Sep 16 page says why the course leans that way: "Most of the times, we add in parallel, b/c adding in series is too hard." A shunt stub is just a second line teed across the first; a series stub means cutting a conductor. The series route is still worth knowing because it is the one you do in impedances, with no flip to admittance.</p></div>
+  <p>That is the circuit your Week 5 page was heading toward. To the right of the stub the line still has standing waves; to the left of it, toward the generator, it is matched.</p>
+  <div class="callout"><span class="label">Which of the four to build</span><p>Usually the one with the shortest line and stub, which here is the shunt route (0.063λ). Your Week 4 page says why the course leans that way: "Most of the times, we add in parallel, b/c adding in series is too hard." A shunt stub is just a second line teed across the first; a series stub means cutting a conductor. The series route is still worth knowing because it is the one you do in impedances, with no flip to admittance.</p></div>
   <p class="muted" style="font-size:14.5px">For more practice, <a href="../stub-matching/">Stub Matching</a> runs the shunt version on an animated chart with your own loads, and the <a href="../midterm-2-playbook/">Midterm 2 Playbook</a> has the step-by-step chart procedure from the review session.</p>
 </section>
 
@@ -187,10 +187,10 @@ window.MathJax = {
   <h3>Fixes for your notes</h3>
   <div class="callout bad"><span class="label">Copying slips</span>
     <ul>
-      <li><b>Sep 28 page 1, the red arc "dist between load and max V".</b> The arc ends in the right place, \(V_{\text{max}}\) at the right end of the real axis, but starts in the wrong one. It starts at the top dot, where \(y_L = 0.4 + j0.8\) from Sep 21 sits (WTG 0.115), so it turns only about 97°, which is 0.135λ. The load \(z_L = 0.5 - j1\) is near the bottom (WTG 0.365). From the real load, \(V_{\text{max}}\) is \(0.385\lambda\) away (\(V_{\text{min}}\) is \(0.135\lambda\)). His 0.313λ is a different move, from the load to \(1 + j1.6\) on the r = 1 circle. Chapters 3 and 4 redraw all three paths.</li>
-      <li><b>Sep 28 page 1, the green loop "Load to Min V".</b> Right label, wrong start: it also begins at the top dot and runs about 277° around (that would be 0.385λ). From the true load near the bottom, \(V_{\text{min}}\) is a 97° turn, 0.135λ, not most of a circle.</li>
-      <li><b>Sep 28 page 1, red "never move this direction".</b> Add "when going from the load toward the generator." Counter-clockwise is not wrong, it is "toward load": you use it whenever you know the impedance somewhere on the line and want it closer to the load.</li>
-      <li><b>Sep 23 page 1, step ②.</b> The braces \(\text{Re}\{\ \}\) are empty. They hold the <b>normalized</b> input admittance \(y_{in}(d)\) or impedance \(z_{in}(d)\), so the target is \(1\), not \(50\ \Omega\). Then add step ③: a stub of reactance \(-x\) (or susceptance \(-b\)) at that spot.</li>
+      <li><b>Week 6 page 1, the red arc "dist between load and max V".</b> The arc ends in the right place, \(V_{\text{max}}\) at the right end of the real axis, but starts in the wrong one. It starts at the top dot, where \(y_L = 0.4 + j0.8\) from Week 5 sits (WTG 0.115), so it turns only about 97°, which is 0.135λ. The load \(z_L = 0.5 - j1\) is near the bottom (WTG 0.365). From the real load, \(V_{\text{max}}\) is \(0.385\lambda\) away (\(V_{\text{min}}\) is \(0.135\lambda\)). His 0.313λ is a different move, from the load to \(1 + j1.6\) on the r = 1 circle. Chapters 3 and 4 redraw all three paths.</li>
+      <li><b>Week 6 page 1, the green loop "Load to Min V".</b> Right label, wrong start: it also begins at the top dot and runs about 277° around (that would be 0.385λ). From the true load near the bottom, \(V_{\text{min}}\) is a 97° turn, 0.135λ, not most of a circle.</li>
+      <li><b>Week 6 page 1, red "never move this direction".</b> Add "when going from the load toward the generator." Counter-clockwise is not wrong, it is "toward load": you use it whenever you know the impedance somewhere on the line and want it closer to the load.</li>
+      <li><b>Week 5 page 1, step ②.</b> The braces \(\text{Re}\{\ \}\) are empty. They hold the <b>normalized</b> input admittance \(y_{in}(d)\) or impedance \(z_{in}(d)\), so the target is \(1\), not \(50\ \Omega\). Then add step ③: a stub of reactance \(-x\) (or susceptance \(-b\)) at that spot.</li>
     </ul>
   </div>
 
@@ -210,7 +210,7 @@ window.MathJax = {
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your Sep 23 and Sep 28 handwritten notes.</div></footer>
+<footer><div class="wrap">Built from your Weeks 5 and 6 handwritten notes.</div></footer>
 
 <script>
 (function(){
@@ -360,18 +360,18 @@ function strip(ctx, env, L, box, o) {
   return {X, Y, mag};
 }
 
-/* ---------- Chapter 1: the plan, on the Sep 23 sketch ---------- */
+/* ---------- Chapter 1: the plan, on the Week 5 sketch ---------- */
 Lesson.walk('w-plan', {
   animate: false,
   ratio: w => w < 520 ? 1.3 : 0.36,
   maxH: 440, minH: 260,
   steps: [
-    {title: 'Your sketch: a line and a load', html: r`<p>This is the drawing on your Sep 23 page. A 50 Ω line ends in \(Z_L = 25 - j50\ \Omega\); the generator is off to the left. The line is not matched, because \(Z_L \ne Z_0\), so part of every wave that arrives bounces back.</p><p>The goal is to add one piece somewhere on the line so that, looking from the generator side of it, the line looks like exactly 50 Ω.</p>`},
-    {title: 'Step ①: impedances or admittances', html: r`<p>The fix is a <b>stub</b>: a short piece of line, shorted or open at its far end, which behaves like a pure reactance. You can cut it into one conductor (a <b>series stub</b>) or tee it across both (a <b>shunt stub</b>).</p><p>Series parts add as impedances, parallel parts add as admittances. So step ① is really "which stub?". Sep 16 used admittances. Today's page says "This time do it with impedance instead of admittances": a series stub.</p>`},
-    {title: 'Step ②: walk until the real part is 1', html: r`<p>Move back from the load a distance \(d\) (Ulaby's letter; your Sep 16 pages, <a href="../matching-admittance/">Matching by Hand</a> and his Sep 28 slide call the same distance \(l\)) until the line looks like the right resistance with some reactance left over:</p><div class="eq">\[\text{series: } z_{in}(d) = 1 + jx\]\[\text{shunt: } y_{in}(d) = 1 + jb\]</div><p>Those are the empty braces on your page, \(\text{Re}\{z_{in}\} = 1\) or \(\text{Re}\{y_{in}\} = 1\). Your red "(NOT SAME)" is right: the two conditions are met at different \(d\). Chapter 5 shows how different.</p>`},
+    {title: 'Your sketch: a line and a load', html: r`<p>This is the drawing on your Week 5 page. A 50 Ω line ends in \(Z_L = 25 - j50\ \Omega\); the generator is off to the left. The line is not matched, because \(Z_L \ne Z_0\), so part of every wave that arrives bounces back.</p><p>The goal is to add one piece somewhere on the line so that, looking from the generator side of it, the line looks like exactly 50 Ω.</p>`},
+    {title: 'Step ①: impedances or admittances', html: r`<p>The fix is a <b>stub</b>: a short piece of line, shorted or open at its far end, which behaves like a pure reactance. You can cut it into one conductor (a <b>series stub</b>) or tee it across both (a <b>shunt stub</b>).</p><p>Series parts add as impedances, parallel parts add as admittances. So step ① is really "which stub?". Week 4 used admittances. This lesson's page says "This time do it with impedance instead of admittances": a series stub.</p>`},
+    {title: 'Step ②: walk until the real part is 1', html: r`<p>Move back from the load a distance \(d\) (Ulaby's letter; your Week 4 pages, <a href="../matching-admittance/">Matching by Hand</a> and his Week 6 slide call the same distance \(l\)) until the line looks like the right resistance with some reactance left over:</p><div class="eq">\[\text{series: } z_{in}(d) = 1 + jx\]\[\text{shunt: } y_{in}(d) = 1 + jb\]</div><p>Those are the empty braces on your page, \(\text{Re}\{z_{in}\} = 1\) or \(\text{Re}\{y_{in}\} = 1\). Your red "(NOT SAME)" is right: the two conditions are met at different \(d\). Chapter 5 shows how different.</p>`},
     {title: 'Step ③: cancel what is left (not on your page)', html: r`<p>Your list stops at step ②. The last step: at that spot, put a stub whose reactance is the opposite of the leftover one. Series impedances add, so</p><div class="eq">\[(1 + jx) + (-jx) = 1\]</div><p>From the stub back to the generator the line now sees exactly \(Z_0\): no reflection there. Between the stub and the load the standing waves are still there, and that is fine.</p>`},
-    {title: 'Normalize everything', html: r`<p>The chart works in units of \(Z_0\), so divide first. Lowercase letters mean "divided by \(Z_0\)", with no units left:</p><div class="eq">\[z_L = \frac{Z_L}{Z_0} = \frac{25}{50} - j\frac{50}{50} = 0.5 - j1\]</div><p>That is the last line on your Sep 23 page (your \(z_\ell\) is this \(z_L\)). The target "real part 1" means 50 Ω, because \(1 \times Z_0 = 50\ \Omega\).</p>`},
-    {title: 'One point on the chart', html: r`<p>Find the \(r = 0.5\) circle and the \(x = -1\) arc (both in blue); the load sits where they cross, in the lower, capacitive half. That is the "\(z_L = 0.5 - j1\)" written at the top left of the slide on your Sep 28 page.</p><p>Steps ② and ③ now become moves on this picture. The next three chapters are those moves.</p>`}
+    {title: 'Normalize everything', html: r`<p>The chart works in units of \(Z_0\), so divide first. Lowercase letters mean "divided by \(Z_0\)", with no units left:</p><div class="eq">\[z_L = \frac{Z_L}{Z_0} = \frac{25}{50} - j\frac{50}{50} = 0.5 - j1\]</div><p>That is the last line on your Week 5 page (your \(z_\ell\) is this \(z_L\)). The target "real part 1" means 50 Ω, because \(1 \times Z_0 = 50\ \Omega\).</p>`},
+    {title: 'One point on the chart', html: r`<p>Find the \(r = 0.5\) circle and the \(x = -1\) arc (both in blue); the load sits where they cross, in the lower, capacitive half. That is the "\(z_L = 0.5 - j1\)" written at the top left of the slide on your Week 6 page.</p><p>Steps ② and ③ now become moves on this picture. The next three chapters are those moves.</p>`}
   ],
   draw(ctx, env) {
     const {w, h, step, C, narrow} = env;
@@ -493,7 +493,7 @@ Lesson.walk('w-swr', {
   maxH: 540, minH: 300,
   freezeT: 3.2,
   steps: [
-    {title: 'Put the load on the chart', html: r`<p>The chart is the plane of \(\Gamma\) with the r circles and x arcs printed on it. So the point \(z_L = 0.5 - j1\) is also the tip of an arrow from the centre, the reflection coefficient:</p><div class="eq">\[\Gamma_L = \frac{z_L - 1}{z_L + 1}\]\[= \frac{-0.5 - j1}{1.5 - j1} = 0.077 - j0.615\]</div><p>Just right of straight down from the centre, and well below the middle: that is where the load sits in the photo on your Sep 28 page.</p>`},
+    {title: 'Put the load on the chart', html: r`<p>The chart is the plane of \(\Gamma\) with the r circles and x arcs printed on it. So the point \(z_L = 0.5 - j1\) is also the tip of an arrow from the centre, the reflection coefficient:</p><div class="eq">\[\Gamma_L = \frac{z_L - 1}{z_L + 1}\]\[= \frac{-0.5 - j1}{1.5 - j1} = 0.077 - j0.615\]</div><p>Just right of straight down from the centre, and well below the middle: that is where the load sits in the photo on your Week 6 page.</p>`},
     {title: 'Its length is |Γ|', html: r`<p>The distance from the centre is the size of \(\Gamma\):</p><div class="eq">\[|\Gamma_L| = \sqrt{0.077^2 + 0.615^2} = 0.620\]</div><p>Size alone sets the SWR: \(S = \dfrac{1 + 0.620}{1 - 0.620} = 4.27\). The centre is a perfect match (\(\Gamma = 0\), \(S = 1\)); the rim is total reflection (\(S = \infty\)).</p>`},
     {title: 'Its angle is the phase of Γ', html: r`<p>The angle of the arrow, measured from the right-hand real axis (counter-clockwise positive), is the phase \(\theta_r\):</p><div class="eq">\[\theta_r = \arctan\frac{-0.615}{0.077} = -82.9°\]\[\Gamma_L = 0.620\,e^{-j82.9°}\]</div><p>That is your black "Phase reflect coefficient" label, and the "Phase of reflection" heading over the blank chart: the ring labelled ANGLE OF REFLECTION COEFFICIENT reads this angle straight off the rim. Continue the arrow out to that ring (drawn here every 30°) and it lands at \(-82.9°\).</p>`},
     {title: 'Walk along the line: the arrow turns', html: r`<p>A distance \(d\) back from the load, toward the generator:</p><div class="eq">\[\Gamma(d) = \Gamma_L\,e^{-j2\beta d}\]</div><p>On a lossless line \(|e^{-j2\beta d}| = 1\), so the length stays 0.620. Only the angle changes, falling by \(2\beta d = 720°\cdot d/\lambda\). A falling angle is clockwise. Half a wavelength is 360°, one full turn, which is why the impedance repeats every \(\lambda/2\).</p>`},
@@ -871,12 +871,12 @@ Lesson.walk('w-stub', {
   maxH: 520, minH: 320,
   freezeT: 1.0,
   steps: [
-    {title: 'Two places on the r = 1 circle', html: r`<p>Draw the \(r = 1\) circle (blue) and the load's SWR circle (green). They cross twice, at \(z = 1 \pm j1.58\), as chapter 4 found with \(x^2 = 2.5\).</p><p>Either crossing is a place where the line already looks like 50 Ω of resistance plus some reactance. That is step ② on your Sep 23 page, done on the chart.</p>`},
+    {title: 'Two places on the r = 1 circle', html: r`<p>Draw the \(r = 1\) circle (blue) and the load's SWR circle (green). They cross twice, at \(z = 1 \pm j1.58\), as chapter 4 found with \(x^2 = 2.5\).</p><p>Either crossing is a place where the line already looks like 50 Ω of resistance plus some reactance. That is step ② on your Week 5 page, done on the chart.</p>`},
     {title: 'First stop: 0.313λ', html: r`<p>Turning clockwise from the load, the first crossing is the upper one, \(1 + j1.58\), at \(d = 0.313\lambda\): his slide. In ohms the line there looks like</p><div class="eq">\[Z = 50(1 + j1.58) = 50 + j79\ \Omega\]</div><p>Inductive: the upper half of the chart is where \(x > 0\).</p>`},
     {title: 'The series stub slides you to the centre', html: r`<p>A series reactance changes \(x\) and leaves \(r\) alone, so adding it moves the point <b>along</b> the \(r = 1\) circle. Add \(-j1.58\) and you slide down to the centre:</p><div class="eq">\[(1 + j1.58) + (-j1.58) = 1\]</div><p>In ohms the stub must look like \(-j79\ \Omega\), a capacitive reactance. That is step ③.</p>`},
     {title: 'How long is the stub? Read the rim', html: r`<p>A shorted stub has \(z = j\tan\beta\ell\): it starts at the short (\(z = 0\), the left end, WTG 0) and walks clockwise around the rim as \(\ell\) grows. Stop where the rim reads \(-j1.58\):</p><div class="eq">\[\tan\beta\ell = -1.58\ \Rightarrow\ \beta\ell = 122.3°\]\[\ell = \frac{122.3°}{360°}\lambda = 0.340\lambda\]</div><p>An open stub starts at the right end (WTG 0.25) instead, so it needs only \(0.340 - 0.25 = 0.090\lambda\). Same reactance, shorter piece of line.</p>`},
     {title: 'Second stop: 0.457λ', html: r`<p>Keep turning and you reach the lower crossing, \(1 - j1.58\), at \(d = 0.457\lambda\) (WTG 0.322, so \(0.135 + 0.322\)). Now the stub must add \(+j1.58\) and slides you <b>up</b> to the centre.</p><p>On the rim \(+j1.58\) reads 0.160: a shorted stub of \(0.160\lambda\), or an open one of \(0.160 + 0.25 = 0.410\lambda\).</p>`},
-    {title: 'The admittance route', html: r`<p>Now redo it the Sep 16 way. Plot \(y_L = 1/z_L = 0.4 + j0.8\): the point straight across the centre (amber), reading the same printed circles as admittances, so the blue \(r = 1\) circle is now \(g = 1\).</p><p>From WTG 0.115 it reaches \(1 + j1.58\) after only \(0.178 - 0.115 = 0.063\lambda\), and \(1 - j1.58\) after \(0.322 - 0.115 = 0.207\lambda\). Those are the 0.062λ and 0.21λ in your Sep 16 notes.</p>`},
+    {title: 'The admittance route', html: r`<p>Now redo it the Week 4 way. Plot \(y_L = 1/z_L = 0.4 + j0.8\): the point straight across the centre (amber), reading the same printed circles as admittances, so the blue \(r = 1\) circle is now \(g = 1\).</p><p>From WTG 0.115 it reaches \(1 + j1.58\) after only \(0.178 - 0.115 = 0.063\lambda\), and \(1 - j1.58\) after \(0.322 - 0.115 = 0.207\lambda\). Those are the 0.062λ and 0.21λ in your Week 4 notes.</p>`},
     {title: '"NOT SAME", by exactly λ/4', html: r`<p>Watch both points walk together. They stay on opposite ends of a diameter, because \(y = 1/z\) means \(\Gamma \to -\Gamma\). The amber \(y\) is half a turn ahead, and half a turn is \(\lambda/4\).</p><p>So the shunt distances (0.063λ, 0.207λ) and the series distances (0.313λ, 0.457λ) differ by exactly 0.25λ. Different spot on the line, different stub, same final match.</p>`}
   ],
   draw(ctx, env) {

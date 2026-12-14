@@ -150,9 +150,9 @@ table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
 </style>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">EE 370 · Oct 26 lecture</div>
+  <div class="eyebrow">EE 370 · Week 10 lecture</div>
   <h1>Plane <span class="e">W</span>a<span class="h">v</span>es, Part Four</h1>
-  <p class="lede">Today's lecture, with every diagram rebuilt and moving. Earlier parts: <a href="../plane-waves-from-zero/">One</a> · <a href="../plane-waves-2/">Two</a> · <a href="../plane-waves-3/">Three</a> · <a href="../crash-sheet/">Crash sheet</a></p>
+  <p class="lede">This lecture, with every diagram rebuilt and moving. Earlier parts: <a href="../plane-waves-from-zero/">One</a> · <a href="../plane-waves-2/">Two</a> · <a href="../plane-waves-3/">Three</a> · <a href="../crash-sheet/">Crash sheet</a></p>
   <div class="seg" role="group" aria-label="Pacing"><button id="pace-on" aria-pressed="true">Step by step</button><button id="pace-off" aria-pressed="false">Show whole chapter</button></div>
 </div></header>
 
@@ -163,7 +163,7 @@ table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
 <!-- 0 -->
 <section class="ch" data-short="Start">
   <div class="kicker">Chapter 0</div>
-  <h2>Today in two sentences</h2>
+  <h2>In two sentences</h2>
   <div class="beat">
   <div class="idea"><span class="label">The whole lecture</span><p>First half: a wave carries power, and the amount is E times H (the Poynting vector). Second half: when a wave hits a wall between two materials, four rules decide what the fields do at the wall, and the setup is the "WTF" diagram.</p></div>
   <p>That's genuinely all. Two ideas. Here's each in a picture:</p>
@@ -220,7 +220,7 @@ table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
   <p>Watch the green curve: it's cos², so it bounces between 0 and the peak and never goes negative. That's a lossless wave: power always flows forward. Its average is exactly half the peak. Hold onto "half," it's the ½ in the next formula.</p>
   </div>
   <div class="beat">
-  <div class="callout insight"><span class="label">The transmission-line memo in your notes</span><p>P(z,t) = v(z,t) · i(z,t). Same idea: voltage times current is power on a line, E times H is power in a wave. Every formula today has a transmission-line twin. If you remember the line version, you already know the wave version.</p></div>
+  <div class="callout insight"><span class="label">The transmission-line memo in your notes</span><p>P(z,t) = v(z,t) · i(z,t). Same idea: voltage times current is power on a line, E times H is power in a wave. Every formula here has a transmission-line twin. If you remember the line version, you already know the wave version.</p></div>
   <div class="quiz" data-answer="b">
     <div class="kicker">Quick check</div>
     <p class="q">E points along +x̂ and H points along +ŷ. Which way does the power flow?</p>
@@ -446,12 +446,12 @@ table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
   <div class="kicker">Chapter 7</div>
   <h2>Boundary conditions</h2>
   <div class="beat">
-  <div class="idea"><span class="label">The idea</span><p>Right at the wall, the fields on the two sides have to agree in certain ways. There are four rules. For today's head-on problem, only one matters: the part of E running along the wall is the same on both sides.</p></div>
+  <div class="idea"><span class="label">The idea</span><p>Right at the wall, the fields on the two sides have to agree in certain ways. There are four rules. For the head-on problem, only one matters: the part of E running along the wall is the same on both sides.</p></div>
   <p>Split any field at the wall into two parts: the part <b>along</b> the wall (tangential, t) and the part <b>straight through</b> it (normal, n). The four rules say which parts match:</p>
   <div class="tblwrap"><table class="sum">
     <tr><th>Rule</th><th>Says</th><th>Plain words</th></tr>
     <tr><td class="m">D<sub>1n</sub> − D<sub>2n</sub> = ρ<sub>s</sub></td><td>Normal D jumps by the surface charge</td><td>No charge on the wall → normal D is the same on both sides. But D = εE, so normal <b>E</b> jumps: E<sub>2n</sub> = (ε<sub>1</sub>/ε<sub>2</sub>) E<sub>1n</sub>.</td></tr>
-    <tr><td class="m">E<sub>1t</sub> = E<sub>2t</sub></td><td>Tangential E is continuous</td><td><b>Always.</b> No exceptions. "The king" for today's problem.</td></tr>
+    <tr><td class="m">E<sub>1t</sub> = E<sub>2t</sub></td><td>Tangential E is continuous</td><td><b>Always.</b> No exceptions. "The king" for this problem.</td></tr>
     <tr><td class="m">n̂ × (H<sub>1</sub> − H<sub>2</sub>) = J<sub>s</sub></td><td>Tangential H jumps by the surface current</td><td>No current on the wall → tangential H is the same on both sides.</td></tr>
     <tr><td class="m">B<sub>1n</sub> = B<sub>2n</sub></td><td>Normal B is continuous</td><td>Always. (So normal H jumps by μ<sub>1</sub>/μ<sub>2</sub>.)</td></tr>
   </table></div>
@@ -501,7 +501,7 @@ table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
     </div>
     <div class="readout"><div><b>E<sub>1t</sub> = E<sub>2t</sub></b><span id="bc-t"></span></div><div><b>E<sub>2n</sub> = (ε<sub>1</sub>/ε<sub>2</sub>) E<sub>1n</sub></b><span id="bc-n"></span></div></div>
   </div>
-  <p>For today's head-on wave, E is entirely along the wall (x̂ is parallel to the wall at z = 0). So there's no normal piece at all, and the only rule that does anything is E<sub>1t</sub> = E<sub>2t</sub>. The normal rules will matter later, with oblique incidence.</p>
+  <p>For the head-on wave, E is entirely along the wall (x̂ is parallel to the wall at z = 0). So there's no normal piece at all, and the only rule that does anything is E<sub>1t</sub> = E<sub>2t</sub>. The normal rules will matter later, with oblique incidence.</p>
   <div class="quiz" data-answer="a">
     <div class="kicker">Quick check</div>
     <p class="q">A boundary has no surface charge. Which of these is the same on both sides?</p>
@@ -597,11 +597,11 @@ table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
     <div class="eq">\[D_{1n} - D_{2n} = \rho_s \qquad E_{1t} = E_{2t} \qquad \hat{\mathbf{n}}\times(\mathbf{H}_1 - \mathbf{H}_2) = \mathbf{J}_s \qquad B_{1n} = B_{2n}\]</div>
     <div class="eq">\[\text{normal incidence at } z=0:\quad E^{i} + E^{r} = E^{t} \qquad \hat{\mathbf{k}}^{i} = \hat{\mathbf{k}}^{t} = +\zh,\ \ \hat{\mathbf{k}}^{r} = -\zh\]</div>
   </div>
-  <h3>Next time (a preview, not from today)</h3>
+  <h3>Next time (a preview, not from this lecture)</h3>
   <p>He'll solve E<sup>i</sup> + E<sup>r</sup> = E<sup>t</sup> together with the matching rule for H. The answer will be the reflection coefficient, and it'll look exactly like transmission lines with η in place of Z:</p>
   <div class="eq">\[\Gamma = \frac{E^{r}}{E^{i}} = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1} \qquad \tau = \frac{E^{t}}{E^{i}} = 1 + \Gamma\]</div>
   <p class="muted">If Γ comes out negative, the "assume E<sup>r</sup> points up" guess in chapter 6 was backward, and E<sup>r</sup> actually points down. That's all the sign means.</p>
-  <p style="margin-top:18px">Done here? <a href="../plane-waves-5/">Part Five</a> solves this for Γ and τ (the Oct 28 lecture).</p>
+  <p style="margin-top:18px">Done here? <a href="../plane-waves-5/">Part Five</a> solves this for Γ and τ (the Week 10 lecture).</p>
   <p>Stuck on a chapter? Bring the chapter number back to chat.</p>
   </div>
 </section>
@@ -612,7 +612,7 @@ table.sum td.m{font-family:var(--f-mono);white-space:nowrap}
   <button class="btn" id="prev">← Back</button>
   <button class="btn primary" id="next">Next →</button>
 </div></nav>
-<footer><div class="wrap">Built from your Oct 26 EE 370 notes and the lecture recording.</div></footer>
+<footer><div class="wrap">Built from your Week 10 EE 370 notes and the lecture recording.</div></footer>
 
 <script>
 window.MathJax = {
